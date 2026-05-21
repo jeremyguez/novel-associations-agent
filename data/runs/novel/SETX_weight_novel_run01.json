@@ -1,0 +1,1005 @@
+{
+    "gene_name": "SETX",
+    "phenotype": "weight",
+    "synonyms": [
+        "body weight",
+        "body mass",
+        "BW",
+        "body weight measurement",
+        "corporal weight",
+        "total body weight"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "19840884",
+            "title": "The evidence for altered RNA metabolism in amyotrophic lateral sclerosis (ALS).",
+            "pubdate": "2010 Jan 15",
+            "abstract": "In this review, the role of aberrant RNA metabolism in ALS is examined, including the evidence that a majority of the genetic mutations observed in familial ALS (including mutations in TDP-43, FUS/TLS, SOD1, angiogenin (ANG) and senataxin (SETX)) can impact directly on either gene transcription, pre-mRNA splicing, ribonucleoprotein complex formation, transport, RNA translation or degradation. The evidence that perturbed expression or function of RNA binding proteins is causally related to the selective suppression of the low molecular weight subunit protein (NFL) steady state mRNA levels in degenerating motor neurons in ALS is examined. The discovery that mtSOD1, TDP-43 and 14-3-3 proteins, all of which form cytosolic aggregates in ALS, can each modulate the stability of NFL mRNA, suggests that a fundamental alteration in the interaction of mRNA species with key trans-acting binding factors has occurred in ALS. These observations lead directly to the hypothesis that ALS can be viewed as a disorder of RNA metabolism, thus providing a novel pathway for the development of molecular pharmacotherapies."
+        },
+        {
+            "pmid": "25003001",
+            "title": "Senataxin protects the genome: Implications for neurodegeneration and other abnormalities.",
+            "pubdate": "2013",
+            "abstract": "Ataxia oculomotor apraxia type 2 (AOA2) is a rare autosomal recessive disorder characterized by cerebellar atrophy, peripheral neuropathy, loss of Purkinje cells and elevated \u03b1-fetoprotein. AOA2 is caused by mutations in the SETX gene that codes for the high molecular weight protein senataxin. Mutations in this gene also cause dominant neurodegenerative disorders. Similar to that observed for other autosomal recessive ataxias, this protein protects the integrity of the genome against oxidative and other forms of DNA damage to reduce the risk of neurodegeneration. Senataxin functions in transcription termination and RNA splicing and it has been shown to resolve RNA/DNA hybrids (R-loops) that arise at transcription pause sites or when transcription is blocked. Recent data suggest that this protein functions at the interface between transcription and DNA replication to minimise the risk of collision and maintain genome stability. Our recent data using SETX gene-disrupted mice revealed that male mice were defective in spermatogenesis and were infertile. DNA double strand-breaks persisted throughout meiosis and crossing-over failed in SETX mutant mice. These changes can be explained by the accumulation of R-loops, which interfere with Holiday junctions and crossing-over. We also showed that senataxin was localized to the XY body in pachytene cells and was involved in transcriptional silencing of these chromosomes. While the defect in meiotic recombination was striking in these animals, there was no evidence of neurodegeneration as observed in AOA2 patients. We discuss here potentially different roles for senataxin in proliferating and post-mitotic cells."
+        },
+        {
+            "pmid": "11747816",
+            "title": "Different WASP family proteins stimulate different Arp2/3 complex-dependent actin-nucleating activities.",
+            "pubdate": "2001 Dec 11",
+            "abstract": "Assembly and organization of actin filaments are required for many cellular processes, including locomotion and division. In many cases, actin assembly is initiated when proteins of the WASP/Scar family respond to signals from Rho family G proteins and stimulate the actin-nucleating activity of the Arp2/3 complex. Two questions of fundamental importance raised in the study of actin dynamics concern the molecular mechanism of Arp2/3-dependent actin nucleation and how different signaling pathways that activate the same Arp2/3 complex produce actin networks with different three-dimensional architectures?"
+        },
+        {
+            "pmid": "10545196",
+            "title": "The sen1(+) gene of Schizosaccharomyces pombe, a homologue of budding yeast SEN1, encodes an RNA and DNA helicase.",
+            "pubdate": "1999 Nov 2",
+            "abstract": "Two polynucleotide-dependent ATPases, 95 and 181 kDa in size, have been purified to near homogeneity from cell-free extracts of Schizosaccharomyces pombe. Despite their size differences, their biochemical properties were strikingly similar. Both enzymes were capable of unwinding RNA and DNA duplexes in keeping with their ability to hydrolyze ATP in the presence of either ribo- or deoxyribopolynucleotide. In addition, they were capable of unwinding DNA/RNA or RNA/DNA hybrid duplexes and translocated in the 5' to 3' direction. These results strongly indicate that they are closely related to each other. Determination of the partial amino acid sequence of the 95-kDa enzyme revealed that it is encoded by the sen1(+)() gene, an S. pombe homologue of yeast SEN1, a protein essential for the processing of small nucleolar RNA, transfer RNA, and ribosomal RNA. The molecular weight of the S. pombe Sen1 protein (SpSen1p) predicted from the sen1(+)() open reading frame was 192.5 kDa, suggesting that the 181-kDa enzyme is likely to be a full-length protein, whereas the 95-kDa polypeptide has arisen by proteolysis. In accord with this possibility, polyclonal antibodies specific to the C-terminal region of sen1(+)() cross-reacted with both 95- and 181-kDa polypeptides. We discuss the biochemical activities associated with SpSen1p and their relevance to the apparently divergent functions ascribed to the yeast Sen1 protein in RNA metabolism."
+        },
+        {
+            "pmid": "1569945",
+            "title": "SEN1, a positive effector of tRNA-splicing endonuclease in Saccharomyces cerevisiae.",
+            "pubdate": "1992 May",
+            "abstract": "The SEN1 gene, which is essential for growth in the yeast Saccharomyces cerevisiae, is required for endonucleolytic cleavage of introns from all 10 families of precursor tRNAs. A mutation in SEN1 conferring temperature-sensitive lethality also causes in vivo accumulation of pre-tRNAs and a deficiency of in vitro endonuclease activity. Biochemical evidence suggests that the gene product may be one of several components of a nuclear-localized splicing complex. We have cloned the SEN1 gene and characterized the SEN1 mRNA, the SEN1 gene product, the temperature-sensitive sen1-1 mutation, and three SEN1 null alleles. The SEN1 gene corresponds to a 6,336-bp open reading frame coding for a 2,112-amino-acid protein (molecular mass, 239 kDa). Using antisera directed against the C-terminal end of SEN1, we detect a protein corresponding to the predicted molecular weight of SEN1. The SEN1 protein contains a leucine zipper motif, consensus elements for nucleoside triphosphate binding, and a potential nuclear localization signal sequence. The carboxy-terminal 1,214 amino acids of the SEN1 protein are essential for growth, whereas the amino-terminal 898 amino acids are dispensable. A sequence of approximately 500 amino acids located in the essential region of SEN1 has significant similarity to the yeast UPF1 gene product, which is involved in mRNA turnover, and the mouse Mov-10 gene product, whose function is unknown. The mutation that creates the temperature-sensitive sen1-1 allele is located within this 500-amino-acid region, and it causes a substitution for an amino acid that is conserved in all three proteins."
+        },
+        {
+            "pmid": "30517329",
+            "title": "Absorbable suture. Best aesthetic outcome in cesarian scar1.",
+            "pubdate": "2018 Nov",
+            "abstract": "To compare two suture threads, poliglecaprone 25 and nylon, used as intradermal suture for skin closure in women undergoing their first cesarean section."
+        },
+        {
+            "pmid": "10194225",
+            "title": "Effects of a high-fat diet and voluntary wheel running on gluconeogenesis and lipolysis in rats.",
+            "pubdate": "1999 Apr",
+            "abstract": "The purpose of the present study was to determine the effects of diet composition and exercise on glycerol and glucose appearance rate (Ra) and on nonglycerol gluconeogenesis (Gneo) in vivo. Male Wistar rats were fed a high-starch diet (St, 68% of energy as cornstarch, 12% corn oil) for a 2-wk baseline period and then were randomly assigned to one of four experimental groups: St (n = 7), high-fat (HF; 35% cornstarch, 45% corn oil; n = 8), St with free access to exercise wheels (StEx; n = 7), and HF with free access to exercise wheels (HFEx; n = 7). After 8 wk, glucose Ra when using [3-3H]glucose, glycerol Ra when using [2H5]glycerol (estimate of whole body lipolysis), and [3-13C]alanine incorporation into glucose (estimate of alanine Gneo) were determined. Body weight and fat pad mass were significantly (P < 0.05) decreased in exercise vs. sedentary animals only. The average amount of exercise was not significantly different between StEx (3,212 +/- 659 m/day) and HFEx (3,581 +/- 765 m/day). The ratio of glucose to alanine enrichment and absolute glycerol Ra (micromol/min) were higher (P < 0.05) in HF and HFEx compared with St and StEx rats. In separate experiments, the ratio of 3H in C-2 to C-6 of glucose from 3H2O (estimate of Gneo from pyruvate) was also higher (P < 0.05) in HF (n = 5) and HFEx (n = 5), compared with St (n = 5) and StEx (n = 5) rats. Voluntary wheel running did not significantly increase estimated alanine or pyruvate Gneo or absolute glycerol Ra. Voluntary wheel running increased (P < 0.05) glycerol Ra when normalized to fat pad mass. These data suggest that a high-fat diet can increase in vivo Gneo from precursors that pass through pyruvate. They also suggest that changes in the absolute rate of glycerol Ra may contribute to the high-fat diet-induced increase in Gneo."
+        },
+        {
+            "pmid": "39682811",
+            "title": "Production of Pectic Oligosaccharides from Citrus Peel via Steam Explosion.",
+            "pubdate": "2024 Nov 22",
+            "abstract": "Steam explosion (STEX) of peel from commercially juice-extracted oranges was used to convert peel pectin into pectic oligosaccharides (POSs). Surprisingly uniform populations, based on the polydispersity index (PDI; weight-average molecular weight (Mw)/number-average molecular weight (Mn)) of POSs, were obtained from the Hamlin and Valencia varieties of Citrus sinensis. The POSs from Hamlin and Valencia peel had PDI values of (1.23 \u00b1 0.01, 1.24 \u00b1 0.1), respectively. The Mw values for these samples were 14.9 \u00b1 0.2 kDa for Hamlin, and 14.5 \u00b1 0.1 kDa for Valencia, respectively. The degree of methyl-esterification (DM) was 69.64 \u00b1 3.18 for Hamlin and 65.51 \u00b1 1.61 for Valencia. The composition of the recovered POSs was dominated by galacturonic acid, ranging from 89.1% to 99.6% of the major pectic sugars. Only the Hamlin sample had a meaningful amount of rhamnose present, indicating the presence of an RG I domain. Even so, the Hamlin sample's degree of branching (DBr) was very low (2.95)."
+        },
+        {
+            "pmid": "17846912",
+            "title": "Serum and urine cystatin C levels in children with post-pyelonephritic renal scarring: a pilot study.",
+            "pubdate": "2007",
+            "abstract": "We aimed to investigate in children with a history of acute pyelonephritis the influence of unilateral post-pyelonephritic renal scarring detected by DMSA scan on serum (S(CysC)) and urine cystatin C (U(CysC)) as well as upon other traditional markers of renal damage."
+        },
+        {
+            "pmid": "15740044",
+            "title": "Characterization of two Acanthoscelides obtectus alpha-amylases and their inactivation by wheat inhibitors.",
+            "pubdate": "2005 Mar 9",
+            "abstract": "Wheat alpha-amylase inhibitors represent an important tool in engineering crop plants against bean bruchids. Because Acanthoscelides obtectus is a devastating storage bean insect-pest, we attempted to purify and characterize its gut alpha-amylases, to study their interaction with active proteinaceous inhibitors. Two digestives alpha-amylases (AoA1 and AoA2) were purified from gut larvae, showing molecular masses of 30 and 45 kDa for each one, respectively. The stoichiometry interaction between these alpha-amylases with two wheat inhibitors (0.19 and 0.53) showed a binding complex of 1:1 enzyme:inhibitor. In vivo activities of these inhibitors against A. obtectus were also evaluated using a rich ammonium sulfate inhibitor fraction (F(20)(-)(40)) and purified inhibitors after reversed phase high-performance liquid chromatography columns. Incorporation of three different inhibitor concentrations (0.25, 0.5, and 1.0% w/w) into artificial seeds showed that addition of the purified 0.19 inhibitor at the highest concentration (1.0%) reduced the larval weight by 80%. Similar data were observed when 0.53 inhibitor was incorporated at 0.5%. When the concentration of purified 0.53 was enhanced to 1.0%, no larvae or adult emergence were observed. Our data suggest that these alpha-amylase inhibitors present great potential for use in Phaseolus genetic improvement programs."
+        },
+        {
+            "pmid": "37778731",
+            "title": "Helicases in R-loop Formation and Resolution.",
+            "pubdate": "2023 Nov",
+            "abstract": "With the development and wide usage of CRISPR technology, the presence of R-loop structures, which consist of an RNA-DNA hybrid and a displaced single-strand (ss) DNA, has become well accepted. R-loop structures have been implicated in a variety of circumstances and play critical roles in the metabolism of nucleic acid and relevant biological processes, including transcription, DNA repair, and telomere maintenance. Helicases are enzymes that use an ATP-driven motor force to unwind double-strand (ds) DNA, dsRNA, or RNA-DNA hybrids. Additionally, certain helicases have strand-annealing activity. Thus, helicases possess unique positions for R-loop biogenesis: they utilize their strand-annealing activity to promote the hybridization of RNA to DNA, leading to the formation of R-loops; conversely, they utilize their unwinding activity to separate RNA-DNA hybrids and resolve R-loops. Indeed, numerous helicases such as senataxin (SETX), Aquarius (AQR), WRN, BLM, RTEL1, PIF1, FANCM, ATRX (alpha-thalassemia/mental retardation, X-linked), CasDinG, and several DEAD/H-box proteins are reported to resolve R-loops; while other helicases, such as Cas3 and UPF1, are reported to stimulate R-loop formation. Moreover, helicases like DDX1, DDX17, and DHX9 have been identified in both R-loop formation and resolution. In this review, we will summarize the latest understandings regarding the roles of helicases in R-loop metabolism. Additionally, we will highlight challenges associated with drug discovery in the context of targeting these R-loop helicases."
+        },
+        {
+            "pmid": "35732742",
+            "title": "Clonally expanded CD8 T cells characterize amyotrophic lateral sclerosis-4.",
+            "pubdate": "2022 Jun",
+            "abstract": "Amyotrophic lateral sclerosis (ALS) is a heterogenous neurodegenerative disorder that affects motor neurons and voluntary muscle control1. ALS heterogeneity includes the age of manifestation, the rate of progression and the anatomical sites of symptom onset. Disease-causing mutations in specific genes have been identified and define different subtypes of ALS1. Although several ALS-associated genes have been shown to affect immune functions2, whether specific immune features account for ALS heterogeneity is poorly understood. Amyotrophic lateral sclerosis-4 (ALS4) is characterized by juvenile onset and slow progression3. Patients with ALS4 show motor difficulties by the time that they are in their thirties, and most of them require devices to assist with walking by their fifties. ALS4 is caused by mutations in the senataxin gene (SETX). Here, using Setx knock-in mice that carry the ALS4-causative L389S mutation, we describe an immunological signature that consists of clonally expanded, terminally differentiated effector memory (TEMRA) CD8\u2009T cells in the central nervous system and the blood of knock-in mice. Increased frequencies of antigen-specific CD8\u2009T cells in knock-in mice mirror the progression of motor neuron disease and correlate with anti-glioma immunity. Furthermore, bone marrow transplantation experiments indicate that the immune system has a key role in ALS4 neurodegeneration. In patients with ALS4, clonally expanded TEMRA CD8\u2009T cells circulate in the peripheral blood. Our results provide evidence of an antigen-specific CD8\u2009T cell response in ALS4, which could be used to unravel disease mechanisms and as a potential biomarker of disease state."
+        },
+        {
+            "pmid": "20301623",
+            "title": "Amyotrophic Lateral Sclerosis Overview.",
+            "pubdate": "1993",
+            "abstract": ""
+        },
+        {
+            "pmid": "29482223",
+            "title": "Efficacy of Exome-Targeted Capture Sequencing to Detect Mutations in Known Cerebellar Ataxia Genes.",
+            "pubdate": "2018 May 1",
+            "abstract": "Molecular diagnosis is difficult to achieve in disease groups with a highly heterogeneous genetic background, such as cerebellar ataxia (CA). In many patients, candidate gene sequencing or focused resequencing arrays do not allow investigators to reach a genetic conclusion."
+        },
+        {
+            "pmid": "34946884",
+            "title": "Juvenile Amyotrophic Lateral Sclerosis: A Review.",
+            "pubdate": "2021 Nov 30",
+            "abstract": "Juvenile amyotrophic lateral sclerosis (JALS) is a rare group of motor neuron disorders with gene association in 40% of cases. JALS is defined as onset before age 25. We conducted a literature review of JALS and gene mutations associated with JALS. Results of the literature review show that the most common gene mutations associated with JALS are FUS, SETX, and ALS2. In familial cases, the gene mutations are mostly inherited in an autosomal recessive pattern and mutations in SETX are inherited in an autosomal dominant fashion. Disease prognosis varies from rapidly progressive to an indolent course. Distinct clinical features may emerge with specific gene mutations in addition to the clinical finding of combined upper and lower motor neuron degeneration. In conclusion, patients presenting with combined upper and lower motor neuron disorders before age 25 should be carefully examined for genetic mutations. Hereditary patterns and coexisting features may be useful in determining prognosis."
+        },
+        {
+            "pmid": "39119900",
+            "title": "Senataxin RNA/DNA helicase promotes replication restart at co-transcriptional R-loops to prevent MUS81-dependent fork degradation.",
+            "pubdate": "2024 Sep 23",
+            "abstract": "Replication forks stalled at co-transcriptional R-loops can be restarted by a mechanism involving fork cleavage-religation cycles mediated by MUS81 endonuclease and DNA ligase IV (LIG4), which presumably relieve the topological barrier generated by the transcription-replication conflict (TRC) and facilitate ELL-dependent reactivation of transcription. Here, we report that the restart of R-loop-stalled replication forks via the MUS81-LIG4-ELL pathway requires senataxin (SETX), a helicase that can unwind RNA:DNA hybrids. We found that SETX promotes replication fork progression by preventing R-loop accumulation during S-phase. Interestingly, loss of SETX helicase activity leads to nascent DNA degradation upon induction of R-loop-mediated fork stalling by hydroxyurea. This fork degradation phenotype is independent of replication fork reversal and results from DNA2-mediated resection of MUS81-cleaved replication forks that accumulate due to defective replication restart. Finally, we demonstrate that SETX acts in a common pathway with the DEAD-box helicase DDX17 to suppress R-loop-mediated replication stress in human cells. A possible cooperation between these RNA/DNA helicases in R-loop unwinding at TRC sites is discussed."
+        },
+        {
+            "pmid": "38003592",
+            "title": "Genetic Heterogeneity Underlying Phenotypes with Early-Onset Cerebellar Atrophy.",
+            "pubdate": "2023 Nov 16",
+            "abstract": "Cerebellar atrophy (CA) is a frequent neuroimaging finding in paediatric neurology, usually associated with cerebellar ataxia. The list of genes involved in hereditary forms of CA is continuously growing and reveals its genetic complexity. We investigated ten cases with early-onset cerebellar involvement with and without ataxia by exome sequencing or by a targeted panel with 363 genes involved in ataxia or spastic paraplegia. Novel variants were investigated by in silico or experimental approaches. Seven probands carry causative variants in well-known genes associated with CA or cerebellar hypoplasia: SETX, CACNA1G, CACNA1A, CLN6, CPLANE1, and TBCD. The remaining three cases deserve special attention; they harbour variants in MAST1, PI4KA and CLK2 genes. MAST1 is responsible for an ultrarare condition characterised by global developmental delay and cognitive decline; our index case added ataxia to the list of concomitant associated symptoms. PIK4A is mainly related to hypomyelinating leukodystrophy; our proband presented with pure spastic paraplegia and normal intellectual capacity. Finally, in a patient who suffers from mild ataxia with oculomotor apraxia, the de novo novel CLK2 c.1120T>C variant was found. The protein expression of the mutated protein was reduced, which may indicate instability that would affect its kinase activity."
+        },
+        {
+            "pmid": "30047099",
+            "title": "R-Loops in Motor Neuron Diseases.",
+            "pubdate": "2019 Apr",
+            "abstract": "R loops are transient three-stranded nucleic acid structures that form physiologically during transcription when a nascent RNA transcript hybridizes with the DNA template strand, leaving a single strand of displaced nontemplate DNA. However, aberrant persistence of R-loops can cause DNA damage by inducing genomic instability. Indeed, evidence has emerged that R-loops might represent a key element in the pathogenesis of human diseases, including cancer, neurodegeneration, and motor neuron disorders. Mutations in genes directly involved in R-loop biology, such as SETX (senataxin), or unstable DNA expansion eliciting R-loop generation, such as C9ORF72 HRE, can cause DNA damage and ultimately result in motor neuron cell death. In this review, we discuss current advancements in this field with a specific focus on motor neuron diseases associated with deregulation of R-loop structures. These mechanisms can represent novel therapeutic targets for these devastating, incurable diseases."
+        },
+        {
+            "pmid": "35045161",
+            "title": "Mutation in senataxin alters the mechanism of R-loop resolution in amyotrophic lateral sclerosis 4.",
+            "pubdate": "2022 Sep 14",
+            "abstract": "Mutation in the senataxin (SETX) gene causes an autosomal dominant neuromuscular disorder, amyotrophic lateral sclerosis 4 (ALS4), characterized by degeneration of motor neurons, muscle weakness and atrophy. SETX is an RNA-DNA helicase that mediates resolution of co-transcriptional RNA:DNA hybrids (R-loops). The process of R-loop resolution is essential for the normal functioning of cells, including neurons. The molecular basis of ALS4 pathogenesis and the mechanism of R-loop resolution are unclear. We report that the zinc finger protein ZPR1 binds to RNA:DNA hybrids, recruits SETX onto R-loops and is critical for R-loop resolution. ZPR1 deficiency disrupts the integrity of R-loop resolution complexes containing SETX and causes increased R-loop accumulation throughout gene transcription. We uncover that SETX is a downstream target of ZPR1 and that overexpression of ZPR1 can rescue R-loop resolution complexe assembly in SETX-deficient cells but not vice versa. To uncover the mechanism of R-loop resolution, we examined the function of SETX-ZPR1 complexes using two genetic motor neuron disease models with altered R-loop resolution. Notably, chronic low levels of SETX-ZPR1 complexes onto R-loops result in a decrease of R-loop resolution activity causing an increase in R-loop levels in spinal muscular atrophy. ZPR1 overexpression increases recruitment of SETX onto R-loops, decreases R-loops and rescues the spinal muscular atrophy phenotype in motor neurons and patient cells. Strikingly, interaction of SETX with ZPR1 is disrupted in ALS4 patients that have heterozygous SETX (L389S) mutation. ZPR1 fails to recruit the mutant SETX homodimer but recruits the heterodimer with partially disrupted interaction between SETX and ZPR1. Interestingly, disruption of SETX-ZPR1 complexes causes increase in R-loop resolution activity leading to fewer R-loops in ALS4. Modulation of ZPR1 levels regulates R-loop accumulation and rescues the pathogenic R-loop phenotype in ALS4 patient cells. These findings originate a new concept, 'opposite alterations in a cell biological activity (R-loop resolution) result in similar pathogenesis (neurodegeneration) in different genetic motor neuron disorders'. We propose that ZPR1 collaborates with SETX and may function as a molecular brake to regulate SETX-dependent R-loop resolution activity critical for the normal functioning of motor neurons."
+        },
+        {
+            "pmid": "27771483",
+            "title": "Senataxin: Genome Guardian at the Interface of Transcription and Neurodegeneration.",
+            "pubdate": "2017 Oct 27",
+            "abstract": "R-loops comprise an RNA/DNA hybrid and a displaced single-stranded DNA. They play crucial biological functions and are implicated in neurological diseases, including ataxias, amyotrophic lateral sclerosis, nucleotide expansion disorders (Friedreich ataxia and fragile X syndrome), and cancer. Currently, it is unclear which mechanisms cause R-loop structures to become pathogenic. The RNA/DNA helicase senataxin (SETX) is one of the best characterised R-loop-binding factors in vivo. Mutations in SETX are linked to two neurodegenerative disorders: ataxia with oculomotor apraxia type 2 (AOA2) and amyotrophic lateral sclerosis type 4 (ALS4). SETX is known to play a role in transcription, neurogenesis, and antiviral response. Here, we review the causes of R-loop dysregulation in neurodegenerative diseases and how these structures contribute to pathomechanisms. We will discuss the importance of SETX as a genome guardian in suppressing aberrant R-loop formation and analyse how SETX mutations can lead to neurodegeneration in AOA2/ALS4. Finally, we will discuss the implications for other R-loop-associated neurodegenerative diseases and point to future therapeutic approaches to treat these disorders."
+        },
+        {
+            "pmid": "40200577",
+            "title": "Allele-specific silencing of a dominant SETX mutation in familial amyotrophic lateral sclerosis type 4.",
+            "pubdate": "2025 Jul 10",
+            "abstract": "Amyotrophic lateral sclerosis 4 (ALS4) is an autosomal dominant motor neuron disease that is molecularly characterized by reduced R-loop levels and caused by pathogenic variants in senataxin (SETX). SETX encodes an RNA/DNA helicase that resolves three-stranded nucleic acid structures called R-loops. Currently, there are no disease-modifying therapies available for ALS4. Given that SETX is haplosufficient, removing the product of the mutated allele presents a potential therapeutic strategy. We designed a series of siRNAs to selectively target the RNA transcript from the ALS4 allele containing the c.1166T>C mutation (p.Leu389Ser). Transfection of HEK293 cells with siRNA and plasmids encoding either wild-type or mutant (Leu389Ser) epitope-tagged SETX revealed that three siRNAs specifically reduced mutant SETX protein levels while having minimal effect on the wild-type SETX protein. In ALS4 primary fibroblasts, siRNA treatment silenced the endogenous mutant SETX allele while sparing the wild-type allele and restored R-loop levels in patient cells. Our findings demonstrate that mutant SETX, differing from wild-type by a single nucleotide, can be effectively and specifically silenced by RNA interference."
+        },
+        {
+            "pmid": "34526504",
+            "title": "USP11 controls R-loops by regulating senataxin proteostasis.",
+            "pubdate": "2021 Sep 15",
+            "abstract": "R-loops are by-products of transcription that must be tightly regulated to maintain genomic stability and gene expression. Here, we describe a mechanism for the regulation of the R-loop-specific helicase, senataxin (SETX), and identify the ubiquitin specific peptidase 11 (USP11) as an R-loop regulator. USP11 de-ubiquitinates SETX and its depletion increases SETX K48-ubiquitination and protein turnover. Loss of USP11 decreases SETX steady-state levels and reduces R-loop dissolution. Ageing of USP11 knockout cells restores SETX levels via compensatory transcriptional downregulation of the E3 ubiquitin ligase, KEAP1. Loss of USP11 reduces SETX enrichment at KEAP1 promoter, leading to R-loop accumulation, enrichment of the endonuclease XPF and formation of double-strand breaks. Overexpression of KEAP1 increases SETX K48-ubiquitination, promotes its degradation and R-loop accumulation. These data define a ubiquitination-dependent mechanism for SETX regulation, which is controlled by the opposing activities of USP11 and KEAP1 with broad applications for cancer and neurological disease."
+        },
+        {
+            "pmid": "32686621",
+            "title": "SETX (senataxin), the helicase mutated in AOA2 and ALS4, functions in autophagy regulation.",
+            "pubdate": "2021 Aug",
+            "abstract": "SETX (senataxin) is an RNA/DNA helicase that has been implicated in transcriptional regulation and the DNA damage response through resolution of R-loop structures. Mutations in SETX result in either of two distinct neurodegenerative disorders. SETX dominant mutations result in a juvenile form of amyotrophic lateral sclerosis (ALS) called ALS4, whereas recessive mutations are responsible for ataxia called ataxia with oculomotor apraxia type 2 (AOA2). How mutations in the same protein can lead to different phenotypes is still unclear. To elucidate AOA2 disease mechanisms, we first examined gene expression changes following SETX depletion. We observed the effects on both transcription and RNA processing, but surprisingly observed decreased R-loop accumulation in SETX-depleted cells. Importantly, we discovered a strong connection between SETX and the macroautophagy/autophagy pathway, reflecting a direct effect on transcription of autophagy genes. We show that SETX depletion inhibits the progression of autophagy, leading to an accumulation of ubiquitinated proteins, decreased ability to clear protein aggregates, as well as mitochondrial defects. Analysis of AOA2 patient fibroblasts also revealed a perturbation of the autophagy pathway. Our work has thus identified a novel function for SETX in the regulation of autophagy, whose modulation may have a therapeutic impact for AOA2.Abbreviations: 3'READS: 3' region extraction and deep sequencing; ACTB: actin beta; ALS4: amyotrophic lateral sclerosis type 4; AOA2: ataxia with oculomotor apraxia type 2; APA: alternative polyadenylation; AS: alternative splicing; ATG7: autophagy-related 7; ATP6V0D2: ATPase H+ transporting V0 subunit D2; BAF: bafilomycin A1; BECN1: beclin 1; ChIP: chromatin IP; Chloro: chloroquine; CPT: camptothecin; DDR: DNA damage response; DNMT1: DNA methyltransferase 1; DRIP: DNA/RNA IP; DSBs: double strand breaks; EBs: embryoid bodies; FTD: frontotemporal dementia; GABARAP: GABA type A receptor-associated protein; GO: gene ontology; HR: homologous recombination; HTT: huntingtin; IF: immunofluorescence; IP: immunoprecipitation; iPSCs: induced pluripotent stem cells; KD: knockdown; MAP1LC3/LC3: microtubule associated protein 1 light chain 3; MN: motor neuron; MTORC1: mechanistic target of rapamycin kinase complex 1; PASS: PolyA Site Supporting; PFA: paraformaldehyde; RNAPII: RNA polymerase II; SCA: spinocerebellar ataxia; SETX: senataxin; SMA: spinal muscular atrophy; SMN1: survival of motor neuron 1, telomeric; SQSTM1/p62: sequestosome 1; TFEB: transcription factor EB; TSS: transcription start site; TTS: transcription termination site; ULK1: unc-51 like autophagy activating kinase 1; WB: western blot; WIPI2: WD repeat domain, phosphoinositide interacting 2; XRN2: 5'-3' exoribonuclease 2."
+        },
+        {
+            "pmid": "40338003",
+            "title": "Unveiling ten novel SETX mutations: implications for ALS pathogenesis and clinical diversity.",
+            "pubdate": "2025 May 8",
+            "abstract": "To investigate the relationship between newly identified senataxin (SETX) gene mutations and the clinical manifestation of Amyotrophic Lateral Sclerosis (ALS), enhancing understanding of the genetic underpinnings associated with this disorder."
+        },
+        {
+            "pmid": "36553628",
+            "title": "A Patient with Corticobasal Syndrome and Progressive Non-Fluent Aphasia (CBS-PNFA), with Variants in ATP7B, SETX, SORL1, and FOXP1 Genes.",
+            "pubdate": "2022 Dec 14",
+            "abstract": "Our aim was to analyze the phenotypic-genetic correlations in a patient diagnosed with early onset corticobasal syndrome with progressive non-fluent aphasia (CBS-PNFA), characterized by predominant apraxia of speech, accompanied by prominent right-sided upper-limb limb-kinetic apraxia, alien limb phenomenon, synkinesis, myoclonus, mild cortical sensory loss, and right-sided hemispatial neglect. Whole-exome sequencing (WES) identified rare single heterozygous variants in ATP7B (c.3207C>A), SORL1 (c.352G>A), SETX (c.2385_2387delAAA), and FOXP1 (c.1762G>A) genes. The functional analysis revealed that the deletion in the SETX gene changed the splicing pattern, which was accompanied by lower SETX mRNA levels in the patient's fibroblasts, suggesting loss-of-function as the underlying mechanism. In addition, the patient's fibroblasts demonstrated altered mitochondrial architecture with decreased connectivity, compared to the control individuals. This is the first association of the CBS-PNFA phenotype with the most common ATP7B pathogenic variant p.H1069Q, previously linked to Wilson's disease, and early onset Parkinson's disease. This study expands the complex clinical spectrum related to variants in well-known disease genes, such as ATP7B, SORL1, SETX, and FOXP1, corroborating the hypothesis of oligogenic inheritance. To date, the FOXP1 gene has been linked exclusively to neurodevelopmental speech disorders, while our study highlights its possible relevance for adult-onset progressive apraxia of speech, which guarantees further study."
+        },
+        {
+            "pmid": "36530930",
+            "title": "Diagnostic Efficacy of Genetic Studies in a Series of Hereditary Cerebellar Ataxias in Eastern Spain.",
+            "pubdate": "2022 Dec",
+            "abstract": "To determine the diagnostic efficacy of clinical exome-targeted sequencing (CES) and spinocerebellar ataxia 36 (SCA36) screening in a real-life cohort of patients with cerebellar ataxia (CA) from Eastern Spain."
+        },
+        {
+            "pmid": "32091028",
+            "title": "Genetic approach in amyotrophic lateral sclerosis.",
+            "pubdate": "2019",
+            "abstract": "The superoxide dismutase type 1 (SOD1) gene is the first responsible gene mapped in amyotrophic lateral sclerosis type 1 (ALS1), and it codes for the enzyme SOD1, the function of which is to protect against damage mediated by free radicals deriving from oxygen. Its pathophysiological mechanism in ALS1 is related to ischemia. Several molecular studies of the SOD1 gene show that point mutations are the most frequent. The most common mutations in familial cases are p.A4V, p.I113Y, p.G37R, p.D90A and p.E100G, which account for more than 80% of cases, although intronic mutations have also been described as responsible for ALS1. Sporadic cases are explained by mutations in other genes such as SETX and C9orf72. ALS1 is a complex disease with genetic heterogeneity. On the other hand, familial and sporadic cases have a different etiology, which is explained by molecular heterogeneity and multiple pathogenic mechanisms that lead to ALS1; oxidative stress and ischemia are not the only cause. In Mexico, ALS molecular genetics studies are scarce. Clinical studies show an increase in cytokines such as adipsin in cerebrospinal fluid."
+        },
+        {
+            "pmid": "35426160",
+            "title": "Clinical and Genetic Characterization of Brazilian Patients with Ataxia and Oculomotor Apraxia.",
+            "pubdate": "2022 Jun",
+            "abstract": "Ataxia with oculomotor apraxia (AOA) is characterized by early-onset cerebellar ataxia associated with oculomotor apraxia. AOA1, AOA2, AOA3, and AOA4 subtypes may present pathogenic variants in APTX, SETX, PIK3R5, and PNKP genes, respectively. Mutations in XRCC1 have been found to cause autosomal recessive spinocerebellar ataxia-26 (SCAR26) now considered AOA5."
+        },
+        {
+            "pmid": "36549973",
+            "title": "Genetic landscape of ALS in Malta based on a quinquennial analysis.",
+            "pubdate": "2023 Mar",
+            "abstract": "Genetic risk for amyotrophic lateral sclerosis (ALS) is highly elevated in genetic isolates, like the island population of Malta in the south of Europe, providing a unique opportunity to investigate the genetics of this disease. Here we characterize the clinical phenotype and genetic profile of the largest series of Maltese ALS patients to date identified throughout a 5-year window. Cases and controls underwent neuromuscular assessment and analysis of rare variants in ALS causative or risk genes following whole-genome sequencing. Potentially damaging variants or repeat expansions were identified in more than 45% of all patients. The most commonly affected genes were ALS2, DAO, SETX and SPG11, an infrequent cause of ALS in Europeans. We also confirmed a significant association between ATXN1 intermediate repeats and increased disease risk. Damaging variants in major ALS genes C9orf72, SOD1, TARDBP and FUS were however either absent or rare in Maltese ALS patients. Overall, our study underscores a population that is an outlier within Europe and one that represents a high percentage of genetically explained cases."
+        }
+    ],
+    "pubmed_pmids": [
+        "19840884",
+        "25003001",
+        "11747816",
+        "10545196",
+        "1569945",
+        "30517329",
+        "10194225",
+        "39682811",
+        "17846912",
+        "15740044",
+        "37778731",
+        "35732742",
+        "20301623",
+        "29482223",
+        "34946884",
+        "39119900",
+        "38003592",
+        "30047099",
+        "35045161",
+        "27771483",
+        "40200577",
+        "34526504",
+        "32686621",
+        "40338003",
+        "36553628",
+        "36530930",
+        "32091028",
+        "35426160",
+        "36549973"
+    ],
+    "llm_raw_response": "I will analyze the provided literature to determine the genetic association between SETX and weight.\n\n## Step-by-step analysis:\n\n1. **Scanning for weight-related content**: I reviewed all 31 articles for mentions of weight, body weight, obesity, metabolic phenotypes, or related terms.\n\n2. **Identifying SETX-relevant papers**: Multiple papers discuss SETX mutations and their association with neurological disorders:\n   - ALS4 (amyotrophic lateral sclerosis type 4)\n   - AOA2 (ataxia with oculomotor apraxia type 2)\n   - R-loop metabolism and genome stability\n   - Motor neuron degeneration\n\n3. **Checking for weight phenotypes**: \n   - Papers on SETX discuss neurodegeneration, motor neuron disease, R-loop resolution, transcription, and DNA damage\n   - One paper (PMID: 10194225) discusses \"Effects of a high-fat diet and voluntary wheel running on gluconeogenesis and lipolysis in rats\" but this is about metabolic effects of diet/exercise, NOT about SETX\n   - Papers mentioning \"scar1\" (PMID: 30517329, 17846912) are about surgical/medical scarring, not SETX\n   - Papers mentioning \"STEX\" (PMID: 39682811) are about steam explosion of citrus peel, not SETX\n   - Papers mentioning \"AoA2\" (PMID: 15740044) are about insect alpha-amylases, not SETX\n\n4. **Relevant SETX papers reviewed**: All SETX-related papers focus exclusively on neurological phenotypes (motor neuron disease, ataxia, cerebellar atrophy, R-loop biology, genome stability, autophagy). None measure or discuss weight as a phenotype.\n\n5. **Conclusion**: There is no evidence in the provided literature that SETX variants are associated with weight phenotypes. The gene's known functions relate to RNA/DNA helicase activity, R-loop resolution, transcription, and neurodegeneration\u2014not metabolic regulation or body weight control.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence linking SETX variants or function to weight phenotypes. All SETX-related studies focus exclusively on neurological disorders (ALS4, AOA2, cerebellar ataxia) and molecular mechanisms involving R-loop resolution, transcription, and genome stability. While SETX mutations cause motor neuron degeneration and muscle atrophy as secondary consequences of neurodegeneration, there is no direct genetic or mechanistic evidence that SETX influences body weight regulation, metabolism, or adiposity. The gene's established biology does not suggest a primary role in weight control.</justification>\n  <pmids>\n    <pmid>19840884</pmid>\n    <pmid>25003001</pmid>\n    <pmid>35732742</pmid>\n    <pmid>27771483</pmid>\n    <pmid>32686621</pmid>\n    <pmid>35045161</pmid>\n    <pmid>39119900</pmid>\n    <pmid>30047099</pmid>\n    <pmid>34946884</pmid>\n    <pmid>37778731</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence linking SETX variants or function to weight phenotypes. All SETX-related studies focus exclusively on neurological disorders (ALS4, AOA2, cerebellar ataxia) and molecular mechanisms involving R-loop resolution, transcription, and genome stability. While SETX mutations cause motor neuron degeneration and muscle atrophy as secondary consequences of neurodegeneration, there is no direct genetic or mechanistic evidence that SETX influences body weight regulation, metabolism, or adiposity. The gene's established biology does not suggest a primary role in weight control.",
+        "pmids": [
+            "19840884",
+            "25003001",
+            "35732742",
+            "27771483",
+            "32686621",
+            "35045161",
+            "39119900",
+            "30047099",
+            "34946884",
+            "37778731"
+        ]
+    },
+    "api_response": {
+        "gene_name": "SETX",
+        "gene_aliases": [
+            "ALS4",
+            "AOA2",
+            "STEX",
+            "KIAA0625",
+            "SEN1",
+            "SCAR1"
+        ],
+        "phenotype": "weight",
+        "synonyms": [
+            "body weight",
+            "body mass",
+            "BW",
+            "body weight measurement",
+            "corporal weight",
+            "total body weight"
+        ],
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence linking SETX variants or function to weight phenotypes. All SETX-related studies focus exclusively on neurological disorders (ALS4, AOA2, cerebellar ataxia) and molecular mechanisms involving R-loop resolution, transcription, and genome stability. While SETX mutations cause motor neuron degeneration and muscle atrophy as secondary consequences of neurodegeneration, there is no direct genetic or mechanistic evidence that SETX influences body weight regulation, metabolism, or adiposity. The gene's established biology does not suggest a primary role in weight control.",
+        "articles_found": 29,
+        "cited_articles": [
+            {
+                "pmid": "19840884",
+                "title": "The evidence for altered RNA metabolism in amyotrophic lateral sclerosis (ALS).",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19840884/"
+            },
+            {
+                "pmid": "25003001",
+                "title": "Senataxin protects the genome: Implications for neurodegeneration and other abnormalities.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25003001/"
+            },
+            {
+                "pmid": "35732742",
+                "title": "Clonally expanded CD8 T cells characterize amyotrophic lateral sclerosis-4.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35732742/"
+            },
+            {
+                "pmid": "27771483",
+                "title": "Senataxin: Genome Guardian at the Interface of Transcription and Neurodegeneration.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27771483/"
+            },
+            {
+                "pmid": "32686621",
+                "title": "SETX (senataxin), the helicase mutated in AOA2 and ALS4, functions in autophagy regulation.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/32686621/"
+            },
+            {
+                "pmid": "35045161",
+                "title": "Mutation in senataxin alters the mechanism of R-loop resolution in amyotrophic lateral sclerosis 4.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35045161/"
+            },
+            {
+                "pmid": "39119900",
+                "title": "Senataxin RNA/DNA helicase promotes replication restart at co-transcriptional R-loops to prevent MUS81-dependent fork degradation.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39119900/"
+            },
+            {
+                "pmid": "30047099",
+                "title": "R-Loops in Motor Neuron Diseases.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/30047099/"
+            },
+            {
+                "pmid": "34946884",
+                "title": "Juvenile Amyotrophic Lateral Sclerosis: A Review.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34946884/"
+            },
+            {
+                "pmid": "37778731",
+                "title": "Helicases in R-loop Formation and Resolution.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37778731/"
+            }
+        ],
+        "open_targets_articles": [],
+        "run_price_total": 0.017932,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.00134,
+                "total_cost": 0.00228
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.010481,
+                "output_cost": 0.003965,
+                "total_cost": 0.014446
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.001186,
+                "output_cost": 1.9999999999999998e-05,
+                "total_cost": 0.001206
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000107290",
+            "traits_count": 103,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_SETX_weight.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0018996",
+                    "name": "spinocerebellar ataxia, autosomal recessive, with axonal neuropathy 2",
+                    "score": 0.8153258190903147,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011223",
+                    "name": "amyotrophic lateral sclerosis type 4",
+                    "score": 0.7941928348129815,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_64753",
+                    "name": "Spinocerebellar ataxia with axonal neuropathy type 2",
+                    "score": 0.6691305217589745,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.5321620853287091,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.48524036514336516,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000942",
+                    "name": "alpha-fetoprotein level",
+                    "score": 0.4636315266937427,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018894",
+                    "name": "distal hereditary motor neuropathy",
+                    "score": 0.4099957487887805,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000437",
+                    "name": "cerebellar ataxia",
+                    "score": 0.4093925634520089,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004976",
+                    "name": "amyotrophic lateral sclerosis",
+                    "score": 0.37599356843122755,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0007354",
+                    "name": "Amyotrophic lateral sclerosis",
+                    "score": 0.37096469386117065,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002145",
+                    "name": "Frontotemporal dementia",
+                    "score": 0.35416016185869004,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017276",
+                    "name": "frontotemporal dementia",
+                    "score": 0.3521274726579242,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017845",
+                    "name": "spastic ataxia",
+                    "score": 0.34576248627168765,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0011442",
+                    "name": "Abnormal central motor function",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1168",
+                    "name": "Ataxia - oculomotor apraxia type 1",
+                    "score": 0.30917408065790214,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008842",
+                    "name": "ataxia, early-onset, with oculomotor apraxia and hypoalbuminemia",
+                    "score": 0.3088045008032175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.3078022172927163,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041578",
+                    "name": "level of fibroblast growth factor receptor-like 1 in blood serum",
+                    "score": 0.3078022172927163,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.30100573192911273,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.30100573192911273,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041143",
+                    "name": "level of cysteine-rich PDZ-binding protein in blood serum",
+                    "score": 0.29466764128344886,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041693",
+                    "name": "level of beta-1,3-galactosyl-O-glycosyl-glycoprotein beta-1,6-N-acetylglucosaminyltransferase 4 in blood serum",
+                    "score": 0.29466764128344886,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008121",
+                    "name": "endothelin-converting enzyme 1 measurement",
+                    "score": 0.29466764128344886,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010673",
+                    "name": "cardiac transplant",
+                    "score": 0.28737786777919333,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004264",
+                    "name": "vascular disease",
+                    "score": 0.27041854087862865,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000632",
+                    "name": "cerebral palsy",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001272",
+                    "name": "Cerebellar atrophy",
+                    "score": 0.26051552043328235,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002075",
+                    "name": "Dysdiadochokinesis",
+                    "score": 0.25870589827929125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001310",
+                    "name": "Dysmetria",
+                    "score": 0.25870589827929125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001350",
+                    "name": "Slurred speech",
+                    "score": 0.25870589827929125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000639",
+                    "name": "Nystagmus",
+                    "score": 0.25870589827929125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0042981",
+                    "name": "aortic valve stenosis",
+                    "score": 0.24782352969388913,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019064",
+                    "name": "hereditary spastic paraplegia",
+                    "score": 0.1946111480308508,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015626",
+                    "name": "Charcot-Marie-Tooth disease",
+                    "score": 0.16934557700324515,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022918",
+                    "name": "amyotrophic lateral sclerosis, dominant",
+                    "score": 0.16886514204827008,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010100",
+                    "name": "Tay-Sachs disease",
+                    "score": 0.12011345277252809,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001258",
+                    "name": "Spastic paraplegia",
+                    "score": 0.12011345277252809,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016971",
+                    "name": "limb-girdle muscular dystrophy",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018993",
+                    "name": "Charcot-Marie-Tooth disease type 2",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001332",
+                    "name": "Dystonia",
+                    "score": 0.11229262974204605,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019079",
+                    "name": "proximal spinal muscular atrophy",
+                    "score": 0.11161311611477993,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024257",
+                    "name": "hereditary motor neuron disease",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001268",
+                    "name": "Mental deterioration",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003441",
+                    "name": "dystonic disorder",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015362",
+                    "name": "neuronopathy, distal hereditary motor, autosomal dominant",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_98505",
+                    "name": "Genetic motor neuron disease",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000279",
+                    "name": "azoospermia",
+                    "score": 0.08695265333671906,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010970",
+                    "name": "severe malarial anemia",
+                    "score": 0.08164480246516452,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000544",
+                    "name": "infection",
+                    "score": 0.07581569519497541,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018394",
+                    "name": "male infertility with teratozoospermia due to single gene mutation",
+                    "score": 0.0739251591027721,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015607",
+                    "name": "partial chromosome Y deletion",
+                    "score": 0.07042898500799019,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018801",
+                    "name": "congenital bilateral absence of vas deferens",
+                    "score": 0.05914673865517372,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030439",
+                    "name": "spermatogenic failure 57",
+                    "score": 0.05820882711284053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030869",
+                    "name": "spermatogenic failure 50",
+                    "score": 0.058142302738997294,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054729",
+                    "name": "spermatogenic failure 25",
+                    "score": 0.05793533802037386,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020304",
+                    "name": "isochromosomy Yp",
+                    "score": 0.05701877998075579,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013486",
+                    "name": "spinocerebellar ataxia type 32",
+                    "score": 0.05697258249892021,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030787",
+                    "name": "spermatogenic failure 71",
+                    "score": 0.056146571523699895,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_52901",
+                    "name": "Isolated follicle stimulating hormone deficiency",
+                    "score": 0.055239252980448954,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009804",
+                    "name": "pulse wave reflection index measurement",
+                    "score": 0.05463339082825521,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010647",
+                    "name": "spermatogenic failure, X-linked, 2",
+                    "score": 0.054483462177618736,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030515",
+                    "name": "spermatogenic failure 63",
+                    "score": 0.05399561676943492,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859338",
+                    "name": "spermatogenic failure 78",
+                    "score": 0.05345603018159526,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020305",
+                    "name": "isochromosomy Yq",
+                    "score": 0.05317514949203489,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010720",
+                    "name": "partial androgen insensitivity syndrome",
+                    "score": 0.05294785788140379,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0023664",
+                    "name": "spermatogenic failure 54",
+                    "score": 0.052768611651881715,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032896",
+                    "name": "spermatogenic failure 42",
+                    "score": 0.05238424860300964,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0700088",
+                    "name": "male infertility with azoospermia or oligozoospermia due to single gene mutation",
+                    "score": 0.05237685700591594,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032845",
+                    "name": "spermatogenic failure 39",
+                    "score": 0.05219206707857358,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030531",
+                    "name": "spermatogenic failure 65",
+                    "score": 0.05198510235995016,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030846",
+                    "name": "spermatogenic failure 48",
+                    "score": 0.051977710762856455,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0971000",
+                    "name": "spermatogenic failure 93",
+                    "score": 0.05196292756866907,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957301",
+                    "name": "spermatogenic failure 84",
+                    "score": 0.05196292756866907,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030972",
+                    "name": "spermatogenic failure 74",
+                    "score": 0.0519333611802943,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030492",
+                    "name": "spermatogenic failure 59",
+                    "score": 0.0519333611802943,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030493",
+                    "name": "spermatogenic failure 60",
+                    "score": 0.0519333611802943,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030818",
+                    "name": "spermatogenic failure 73",
+                    "score": 0.0519333611802943,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030507",
+                    "name": "spermatogenic failure 61",
+                    "score": 0.05192596958320061,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030508",
+                    "name": "spermatogenic failure 62",
+                    "score": 0.05192596958320061,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957821",
+                    "name": "spermatogenic failure 88",
+                    "score": 0.05192596958320061,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0025354",
+                    "name": "spermatogenic failure, X-linked, 3",
+                    "score": 0.05135681660698617,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0033622",
+                    "name": "spermatogenic failure 44",
+                    "score": 0.05133464181570508,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030809",
+                    "name": "spermatogenic failure 72",
+                    "score": 0.0513050754273303,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0971002",
+                    "name": "spermatogenic failure 94",
+                    "score": 0.05127550903895554,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957593",
+                    "name": "spermatogenic failure 86",
+                    "score": 0.05127550903895554,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0970999",
+                    "name": "spermatogenic failure 92",
+                    "score": 0.05127550903895554,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030430",
+                    "name": "spermatogenic failure 56",
+                    "score": 0.05127550903895554,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030926",
+                    "name": "spermatogenic failure 51",
+                    "score": 0.05105376112614471,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0970952",
+                    "name": "spermatogenic failure 91",
+                    "score": 0.050898537587177134,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957584",
+                    "name": "spermatogenic failure 85",
+                    "score": 0.05086897119880235,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012621",
+                    "name": "deafness-infertility syndrome",
+                    "score": 0.05073592245111586,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032859",
+                    "name": "spermatogenic failure 40",
+                    "score": 0.05061026530052306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032863",
+                    "name": "spermatogenic failure 41",
+                    "score": 0.05061026530052306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0031077",
+                    "name": "spermatogenic failure 76",
+                    "score": 0.050558524120867206,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859364",
+                    "name": "spermatogenic failure 80",
+                    "score": 0.050558524120867206,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0970943",
+                    "name": "spermatogenic failure, X-linked, 8",
+                    "score": 0.05053634932958613,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0033673",
+                    "name": "spermatogenic failure 46",
+                    "score": 0.05052156613539874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054731",
+                    "name": "spermatogenic failure 27",
+                    "score": 0.05052156613539874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054615",
+                    "name": "spermatogenic failure 18",
+                    "score": 0.05052156613539874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859478",
+                    "name": "spermatogenic failure, X-linked, 6",
+                    "score": 0.0504550417615555,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957202",
+                    "name": "spermatogenic failure, X-linked, 7",
+                    "score": 0.0504402585673681,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859477",
+                    "name": "spermatogenic failure, X-linked, 5",
+                    "score": 0.0504402585673681,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0975842",
+                    "name": "spermatogenic failure 96",
+                    "score": 0.05027764343130683,
+                    "matched": false
+                }
+            ],
+            "articles": [],
+            "ot_synonym_selection_usage": {
+                "text": "None",
+                "input_tokens": 1186,
+                "output_tokens": 4
+            }
+        },
+        "open_targets_verdict": "Novel",
+        "open_targets_max_score": 0.0,
+        "raw_response": "I will analyze the provided literature to determine the genetic association between SETX and weight.\n\n## Step-by-step analysis:\n\n1. **Scanning for weight-related content**: I reviewed all 31 articles for mentions of weight, body weight, obesity, metabolic phenotypes, or related terms.\n\n2. **Identifying SETX-relevant papers**: Multiple papers discuss SETX mutations and their association with neurological disorders:\n   - ALS4 (amyotrophic lateral sclerosis type 4)\n   - AOA2 (ataxia with oculomotor apraxia type 2)\n   - R-loop metabolism and genome stability\n   - Motor neuron degeneration\n\n3. **Checking for weight phenotypes**: \n   - Papers on SETX discuss neurodegeneration, motor neuron disease, R-loop resolution, transcription, and DNA damage\n   - One paper (PMID: 10194225) discusses \"Effects of a high-fat diet and voluntary wheel running on gluconeogenesis and lipolysis in rats\" but this is about metabolic effects of diet/exercise, NOT about SETX\n   - Papers mentioning \"scar1\" (PMID: 30517329, 17846912) are about surgical/medical scarring, not SETX\n   - Papers mentioning \"STEX\" (PMID: 39682811) are about steam explosion of citrus peel, not SETX\n   - Papers mentioning \"AoA2\" (PMID: 15740044) are about insect alpha-amylases, not SETX\n\n4. **Relevant SETX papers reviewed**: All SETX-related papers focus exclusively on neurological phenotypes (motor neuron disease, ataxia, cerebellar atrophy, R-loop biology, genome stability, autophagy). None measure or discuss weight as a phenotype.\n\n5. **Conclusion**: There is no evidence in the provided literature that SETX variants are associated with weight phenotypes. The gene's known functions relate to RNA/DNA helicase activity, R-loop resolution, transcription, and neurodegeneration\u2014not metabolic regulation or body weight control.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence linking SETX variants or function to weight phenotypes. All SETX-related studies focus exclusively on neurological disorders (ALS4, AOA2, cerebellar ataxia) and molecular mechanisms involving R-loop resolution, transcription, and genome stability. While SETX mutations cause motor neuron degeneration and muscle atrophy as secondary consequences of neurodegeneration, there is no direct genetic or mechanistic evidence that SETX influences body weight regulation, metabolism, or adiposity. The gene's established biology does not suggest a primary role in weight control.</justification>\n  <pmids>\n    <pmid>19840884</pmid>\n    <pmid>25003001</pmid>\n    <pmid>35732742</pmid>\n    <pmid>27771483</pmid>\n    <pmid>32686621</pmid>\n    <pmid>35045161</pmid>\n    <pmid>39119900</pmid>\n    <pmid>30047099</pmid>\n    <pmid>34946884</pmid>\n    <pmid>37778731</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "19840884",
+            "25003001",
+            "11747816",
+            "10545196",
+            "1569945",
+            "30517329",
+            "10194225",
+            "39682811",
+            "17846912",
+            "15740044",
+            "37778731",
+            "35732742",
+            "20301623",
+            "29482223",
+            "34946884",
+            "39119900",
+            "38003592",
+            "30047099",
+            "35045161",
+            "27771483",
+            "40200577",
+            "34526504",
+            "32686621",
+            "40338003",
+            "36553628",
+            "36530930",
+            "32091028",
+            "35426160",
+            "36549973"
+        ]
+    }
+}

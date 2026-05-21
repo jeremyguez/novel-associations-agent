@@ -1,0 +1,529 @@
+{
+    "gene_name": "CAVIN2",
+    "phenotype": "mean platelet volume",
+    "synonyms": [
+        "MPV",
+        "mean platelet size",
+        "average platelet volume",
+        "platelet volume mean"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "28694726",
+            "title": "A nationwide multicentre study in Turkey for establishing reference intervals of haematological parameters with novel use of a panel of whole blood.",
+            "pubdate": "2017 Jun 15",
+            "abstract": "A nationwide multicentre study was conducted to establish well-defined reference intervals (RIs) of haematological parameters for the Turkish population in consideration of sources of variation in reference values (RVs)."
+        },
+        {
+            "pmid": "24315852",
+            "title": "Short-term administration of an aqueous extract of kalanchoe integra var. crenata (Andr.) Cuf leaves produces no major organ damage in Sprague-Dawley rats.",
+            "pubdate": "2014 Feb 3",
+            "abstract": "Kalanchoe intergra (Ki) leaf extract is an orally administered multipurpose plant medicine in Ghana and other parts of the world for the treatment of ulcers, pain and adenoma of the prostate gland. There is paucity of information concerning its short-term usage. The present study is aimed at conducting histopathological and biochemical studies in a 14-day sub-acute toxicity studies using female Sprague-Dawley rats."
+        },
+        {
+            "pmid": "36109004",
+            "title": "RNA-seq characterization of histamine-releasing mast cells as potential therapeutic target of osteoarthritis.",
+            "pubdate": "2022 Nov",
+            "abstract": "Mast cells in the osteoarthritis (OA) synovium correlate with disease severity. This study aimed to further elucidate the role of mast cells in OA by RNA-Seq analysis and pharmacological blockade of the activity of histamine, a key mast cell mediator, in murine OA."
+        },
+        {
+            "pmid": "40260863",
+            "title": "Nanobodies against Cavin1 reveal structural flexibility and regulated interactions of its N-terminal coiled-coil domain.",
+            "pubdate": "2025 Apr 15",
+            "abstract": "Caveolae are abundant plasma membrane structures that regulate signalling, membrane homeostasis and mechanoprotection. Their formation is driven by caveolins and cavins and their coordinated interactions with lipids. Here, we developed nanobodies against the trimeric HR1 coiled-coil domain of Cavin1. We identified specific nanobodies that do not perturb Cavin1 membrane binding and localise to caveolae when expressed in cells. The crystal structure of a nanobody-Cavin 1 HR1 complex reveals a symmetric 3:3 architecture as validated by mutagenesis. In this structure, the C-terminal half of the HR1 domain is disordered, suggesting that the nanobody stabilises an open conformation of Cavin1, which has previously been identified as important for membrane interactions. A phosphomimic mutation in a threonine-serine pair proximal to this region reveals selective regulation of Cavin2 and Cavin3 association. These studies provide new insights into cavin domains required for assembly of multiprotein caveolar assemblies and describe new nanobody tools for structural and functional studies of caveolae."
+        },
+        {
+            "pmid": "39887709",
+            "title": "CAVIN-2 positively correlates with diabetic PAD and promotes LDL transcytosis by inhibiting eNOS activation.",
+            "pubdate": "2025 Dec",
+            "abstract": "Caveolae are closely linked to the onset and progression of atherosclerosis. The pivotal involvement of caveolin-1 (CAV1) within the caveolae in atherosclerosis development has been consistently supported. However, the potential contributions of additional caveolae proteins to atherosclerosis necessitate further exploration. Therefore, this research aimed to afford clinical evidence linking CAVIN-2 to diabetic peripheral artery disease (PAD) and its role in low-density lipoprotein (LDL) transcytosis."
+        },
+        {
+            "pmid": "34355810",
+            "title": "A preliminary investigation into the immune cell landscape of schistosome-associated liver fibrosis in humans.",
+            "pubdate": "2021 Sep",
+            "abstract": "Schistosomiasis is a widespread helminth disease that poses a heavy social and economic burden on people worldwide. Advanced schistosomiasis often develops into schistosome-associated liver fibrosis, the pathogenesis of which remains unclear. This study aimed preliminarily to profile immune cells of schistosome-associated liver fibrosis using single-cell RNA sequencing. Three patient groups were enrolled, including an Schistosomiasis japonicum (SJ) group (n\u00a0=\u00a01), a chronic liver failure (CLF) group (n\u00a0=\u00a03) and a healthy control (HC) group (n\u00a0=\u00a02), revealing 17 cell clusters out of 20\u00a0093 cells. From these limited datasets, it was observed that T cell(1), mononuclear phagocytes-1 and dendritic cells (DCs) were higher in the SJ group. CAVIN2+ MP(2) was the predominant cell type in the MP subset of the SJ group (53%), and was higher than that in both the CLF (8%) and HC (1%) groups. Kupffer cell marker genes (CD163, MARCO and TIMD4) were enriched in caveolae-associated protein 2 (CAVIN2)+ MP(2), which was also an important source of TGFB1. The KEGG pathways of CAVIN2+ MP(2) indicated that they were associated with lysosome, endocytosis, phagosome and antigen processing and presentation. The preliminary study showed that granzyme B (GZMB)+ T cell(1) and ankyrin repeat domain-containing protein 36B+ T cell(3) were the most common T cells in the SJ group (50% and 32%, respectively). The KEGG pathways of GZMB+ T cell(1) were mainly related to natural killer cell-mediated cytotoxicity. The percentage of ring1 and YY1 binding protein (RYBP)+ DC(1) was higher in the SJ group (57%) than in the CLF (16%) and HC (6%) groups. The KEGG pathway of RYBP+ DC(1) was related to Fc gamma R-mediated phagocytosis and antigen processing and presentation. Overall, CAVIN2+ Kupffer cells were the main source of TGFB1, consisting primarily of mononuclear phagocytes in the livers of the SJ group subjects and potentially playing an irreplaceable role in hepatic fibrosis of schistosomiasis."
+        },
+        {
+            "pmid": "27721187",
+            "title": "PRKCDBP (CAVIN3) and CRY2 associate with major depressive disorder.",
+            "pubdate": "2017 Jan 1",
+            "abstract": "Dysfunctions in the intrinsic clocks are suggested in patients with depressive disorders. The cryptochrome circadian clocks 1 and 2 (CRY1 and CRY2) proteins modulate circadian rhythms in a cell and influence emotional reactions and mood in an individual. The protein kinase C delta binding protein (PRKCDBP, or CAVIN3), similar to the serum deprivation response protein (SDPR, or CAVIN2), reduces metabolic stability of the PER2-CRY2 transcription factor complex that plays a role in the circadian rhythm synchronization. Our aim was to study SDPR, PRKCDBP, CRY1 and CRY2 genetic variants in depressive disorders."
+        },
+        {
+            "pmid": "39697748",
+            "title": "Prognostic analysis of SYTL4 in acute myeloid leukemia.",
+            "pubdate": "2024 Nov 30",
+            "abstract": "Acute myeloid leukemia (AML) is a highly heterogeneous hematological malignancy. The key problem lies in the complexity of the genome, so that drug resistance and relapse have become the main problems. Recent studies have found an association between synaptotagmin-like 4 (SYTL4) and drug resistance in triple-negative breast cancer and its high expression is correlated with poor prognosis; however, it is unclear whether this gene is associated with the prognosis of AML. This study aimed to investigate the role and action mechanism of SYTL4 in AML."
+        },
+        {
+            "pmid": "35174175",
+            "title": "Revealing Cavin-2 Gene Function in Lung Based on Multi-Omics Data Analysis Method.",
+            "pubdate": "2021",
+            "abstract": "Research points out that it is particularly important to comprehensively evaluate immune microenvironmental indicators and gene mutation characteristics to select the best treatment plan. Therefore, exploring the relevant genes of pulmonary injury is an important basis for the improvement of survival. In recent years, with the massive production of omics data, a large number of computational methods have been applied in the field of biomedicine. Most of these computational methods are devel-oped for a certain type of diseases or whole diseases. Algorithms that specifically identify genes associated with pulmonary injury have not yet been developed. To fill this gap, we developed a novel method, named AdaRVM, to identify pulmonary injury-related genes in large scale. AdaRVM is the fusion of Adaboost and Relevance Vector Machine (RVM) to achieve fast and high-precision pattern recognition of pulmonary injury genetic mechanism. AdaRVM found that Cavin-2 gene has strong potential to be related to pulmonary injury. As we known, the formation and function of Caveolae are mediated by two family proteins: Caveolin and Cavin. Many studies have explored the role of Caveolin proteins, but people still knew little about Cavin family members. To verify our method and reveal the functions of cavin-2, we integrated six genome-wide association studies (GWAS) data related to lung function traits, four expression Quantitative Trait Loci (eQTL) data, and one methylation Quantitative Trait Loci (mQTL) data by Summary data level Mendelian Randomization (SMR). We found strong relationship between cavin-2 and canonical signaling pathways ERK1/2, AKT, and STAT3 which are all known to be related to lung injury."
+        },
+        {
+            "pmid": "34896640",
+            "title": "Requirement of Cavin-2 for the expression and stability of IR\u03b2 in adequate adipocyte differentiation.",
+            "pubdate": "2022 Jan",
+            "abstract": "Adipogenesis plays an essential role in maintaining energy and hormonal balance. Cavin-2, one of the caveolae-related proteins, is abundant in adipocytes, the leading site of adipogenesis. However, the details of the roles of Cavin-2 in adipogenesis remain unknown. Here, we demonstrate the requirement of Cavin-2 for the expression and stability of IR\u03b2 in adequate adipocyte differentiation."
+        },
+        {
+            "pmid": "25588833",
+            "title": "Cavin3 interacts with cavin1 and caveolin1 to increase surface dynamics of caveolae.",
+            "pubdate": "2015 Mar 1",
+            "abstract": "Caveolae are invaginations of the cell surface thought to regulate membrane tension, signalling, adhesion and lipid homeostasis owing to their dynamic behaviour ranging from stable surface association to dynamic rounds of fission and fusion with the plasma membrane. The caveolae coat is generated by oligomerisation of the membrane protein caveolin and the family of cavin proteins. Here, we show that cavin3 (also known as PRKCDBP) is targeted to caveolae by cavin1 (also known as PTRF) where it interacts with the scaffolding domain of caveolin1 and promote caveolae dynamics. We found that the N-terminal region of cavin3 binds a trimer of the cavin1 N-terminus in competition with a homologous cavin2 (also known as SDPR) region, showing that the cavins form distinct subcomplexes through their N-terminal regions. Our data shows that cavin3 is enriched at deeply invaginated caveolae and that loss of cavin3 in cells results in an increase of stable caveolae and a decrease of caveolae that are only present at the membrane for a short time. We propose that cavin3 is recruited to the caveolae coat by cavin1 to interact with caveolin1 and regulate the duration time of caveolae at the plasma membrane."
+        },
+        {
+            "pmid": "36335812",
+            "title": "The mechanism and biomarker function of Cavin-2 in lung ischemia-reperfusion injury.",
+            "pubdate": "2022 Dec",
+            "abstract": "Lung Ischemia Reperfusion injury(LIRI) is one of the most predominant complications of ischemic lung disease. Cavin-2 emerged as a regulator of a variety of cellular processes, including endocytosis, lipid homeostasis, signal transduction and tumorigenesis, but the function of Cavin-2 in LIRI is unknown. The purpose of this study was to determine the predictive potential of Cavin-2 in protecting lung ischemia-reperfusion injury and its corresponding mechanisms."
+        },
+        {
+            "pmid": "37872863",
+            "title": "Cavin-2 promotes fibroblast-to-myofibroblast trans-differentiation and aggravates cardiac fibrosis.",
+            "pubdate": "2024 Feb",
+            "abstract": "Transforming growth factor \u03b2 (TGF-\u03b2) signalling is one of the critical pathways in fibroblast activation, and several drugs targeting the TGF-\u03b2/Smad signalling pathway in heart failure with cardiac fibrosis are being tested in clinical trials. Some caveolins and cavins, which are components of caveolae on the plasma membrane, are known for their association with the regulation of TGF-\u03b2 signalling. Cavin-2 is particularly abundant in fibroblasts; however, the detailed association between Cavin-2 and cardiac fibrosis is still unclear. We tried to clarify the involvement and role of Cavin-2 in fibroblasts and cardiac fibrosis."
+        },
+        {
+            "pmid": "25407919",
+            "title": "Caveolae control the anti-inflammatory phenotype of senescent endothelial cells.",
+            "pubdate": "2015 Feb",
+            "abstract": "Senescent endothelial cells (EC) have been identified in cardiovascular disease, in angiogenic tumour associated vessels and in aged individuals. We have previously identified a novel anti-inflammatory senescent phenotype of EC. We show here that caveolae are critical in the induction of this anti-inflammatory senescent state. Senescent EC induced by either the overexpression of ARHGAP18/SENEX or by H\u2082O\u2082 showed significantly increased numbers of caveolae and associated proteins Caveolin-1, cavin-1 and cavin-2. Depletion of these proteins by RNA interference decreased senescence induced by ARHGAP18 and by H\u2082O\u2082. ARHGAP18 overexpression induced a predominantly anti-inflammatory senescent population and depletion of the caveolae-associated proteins resulted in the preferential reduction in this senescent population as measured by neutrophil adhesion and adhesion protein expression after TNF\u03b1 treatment. In confirmation, EC isolated from the aortas of CAV-1(-/-) mice failed to induce this anti-inflammatory senescent cell population upon expression of ARHGAP18, whereas EC from wild-type mice showed a significant increase. NF-\u03baB is one of the major transcription factors mediating the induction of E-selectin and VCAM-1 expression, adhesion molecules responsible for leucocyte attachment to EC. TNF\u03b1-induced activation of NF-\u03baB was suppressed in ARHGAP18-induced senescent EC, and this inhibition was reversed by Caveolin-1 knock-down. Thus, out results demonstrate that an increase in caveolae and its component proteins in senescent ECs is associated with inhibition of the NF-kB signalling pathway and promotion of the anti-inflammatory senescent pathway."
+        },
+        {
+            "pmid": "26086560",
+            "title": "Increases in endothelial caveolin-1 and cavins correlate with cirrhosis progression.",
+            "pubdate": "2015 Sep",
+            "abstract": "Caveolin-1 is associated with flat caveolar domains, invaginated smooth plasmalemmal vesicles, and caveolae. Polymerase 1 and transcript release factor (PTRF) (cavin 1) and serum deprivation protein response (SDPR) (cavin 2) are required for the invagination of caveolae, and PRKCDBP (protein kinase C, delta-binding protein; cavin 3) is required for caveolae budding to form caveolar vesicles. To investigate whether cavins are involved in hepatic sinusoidal angiogenesis and remodeling during progression to cirrhosis, normal control liver specimens and early and late cirrhotic liver specimens were studied."
+        },
+        {
+            "pmid": "33324235",
+            "title": "Intermittent Hypoxia Mediates Caveolae Disassembly That Parallels Insulin Resistance Development.",
+            "pubdate": "2020",
+            "abstract": "Repetitive complete or incomplete pharyngeal collapses are leading to chronic intermittent hypoxia (CIH), a hallmark feature of obstructive sleep apnea (OSA) syndrome responsible for many metabolic disorders. In humans, an association between OSA and insulin resistance has been found independently of the degree of obesity. Based on our previous work showing that hypoxia applied to adipocytes led to cellular insulin resistance associated with caveolae flattening, we have investigated the effects of CIH on caveolae structuration in adipose tissue. Original exploratory experiences demonstrate that 6 weeks-exposure of lean mice to CIH is characterized by systemic insulin resistance and translates into adipocyte insulin signaling alterations. Chronic intermittent hypoxia also induces caveolae disassembly in white adipose tissue (WAT) illustrated by reduced plasma membrane caveolae density and enlarged caveolae width, concomitantly to WAT insulin resistance state. We show that CIH downregulates caveolar gene and protein expressions, including cavin-1, cavin-2, and EHD2, underlying molecular mechanisms responsible for such caveolae flattening. Altogether, we provide evidences for adipose tissue caveolae disassembly following CIH exposure, likely linked to cavin protein downregulation. This event may constitute the molecular basis of insulin resistance development in OSA patients."
+        },
+        {
+            "pmid": "40565055",
+            "title": "XGB-BIF: An XGBoost-Driven Biomarker Identification Framework for Detecting Cancer Using Human Genomic Data.",
+            "pubdate": "2025 Jun 11",
+            "abstract": "The human genome has a profound impact on human health and disease detection. Carcinoma (cancer) is one of the prominent diseases that majorly affect human health and requires the development of different treatment strategies and targeted therapies based on effective disease detection. Therefore, our research aims to identify biomarkers associated with distinct cancer types (gastric, lung, and breast) using machine learning. In the current study, we have analyzed the human genomic data of gastric cancer, breast cancer, and lung cancer patients using XGB-BIF (i.e., XGBoost-Driven Biomarker Identification Framework for detecting cancer). The proposed framework utilizes feature selection via XGBoost (eXtreme Gradient Boosting), which captures feature interactions efficiently and takes care of the non-linear effects in the genomic data. The research progressed by training XGBoost on the full dataset, ranking the features based on the Gain measure (importance), followed by the classification phase, which employed support vector machines (SVM), logistic regression (LR), and random forest (RF) models for classifying cancer-diseased and non-diseased states. To ensure interpretability and transparency, we also applied SHapley Additive exPlanations (SHAP) and Local Interpretable Model-agnostic Explanations (LIME), enabling the identification of high-impact biomarkers contributing to risk stratification. Biomarker significance is discussed primarily via pathway enrichment and by studying survival analysis (Kaplan-Meier curves, Cox regression) for identified biomarkers to strengthen translational value. Our models achieved high predictive performance, with an accuracy of more than 90%, to classify and link genomic data into diseased (cancer) and non-diseased states. Furthermore, we evaluated the models using Cohen's Kappa statistic, which confirmed strong agreement between predicted and actual risk categories, with Kappa scores ranging from 0.80 to 0.99. Our proposed framework also achieved strong predictions on the METABRIC dataset during external validation, attaining an AUC-ROC of 93%, accuracy of 0.79%, and Kappa of 74%. Through extensive experimentation, XGB-BIF identified the top biomarker genes for different cancer datasets (gastric, lung, and breast). CBX2, CLDN1, SDC2, PGF, FOXS1, ADAMTS18, POLR1B, and PYCR3 were identified as important biomarkers to identify diseased and non-diseased states of gastric cancer; CAVIN2, ADAMTS5, SCARA5, CD300LG, and GIPC2 were identified as important biomarkers for breast cancer; and CLDN18, MYBL2, ASPA, AQP4, FOLR1, and SLC39A8 were identified as important biomarkers for lung cancer. XGB-BIF could be utilized for identifying biomarkers of different cancer types using genetic data, which can further help clinicians in developing targeted therapies for cancer patients."
+        },
+        {
+            "pmid": "25520561",
+            "title": "A Role for the Cavin-3/Matrix Metalloproteinase-9 Signaling Axis in the Regulation of PMA-Activated Human HT1080 Fibrosarcoma Cell Neoplastic Phenotype.",
+            "pubdate": "2014",
+            "abstract": "Caveolae are specialized cell membrane invaginations known to regulate several cancer cell functions and oncogenic signaling pathways. Among other caveolar proteins, they are characterized by the presence of proteins of the cavin family. In this study, we assessed the impact of cavin-1, cavin-2, and cavin-3 on cell migration in a human HT-1080 fibrosarcoma model. We found that all cavin-1, -2 and -3 transcripts were expressed and that treatment with phorbol 12-myristate 13-acetate (PMA), which is known to prime cell migration and proliferation, specifically upregulated cavin-3 gene and protein expression. PMA also triggered matrix metalloproteinase (MMP)-9 secretion, but reduced the global cell migration index. Overexpression of recombinant forms of the three cavins demonstrated that only cavin-3 was able to reduce basal cell migration, and this anti-migratory effect was potentiated by PMA. Interestingly, cavin-3 overexpression inhibited PMA-induced MMP-9, while cavin-3 gene silencing led to an increase in MMP-9 gene expression and secretion. Furthermore, recombinant cavin-3 significantly prevented PMA-mediated dephosphorylation of AKT, a crucial regulator in MMP-9 transcription. In conclusion, our results demonstrate that cellular cavin-3 expression may repress MMP-9 transcriptional regulation in part through AKT. We suggest that the balance in cavin-3-to-MMP-9 expression regulates the extent of extracellular matrix degradation, confirming the tumor-suppressive role of cavin-3 in controlling the invasive potential of human fibrosarcoma cells."
+        },
+        {
+            "pmid": "30099930",
+            "title": "Coeliac disease.",
+            "pubdate": "2019 Feb",
+            "abstract": "Coeliac disease (CD) develops in genetically susceptible individuals who, in response to unclear environmental triggers, develop an immune response triggered by gluten ingestion. It is now recognised as a global disease affecting about 0.7% of the world's population. The clinical presentation ranges from malabsorption to asymptomatic individuals diagnosed by screening high-risk groups. Diagnosis requires the demonstration of small intestinal villous atrophy in the presence of circulating coeliac auto-antibodies and/or an unequivocal response to a gluten-free diet (GFD). Recent guidelines suggest that, in a subset of children, duodenal biopsies can be avoided in the presence of strict symptomatic and serological criteria. While the majority of patients respond to a GFD, up to 20% of patients with CD have persistent or recurrent symptoms. There are several aetiologies for residual or new symptoms in a patient with CD on a GFD, with inadvertent exposure to gluten being the most common. Following a GFD can be challenging for patients with CD and understanding the barriers/challenges faced by patients in maintaining a GFD is crucial for compliance. Abbreviations: AGA: anti-gliadin antibodies; Anti-DGP-ab: anti-deamidated gliadin peptide antibodies; Anti-tTG-ab: anti-tissue transglutaminase antibodies; ATD: auto-immune thyroid disorders; BMD: bone mineral density; CD: coeliac disease; DH: dermatitis herpetiformis; EMA: anti-endomysial antibodies; FDR: first-degree relatives; GFD: gluten-free diet; HbA1c: haemoglobin A1c; HLA: human leucocyte antigen; IBS: irritable bowel syndrome; LMIC: low- and middle-income countries; NPV: negative predictive value; NRCD: non-responsive coeliac disease; POCT: point-of-care tests; SDR: second-degree relatives; SIBO: small intestinal bacterial overgrowth; T1DM: type 1 diabetes mellitus; ULN: upper limit of normal."
+        },
+        {
+            "pmid": "37291580",
+            "title": "Exploring the molecular mechanism of comorbidity of autism spectrum disorder and inflammatory bowel disease by combining multiple data sets.",
+            "pubdate": "2023 Jun 8",
+            "abstract": "Autism spectrum disorder (ASD) is a neurodevelopmental disorder that is difficult to diagnose. Inflammatory bowel disease (IBD) is a common chronic digestive disease. Previous studies have shown a potential correlation between ASD and IBD, but the pathophysiological mechanism remains unclear. The purpose of this research was to examine the biological mechanisms underlying the differentially expressed genes (DEGs) of ASD and IBD using bioinformatics tools."
+        },
+        {
+            "pmid": "31272470",
+            "title": "Mortality after osteoporotic hip fracture: incidence, trends, and associated factors.",
+            "pubdate": "2019 Jul 4",
+            "abstract": "It is known that mortality after hip fracture increases compared to the general population; the trend in mortality is a controversial issue. The objective of this study is to examine incidence, trends, and factors associated with mortality in patients with osteoporotic hip fractures."
+        }
+    ],
+    "pubmed_pmids": [
+        "28694726",
+        "24315852",
+        "36109004",
+        "40260863",
+        "39887709",
+        "34355810",
+        "27721187",
+        "39697748",
+        "35174175",
+        "34896640",
+        "25588833",
+        "36335812",
+        "37872863",
+        "25407919",
+        "26086560",
+        "33324235",
+        "40565055",
+        "25520561",
+        "30099930",
+        "37291580",
+        "31272470"
+    ],
+    "llm_raw_response": "I'll analyze the provided literature to evaluate the genetic association between CAVIN2 and mean platelet volume.\n\n## Step-by-step analysis:\n\n1. **Search for direct evidence of CAVIN2 and mean platelet volume association:**\n   - None of the papers directly study the relationship between CAVIN2 variants and mean platelet volume in humans.\n   - The first paper (PMID: 28694726) discusses haematological parameters including platelet volume but does not mention CAVIN2.\n\n2. **Search for CAVIN2 studies:**\n   - Multiple papers discuss CAVIN2 function in various contexts (adipogenesis, cardiac fibrosis, lung injury, diabetic PAD, senescence, etc.)\n   - Papers discuss CAVIN2's role in caveolae structure and function, endocytosis, lipid homeostasis, and signaling pathways.\n\n3. **Assess biological plausibility:**\n   - CAVIN2 is a caveolar protein involved in membrane dynamics, endocytosis, and lipid homeostasis.\n   - Mean platelet volume is determined by megakaryocyte function and platelet production.\n   - While caveolae are present in various cell types, there is no direct mechanistic link established between CAVIN2 and megakaryocyte biology or platelet size regulation.\n\n4. **Check for indirect associations:**\n   - No papers discuss CAVIN2 in the context of megakaryocytes, platelet production, or platelet physiology.\n   - No papers link CAVIN2 variants to hematological traits or platelet parameters.\n\n5. **Evaluate study types:**\n   - The CAVIN2 studies are primarily functional/mechanistic (in vitro, animal models, or pathway analysis).\n   - No human genetic association studies link CAVIN2 to platelet volume.\n\n## Conclusion:\n\nThere is **no evidence** in the provided literature that CAVIN2 variants or biological activity influence mean platelet volume. While CAVIN2 has established roles in various cellular processes, none of these connect to platelet biology or size regulation. The papers are either about CAVIN2 in unrelated contexts or about platelet parameters without mentioning CAVIN2.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No evidence exists in the provided literature linking CAVIN2 variants or biological activity to mean platelet volume. While multiple papers describe CAVIN2's roles in caveolar function, adipogenesis, cardiac fibrosis, and immune cell biology, none address megakaryocyte function, platelet production, or platelet size regulation. The single haematological study (PMID: 28694726) measuring platelet parameters does not mention CAVIN2. There is no mechanistic or genetic evidence supporting a relationship between CAVIN2 and mean platelet volume.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "No evidence exists in the provided literature linking CAVIN2 variants or biological activity to mean platelet volume. While multiple papers describe CAVIN2's roles in caveolar function, adipogenesis, cardiac fibrosis, and immune cell biology, none address megakaryocyte function, platelet production, or platelet size regulation. The single haematological study (PMID: 28694726) measuring platelet parameters does not mention CAVIN2. There is no mechanistic or genetic evidence supporting a relationship between CAVIN2 and mean platelet volume.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "CAVIN2",
+        "gene_aliases": [
+            "PS-P68",
+            "SDPR",
+            "SDR",
+            "CAVIN-2"
+        ],
+        "phenotype": "mean platelet volume",
+        "synonyms": [
+            "MPV",
+            "mean platelet size",
+            "average platelet volume",
+            "platelet volume mean"
+        ],
+        "verdict": "Novel",
+        "justification": "No evidence exists in the provided literature linking CAVIN2 variants or biological activity to mean platelet volume. While multiple papers describe CAVIN2's roles in caveolar function, adipogenesis, cardiac fibrosis, and immune cell biology, none address megakaryocyte function, platelet production, or platelet size regulation. The single haematological study (PMID: 28694726) measuring platelet parameters does not mention CAVIN2. There is no mechanistic or genetic evidence supporting a relationship between CAVIN2 and mean platelet volume.",
+        "articles_found": 21,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "27863252",
+                "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                "abstract": "",
+                "year": "2016 Nov 17",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37596262",
+                "title": "A genome-wide association study of blood cell morphology identifies cellular proteins implicated in disease aetiology.",
+                "abstract": "",
+                "year": "2023 Aug 18",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.012823999999999999,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.00124,
+                "total_cost": 0.002192
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.0069,
+                "output_cost": 0.003365,
+                "total_cost": 0.010265
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000307,
+                "output_cost": 6e-05,
+                "total_cost": 0.000367
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000168497",
+            "traits_count": 29,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_CAVIN2_mean_platelet_volume.txt",
+            "traits": [
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.569145743739317,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.5457660536716357,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0003179",
+                    "name": "platelet quantity",
+                    "score": 0.4457199862576636,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004682",
+                    "name": "QT interval",
+                    "score": 0.4081564585544674,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001086",
+                    "name": "QRS duration",
+                    "score": 0.4070718571127963,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004462",
+                    "name": "PR interval",
+                    "score": 0.37581576531695016,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803541",
+                    "name": "immature platelet measurement",
+                    "score": 0.3274677450056304,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0803544",
+                    "name": "immature platelet count",
+                    "score": 0.3274677450056304,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.3115031009391207,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004517",
+                    "name": "arterial stiffness measurement",
+                    "score": 0.2959626190281172,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004566",
+                    "name": "body weight gain",
+                    "score": 0.29346038172643174,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.28156335470361893,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002108",
+                    "name": "thyroid cancer",
+                    "score": 0.20895429488568515,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008579",
+                    "name": "risk-taking behaviour",
+                    "score": 0.1979896421464162,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001061",
+                    "name": "cervical carcinoma",
+                    "score": 0.17268768117434485,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020121",
+                    "name": "muscular dystrophy",
+                    "score": 0.16866331743588484,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.1502143811778391,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001152",
+                    "name": "renal osteodystrophy",
+                    "score": 0.1412731260980191,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000571",
+                    "name": "lung adenocarcinoma",
+                    "score": 0.1040059164145232,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040390",
+                    "name": "level of signal transducer and activator of transcription 5a in blood serum",
+                    "score": 0.09707713671665442,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007804",
+                    "name": "Pallister-Hall syndrome",
+                    "score": 0.0916712031224179,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.08807706187889253,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.08770332999966589,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.08719879663573887,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.08420014635996667,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.08047231031429611,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007874",
+                    "name": "gut microbiome measurement",
+                    "score": 0.07428288717224334,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.07101154618544711,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008546",
+                    "name": "poisoning",
+                    "score": 0.05778997893483482,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "27863252",
+                    "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                    "abstract": "",
+                    "year": "2016 Nov 17",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37596262",
+                    "title": "A genome-wide association study of blood cell morphology identifies cellular proteins implicated in disease aetiology.",
+                    "abstract": "",
+                    "year": "2023 Aug 18",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "platelet volume\nimmature platelet measurement",
+                "input_tokens": 307,
+                "output_tokens": 12
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.569145743739317,
+        "raw_response": "I'll analyze the provided literature to evaluate the genetic association between CAVIN2 and mean platelet volume.\n\n## Step-by-step analysis:\n\n1. **Search for direct evidence of CAVIN2 and mean platelet volume association:**\n   - None of the papers directly study the relationship between CAVIN2 variants and mean platelet volume in humans.\n   - The first paper (PMID: 28694726) discusses haematological parameters including platelet volume but does not mention CAVIN2.\n\n2. **Search for CAVIN2 studies:**\n   - Multiple papers discuss CAVIN2 function in various contexts (adipogenesis, cardiac fibrosis, lung injury, diabetic PAD, senescence, etc.)\n   - Papers discuss CAVIN2's role in caveolae structure and function, endocytosis, lipid homeostasis, and signaling pathways.\n\n3. **Assess biological plausibility:**\n   - CAVIN2 is a caveolar protein involved in membrane dynamics, endocytosis, and lipid homeostasis.\n   - Mean platelet volume is determined by megakaryocyte function and platelet production.\n   - While caveolae are present in various cell types, there is no direct mechanistic link established between CAVIN2 and megakaryocyte biology or platelet size regulation.\n\n4. **Check for indirect associations:**\n   - No papers discuss CAVIN2 in the context of megakaryocytes, platelet production, or platelet physiology.\n   - No papers link CAVIN2 variants to hematological traits or platelet parameters.\n\n5. **Evaluate study types:**\n   - The CAVIN2 studies are primarily functional/mechanistic (in vitro, animal models, or pathway analysis).\n   - No human genetic association studies link CAVIN2 to platelet volume.\n\n## Conclusion:\n\nThere is **no evidence** in the provided literature that CAVIN2 variants or biological activity influence mean platelet volume. While CAVIN2 has established roles in various cellular processes, none of these connect to platelet biology or size regulation. The papers are either about CAVIN2 in unrelated contexts or about platelet parameters without mentioning CAVIN2.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No evidence exists in the provided literature linking CAVIN2 variants or biological activity to mean platelet volume. While multiple papers describe CAVIN2's roles in caveolar function, adipogenesis, cardiac fibrosis, and immune cell biology, none address megakaryocyte function, platelet production, or platelet size regulation. The single haematological study (PMID: 28694726) measuring platelet parameters does not mention CAVIN2. There is no mechanistic or genetic evidence supporting a relationship between CAVIN2 and mean platelet volume.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "28694726",
+            "24315852",
+            "36109004",
+            "40260863",
+            "39887709",
+            "34355810",
+            "27721187",
+            "39697748",
+            "35174175",
+            "34896640",
+            "25588833",
+            "36335812",
+            "37872863",
+            "25407919",
+            "26086560",
+            "33324235",
+            "40565055",
+            "25520561",
+            "30099930",
+            "37291580",
+            "31272470"
+        ]
+    }
+}

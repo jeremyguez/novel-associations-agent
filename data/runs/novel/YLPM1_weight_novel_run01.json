@@ -1,0 +1,1328 @@
+{
+    "gene_name": "YLPM1",
+    "phenotype": "weight",
+    "synonyms": [
+        "body weight",
+        "body mass",
+        "BW",
+        "body weight measurement",
+        "corporal weight",
+        "total body weight"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "34868413",
+            "title": "Biomechanical Effects of Flamenco Footwork.",
+            "pubdate": "2021 Oct",
+            "abstract": "Footwork is one of the basic features of flamenco dancing and is performed in traditional high-heeled shoes. The purpose of this study was to analyse the mechanical profile of flamenco dancing in terms of vertical ground reaction force, and knee joint kinematics of the supporting limb in footwork technique in order to understand causes which predispose injuries derived from the practice of flamenco dancing. The participant in our study was a professional female flamenco dancer (34 years, 58 kg, 1.65 m) who performed the ZAP 3 test, a sequence of single strikes of the feet performed continuously for 15 s. 3D lower extremity kinematic data were collected using a five-camera motion analysis system (Vicon; Oxford Metrics Ltd., Oxford, UK). Ground reaction forces were recorded using a Kistler force plate. Our analysis was based on 30 cycles of each lower limb consisting of 177 footwork steps. The vertical component of the ground reaction force did not reveal any significant differences between the left and the right limb. The most dynamic strike was provided by the heel (twice the participant's body weight). The mean angular displacement of the supporting limb's knee was ~27\u00b0. Results reveal that these impacts could make the knee joint more prone to injuries."
+        },
+        {
+            "pmid": "25362967",
+            "title": "Analyzing free zinc(II) ion concentrations in cell biology with fluorescent chelating molecules.",
+            "pubdate": "2015 Feb",
+            "abstract": "Essential metal ions are tightly controlled in biological systems. An understanding of metal metabolism and homeostasis is being developed from quantitative information of the sizes, concentrations, and dynamics of cellular and subcellular metal ion pools. In the case of human zinc metabolism, minimally 24 proteins of two zinc transporter families and a dozen metallothioneins participate in cellular uptake, extrusion, and re-distribution among cellular compartments. Significantly, zinc(ii) ions are now considered signaling ions in intra- and intercellular communication. Such functions require transients of free zinc ions. It is experimentally quite challenging to distinguish zinc that is protein-bound from zinc that is not bound to proteins. Measurement of total zinc is relatively straightforward with analytical techniques such as atomic absorption/emission spectroscopy or inductively coupled plasma mass spectrometry. Total zinc concentrations of human cells are 200-300 \u03bcM. In contrast, the pool of non-protein bound zinc is mostly examined with fluorescence microscopy/spectroscopy. There are two widely applied fluorescence approaches, one employing low molecular weight chelating agents (\"probes\") and the other metal-binding proteins (\"sensors\"). The protein sensors, such as the CALWY, Zap/ZifCY, and carbonic anhydrase-based sensors, can be genetically encoded and have certain advantages in terms of controlling intracellular concentration, localization, and calibration. When employed correctly, both probes and sensors can establish qualitative differences in free zinc ion concentrations. However, when quantitative information is sought, the assumptions underlying the applications of probes and sensors must be carefully examined and even then measured pools of free zinc ions remain methodologically defined. A consensus is building that the steady-state free zinc ion concentrations in the cytosol are in the picomolar range but there is no consensus on their concentrations in subcellular compartments. Applying the extensive toolbox of available probes/sensors in biological systems requires an understanding of the principles of cellular zinc homeostasis and the chemical biology of the probes and sensors. Regardless of limitations in specificity (for a particular metal ion), selectivity (for a particular metal pool), and sensitivity (detection limit), the technology is making remarkable contributions to imaging zinc with high spatiotemporal resolution in single cells and to defining the biochemical functions of zinc ions in cellular regulation."
+        },
+        {
+            "pmid": "25053509",
+            "title": "Soluble MHC-II proteins promote suppressive activity in CD4+ T cells.",
+            "pubdate": "2015 Jan",
+            "abstract": "Soluble MHCII (sMHCII) molecules are present in body fluids of healthy individuals and are considered to be involved in the maintenance of self tolerance, and are also related to various diseases. Their concentration increases during in vivo antigen-specific tolerogenic stimulation and it was recently shown that exosome-mediated tolerance is MHCII dependent. At the cellular level, sMHCII proteins compete with membrane MHCII for T-cell receptor binding on CD4(+) T cells. Immunoaffinity purification techniques isolated sMHCII antigens from the serum of human serum albumin (HSA) -tolerant mice as a single highly glycosylated protein of ~ 60,000 molecular weight, specifically interacting with anti-class II antibodies in Western blotting and ELISA. Mass spectroscopy showed that these sMHCII proteins were loaded with the tolerogenic peptide as well as multiple self peptides. At the cellular level, sMHCII suppressed antigen-specific, and to a lesser degree antigen-non-specific, spleen cell proliferation and induced CD25 in naive T cells. In T cells activated by antigen-seeded macrophages, sMHCII decreased CD28 and increased CTLA-4 protein expression, while decreasing interleukin-2 and increasing interleukin-10 production. In this case, sMHCII proteins were shown to decrease ZAP-70 and LAT phosphorylation. The results presented here for the first time provide evidence for the role of sMHCII proteins in immune response suppression and maintenance of tolerance, revealing novel regulatory mechanisms for immune system manipulation."
+        },
+        {
+            "pmid": "14599071",
+            "title": "Diaphragm dimensions of the healthy term infant.",
+            "pubdate": "2003 Sep",
+            "abstract": "Human neonatal diaphragm development has not been extensively studied. Previous work in children and adults suggests that diaphragm thickness (t(di)) is in scale with body size such that maximal transdiaphragmatic pressure (P(dimax)) remains relatively constant. Such assessments have not been made in healthy term infants. This study was designed to evaluate the relationships among t(di), body dimensions and P(dimax) in healthy term infants."
+        },
+        {
+            "pmid": "23052508",
+            "title": "Evaluation of lymphocytes CD4+ and CD8+ and expression of ZAP-70 kinase on CD3+ and CD19+ lymphocytes in obese patients undergoing laparoscopic cholecystectomy.",
+            "pubdate": "2013 Mar",
+            "abstract": "Obesity has become a global epidemic and a leading metabolic disease in the world. Laparoscopic surgeries may influence the function of the immunologic system. The percentages of CD4+ and CD8+ T lymphocyte cells have been described as prognostic factors for patients undergoing abdominal surgeries. This study aimed to evaluate the changes in CD4+ and CD8+ T lymphocyte cells, the ratio of CD4+ to CD8+ cells, and the ZAP-70 kinase expression on T CD3+ and B CD19+ cells in obese and normal-weight individuals undergoing laparoscopic cholecystectomy (LC)."
+        },
+        {
+            "pmid": "17250586",
+            "title": "CXCR3-mediated T-cell chemotaxis involves ZAP-70 and is regulated by signalling through the T-cell receptor.",
+            "pubdate": "2007 Apr",
+            "abstract": "The chemokine receptor CXCR3 is critical for the function of activated T cells. We studied the molecular mechanisms of CXCR3 signalling. The addition of CXCR3 ligands to normal human T cells expressing CXCR3 led to the tyrosine phosphorylation of multiple proteins. Addition of the same ligands to Jurkat T cells engineered to express CXCR3 induced tyrosine phosphorylation of proteins with molecular weights similar to those in normal cells. Immunoblotting with phosphotyrosine-specific antibodies identified Zeta-associated protein of 70,000 molecular weight (ZAP-70), linker for the activation of T cells (LAT), and phospholipase-C-gamma1 (PLCgamma1) to be among the proteins that become phosphorylated upon CXCR3 activation. ZAP-70 was phosphorylated on tyrosine 319, LAT on tyrosines 171 and 191, and PLCgamma1 on tyrosine 783. The ZAP-70 inhibitor piceatannol reduced CXCR3-mediated tyrosine phosphorylation of ZAP-70, LAT, PLCgamma1 and mitogen-activated protein kinase Erk and it reduced CXCL10-mediated chemotaxis of both CXCR3-transfected Jurkat T cells and normal T cells expressing CXCR3. These results are consistent with the involvement of ZAP-70 in CXCR3-mediated protein tyrosine phosphorylation and CXCR3-induced T-cell chemotaxis. Studies with the Lck-deficient Jurkat T-cell line, JCAM1.6, demonstrated that phosphorylation of ZAP-70 after CXCR3 activation is a Lck-dependent process. Finally, stimulating CXCR3-expressing Jurkat T cells and normal T cells expressing CXCR3 through the T-cell receptor attenuated CXCR3-induced tyrosine phosphorylation and CXCR3-mediated T-cell migration, indicating the occurrence of cross-talk between T-cell receptor and CXCR3-signalling pathways. These results shed light on the mechanisms of CXCR3 signalling. Such information could be useful when designing therapeutic strategies to regulate T-cell function."
+        },
+        {
+            "pmid": "33612209",
+            "title": "Effects of organic acids in total mixed ration and feeding frequency on productive performance of dairy cows.",
+            "pubdate": "2021 May",
+            "abstract": "This study aimed to evaluate the effects of organic acid (OA; Mold-Zap, Alltech, Nicholasville, KY) inclusion in the total mixed ration (TMR) and feeding frequency of TMR for lactating dairy cows on intake, total-tract apparent digestibility, sorting index, feeding behavior, ruminal fermentation, milk yield and composition, nitrogen balance, and serum metabolites. Twenty-four lactating Holstein cows, 4 with rumen cannulas, with (mean \u00b1 standard error) 247 \u00b1 22.2 d in milk, 672 \u00b1 14.6 kg of body weight, and 31.1 \u00b1 1.09 kg of milk yield at the beginning of the experiment were used. The cows were distributed in a balanced and contemporary 4 \u00d7 4 Latin square experimental design and randomly assigned in a 2 \u00d7 2 factorial arrangement to evaluate OA [0 (OA-) or 0.5 (OA+) L of Mold-Zap/tonne of TMR on a natural matter basis] and feeding frequency of TMR offered once a day (1\u00d7) or twice a day (2\u00d7). Each experimental period lasted 21 d, with 14 d for acclimation and 7 d for data collection. The treatments were tested for TMR, in which its temperature was recorded every 2 h through a 24-h period in each experimental period. Organic acid-treated TMR showed a lower temperature during the 24-h period compared with nontreated TMR. The OA and feeding frequency had no effect on intake and total-tract apparent digestibility of dry matter and nutrients, aside from a tendency to increase neutral detergent fiber digestibility in cows fed 2\u00d7. Also, cows fed 1\u00d7 tended to select more particles between 19 and 8 mm and refused particles smaller than 4 mm, whereas cows fed OA tended to select more particles smaller than 4 mm. Cows fed OA had greater milk yield and milk protein and lactose yields, but tended to have higher 3.5% fat-corrected milk yield. Neither treatment influenced ruminal and serum variables nor milk fat yield and milk production efficiency. Cows fed OA spent less time idling and tended to have lower rumination time, and tended to have higher time spent drinking water and eating, whereas animals fed 1\u00d7 spent more time drinking water. Under the conditions of this experiment, we conclude that it was possible to reduce the feeding frequency of TMR, without negative effects on dairy cow performance. However, the use of OA resulted in higher milk yield and mitigated TMR temperature rise regardless of feeding frequency. The effect of external factors such as collective stimulation of intake and stage of lactation on feeding frequency effect must be surveyed in further research."
+        },
+        {
+            "pmid": "8015392",
+            "title": "Molecular cloning of a resiniferatoxin-binding protein.",
+            "pubdate": "1994 Mar",
+            "abstract": "Capsaicin and resiniferatoxin are neurotoxins which act on a sensory neuron membrane-associated receptor. In order to identify sensory neuron capsaicin binding proteins, expressed fusion proteins encoded by a directionally-cloned rat neonatal dorsal root ganglion library in lambda Zap-II were photoaffinity-labelled with the potent resiniferatoxin and capsaicin-like agonist resiniferanol-9,13,14-orthophenylacetate-20-(3-azido, 4-methoxyphenyl) acetate. Four clones encoding possible binding proteins were detected with rabbit anti-resiniferanotoxin antiserum and sequenced. Two clones were homologous and hybridised on Northern blots with a 1.6 kb transcript enriched in dorsal root ganglia, but also present in other non-neuronal tissues. The full-length sequence corresponding to this transcript (RTX-42) was verified using primer extension and found to encode a putative 235 amino acid protein of molecular weight 26,000 which we named RBP-26. In vitro translation of transcribed cRNA resulted in the synthesis of radiolabelled protein of the predicted molecular weight. In situ hybridisation showed that the mRNA encoding this protein was present in sensory neuron cell bodies. Both expressed bacterial fusion proteins and cytoplasmic fractions from COS cells transfected with an expression vector encoding RTX-42 showed [3H]resiniferatoxin binding activity (IC50 approximately 10 nM). RBP-26 is expressed in non-neuronal and capsaicin-insensitive neuronal tissues, and shows distinct binding characteristics from the resiniferatoxin binding site defined on DRG membranes. The functional role of RBP-26 thus remains to be established."
+        },
+        {
+            "pmid": "7629168",
+            "title": "Ligation of the T-cell antigen receptor (TCR) induces association of hSos1, ZAP-70, phospholipase C-gamma 1, and other phosphoproteins with Grb2 and the zeta-chain of the TCR.",
+            "pubdate": "1995 Aug 4",
+            "abstract": "Signaling by the T-cell antigen receptor (TCR) involves both phospholipase C (PLC)-gamma 1 and p21ras activation. While failing to induce Shc/Grb2 association, ligation of the TCR/CD3 receptor in Jurkat T-cells induced hSos1-Grb2 complexes. In addition to hSos1, Grb2 participates in the formation of a tyrosine phosphoprotein complex that includes 145-, 95-, 70-, 54-, and 36-38-kDa proteins. p145 was identified as PLC-gamma 1 and p70 as the protein tyrosine kinase, ZAP-70. Although of the same molecular weight, p95 was not recognized by an anti-serum to p95 Vav. The SH2 domains of Grb2 and PLC-gamma 1 were required for the formation of this protein complex. In anti-CD3-treated cells, Grb2 redistributed from the cytosol to a particulate cell compartment along with p36/p38, ZAP-70, and PLC-gamma 1. Part of the Grb2 complex associated with the particulate compartment could be extracted with Nonidet P-40, while the rest was Nonidet P-40 insoluble. In both the detergent-soluble and -insoluble fractions, Grb2 coimmunoprecipitated with the zeta-chain of the TCR. Taken together, these results indicate that anti-CD3 induces Grb2-hSos1-PLC-gamma 1-p36/p38-ZAP70 complexes, which localize in the vicinity of TCR-zeta."
+        },
+        {
+            "pmid": "20130280",
+            "title": "Biometry of the cornea and anterior chamber in chinese eyes: an anterior segment optical coherence tomography study.",
+            "pubdate": "2010 Jul",
+            "abstract": "PURPOSE. To investigate the normative data of corneal and anterior segment biometric parameters and their associations in Chinese adults, for use in preoperative assessment for corneal and anterior segment surgery. METHODS. This cross-sectional, population-based study included 750 subjects aged > or =50 years. The subjects underwent an ophthalmic examination including imaging with anterior segment optical coherence tomography (AS-OCT). Dimensions were subsequently measured with the Zhongshan Assessment Program (ZAP). Also measured was posterior corneal arc length (PCAL), a novel parameter defined as the arc distance between scleral spurs on the posterior border of the cornea. Correlations with age, sex, height, weight, body mass index (BMI), refractive sphere and cylinder, and intraocular pressure were also measured. RESULTS. The subjects' mean age was 63.3 +/- 7.9 years and 349 (46.5%) were men. Corneal parameters (mean +/- SD) included PCAL (12.924 +/- 0.544 mm), anterior chamber depth (ACD; 2.684 +/- 0.309 mm), central corneal thickness (562.39 +/- 31.85 microm), anterior chamber curvature (7.35 +/- 0.37 mm), and posterior corneal curvature (6.65 +/- 0.34 mm). A moderate correlation was observed between PCAL and ACD (R = 0.55, P < 0.001) and a poor correlation between PCAL and age, height, weight, and BMI. Multivariate analysis showed a significant association between PCAL and ACD, ACC, PCC, and cylinder (P < 0.05). CONCLUSIONS. In this Chinese population, PCAL was found to correlate moderately with ACD. The data may be useful for corneal and anterior segment procedures such as Descemet's stripping automated endothelial keratoplasty (DSAEK)."
+        },
+        {
+            "pmid": "22743324",
+            "title": "Anterior chamber dimensions and posterior corneal arc length in Malay eyes: an anterior segment optical coherence tomography study.",
+            "pubdate": "2012 Jul 20",
+            "abstract": "We provided normative data of corneal and anterior segment dimensions, and a novel parameter, posterior corneal arc length (PCAL), in an adult Malay population."
+        },
+        {
+            "pmid": "11976341",
+            "title": "Activation of ZAP-70 through specific dephosphorylation at the inhibitory Tyr-292 by the low molecular weight phosphotyrosine phosphatase (LMPTP).",
+            "pubdate": "2002 Jul 5",
+            "abstract": "The ZAP-70 protein-tyrosine kinase plays a central role in signaling from the T cell antigen receptor. Recruitment and activation of ZAP-70 are transient and are terminated by phosphorylation of negative regulatory tyrosine residues and dephosphorylation of positively acting sites. We report that the low molecular weight protein-tyrosine phosphatase (LMPTP) specifically dephosphorylates the negative regulatory Tyr-292 of ZAP-70, thereby counteracting inactivation of ZAP-70. Expression of low levels of LMPTP resulted in increased ZAP-70 phosphorylation, presumably at the activating Tyr-493 and other sites, increased kinase activity, and augmented downstream signaling to the mitogen-activated protein kinase pathway. The ZAP-70 Y292F mutant was not affected by LMPTP. Our results indicate that LMPTP, like CD45, dephosphorylates a negative regulatory tyrosine site in a protein-tyrosine kinase and thereby strengthens T cell receptor signaling."
+        },
+        {
+            "pmid": "16691298",
+            "title": "Nitric oxide and prostaglandins potentiate the liver regeneration cascade.",
+            "pubdate": "2006 May",
+            "abstract": "The liver has the remarkable ability to regenerate following damage or surgical resection. Although this feature of the liver has been studied for over 100 years, the trigger of the liver regeneration cascade remains controversial. Recent experimental evidence supports the hypothesis that nitric oxide (NO) and prostaglandins (PGs), released secondary to an increase in the blood flow-to-liver mass ratio following two-thirds partial hepatectomy (PHx), work synergistically to trigger liver regeneration. To extend this research, the hypothesis that NO and PGs are potential therapeutic targets to potentiate the liver regeneration cascade is tested. The NO donor s-nitroso-n-acetylpenicillamine, the phosphodiesterase V antagonist zaprinast (ZAP) and PGI2 each potentiated c-fos messenger RNA expression, an index of initiation of the liver regeneration cascade, following PHx. Also, the triple combination of s-nitroso-n-acetylpenicillamine, ZAP and PGI2 potentiated c-fos messenger RNA expression. These results support the hypothesis that NO and PGs can potentiate initiation of the regeneration cascade. An additional index of liver weight restoration 48 h after PHx was also used to test the hypothesis, because this index encompasses the entire liver regeneration cascade. ZAP and 6-keto-PGF1alpha, a stable metabolite of PGI2, and the combination of ZAP and 6-keto-PGF1alpha, each potentiated liver weight restoration 48 h after PHx. These results also provide support for the hypothesis that NO and PGs are possible therapeutic targets to potentiate liver regeneration following surgical resection."
+        },
+        {
+            "pmid": "8945534",
+            "title": "Cloning and expression of the complement fixation antigen-chitinase of Coccidioides immitis.",
+            "pubdate": "1996 Dec",
+            "abstract": "A chitinase had been isolated from the culture filtrates of Coccidioides immitis endosporulating spherules and from hyphae and shown to be the coccidioidal complement fixation (CF) and immunodiffusion-CF antigen. In the present study, we made use of our previously determined amino-terminal (N-terminal) sequence of the CF-chitinase to design degenerate oligonucleotide primers and to amplify and sequence a PCR product that coded for the N-terminal portion of the CF-chitinase. The PCR product was used as a hybridization probe to screen a developing spherule-(lambda)ZAP cDNA library, and three hybridizing clones were selected. These clones were converted into their pBluescript expression plasmid form in Escherichia coli and induced to express their recombinant proteins. Lysate from only one clone, pCTS 4-2A, yielded an enzymatically functional CF-chitinase and a line of identity with control immunodiffusion-CF-positive antigen. The pCTS 4-2A insert was sequenced and found to contain a deduced open reading frame coding for a 427-amino-acid polypeptide with an approximate molecular weight of 47 kDa. When purified by a chitin adsorption-desorption method, the recombinant protein exhibited virtually identical characteristics to those of the original C. immitis CF-chitinase. Nondenaturing gels of the pCTS 4-2A E. coli lysates and the purified C. immitis and recombinant CF-chitinase revealed proteins that had chitinase activity and similar relative electrophoretic mobilities. The appearance and relative levels of hybridizing RNA from the developing spherules-endospores (SEs) and hyphae correlated with the appearance or presence and level of CF-chitinase enzyme activity found in SEs culture filtrate and in cellular extracts of developing SE and hyphae. Thus, a functional recombinant CF-chitinase antigen was produced in E. coli and was used in serological diagnostic applications. These results also suggest a functional role for this chitinase in SE development and maturation."
+        },
+        {
+            "pmid": "31803286",
+            "title": "Prognosis Factors in Chronic Lymphocytic Leukemia.",
+            "pubdate": "2012 Oct-Dec",
+            "abstract": "Chronic lymphocytic leukemia is still one of the most common hematologic malignancies. Finding a curative solution is the objective of numerous followed cases and clinical trials. Diagnosis is based on the interlocking of classic elements and newly identified prognostic factors but time to first treatment is still an open issue. CD38, ZAP 70, IgHV gene mutational status and cytogenetic changes are proven negatively influence the evolution of chronic lymphocytic leukemia. Whether through aggressive rapid evolution or by the difficulty of obtaining a complete remission or risk of early relapse, CLL is still important. Adapted to these prognostic factors, combined therapeutic regimens have proved to be effective in achieving a durable complete remission, new agents, with encouraging partial results, being studied. Requiring initial screening, for comparative purposes, a current and growing importance has minimal residual disease; its absence at the end of treatment represents a strong positive prognostic factor."
+        },
+        {
+            "pmid": "8655496",
+            "title": "Characterization of the cytoplasmic filament protein gene (cfpA) of Treponema pallidum subsp. pallidum.",
+            "pubdate": "1996 Jun",
+            "abstract": "Treponema pallidum and other members of the genera Treponema, Spirochaeta, and Leptonema contain multiple cytoplasmic filaments that run the length of the organism just underneath the cytoplasmic membrane. These cytoplasmic filaments have a ribbon-like profile and consist of a major cytoplasmic filament protein subunit (CfpA, formerly called TpN83) with a relative molecular weight of approximately 80,000. Degenerate DNA primers based on N-terminal and CNBr cleavage fragment amino acid sequences of T. pallidum subsp. pallidum (Nichols) CfpA were utilized to amplify a fragment of the encoding gene (cfpA). A 6.8-kb EcoRI fragment containing all but the 5' end of cfpA was identified by hybridization with the resulting PCR product and cloned into Lambda ZAP II. The 5' region was obtained by inverse PCR, and the complete gene sequence was determined. The cfpA sequence contained a 2,034-nucleotide coding region, a putative promoter with consensus sequences (5'-TTTACA-3' for -35 and 5'-TACAAT-3' for -10) similar to the sigma70 recognition sequence of Escherichia coli and other organisms, and a putative ribosome-binding site (5'-AGGAG-3'). The deduced amino acid sequence of CfpA indicated a protein of 678 residues with a calculated molecular mass of 78.5 kDa and an estimated pI of 6.15. No significant homology to known proteins or structural motifs was found among known prokaryotic or eukaryotic sequences. Expression of a LacZ-CfpA fusion protein in E. coli was detrimental to survival and growth of the host strain and resulted in the formation of short, irregular filaments suggestive of partial self-assembly of CfpA. The cytoplasmic filaments of T. pallidum and other spirochetes appear to represent a unique form of prokaryotic intracytoplasmic inclusions."
+        },
+        {
+            "pmid": "12582522",
+            "title": "Cloning of cDNA for UDP-glucose pyrophosphorylase and the expression of mRNA in rice endosperm.",
+            "pubdate": "2002 Aug",
+            "abstract": "Rice endosperm UDP-glucose pyrophosphorylase (UGPase) cDNA clones were isolated by screening a lambda ZAP II library prepared from poly (A(+)) RNA of japonica rice (cv Sasanishiki) endosperm with a probe of potato UGPase cDNA. One cDNA clone, possessing about 1,700 nucleotides, contained the complete open reading frame of rice UGPase. At the nucleotide-sequence level, the UGPase cDNA of rice endosperm had high homology with the UGPase cDNA of barley endosperm (84%) and potato tuber (71%). The calculated molecular weight (50 kDa) agrees with the value determined by SDS-PAGE (51 kDa). At the amino-acid sequence level, rice UGPase has high homology with the UGPase of barley (92%) and potato (85%). The enzyme contained conserved sequence elements which are thought to be involved in substrate binding and catalytic activity. A Southern-blot analysis indicated that the gene existed as a single copy. Expression of the enzyme in rice endosperm examined by Northern-blot analysis was high at 10-15 days after heading."
+        },
+        {
+            "pmid": "3170083",
+            "title": "Pulmonary effects of zymosan activated plasma and phorbol myristate acetate in anaesthetized and awake rabbits.",
+            "pubdate": "1988 Aug",
+            "abstract": "The ability of two polymorphonuclear granulocyte (PMN) activators, Zymosan activated plasma (ZAP) and Phorbol myristate acetate (PMA), to induce an adult respiratory distress syndrome (ARDS) type lung injury was compared in awake and anaesthetized rabbits. The preparatory procedure itself decreased the concentrations of circulating PMN and lymphocytes in anaesthetized animals. ZAP acutely lowered the number of circulating leukocytes due to a fall in PMN only, this was followed by a rebound. Both effects were more marked in awake than in anaesthetized animals. PMA caused a virtual disappearance of both PMN and lymphocytes from the blood. There was no rebound, and no difference between anaesthetized and awake animals. The activators caused equal increases in pulmonary arterial pressure (about 0.67 kPa) initially. This was followed by a return to baseline in ZAP animals, but a further increase in those given PMA. Increased airway pressure (0.4 kPa) was seen only in the PMA group; PaO2 decreased only in awake rabbits given PMA. Both activators, as well as the preparatory procedure itself, caused PMN accumulations in the alveolar septa, septal thickening, and modest perivascular edema with intact tissue architecture. PMA caused the most marked changes. Wet/dry lung weight ratios were only moderately increased. In conclusion, ZAP and PMA had different effects on circulating leukocytes, but gave nearly the same degree of PMN accumulation in the lungs. The modest edema indicated some increased microvascular leakage, but a fully developed ARDS-type lung injury did not occur."
+        },
+        {
+            "pmid": "9753774",
+            "title": "Cloning of the fructan biosynthesis pathway of Jerusalem artichoke.",
+            "pubdate": "1998 Aug",
+            "abstract": "To study the regulation of fructan synthesis in plants, we isolated two full-size cDNA clones encoding the two enzymes responsible for fructan biosynthesis in Jerusalem artichoke (Helianthus tuberosus): 1-sucrose:sucrose fructosyl transferase (1-SST) and 1-fructan:fructan fructosyl transferase (1-FFT). Both enzymes have recently been purified to homogeneity from Jerusalem artichoke tubers (Koops and Jonker (1994) J.Exp.Bot.45, 1623-1631; Koops and Jonker (1996) Plant Physiol. 110, 1167-1175) and their amino acid sequences have been partially determined. Using RT-PCR and primers based on these sequences, specific fragments of the genes were amplified from tubers of Jerusalem artichoke. These fragments were used as probes to isolate the cDNAs encoding 1-SST and 1-FFT from a tuber-specific lambdal ZAP library. The deduced amino acid sequences of both cDNAs perfectly matched the sequences of the corresponding purified proteins. At the amino acid level, the cDNA sequences showed 61% homology to each other and 59% homology to tomato vacuolar invertase. Based on characteristics of the deduced amino acid sequence, the first 150 bp of both genes encode a putative vacuolar targeting signal. Southern blot hybridization revealed that both 1-SST and 1-FFT are likely to be encoded by single-copy genes. Expression studies based on RNA blot analysis showed organ-specific and developmental expression of both genes in growing tubers. Lower expression was detected in flowers and in stem. In other organs, including leaf, roots and dormant tubers, no expression could be detected. In tubers, the spatial and developmental expression correlates with the accumulation of fructans. Using the 1-sst and 1-fft cDNAs, chimeric genes were constructed driven by the CaMV 35S promoter. Analysis of transgenic petunia plants carrying these constructs showed that both cDNAs encode functional fructosyltransferase enzymes. Plants transformed with the 35S-1-sst construct accumulated the oligofructans 1-kestose (GF2), 1,1-nystose (GF3) and 1,1,1-fructosylnystose (GF4). Plants transformed with the 35S-1-fft construct did not accumulate fructans, probably because of the absence of suitable substrates for 1-FFT, i.e. fructans with a degree of polymerization > or = 3 (GF2, GF3, etc.). Nevertheless, protein extracts from these transgenic plants were able to convert GF3, when added as a substrate into fructans with a higher degree of polymerization. Progeny of crosses between a 35S-1-sst-containing plant and a 35S-1-fft-containing plant, showed accumulation of high-molecular-weight fructans in old, senescent leaves. Based on the comparison of the predicted amino acid sequences of 1-sst and 1-fft with those of other plant fructosyl transferase genes, we postulate that both plant fructan genes have evolved from plant invertase genes."
+        },
+        {
+            "pmid": "8120482",
+            "title": "Improved density of gutta-percha after warm lateral condensation.",
+            "pubdate": "1993 Oct",
+            "abstract": "Simulated straight root canals in 30 transparent acrylic blocks were instrumented and obturated with gutta-percha without sealer using standard lateral condensation (group A). The \"zap and tap\" method of warm lateral condensation was then used on the same 30 canals (group B). A second treatment of warm lateral condensation was then applied to these same canals (group C). The acrylic blocks were weighed after initial canal preparation and after each subsequent obturation. A 14.63% increase in weight of the gutta-percha occurred in group B compared with group A, and a 2.43% increase in weight occurred in group C compared with group B. Both differences were statistically significant (p < 0.001)."
+        },
+        {
+            "pmid": "7561676",
+            "title": "T cells from late tumor-bearing mice express normal levels of p56lck, p59fyn, ZAP-70, and CD3 zeta despite suppressed cytolytic activity.",
+            "pubdate": "1995 Oct 1",
+            "abstract": "Loss of T cell-associated signal transduction molecules has recently been implicated in immune suppression in tumor-bearing hosts. In the present study, we have examined this and related phenomenon extensively in a large number of tumor-bearing mice, analyzed individually. Splenic T cells from tumor-bearing mice were isolated and characterized with respect to the following: (a) levels of three tyrosine kinases, p56lck, p59fyn, and ZAP-70; (b) expression of CD3-zeta; (c) alloreactive responses; and (d) antigen-specific responses. Contrary to recent reports, T cells from tumor-bearing mice were observed to express normal levels of lck, fyn, ZAP-70, and CD3-zeta. Further, T cells showed healthy alloreactive and antigen-specific responses until approximately 3 wk after post tumor challenge, when the tumors constituted approximately 20% of the body weight. Alterations with respect to some parameters were observed only in mice that had been bearing larger tumors for a considerably longer period. As human tumors are unlikely to grow to such large sizes (e.g., > 20% of the total body weight), the significance of the alterations in T cell expression of lck, fyn, ZAP-70, or CD3-zeta in the immune status of cancer patients is unclear. Altogether, these results indicate that alterations in T cell signal transduction molecules do not account for the profound tumor-specific suppression observed during tumor growth."
+        },
+        {
+            "pmid": "9038134",
+            "title": "Regulation of the low molecular weight phosphotyrosine phosphatase by phosphorylation at tyrosines 131 and 132.",
+            "pubdate": "1997 Feb 28",
+            "abstract": "Activation of resting T lymphocytes is initiated by rapid but transient tyrosine phosphorylation of a number of cellular proteins. Several protein tyrosine kinases and protein tyrosine phosphatases are known to be important for this response. Here we report that normal T lymphocytes express the B isoform of low molecular weight protein tyrosine phosphatase B (LMPTP-B). The cDNA was cloned from Jurkat T cells, and an antiserum was raised against it. LMPTP immunoprecipitated from resting Jurkat T cells was found to be tyrosine phosphorylated. On stimulation of the cells through their T cell antigen receptor, the phosphotyrosine content of LMPTP-B declined rapidly. In co-transfected COS cells, Lck and Fyn caused phosphorylation of LMPTP, whereas Csk, Zap, and Jak2 did not. Most of the phosphate was located at Tyr-131, and some was also located at Tyr-132. Incubation of wild-type LMPTP with Lck and adenosine 5'-O-(thiotriphosphate) caused a 2-fold increase in the activity of LMPTP. Site-directed mutagenesis showed that Tyr-131 is important for the catalytic activity of LMPTP, and that thiophosphorylation of Tyr-131, and to a lesser degree Tyr-132, is responsible for the activation."
+        },
+        {
+            "pmid": "40257342",
+            "title": "Analgesic and Curative Effects of 35kDa Hyaluronan Fragment on Zoster-Associated Pain: A Case Report of Two Patients.",
+            "pubdate": "2025 Feb",
+            "abstract": "Herpes zoster-associated pain (ZAP) is a challenging neuropathic condition. Clinical reports suggest that a 35kDa hyaluronan fragment (HA35) may effectively relieve this pain with a single local injection. However, evidence of a complete cure is limited."
+        },
+        {
+            "pmid": "1379236",
+            "title": "Molecular cloning and expression of rat liver N-heparan sulfate sulfotransferase.",
+            "pubdate": "1992 Aug 5",
+            "abstract": "N-Heparan sulfate sulfotransferase catalyzes the transfer of sulfate from 3'-phosphoadenosine 5'-phosphosulfate to the nitrogen of glucosamine in heparan sulfate. The enzyme has been previously purified to apparent homogeneity from rat liver (Brandan, E., and Hirschberg, C. B. (1988) J. Biol. Chem. 263, 2417-2422). We have now cloned the rat liver enzyme using the following strategy: (a) the amino acid sequence was obtained from tryptic peptides of the purified protein, (b) mixed oligonucleotides were generated based on the sequence of the tryptic peptides, (c) a polymerase chain reaction fragment was obtained using mixed oligonucleotide interprimer amplification of cDNA, and (d) this fragment was used to screen rat liver lambda gt 10 and lambda ZAP libraries. Three clones were obtained, one of which seems to contain the complete coding sequence of the N-heparan sulfate sulfotransferase (N-HSST). Evidence that the cDNA clone corresponds to the previously purified and characterized N-HSST was the following: (a) the predicted sequence of the N-HSST contains all of the 11 tryptic peptides obtained from the purified protein, (b) when a cDNA containing the sequence coding for the N-HSST was introduced in a eukaryotic expression vector and transfected in COS-1 cells, the enzyme activity was expressed 9-fold over controls, and (c) the characteristic of the predicted protein fits with the purified protein in terms of molecular weight, membrane localization, and its being an N-linked glycoprotein. The size of the longest cDNA isolated is 4.1 kilobases, which is in close agreement with the 4.2-kilobase size of one of the mRNA observed in Northern analyses. In addition, messages of 7.0 and 8.5 kilobases were also observed, suggesting that a large portion is untranslated. The latter messages were the major mRNA species detected."
+        },
+        {
+            "pmid": "1874744",
+            "title": "Sequencing of bovine enamelin (\"tuftelin\") a novel acidic enamel protein.",
+            "pubdate": "1991 Aug 25",
+            "abstract": "Enamelins are a major group of 28-70-kDa acidic proteins rich in aspartic acid, glutamic acid, serine, and glycine found in developing and mature extracellular enamel; a unique and highly mineralized ectodermal tissue covering vertebrate teeth. They have been associated with the mineralization and structural organization of this tissue. In an attempt to elucidate the primary structure of enamelin, a 2674-base pair cDNA isolated from a bovine ameloblast-enriched, lambda Zap 2 expression library, was sequenced. The identity and localization of the deduced protein was confirmed by amino acid composition, enzyme-linked immunosorbent assay, Western blotting, indirect immunohistochemistry, and high resolution protein-A gold immunocytochemistry. The immunological techniques were employed using antibodies directed against synthetic peptides corresponding to the protein sequence deduced from the cloned cDNA sequence. The results reveal the deduced protein to be a novel acidic enamel protein. It contains 389 amino acids and has a calculated molecular weight of 43,814. Its amino acid composition is similar to that of \"tuft\" proteins (enamel matrix protein fragments remaining in the mature tissue). It contains one potential N-glycosylation site and 5 cysteine residues. Southern hybridization of the cloned cDNA with genomic bovine DNA indicated the existence of a single gene with one or more introns."
+        },
+        {
+            "pmid": "32645579",
+            "title": "TiO(2) microspheres with cross-linked cyclodextrin coating exhibit improved stability and sustained photocatalytic degradation of bisphenol A in secondary effluent.",
+            "pubdate": "2020 Sep 15",
+            "abstract": "Photocatalytic water treatment has significant potential to disinfect and degrade recalcitrant organic pollutants while minimizing the need to add chemicals, but current approaches have poor energy efficiency due, in part, to inefficient utilization of photo-generated reactive oxygen species (ROS). Organic coatings such as cyclodextrin (CD) can adsorb target contaminants and bring them close to the photocatalyst surface to enhance ROS utilization efficiency, but the coatings themselves are susceptible to ROS attack. Here, we report an ROS-resistant fluorinated CD polymer (CDP) that can both adsorb contaminants and resist degradation by ROS, yielding a more efficient material for \"trap and zap\" water treatment. We produced the CDP through condensation polymerization of \u03b2-cyclodextrin and tetrafluoroterephthalonitrile, resulting in a cross-linked, covalently bound CD film that is much more stable than prior approaches involving physi-sorption. We optimized the coating thickness on TiO2 microspheres to improve the efficiency of contaminant degradation, and found that increasing the CDP content enhanced BPA adsorption but also occluded photocatalytic sites and hindered photocatalytic degradation. The optimum content of CDP was 5% by weight, and this optimal CDP-TiO2 composition had a BPA adsorption capacity of 36.9\u00a0\u00b1\u00a01.0\u00a0mg\u00a0g-1 compared with 24.1\u00a0\u00b1\u00a01.1\u00a0mg\u00a0g-1 for CD-coated TiO2 (CD-TiO2) and 21.9\u00a0\u00b1\u00a01.5\u00a0mg\u00a0g-1 for bare TiO2. CDP-TiO2 exhibited minimal photoactivity loss after 1000\u00a0h of repeated use in DI water under UVA irradiation (365\u00a0nm, 3.83\u00a0\u00d7\u00a010-6\u00a0E\u00a0L-1s-1), and no release of organic carbon from the coating was detected. Photocatalytic treatment using CDP-TiO2 only showed a small decrease in BPA removal efficiency in secondary effluent after four 3-h cycles, from 80.2% to 71.7%. In contrast, CD-TiO2 and P25 removed only 29.8% and 6.2% of BPA after 4 cycles, respectively. Altogether, the CDP-TiO2 microspheres represent promising materials for potential use in photocatalytic water treatment."
+        },
+        {
+            "pmid": "1730724",
+            "title": "Cloning and expression in Escherichia coli of mature E1 beta subunit of bovine mitochondrial branched-chain alpha-keto acid dehydrogenase complex. Mapping of the E1 beta-binding region on E2.",
+            "pubdate": "1992 Jan 25",
+            "abstract": "A cDNA encoding the mature E1 beta subunit of the bovine branched-chain alpha-keto acid dehydrogenase complex was isolated from a lambda ZAP expression library. The bovine E1 beta cDNA is 1,393 base pairs in length. It encodes the entire mature E1 beta subunit consisting of 342 amino acid residues and a partial mitochondrial targeting presequence of 26 residues. The calculated molecular mass of the mature bovine E1 beta subunit is 37,776 daltons, and the calculated isoelectric point is pI 5.04. The mature bovine E1 beta subunit was expressed in Escherichia coli via the pKK233-2 vector in the presence of isopropyl beta-D-thiogalactopyranoside (IPTG). When expression was induced by IPTG at 37 degrees C, the soluble recombinant E1 beta subunit existed as a single high molecular weight form (Mr congruent to 3.5 x 10(5)), which sedimented during sucrose gradient ultracentrifugation at 2 x 10(5) x g. However, lowering the induction temperature to 25 degrees C resulted in the occurrence of both high and low molecular weight forms of the recombinant E1 beta protein. The low molecular weight form (Mr congruent to 9.1 x 10(4)) remained soluble after sucrose gradient centrifugation and was utilized in binding studies with a series of truncated recombinant E2 proteins. The results showed that the E1 beta subunit bound to the region between Ala-115 and Lys-150 of the E2 chain, which lay within the putative E3-binding domain. In contrast, the recombinant E1 alpha subunit did not bind the E2 component. The data suggest an apparent binding order of E2-E1 beta-E1 alpha, which supports and extends the model of E2 inner core deduced previously from the data of scanning transmission electron microscopy (Hackert, M.L., Xu, W.-X., Oliver, R.M., Wall, J.S., Hainfeld, J.F., Mullinax, T.R., and Reed, L.J. (1989) Biochemistry 28, 6816-6821). The relatively inaccessible topology of E1 beta may explain the lack of antigenicity and resistance to limited proteolysis of this subunit as it exists in the complex."
+        },
+        {
+            "pmid": "15931269",
+            "title": "Loss of Zap-70 and low molecular weight phosphotyrosine phosphatase occurs after therapy in a patient with B-chronic lymphocytic leukemia.",
+            "pubdate": "2005 Aug",
+            "abstract": ""
+        },
+        {
+            "pmid": "11147346",
+            "title": "[Molecular cloning and analysing of porcine obese cDNA].",
+            "pubdate": "2000",
+            "abstract": "Obese gene (ob) is a novel gene cloned recently. The product of ob gene Leptin is an important signal reflecting body fat mass and controlling body weight. In this study the complete nucleotide sequences of porcine ob cDNA were identified, and the homology with ob genes from other species was also compared. The porcine fat cDNA was constructed based on lambda Uni-ZAP system. The primers designed on the consensus region of human and mouse ob gene were employed to perform PCR-screening of the cDNA library, and a 366 bp DNA fragment amplified from total RNA of pig fat cells was used to confirm positives as a hybridization probe. The complete ob cDNA with 3277 bp in length was cloned and sequenced. The nucleotide sequences of ob genes between different species were very conservative. The overall identity of ob nucleotide sequences was 88.5% between pig and human, 84.7% between pig and mouse. The homology of ob amino acid sequences was 86.0% between pig and human. 83.4% between pig and mouse. The result of RT-PCR for transcripts detection of pig ob gene indicate that ob gene was expressed not only mainly in adipose tissue but also slightly in other tissues such as kidney, liver, spleen, heart and muscle, which imply that expression nature of pig ob gene is different from that of human and mouse ob gene."
+        },
+        {
+            "pmid": "8340400",
+            "title": "Molecular cloning and expression of RPE65, a novel retinal pigment epithelium-specific microsomal protein that is post-transcriptionally regulated in vitro.",
+            "pubdate": "1993 Jul 25",
+            "abstract": "Studies reported previously from this laboratory have shown that microsomal membranes of the vertebrate retinal pigment epithelium (RPE) contain an RPE-specific 65-kDa protein, RPE65, which bears the determinant recognized by the strictly tissue-specific monoclonal antibody RPE9, and which is developmentally regulated (Hamel, C. P., Tsilou, E., Harris, E., Pfeffer, B. A., Hooks, J. J., Detrick, B., and Redmond, T. M. (1993) J. Neurosci. Res. 34, 414-425). Microsequencing of 17 tryptic and chymotryptic peptides obtained from the in situ digestion of the RPE65 blotted on nitrocellulose yielded primary sequences that were used to generate oligonucleotide probes. An 84-nucleotide guessmer was used to isolate two clones from a bovine RPE lambda Zap II cDNA library. Rapid amplification of cDNA ends was used to complete the 5' and 3' ends, resulting in a 3,115-base pair composite cDNA. The open reading frame encodes a novel protein of 533 amino acid residues with a computed molecular weight of 60,940. This protein does not match any other sequence in the data bases. The 231 amino acids obtained from peptide sequencing match 43% of the amino acid sequence deduced from the cDNA. The protein has a calculated pI of 6.41 and is not predicted to have any transmembrane segments. The open reading frame expressed in Escherichia coli has an apparent molecular weight identical to that of the native protein and is recognized by the monoclonal antibody RPE9, further corroborating its validity. Northern blot analysis detected a major mRNA species of 3.15 kilobases for RPE65, as well as shorter species, only in RPE and not in other tissues (including other ocular tissues). Cultured RPE cells (7 weeks in primary culture) contained RPE65 mRNA in amounts equivalent to fresh RPE. Such cells, however, contained no immunodetectable RPE65. The possible structure of this RPE-specific protein and hypotheses for the absence of translation in vitro are discussed."
+        },
+        {
+            "pmid": "39489749",
+            "title": "Genomic and transcriptomic landscape of human gastrointestinal stromal tumors.",
+            "pubdate": "2024 Nov 3",
+            "abstract": "Gastrointestinal stromal tumor (GISTs) are clinically heterogenous exhibiting varying degrees of disease aggressiveness in individual patients. We comprehensively describe the genomic and transcriptomic landscape of a cohort of 117 GISTs including 31 low-risk, 18 intermediate-risk, 29 high-risk, 34 metastatic and 5 neoadjuvant GISTs from 105 patients. GISTs have notably low tumor mutation burden but widespread copy number variations. Aggressive GISTs harbor remarkably more genomic aberrations than low-/intermediate-risk GISTs. Complex genomic alterations, chromothripsis and kataegis, occur selectively in aggressive GISTs. Despite the paucity of mutations, recurrent inactivating YLPM1 mutations are identified (10.3%, 7 of 68 patients), enriched in high-risk/metastatic GIST and functional study further demonstrates YLPM1 inactivation promotes GIST proliferation, growth and oxidative phosphorylation. Spatially and temporally separated GISTs from individual patients demonstrate complex tumor heterogeneity in metastatic GISTs. Finally, four prominent subtypes are proposed with different genomic features, expression profiles, immune characteristics, clinical characteristics and subtype-specific treatment strategies. This large-scale analysis depicts the landscape and provides further insights into GIST pathogenesis and precise treatment."
+        },
+        {
+            "pmid": "39210047",
+            "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+            "pubdate": "2024 Sep",
+            "abstract": "Large-scale sequencing has enabled unparalleled opportunities to investigate the role of rare coding variation in human phenotypic variability. Here, we present a pan-ancestry analysis of sequencing data from three large biobanks, including the All of Us research program. Using mixed-effects models, we performed gene-based rare variant testing for 601 diseases across 748,879 individuals, including 155,236 with ancestry dissimilar to European. We identified 363 significant associations, which highlighted core genes for the human disease phenome and identified potential novel associations, including UBR3 for cardiometabolic disease and YLPM1 for psychiatric disease. Pan-ancestry burden testing represented an inclusive and useful approach for discovery in diverse datasets, although we also highlight the importance of ancestry-specific sensitivity analyses in this setting. Finally, we found that effect sizes for rare protein-disrupting variants were concordant between samples similar to European ancestry and other genetic ancestries (\u03b2Deming\u2009=\u20090.7-1.0). Our results have implications for multi-ancestry and cross-biobank approaches in sequencing association studies for human disease."
+        },
+        {
+            "pmid": "39484254",
+            "title": "Discovery of novel obesity genes through cross-ancestry analysis.",
+            "pubdate": "2025 Feb 28",
+            "abstract": "Gene discoveries in obesity have largely relied on homogeneous populations, limiting their generalizability across ancestries. We performed a gene-based rare variant association study of BMI on 839,110 individuals from six ancestries across two population-scale biobanks. A cross-ancestry meta-analysis identified 13 genes, including five novel ones: YLPM1 , RIF1 , GIGYF1 , SLC5A3 , and GRM7 , that conferred about three-fold risk for severe obesity, were expressed in the brain and adipose tissue, and were linked to obesity traits such as body-fat percentage. While YLPM1 , MC4R, and SLTM showed consistent effects, GRM7 and APBA1 showed significant ancestral heterogeneity. Polygenic risk additively increased obesity penetrance, and phenome-wide studies identified additional associations, including YLPM1 with altered mental status. These genes also influenced cardiometabolic comorbidities, including GIGYF1 and SLTM towards type 2 diabetes with or without BMI as a mediator, and altered levels of plasma proteins, such as LECT2 and NCAN, which in turn affected BMI. Our findings provide insights into the genetic basis of obesity and its related comorbidities across ancestries and ascertainments."
+        },
+        {
+            "pmid": "40311809",
+            "title": "Investigating causal relationships between gene expression and major depressive disorder via brain bulk-tissue and cell type-specific eQTL: A Mendelian randomization and Bayesian colocalization study.",
+            "pubdate": "2025 Aug 15",
+            "abstract": "Major depressive disorder (MDD) is a highly prevalent psychiatric disorder with complex genetic underpinnings. While genome-wide association studies (GWAS) have identified multiple risk loci, pinpointing causal genes within the human brain remains challenging, particularly given the regulatory complexity across different cell types."
+        },
+        {
+            "pmid": "41168175",
+            "title": "Discovery of obesity genes through cross-ancestry analysis.",
+            "pubdate": "2025 Oct 30",
+            "abstract": "Gene discoveries in obesity have largely relied on homogeneous populations, limiting their generalizability across ancestries. Here, we conduct a gene-based rare variant association study of BMI on 839,110 individuals from six ancestries across two population-scale biobanks. A cross-ancestry meta-analysis identifies 13 genes, including YLPM1, RIF1, GIGYF1, SLC5A3, and GRM7, that confer about three-fold risk for severe obesity, are expressed in the brain and adipose tissue, and are linked to obesity traits such as body-fat percentage. While YLPM1, MC4R, and SLTM show consistent effects, GRM7 and APBA1 show significant ancestral heterogeneity. Polygenic risk additively increases obesity penetrance, and phenome-wide studies reveal additional associations, including YLPM1 with altered mental status. These genes also influence cardiometabolic comorbidities, including GIGYF1 and SLTM towards type 2 diabetes with or without BMI as a mediator, and altered levels of plasma proteins, such as LECT2 and NCAN, which in turn affect BMI. Our findings provide insights into the genetic basis of obesity and its related comorbidities across ancestries and ascertainments."
+        },
+        {
+            "pmid": "34568833",
+            "title": "ZBTB33 is mutated in clonal hematopoiesis and myelodysplastic syndromes and impacts RNA splicing.",
+            "pubdate": "2021 Sep",
+            "abstract": "Clonal hematopoiesis results from somatic mutations in cancer driver genes in hematopoietic stem cells. We sought to identify novel drivers of clonal expansion using an unbiased analysis of sequencing data from 84,683 persons and identified common mutations in the 5-methylcytosine reader, ZBTB33, as well as in YLPM1, SRCAP, and ZNF318. We also identified these mutations at low frequency in myelodysplastic syndrome patients. Zbtb33 edited mouse hematopoietic stem and progenitor cells exhibited a competitive advantage in vivo and increased genome-wide intron retention. ZBTB33 mutations potentially link DNA methylation and RNA splicing, the two most commonly mutated pathways in clonal hematopoiesis and MDS."
+        },
+        {
+            "pmid": "35953823",
+            "title": "Integration of protein context improves protein-based COVID-19 patient stratification.",
+            "pubdate": "2022 Aug 11",
+            "abstract": "Classification of disease severity is crucial for the management of COVID-19. Several studies have shown that individual proteins can be used to classify the severity of COVID-19. Here, we aimed to investigate whether integrating four types of protein context data, namely, protein complexes, stoichiometric ratios, pathways and network degrees will improve the severity classification of COVID-19."
+        },
+        {
+            "pmid": "31837603",
+            "title": "Identification of ncRNA-Mediated Functions of Nucleus-Localized miR-320 in Cardiomyocytes.",
+            "pubdate": "2020 Mar 6",
+            "abstract": "In recent years, systematic analyses of the subcellular distribution of microRNAs (miRNAs) suggest that the majority of miRNAs are present in both nuclear and cytoplasmic compartments. However, the full extent of nuclear miRNA function in cardiomyocytes is currently unknown. Here, subcellular fractionation, followed by the miRNA microarray, revealed that most miRNAs were detectable in both nuclear and cytoplasmic fractions of cardiomyocytes. We employed miR-320 as an example to explore the function of nucleus-localized miRNAs, finding that CRISPR-Cas9-mediated Ago2 knockdown abolished miR-320-induced transcriptional remodeling. Furthermore, nuclear Ago2 re-expression restored the effects of miR-320 in the nucleus. Moreover, liquid chromatography-mass spectrometry (LC-MS) analysis revealed the association of nuclear Ago2 with transcription factors YLP motif-containing protein 1 (Ylpm1) and single-stranded DNA binding protein 1 (Ssbp1). Intersection of the data of transcriptome-sequencing (seq) with Ago2-chromatin immunoprecipitation (ChIP)-seq revealed that the binding of Ago2 with the target promoter DNA may require promoter RNAs. Specifically, Cep57 was upregulated, whereas Fscn2 was downregulated by miR-320, and a similar effect was also observed by knockdown of their promoter RNA, respectively. Chromatin isolation by RNA purification (ChIRP) analysis showed decreased binding of the Cep57 and Fscn2 promoter RNA on their promoter DNA by miR-320 overexpression.Our work provided a preliminary idea that promoter RNA transcripts act as \"pioneers\" to disrupt chromatin that permits Ago2/miR-320 complexes to target Cep57 or Fscn2 promoter DNA for transcriptional regulation. miRNAs are naturally located in both cytoplasm and nucleus; however, their pathophysiological functions are largely unknown. Our work provided a theoretical basis for developing nuclear miRNA-based therapeutics against various diseases in the future."
+        },
+        {
+            "pmid": "26830357",
+            "title": "Revealing new candidate genes for reproductive traits in pigs: combining Bayesian GWAS and functional pathways.",
+            "pubdate": "2016 Feb 1",
+            "abstract": "Reproductive traits such as number of stillborn piglets (SB) and number of teats (NT) have been evaluated in many genome-wide association studies (GWAS). Most of these GWAS were performed under the assumption that these traits were normally distributed. However, both SB and NT are discrete (e.g. count) variables. Therefore, it is necessary to test for better fit of other appropriate statistical models based on discrete distributions. In addition, although many GWAS have been performed, the biological meaning of the identified candidate genes, as well as their functional relationships still need to be better understood. Here, we performed and tested a Bayesian treatment of a GWAS model assuming a Poisson distribution for SB and NT in a commercial pig line. To explore the biological role of the genes that underlie SB and NT and identify the most likely candidate genes, we used the most significant single nucleotide polymorphisms (SNPs), to collect related genes and generated gene-transcription factor (TF) networks."
+        },
+        {
+            "pmid": "29237129",
+            "title": "ZAP-70 in Signaling, Biology, and Disease.",
+            "pubdate": "2018 Apr 26",
+            "abstract": "T cells possess an array of functional capabilities important for host defense against pathogens and tumors. T cell effector functions require the T cell antigen receptor (TCR). The TCR has no intrinsic enzymatic activity, and thus signal transduction from the receptor relies on additional signaling molecules. One such molecule is the cytoplasmic tyrosine kinase ZAP-70, which associates with the TCR complex and is required for initiating the canonical biochemical signal pathways downstream of the TCR. In this article, we describe recent structure-based insights into the regulation and substrate specificity of ZAP-70, and then we review novel methods for determining the role of ZAP-70 catalytic activity-dependent and -independent signals in developing and mature T cells. Lastly, we discuss the disease states in mouse models and humans, which range from immunodeficiency to autoimmunity, that are caused by mutations in ZAP-70."
+        },
+        {
+            "pmid": "35130321",
+            "title": "Poly(ADP-ribose) potentiates ZAP antiviral activity.",
+            "pubdate": "2022 Feb",
+            "abstract": "Zinc-finger antiviral protein (ZAP), also known as poly(ADP-ribose) polymerase 13 (PARP13), is an antiviral factor that selectively targets viral RNA for degradation. ZAP is active against both DNA and RNA viruses, including important human pathogens such as hepatitis B virus and type 1 human immunodeficiency virus (HIV-1). ZAP selectively binds CpG dinucleotides through its N-terminal RNA-binding domain, which consists of four zinc fingers. ZAP also contains a central region that consists of a fifth zinc finger and two WWE domains. Through structural and biochemical studies, we found that the fifth zinc finger and tandem WWEs of ZAP combine into a single integrated domain that binds to poly(ADP-ribose) (PAR), a cellular polynucleotide. PAR binding is mediated by the second WWE module of ZAP and likely involves specific recognition of an adenosine diphosphate-containing unit of PAR. Mutation of the PAR binding site in ZAP abrogates the interaction in vitro and diminishes ZAP activity against a CpG-rich HIV-1 reporter virus and murine leukemia virus. In cells, PAR facilitates formation of non-membranous sub-cellular compartments such as DNA repair foci, spindle poles and cytosolic RNA stress granules. Our results suggest that ZAP-mediated viral mRNA degradation is facilitated by PAR, and provides a biophysical rationale for the reported association of ZAP with RNA stress granules."
+        },
+        {
+            "pmid": "37594408",
+            "title": "Discovery and Structural Optimization of Covalent ZAP-70 Kinase Inhibitors against Psoriasis.",
+            "pubdate": "2023 Sep 14",
+            "abstract": "Psoriasis is a chronic inflammatory skin disease closely related with T cells, and its management remains a challenge. Novel targets and associated drugs are urgently needed. Zeta-chain-associated protein kinase 70 kDa (ZAP-70) has been recognized as a potential target for treating autoimmune diseases due to its crucial role in T cell receptor signaling. In our previous work, we identified a potent and selective covalent ZAP-70 inhibitor with anti-inflammatory activity in vitro. Herein, we report the structural optimization of covalent ZAP-70 inhibitors. Our efforts led to the discovery of compound 25 (RDN2150), which exhibited potent inhibitory activity against ZAP-70 and favorable selectivity. It also demonstrated promising inhibitory effects on T cell activation and inflammatory cytokine production. Furthermore, a topical application of 25 resulted in significant efficacy in an imiquimod-induced psoriasis mouse model. Overall, these findings present the basis of a promising strategy for the treatment of psoriasis by targeting ZAP-70."
+        },
+        {
+            "pmid": "32431715",
+            "title": "Clinical, Immunological, and Genetic Features in 49 Patients With ZAP-70 Deficiency: A Systematic Review.",
+            "pubdate": "2020",
+            "abstract": "Background: Zeta-Chain Associated Protein Kinase 70 kDa (ZAP-70) deficiency is a rare combined immunodeficiency (CID) caused by recessive homozygous/compound heterozygous loss-of-function mutations in the ZAP70 gene. Patients with ZAP-70 deficiency present with a variety of clinical manifestations, particularly recurrent respiratory infections and cutaneous involvements. Therefore, a systematic review of ZAP-70 deficiency is helpful to achieve a comprehensive view of this disease. Methods: We searched PubMed, Web of Science, and Scopus databases for all reported ZAP-70 deficient patients and screened against the described eligibility criteria. A total of 49 ZAP-70 deficient patients were identified from 33 articles. For all patients, demographic, clinical, immunologic, and molecular data were collected. Results: ZAP-70 deficient patients have been reported in the literature with a broad spectrum of clinical manifestations including recurrent respiratory infections (81.8%), cutaneous involvement (57.9%), lymphoproliferation (32.4%), autoimmunity (19.4%), enteropathy (18.4%), and increased risk of malignancies (8.1%). The predominant immunologic phenotype was low CD8+ T cell counts (97.9%). Immunologic profiling showed defective antibody production (57%) and decreased lymphocyte responses to mitogenic stimuli such as phytohemagglutinin (PHA) (95%). Mutations of the ZAP70 gene were located throughout the gene, and there was no mutational hotspot. However, most of the mutations were located in the kinase domain. Hematopoietic stem cell transplantation (HSCT) was applied as the major curative treatment in 25 (51%) of the patients, 18 patients survived transplantation, while two patients died and three required a second transplant in order to achieve full remission. Conclusion: Newborns with consanguineous parents, positive family history of CID, and low CD8+ T cell counts should be considered for ZAP-70 deficiency screening, since early diagnosis and treatment with HSCT can lead to a more favorable outcome. Based on the current evidence, there is no genotype-phenotype correlation in ZAP-70 deficient patients."
+        },
+        {
+            "pmid": "37321374",
+            "title": "Rethinking Prophylactic Laser Peripheral Iridotomy in Primary Angle-Closure Suspects: A Review.",
+            "pubdate": "2023 Nov-Dec",
+            "abstract": "To examine the generalizability, discuss limitations, and critically appraise recommendations on the management of primary angle-closure suspects (PACSs) that emerged as a result of recent randomized clinical trials challenging the widely accepted clinical practice of offering laser peripheral iridotomy (LPI) to PACS patients. To synthetize findings from these and other studies."
+        },
+        {
+            "pmid": "30509448",
+            "title": "The SKG model of spondyloarthritis.",
+            "pubdate": "2017 Dec",
+            "abstract": "Animal models of human diseases are used to study a broad array of autoimmune disorders including spondyloarthritis (SpA). Various animal models, either genetically engineered, spontaneous or induced, have been described to address the fundamental pathological features of human SpA. With the advent of novel techniques for manipulations in animal models, it has become possible to delineate critical pathways involved in SpA disease mechanisms and to develop novel therapeutics. In this chapter, we discuss animal models to study the fundamental characteristics of human SpA. None of the animal models developed exactly mimics human diseases, but some of the models closely resemble the group of human SpA diseases. The SKG mouse, in particular, harbours a point mutation in the ZAP-70 gene yielding reduced T-cell receptor (TCR) signalling, develops multi-organ inflammation under microbial influence, mimics human SpA disease pathogenesis and is a promising tool for designing new therapeutics against SpA. We describe the contribution of animal models to the earliest known disease mechanisms, including how attenuated T cell signalling contributes to disease pathogenesis as a result of genetic or environmental predisposition. We also discuss recent advances in the understanding of key cytokines that drive SpA pathophysiology and the crosstalk of gut microbiota with host genetic determinants of immune function and finally the potential future prospects to study these animal models to translate our knowledge of pathogenesis into clinical practice."
+        },
+        {
+            "pmid": "36075961",
+            "title": "Rational attenuation of RNA viruses with zinc finger antiviral protein.",
+            "pubdate": "2022 Oct",
+            "abstract": "Attenuation of a virulent virus is a proven approach for generating vaccines but can be unpredictable. For example, synonymous recoding of viral genomes can attenuate replication but sometimes results in pleiotropic effects that confound rational vaccine design. To enable specific, conditional attenuation of viruses, we examined target RNA features that enable zinc finger antiviral protein (ZAP) function. ZAP recognized CpG dinucleotides and targeted CpG-rich RNAs for depletion, but RNA features such as CpG numbers, spacing and surrounding nucleotide composition that enable specific modulation by ZAP were undefined. Using synonymously mutated HIV-1 genomes, we defined several sequence features that govern ZAP sensitivity and enable stable attenuation. We applied rules derived from experiments with HIV-1 to engineer a mutant enterovirus A71 genome whose attenuation was stable and strictly ZAP-dependent, both in cell culture and in mice. The conditionally attenuated enterovirus A71 mutant elicited neutralizing antibodies that were protective against wild-type enterovirus A71 infection and disease in mice. ZAP sensitivity can thus be readily applied for the rational design of conditionally attenuated viral vaccines."
+        },
+        {
+            "pmid": "37405998",
+            "title": "ZCCHC3 is a stress granule zinc knuckle protein that strongly suppresses LINE-1 retrotransposition.",
+            "pubdate": "2023 Jul",
+            "abstract": "Retrotransposons have generated about half of the human genome and LINE-1s (L1s) are the only autonomously active retrotransposons. The cell has evolved an arsenal of defense mechanisms to protect against retrotransposition with factors we are only beginning to understand. In this study, we investigate Zinc Finger CCHC-Type Containing 3 (ZCCHC3), a gag-like zinc knuckle protein recently reported to function in the innate immune response to infecting viruses. We show that ZCCHC3 also severely restricts human retrotransposons and associates with the L1 ORF1p ribonucleoprotein particle. We identify ZCCHC3 as a bona fide stress granule protein, and its association with LINE-1 is further supported by colocalization with L1 ORF1 protein in stress granules, dense cytoplasmic aggregations of proteins and RNAs that contain stalled translation pre-initiation complexes and form when the cell is under stress. Our work also draws links between ZCCHC3 and the anti-viral and retrotransposon restriction factors Mov10 RISC Complex RNA Helicase (MOV10) and Zinc Finger CCCH-Type, Antiviral 1 (ZC3HAV1, also called ZAP). Furthermore, collective evidence from subcellular localization, co-immunoprecipitation, and velocity gradient centrifugation connects ZCCHC3 with the RNA exosome, a multi-subunit ribonuclease complex capable of degrading various species of RNA molecules and that has previously been linked with retrotransposon control."
+        },
+        {
+            "pmid": "38113463",
+            "title": "ZAP-70 augments tonic B-cell receptor and CCR7 signaling in IGHV-unmutated chronic lymphocytic leukemia.",
+            "pubdate": "2024 Mar 12",
+            "abstract": "Expression of ZAP-70 in a subset of patients with chronic lymphocytic leukemia (CLL) positively correlates with the absence of immunoglobulin heavy-chain gene (IGHV) mutations and is indicative of a more active disease and shorter treatment-free survival. We recently demonstrated that ZAP-70 regulates the constitutive expression of CCL3 and CCL4, activation of AKT, and expression of MYC in the absence of an overt B-cell receptor (BCR) signal, bona fide functions of BCR activation. We, here, provide evidence that these features relate to the presence of a constitutive tonic BCR signal, exclusively found in IGHV-unmutated CLL and dependent on the ZAP-70-mediated activation of AKT and its downstream target GSK-3\u03b2. These findings are associated with increased steady-state activation of CD19 and SRC. Notably this tonic BCR signal is not present in IGHV-mutated CLL cells, discordantly expressing ZAP-70. Results of quantitative mass spectrometry and phosphoprotein analyses indicate that this ZAP-70-dependent, tonic BCR signal regulates CLL cell migration through phosphorylation of LCP1 on serine-5. Indeed, we show that CCL19- and CCL21-induced chemotaxis is regulated by and dependent on the expression of ZAP-70 through its function to enhance CCR7 signaling to LCP1. Thus, our data demonstrate that ZAP-70 converges a tonic BCR signal, exclusively present in IGHV-unmutated CLL and CCR7-mediated chemotaxis."
+        },
+        {
+            "pmid": "36454183",
+            "title": "Construction of a T cell receptor signaling range for spontaneous development of autoimmune disease.",
+            "pubdate": "2023 Feb 6",
+            "abstract": "Thymic selection and peripheral activation of conventional T (Tconv) and regulatory T (Treg) cells depend on TCR signaling, whose anomalies are causative of autoimmunity. Here, we expressed in normal mice mutated ZAP-70 molecules with different affinities for the CD3 chains, or wild type ZAP-70 at graded expression levels under tetracycline-inducible control. Both manipulations reduced TCR signaling intensity to various extents and thereby rendered those normally deleted self-reactive thymocytes to become positively selected and form a highly autoimmune TCR repertoire. The signal reduction more profoundly affected Treg development and function because their TCR signaling was further attenuated by Foxp3 that physiologically repressed the expression of TCR-proximal signaling molecules, including ZAP-70, upon TCR stimulation. Consequently, the TCR signaling intensity reduced to a critical range generated pathogenic autoimmune Tconv cells and concurrently impaired Treg development/function, leading to spontaneous occurrence of autoimmune/inflammatory diseases, such as autoimmune arthritis and inflammatory bowel disease. These results provide a general model of how altered TCR signaling evokes autoimmune disease."
+        },
+        {
+            "pmid": "9801260",
+            "title": "ZAP-70 and defects of T-cell receptor signaling.",
+            "pubdate": "1998 Oct",
+            "abstract": "The activation, function, and development of peripheral T lymphocytes are dependent on the ability to signal properly through the surface T-cell antigen receptor (TCR)-CD3 complex. Transmission of such signals requires the activation of specific cytoplasmic protein tyrosine kinases (PTK) associated with the TCR. Recently, mutations in one such PTK, called ZAP-70, have been shown to be responsible for a rare, autosomal recessive form of severe combined immunodeficiency syndrome (SCID) in humans. This distinctive SCID syndrome is characterized by the selective absence of peripheral CD8+ T cells and by the presence of circulating CD4+ T cells that do not respond to TCR-mediated stimuli in vitro. T-cell immunodeficiency syndromes that arise as a consequence of inherited mutations in either the CD3epsilon or CD3gamma subunit proteins have also been described in rare patients. Absence of these TCR components results in severely decreased expression of the surface TCR-CD3 complex and defective signal transduction through the TCR. In this report, the clinical, laboratory, and molecular findings of these immunodeficiency disorders are described, insights are provided by these inherited defects into the pathways of TCR signal transduction, and T-cell development is discussed."
+        }
+    ],
+    "pubmed_pmids": [
+        "34868413",
+        "25362967",
+        "25053509",
+        "14599071",
+        "23052508",
+        "17250586",
+        "33612209",
+        "8015392",
+        "7629168",
+        "20130280",
+        "22743324",
+        "11976341",
+        "16691298",
+        "8945534",
+        "31803286",
+        "8655496",
+        "12582522",
+        "3170083",
+        "9753774",
+        "8120482",
+        "7561676",
+        "9038134",
+        "40257342",
+        "1379236",
+        "1874744",
+        "32645579",
+        "1730724",
+        "15931269",
+        "11147346",
+        "8340400",
+        "39489749",
+        "39210047",
+        "39484254",
+        "40311809",
+        "41168175",
+        "34568833",
+        "35953823",
+        "31837603",
+        "26830357",
+        "29237129",
+        "35130321",
+        "37594408",
+        "32431715",
+        "37321374",
+        "30509448",
+        "36075961",
+        "37405998",
+        "38113463",
+        "36454183",
+        "9801260"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically for evidence of a genetic association between YLPM1 and weight.\n\n## Step 1: Identify relevant papers\n\nScanning through the abstracts, I find the following papers that mention YLPM1 and/or weight:\n\n1. **PMID: 39489749** - \"Genomic and transcriptomic landscape of human gastrointestinal stromal tumors\" - Mentions YLPM1 mutations in GISTs, not weight-related.\n\n2. **PMID: 39210047** - \"Rare coding variant analysis for human diseases across biobanks and ancestries\" - Mentions \"YLPM1 for psychiatric disease\" in a pan-ancestry analysis, not weight.\n\n3. **PMID: 39484254** - \"Discovery of novel obesity genes through cross-ancestry analysis\" - **DIRECTLY RELEVANT**: Identifies YLPM1 as a novel obesity gene through rare variant association study of BMI in 839,110 individuals across six ancestries. Reports YLPM1 confers ~3-fold risk for severe obesity, is expressed in brain and adipose tissue, and shows consistent effects across ancestries.\n\n4. **PMID: 41168175** - \"Discovery of obesity genes through cross-ancestry analysis\" - **DIRECTLY RELEVANT**: Appears to be the same or very similar study to 39484254, identifying YLPM1 among 13 genes conferring ~3-fold risk for severe obesity with consistent effects across ancestries.\n\n5. **PMID: 31837603** - \"Identification of ncRNA-Mediated Functions of Nucleus-Localized miR-320 in Cardiomyocytes\" - Mentions YLPM1 (Ylpm1) as associated with Ago2 in nuclear complexes, but no weight phenotype discussed.\n\n6. **PMID: 34568833** - \"ZBTB33 is mutated in clonal hematopoiesis and myelodysplastic syndromes\" - Mentions YLPM1 mutations identified in clonal hematopoiesis analysis, not weight-related.\n\n## Step 2: Evaluate evidence quality\n\nThe two most relevant papers (39484254 and 41168175) are **human studies** that:\n- Conducted large-scale, cross-ancestry rare variant association studies\n- Identified YLPM1 as a novel obesity gene\n- Demonstrated consistent effects across multiple ancestries\n- Linked YLPM1 to BMI and severe obesity risk\n- Showed expression in relevant tissues (brain, adipose)\n\nThese represent credible, replicated evidence from large human cohorts.\n\n## Step 3: Classify\n\nThis evidence meets the criteria for **\"Existing\"** rather than \"Established\" because:\n- While the studies are large and well-conducted, they represent relatively recent discoveries (2024)\n- The evidence is from association studies rather than mechanistic proof of causation\n- Multiple independent studies confirm the association, but the body of evidence is still limited compared to well-established genes\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Two large-scale, cross-ancestry human studies (involving 839,110 individuals) identified YLPM1 as a novel obesity gene through rare variant association analysis of BMI. These studies demonstrated that YLPM1 variants confer approximately three-fold risk for severe obesity, are expressed in brain and adipose tissue, and show consistent effects across multiple ancestries. While this represents credible evidence from large human cohorts, the discovery is recent and based on association rather than mechanistic proof, making it \"Existing\" rather than \"Established.\"</justification>\n  <pmids>\n    <pmid>39484254</pmid>\n    <pmid>41168175</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "Two large-scale, cross-ancestry human studies (involving 839,110 individuals) identified YLPM1 as a novel obesity gene through rare variant association analysis of BMI. These studies demonstrated that YLPM1 variants confer approximately three-fold risk for severe obesity, are expressed in brain and adipose tissue, and show consistent effects across multiple ancestries. While this represents credible evidence from large human cohorts, the discovery is recent and based on association rather than mechanistic proof, making it \"Existing\" rather than \"Established.\"",
+        "pmids": [
+            "39484254",
+            "41168175"
+        ]
+    },
+    "api_response": {
+        "gene_name": "YLPM1",
+        "gene_aliases": [
+            "PPP1R169",
+            "ZAP",
+            "C14ORF170"
+        ],
+        "phenotype": "weight",
+        "synonyms": [
+            "body weight",
+            "body mass",
+            "BW",
+            "body weight measurement",
+            "corporal weight",
+            "total body weight"
+        ],
+        "verdict": "Existing",
+        "justification": "Two large-scale, cross-ancestry human studies (involving 839,110 individuals) identified YLPM1 as a novel obesity gene through rare variant association analysis of BMI. These studies demonstrated that YLPM1 variants confer approximately three-fold risk for severe obesity, are expressed in brain and adipose tissue, and show consistent effects across multiple ancestries. While this represents credible evidence from large human cohorts, the discovery is recent and based on association rather than mechanistic proof, making it \"Existing\" rather than \"Established.\"",
+        "articles_found": 50,
+        "cited_articles": [
+            {
+                "pmid": "39484254",
+                "title": "Discovery of novel obesity genes through cross-ancestry analysis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39484254/"
+            },
+            {
+                "pmid": "41168175",
+                "title": "Discovery of obesity genes through cross-ancestry analysis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/41168175/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "33980691",
+                "title": "Genetic Evidence for Different Adiposity Phenotypes and Their Opposing Influences on Ectopic Fat and Risk of Cardiometabolic Disease.",
+                "abstract": "",
+                "year": "2021 Aug",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.027714,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.00134,
+                "total_cost": 0.00228
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.019691,
+                "output_cost": 0.004415,
+                "total_cost": 0.024106
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.001263,
+                "output_cost": 6.5e-05,
+                "total_cost": 0.001328
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000119596",
+            "traits_count": 123,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_YLPM1_weight.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004574",
+                    "name": "total cholesterol measurement",
+                    "score": 0.45124432143633575,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.41689432490086725,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007660",
+                    "name": "neuroticism measurement",
+                    "score": 0.40098843482909885,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009597",
+                    "name": "feeling nervous measurement",
+                    "score": 0.4007151481111496,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.4005727778987895,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004614",
+                    "name": "apolipoprotein A 1 measurement",
+                    "score": 0.3892039510076342,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004346",
+                    "name": "neuroimaging measurement",
+                    "score": 0.3851918557782613,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010934",
+                    "name": "aspartate aminotransferase to alanine aminotransferase ratio",
+                    "score": 0.3811239547828766,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002009",
+                    "name": "major depressive disorder",
+                    "score": 0.3713296277652389,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007800",
+                    "name": "body fat percentage",
+                    "score": 0.37034480999723324,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0008475",
+                    "name": "mood instability measurement",
+                    "score": 0.3624621844854457,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022303",
+                    "name": "polyunsaturated fatty acids to total fatty acids percentage ",
+                    "score": 0.35324917412534945,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.35230423098423513,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050009",
+                    "name": "brain volume",
+                    "score": 0.34338678695932956,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.3404624648705306,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.3391276622837727,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006340",
+                    "name": "mean arterial pressure",
+                    "score": 0.33816339547232327,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009595",
+                    "name": "guilt measurement",
+                    "score": 0.3341207839147712,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.33306123962455064,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022161",
+                    "name": "total lipids in IDL",
+                    "score": 0.3264411112765207,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803371",
+                    "name": "outer nuclear layer thickness measurement",
+                    "score": 0.32588044122387516,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009588",
+                    "name": "feeling \"fed-up\" measurement",
+                    "score": 0.32254559462384014,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011015",
+                    "name": "educational attainment",
+                    "score": 0.3177223028206575,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010118",
+                    "name": "sphingomyelin measurement",
+                    "score": 0.31408838390152444,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022315",
+                    "name": "total phospholipids in lipoprotein particles measurement ",
+                    "score": 0.31350587780895023,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.3116083857393746,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.3108290832804654,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040179",
+                    "name": "level of phosphatidylcholine",
+                    "score": 0.31077287017768523,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022291",
+                    "name": "phosphoglycerides measurement ",
+                    "score": 0.3106525625717811,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022309",
+                    "name": "total lipids in lipoprotein particles measurement ",
+                    "score": 0.3103881531605991,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008589",
+                    "name": "esterified cholesterol measurement",
+                    "score": 0.3070938840700686,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.30707441589942464,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004190",
+                    "name": "open-angle glaucoma",
+                    "score": 0.30691844884209285,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004732",
+                    "name": "lipoprotein measurement",
+                    "score": 0.2932104547714809,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008591",
+                    "name": "free cholesterol measurement",
+                    "score": 0.2917191350555866,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.2897954598935233,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022189",
+                    "name": "total lipids in large HDL",
+                    "score": 0.2846100930663539,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.2844970858567975,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008115",
+                    "name": "ectonucleoside triphosphate diphosphohydrolase 5 measurement",
+                    "score": 0.283550275188698,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004713",
+                    "name": "FEV/FVC ratio",
+                    "score": 0.28029087435617683,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004736",
+                    "name": "aspartate aminotransferase measurement",
+                    "score": 0.2756212625512533,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004611",
+                    "name": "low density lipoprotein cholesterol measurement",
+                    "score": 0.27537737507906695,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004247",
+                    "name": "mood disorder",
+                    "score": 0.27392944922360035,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010116",
+                    "name": "choline measurement",
+                    "score": 0.2686264961288375,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005674",
+                    "name": "white matter microstructure measurement",
+                    "score": 0.26809602452971887,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004257",
+                    "name": "neurotic disorder",
+                    "score": 0.2680570449803681,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022278",
+                    "name": "free cholesterol to total lipids in IDL percentage ",
+                    "score": 0.26394050756179405,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022247",
+                    "name": "cholesteryl esters to total lipids in IDL percentage ",
+                    "score": 0.26394050756179405,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022233",
+                    "name": "cholesterol to total lipids in IDL percentage ",
+                    "score": 0.26394050756179405,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003948",
+                    "name": "gastroesophageal reflux disease",
+                    "score": 0.25723468672125066,
+                    "matched": false
+                },
+                {
+                    "disease_id": "NCIT_C74532",
+                    "name": "nervousness",
+                    "score": 0.2555706845969904,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022267",
+                    "name": "free cholesterol in medium HDL measurement ",
+                    "score": 0.25424130538425077,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007805",
+                    "name": "HDL cholesterol change measurement",
+                    "score": 0.2541564662791491,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022264",
+                    "name": "free cholesterol in HDL measurement ",
+                    "score": 0.2529706728641034,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008354",
+                    "name": "cognitive function measurement",
+                    "score": 0.24993328207609117,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024654",
+                    "name": "skull disorder",
+                    "score": 0.24838935826445957,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009003",
+                    "name": "ovarian dysfunction",
+                    "score": 0.24816268318888648,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000677",
+                    "name": "mental or behavioural disorder",
+                    "score": 0.24580706875435493,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045231",
+                    "name": "height growth attribute",
+                    "score": 0.24298217743596204,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0022282",
+                    "name": "free cholesterol to total lipids in medium HDL percentage ",
+                    "score": 0.2352224555174267,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022279",
+                    "name": "free cholesterol to total lipids in large HDL percentage ",
+                    "score": 0.23464634292067765,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022188",
+                    "name": "concentration of large HDL particles measurement",
+                    "score": 0.23456027050649775,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022248",
+                    "name": "cholesteryl esters to total lipids in large HDL percentage ",
+                    "score": 0.23345155147951815,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022257",
+                    "name": "cholesteryl esters to total lipids in very large HDL percentage ",
+                    "score": 0.23329208092253284,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022234",
+                    "name": "cholesterol to total lipids in large HDL percentage ",
+                    "score": 0.2331829903298981,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022307",
+                    "name": "total lipids in HDL measurement ",
+                    "score": 0.23226535829716335,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022273",
+                    "name": "free cholesterol in very large HDL measurement ",
+                    "score": 0.2311890015081548,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045560",
+                    "name": "amount of iron in brain",
+                    "score": 0.23095128214937305,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004641",
+                    "name": "white matter integrity",
+                    "score": 0.22676127378207223,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022163",
+                    "name": "total lipids in large LDL",
+                    "score": 0.22250825909906544,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005144",
+                    "name": "blood VLDL cholesterol amount",
+                    "score": 0.2070847262240118,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022262",
+                    "name": "docosahexaenoic acid to total fatty acids percentage ",
+                    "score": 0.20428976361548778,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009768",
+                    "name": "glutamine measurement",
+                    "score": 0.20379832208547946,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022266",
+                    "name": "free cholesterol in LDL measurement ",
+                    "score": 0.19999825781777225,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022308",
+                    "name": "total lipids in LDL measurement ",
+                    "score": 0.1959993044629797,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050062",
+                    "name": "serum alanine aminotransferase amount",
+                    "score": 0.19543995507672443,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009946",
+                    "name": "low density lipoprotein triglyceride measurement",
+                    "score": 0.19543995507672443,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.19543995507672443,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007803",
+                    "name": "emotional symptom measurement",
+                    "score": 0.1923750613338059,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006781",
+                    "name": "coffee consumption measurement",
+                    "score": 0.19029137162884274,
+                    "matched": false
+                },
+                {
+                    "disease_id": "GO_0009410",
+                    "name": "response to xenobiotic stimulus",
+                    "score": 0.1867584759116838,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000537",
+                    "name": "hypertension",
+                    "score": 0.1867584759116838,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010733",
+                    "name": "polyunsaturated fatty acid measurement",
+                    "score": 0.1818406290765043,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022164",
+                    "name": "phospholipids in IDL measurement",
+                    "score": 0.1795090038700873,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000555",
+                    "name": "irritable bowel syndrome",
+                    "score": 0.17426319498844242,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022235",
+                    "name": "cholesterol to total lipids in large LDL percentage ",
+                    "score": 0.17187928039651948,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022280",
+                    "name": "free cholesterol to total lipids in large LDL percentage ",
+                    "score": 0.17134870872181443,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022270",
+                    "name": "free cholesterol in small HDL measurement ",
+                    "score": 0.16554706421742044,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021901",
+                    "name": "cholesterol in large LDL measurement ",
+                    "score": 0.16233853211049754,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005680",
+                    "name": "omega-6 polyunsaturated fatty acid measurement",
+                    "score": 0.16231296783205218,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021899",
+                    "name": "cholesterol in IDL measurement ",
+                    "score": 0.16180796043579249,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022176",
+                    "name": "free cholesterol in large LDL measurement",
+                    "score": 0.16180796043579249,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022181",
+                    "name": "free cholesterol in IDL measurement",
+                    "score": 0.16180796043579249,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022165",
+                    "name": "cholesterol esters in large LDL measurement",
+                    "score": 0.15660634019696554,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022249",
+                    "name": "cholesteryl esters to total lipids in large LDL percentage ",
+                    "score": 0.15660634019696554,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022285",
+                    "name": "free cholesterol to total lipids in small HDL percentage ",
+                    "score": 0.15433422339345157,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022174",
+                    "name": "phospholipids in large LDL measurement",
+                    "score": 0.14953381349497455,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022259",
+                    "name": "cholesteryl esters to total lipids in very small VLDL percentage ",
+                    "score": 0.1476045640835447,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004840",
+                    "name": "cortical thickness",
+                    "score": 0.13391383628801598,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045216",
+                    "name": "macula attribute",
+                    "score": 0.13010590910958297,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002028",
+                    "name": "personality disorder",
+                    "score": 0.12732340615977158,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0012075",
+                    "name": "Personality disorder",
+                    "score": 0.12732340615977158,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803370",
+                    "name": "photoreceptor cell layer thickness measurement",
+                    "score": 0.12652731765774067,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022170",
+                    "name": "cholesterol esters in large VLDL measurement",
+                    "score": 0.11307320468941341,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002380",
+                    "name": "myoepithelial tumor",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022253",
+                    "name": "cholesteryl esters to total lipids in medium VLDL percentage ",
+                    "score": 0.10993057174905106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021898",
+                    "name": "cholesterol in chylomicrons and extremely large VLDL measurement ",
+                    "score": 0.10993057174905106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022232",
+                    "name": "cholesterol to total lipids in chylomicrons and extremely large VLDL percentage ",
+                    "score": 0.10993057174905106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022250",
+                    "name": "cholesteryl esters to total lipids in large VLDL percentage ",
+                    "score": 0.10993057174905106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007761",
+                    "name": "docosahexaenoic acid measurement",
+                    "score": 0.09035665579226325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009589",
+                    "name": "worry measurement",
+                    "score": 0.08808014077237383,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001062",
+                    "name": "cytomegalovirus infection",
+                    "score": 0.07846610234379017,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045210",
+                    "name": "brain attribute",
+                    "score": 0.07520577304419324,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009596",
+                    "name": "feeling tense measurement",
+                    "score": 0.07479269131269216,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011719",
+                    "name": "gastrointestinal stromal tumor",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009765",
+                    "name": "alanine measurement",
+                    "score": 0.0696061582180162,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009863",
+                    "name": "anxiety measurement",
+                    "score": 0.06901352324768693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000712",
+                    "name": "stroke",
+                    "score": 0.0683771092921889,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.06654888889585595,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004682",
+                    "name": "QT interval",
+                    "score": 0.06527543592117968,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007512",
+                    "name": "tinea pedis",
+                    "score": 0.06370040486551566,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007814",
+                    "name": "refractive error measurement",
+                    "score": 0.05971638129287445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.05751876187648151,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "33980691",
+                    "title": "Genetic Evidence for Different Adiposity Phenotypes and Their Opposing Influences on Ectopic Fat and Risk of Cardiometabolic Disease.",
+                    "abstract": "",
+                    "year": "2021 Aug",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body fat percentage\nbody height\nheight growth attribute",
+                "input_tokens": 1263,
+                "output_tokens": 13
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.37034480999723324,
+        "raw_response": "Let me analyze the provided literature systematically for evidence of a genetic association between YLPM1 and weight.\n\n## Step 1: Identify relevant papers\n\nScanning through the abstracts, I find the following papers that mention YLPM1 and/or weight:\n\n1. **PMID: 39489749** - \"Genomic and transcriptomic landscape of human gastrointestinal stromal tumors\" - Mentions YLPM1 mutations in GISTs, not weight-related.\n\n2. **PMID: 39210047** - \"Rare coding variant analysis for human diseases across biobanks and ancestries\" - Mentions \"YLPM1 for psychiatric disease\" in a pan-ancestry analysis, not weight.\n\n3. **PMID: 39484254** - \"Discovery of novel obesity genes through cross-ancestry analysis\" - **DIRECTLY RELEVANT**: Identifies YLPM1 as a novel obesity gene through rare variant association study of BMI in 839,110 individuals across six ancestries. Reports YLPM1 confers ~3-fold risk for severe obesity, is expressed in brain and adipose tissue, and shows consistent effects across ancestries.\n\n4. **PMID: 41168175** - \"Discovery of obesity genes through cross-ancestry analysis\" - **DIRECTLY RELEVANT**: Appears to be the same or very similar study to 39484254, identifying YLPM1 among 13 genes conferring ~3-fold risk for severe obesity with consistent effects across ancestries.\n\n5. **PMID: 31837603** - \"Identification of ncRNA-Mediated Functions of Nucleus-Localized miR-320 in Cardiomyocytes\" - Mentions YLPM1 (Ylpm1) as associated with Ago2 in nuclear complexes, but no weight phenotype discussed.\n\n6. **PMID: 34568833** - \"ZBTB33 is mutated in clonal hematopoiesis and myelodysplastic syndromes\" - Mentions YLPM1 mutations identified in clonal hematopoiesis analysis, not weight-related.\n\n## Step 2: Evaluate evidence quality\n\nThe two most relevant papers (39484254 and 41168175) are **human studies** that:\n- Conducted large-scale, cross-ancestry rare variant association studies\n- Identified YLPM1 as a novel obesity gene\n- Demonstrated consistent effects across multiple ancestries\n- Linked YLPM1 to BMI and severe obesity risk\n- Showed expression in relevant tissues (brain, adipose)\n\nThese represent credible, replicated evidence from large human cohorts.\n\n## Step 3: Classify\n\nThis evidence meets the criteria for **\"Existing\"** rather than \"Established\" because:\n- While the studies are large and well-conducted, they represent relatively recent discoveries (2024)\n- The evidence is from association studies rather than mechanistic proof of causation\n- Multiple independent studies confirm the association, but the body of evidence is still limited compared to well-established genes\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Two large-scale, cross-ancestry human studies (involving 839,110 individuals) identified YLPM1 as a novel obesity gene through rare variant association analysis of BMI. These studies demonstrated that YLPM1 variants confer approximately three-fold risk for severe obesity, are expressed in brain and adipose tissue, and show consistent effects across multiple ancestries. While this represents credible evidence from large human cohorts, the discovery is recent and based on association rather than mechanistic proof, making it \"Existing\" rather than \"Established.\"</justification>\n  <pmids>\n    <pmid>39484254</pmid>\n    <pmid>41168175</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "34868413",
+            "25362967",
+            "25053509",
+            "14599071",
+            "23052508",
+            "17250586",
+            "33612209",
+            "8015392",
+            "7629168",
+            "20130280",
+            "22743324",
+            "11976341",
+            "16691298",
+            "8945534",
+            "31803286",
+            "8655496",
+            "12582522",
+            "3170083",
+            "9753774",
+            "8120482",
+            "7561676",
+            "9038134",
+            "40257342",
+            "1379236",
+            "1874744",
+            "32645579",
+            "1730724",
+            "15931269",
+            "11147346",
+            "8340400",
+            "39489749",
+            "39210047",
+            "39484254",
+            "40311809",
+            "41168175",
+            "34568833",
+            "35953823",
+            "31837603",
+            "26830357",
+            "29237129",
+            "35130321",
+            "37594408",
+            "32431715",
+            "37321374",
+            "30509448",
+            "36075961",
+            "37405998",
+            "38113463",
+            "36454183",
+            "9801260"
+        ]
+    }
+}

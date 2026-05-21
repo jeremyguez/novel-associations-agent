@@ -1,0 +1,613 @@
+{
+    "gene_name": "SIGIRR",
+    "phenotype": "Lymphocytes [#/volume] in Blood by Automated count",
+    "synonyms": [
+        "Lymphocyte count",
+        "Absolute lymphocyte count",
+        "WBC differential - lymphocytes",
+        "Lymphocytes per microliter",
+        "Lymphocytes per cubic millimeter",
+        "Automated lymphocyte enumeration",
+        "Blood lymphocyte number",
+        "Lymphocyte concentration in blood",
+        "Blood lymphocyte concentration",
+        "Lymphocyte number in blood",
+        "Lymphocyte number",
+        "Lymphocyte absolute value",
+        "Automated lymphocyte count",
+        "Lymphocyte enumeration"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "21793795",
+            "title": "\u03b2-Thalassemia trait association with autoimmune diseases: \u03b2-globin locus proximity to the immunity genes or role of hemorphins?",
+            "pubdate": "2012 Apr",
+            "abstract": "Thalassemia major continues to be a significant health problem for Mediterranean, Afro-Arabic countries, India and South Easth Asia. It was generally assumed that the \u03b2-thalassemia heterozygotes do not bear significant medical risks except a mild microcytic anemia. Nonetheless, increasing number of reports associate \u03b2-thalassemia trait with autoimmune conditions, nephritis, diabetes, arthritis, fibromyalgia and asthma. Available sparse data indicate reduced incidence of systemic lupus erythematosus (SLE) in \u03b2-thalassemia heterozygotes; yet, if two conditions coexist, the SLE manifestations occur much severer. These associations make sense when considering that the hemoglobin \u03b2-chain locus at 11p15.5 resides in close proximity to eight genes with profound roles in immune regulation: STIM1, CD151, TC21/RRAS2, SIGIRR/TOLL/IL1R8, pp52/LSP1 (lymphocyte specific protein), TRIM21, toll interacting protein (TOLLIP) and SLEN3. \u03b2-Thalassemia trait accompaniment to autoimmune disease may be the result of haplotypal associations between the close proximity genes. An alternative explanation to thalassemia heterozygosity: autoimmune disease association may be the changed concentrations of hemorphins. Hemorphins are endogenous opioid peptides derived via proteolytical cleavage of hemoglobin. They are shown to bind diverse opioid receptors and act anti-inflammatory. Their reduced expression in thalassemia heterozygosity may explain a proinflammatory stage and autoimmunity vulnerability."
+        },
+        {
+            "pmid": "36600293",
+            "title": "SIGIRR-caspase-8 signaling mediates endothelial apoptosis in Kawasaki disease.",
+            "pubdate": "2023 Jan 4",
+            "abstract": "Kawasaki disease (KD) is a kind of vasculitis with unidentified etiology. Given that the current diagnosis and therapeutic strategy of KD are mainly dependent on clinical experiences, further research to explore its pathological mechanisms is warranted."
+        },
+        {
+            "pmid": "39116634",
+            "title": "Inflammatory disease status and response to TNF blockade are associated with mechanisms of endotoxin tolerance.",
+            "pubdate": "2024 Sep",
+            "abstract": "The mechanisms of endotoxin tolerance (ET), which down-regulate inflammation, are well described in response to exogenous toll-like receptor ligands, but few studies have focused on ET-associated mechanisms in inflammatory disease. As blocking TNF can attenuate the development of ET, the effect of anti-TNF on the expression of key ET-associated molecules in inflammatory auto-immune disease was measured; changes in inflammatory gene expression were confirmed using an ET bioassay. The expression of immunomodulatory molecules was measured in a murine model of arthritis treated with anti-TNF and the expression of ET-associated molecules was measured in whole blood in rheumatoid arthritis (RA) and ankylosing spondylitis (AS) patients, before and after therapy. The expression of ET-associated genes was also measured in RA patient monocytes before and after therapy, in anti-TNF responders and non-responders. Tnfaip3, Ptpn6 and Irak3 were differentially expressed in affected paws, spleens, lymph nodes and circulating leucocytes in experimental murine arthritis treated with anti-TNF. Prior to therapy, the expression of TNFAIP3, INPP5D, PTPN6, CD38 and SIGIRR in whole blood differed between human healthy controls and RA or AS patients. In blood monocytes from RA patients, the expression of TNFAIP3 was significantly reduced by anti-TNF therapy in non-responders. Prior to therapy, anti-TNF non-responders had higher expression of TNFAIP3 and SLPI, compared to responders. Although the expression of TNFAIP3 was significantly higher in RA non-responders prior to treatment, the post-treatment reduction to a level similar to responders did not coincide with a clinical response to therapy."
+        },
+        {
+            "pmid": "39013482",
+            "title": "SIGIRR suppresses hepatitis B virus X protein-induced chronic inflammation in hepatocytes.",
+            "pubdate": "2024 Nov 30",
+            "abstract": "Although antiviral drugs can effectively inhibit hepatitis B virus (HBV) replication, the maintenance of chronic inflammation in the liver is still considered to be an important cause for the progression of HBV-related liver disease to liver fibrosis and advanced liver disease. As an endogenous inhibitory receptor of IL-1R and TLR signaling pathways, single immunoglobulin interleukin-1-related receptor (SIGIRR) has been proven to reduce inflammation in tissues to maintain system homeostasis. However, the relationship between SIGIRR expression and HBV replication and inflammatory pathway activation in hepatocytes remains unclear. In this study, hepatitis B virus\u00a0X\u00a0protein (HBx) upregulated MyD88 in liver cells, promoting NF-\u03baB signaling and inflammatory factor production with LPS treatment, and the cell supernatant accelerated the activation and collagen secretion of hepatic stellate cells. However, SIGIRR overexpression suppressed HBx-mediated MyD88/NF-\u03baB inflammatory signaling activation and inflammatory cytokine production induced by LPS in hepatocytes and HBV replication hepatocytes. Although we did not find any effect of SIGIRR on HBV replication in vitro, this study investigated the role of SIGIRR in blocking the proinflammatory function of HBx, which may provide a new idea for the treatment of chronic hepatitis B."
+        },
+        {
+            "pmid": "34740617",
+            "title": "A Promising Genetic Target for a Deadly Disease: Single Immunoglobulin Interleukin 1 (SIGIRR) Mutations in Necrotizing Enterocolitis.",
+            "pubdate": "2022",
+            "abstract": ""
+        },
+        {
+            "pmid": "36401167",
+            "title": "SIGIRR deficiency contributes to CD4 T cell abnormalities by facilitating the IL1/C/EBP\u03b2/TNF-\u03b1 signaling axis in rheumatoid arthritis.",
+            "pubdate": "2022 Nov 18",
+            "abstract": "Rheumatoid arthritis (RA) is a complex autoimmune disease with multiple etiological factors, among which aberrant memory CD4 T cells activation plays a key role in the initiation and perpetuation of the disease. SIGIRR (single immunoglobulin IL-1R-related receptor), a member of the IL-1 receptor (ILR) family, acts as a negative regulator of ILR and Toll-like receptor (TLR) downstream signaling pathways and inflammation. The aim of this study was to investigate the potential roles of SIGIRR on memory CD4 T cells in RA and the underlying cellular and molecular mechanisms."
+        },
+        {
+            "pmid": "34253575",
+            "title": "SIGIRR Negatively Regulates IL-36-Driven Psoriasiform Inflammation and Neutrophil Infiltration in the Skin.",
+            "pubdate": "2021 Jul 15",
+            "abstract": "SIGIRR has been described as a negative regulator of several IL-1R/TLR family members and has been implicated in several inflammatory disease conditions. However, it is unknown whether it can suppress IL-36 family cytokines, which are members of the broader IL-1 superfamily that have emerged as critical orchestrators of psoriatic inflammation in both humans and mice. In this study, we demonstrate that SIGIRR is downregulated in psoriatic lesions in humans and mice, and this correlates with increased expression of IL-36 family cytokines. Using Sigirr -/- mice, we identify, for the first time (to our knowledge), SIGIRR as a negative regulator of IL-36 responses in the skin. Mechanistically, we identify dendritic cells and keratinocytes as the primary cell subsets in which IL-36 proinflammatory responses are regulated by SIGIRR. Both cell types displayed elevated IL-36 responsiveness in absence of SIGIRR activity, characterized by enhanced expression of neutrophil chemoattractants, leading to increased neutrophil infiltration to the inflamed skin. Blockade of IL-36R signaling ameliorated exacerbated psoriasiform inflammation in Sigirr -/- mice and inhibited neutrophil infiltration. These data identify SIGIRR activity as an important regulatory node in suppressing IL-36-dependent psoriatic inflammation in humans and mice."
+        },
+        {
+            "pmid": "38766461",
+            "title": "SIGIRR gene variants in term newborns with congenital heart defects and necrotizing enterocolitis.",
+            "pubdate": "2023 Sep-Oct",
+            "abstract": "Necrotizing enterocolitis (NEC) is a common gastrointestinal emergency among neonates which is characterized by acute intestinal inflammation and necrosis. The main risk factors for NEC are prematurity, low birth weight, and some preexisting health conditions such as congenital heart defects (CHDs). Investigation of the potential genetic predisposition to NEC is a promising approach that might provide new insights into its pathogenesis. One of the most important proteins that play a significant role in the pathogenesis of NEC is Toll-like receptor 4 (TLR4) which recognizes lipopolysaccharide found in Gram-negative bacteria. In intestinal epithelial cells, a protein encoded by the SIGIRR gene is a major inhibitor of TLR4 signaling. A few SIGIRR variants, including rare p.Y168X and p.S80Y, have already been identified in preterm infants with NEC, but their pathogenic significance remains unclear. This study aimed to investigate the spectrum of SIGIRR genetic variants in term newborns with CHD and to assess their potential association with NEC."
+        },
+        {
+            "pmid": "29247987",
+            "title": "Suppression of inflammation and acquired immunity by IL-37.",
+            "pubdate": "2018 Jan",
+            "abstract": "IL-37 is a unique member of the IL-1 family of cytokines, which functions as a natural suppressor of inflammatory and immune responses. Immune and non-immune cells produce IL-37 precursor following pro-inflammatory stimuli. Following activating cleavage by caspase-1, mature IL-37 translocates to the nucleus, where it suppresses transcription of pro-inflammatory genes. Both precursor and mature IL-37 are also secreted in the extracellular space, where they bind IL-18R\u03b1 and recruit the IL-1R8 (formerly TIR8 or SIGIRR), which transduces anti-inflammatory signals by suppressing NF-kB and MAPK and by activating Mer-PTEN-DOK pathways. During inflammation, IL-37 restores the metabolism of the cell by reducing succinate, inhibiting mTOR, and activating AMPK. Transgenic mice expressing human IL-37 and wild type mice treated with recombinant human IL-37 are protected from several experimental models of inflammation, including endotoxin shock, colitis, lung and spinal cord injury, coronary artery disease, arthritis and inflammation-induced fatigue, while also exhibiting reduced adaptive immune responses. In humans, IL-37 likely functions to limit excessive inflammation: accordingly, IL-37 levels are abnormal in patients with inflammatory and autoimmune diseases. In this review, we provide an overview of the discovery and biology of IL-37, and discuss the potential for development of this cytokine as a therapeutic agent."
+        },
+        {
+            "pmid": "22634523",
+            "title": "Association study of IRAK-M and SIGIRR genes with SLE in a large European-descent population.",
+            "pubdate": "2012 Oct",
+            "abstract": "The aim of this study was to evaluate the relevance of genetic variants of interleukin receptor-associated kinase-M (IRAK-M) (rs11465955, rs1624395, rs1152888 and rs1370128) and single immunoglobulin IL1-1R-related molecule (SIGIRR) (rs3210908) genes in systemic lupus erythematosus (SLE) in four independent European-descent populations."
+        },
+        {
+            "pmid": "40440802",
+            "title": "Implementation of TRAF3IP2 and SIGIRR gene polymorphisms and their expression levels in autoimmune thyroid diseases.",
+            "pubdate": "2025",
+            "abstract": "Genetics plays a crucial role in the development of autoimmune thyroid diseases (AITDs), including Graves' disease (GD) and Hashimoto's thyroiditis (HT). This study evaluated the relationship between TRAF3IP2 and SIGIRR gene expression, their polymorphisms (rs13210247 and rs7396562, respectively), and AITDs risk. Gene expression and polymorphism genotyping were assessed by real-time PCR in 150 participants (50 GD, 50\u00a0HT, and 50 controls). TRAF3IP2 expression was considerably higher in GD and HT in contrast to controls. Regression analysis of TRAF3IP2 rs13210247 demonstrated a significant association with GD and HT risk. The AG genotype proved a considerable relationship with GD risk. At the same time, the AG genotype and the G allele exhibited a notable relationship with HT incidence. SIGIRR expression was notably downregulated in GD and HT versus controls. For rs7396562, the regression analysis demonstrated that the CA, AA, CA+AA genotypes, and A allele significantly correlated with GD risk. They are also notably linked with HT risk. We concluded that altered TRAF3IP2 and SIGIRR gene expression and their genetic variants may contribute to AITDs susceptibility."
+        },
+        {
+            "pmid": "34036103",
+            "title": "Single Immunoglobulin IL-1-Related Receptor (SIGIRR) Gene rs7396562 Polymorphism and Expression Level in Rheumatoid Arthritis.",
+            "pubdate": "2021",
+            "abstract": "The aim of our study was to investigate the association of single-nucleotide polymorphism (SNP) and mRNA expression profile of single immunoglobulin IL-1-related receptor (SIGIRR) in rheumatoid arthritis (RA) in a Chinese population."
+        },
+        {
+            "pmid": "25963006",
+            "title": "SIGIRR genetic variants in premature infants with necrotizing enterocolitis.",
+            "pubdate": "2015 Jun",
+            "abstract": "Necrotizing enterocolitis (NEC) is a severe form of bowel disease that develops in premature infants. Although animal data and human studies suggest that aberrant activation of the intestinal immune system contributes to NEC, the pathogenesis remains unclear. We hypothesized that inherited defects in the regulation of Toll-like receptor signaling can contribute to NEC susceptibility in premature infants. A forward genetic screen done in an infant with lethal NEC using exome sequencing identified a novel stop mutation (p.Y168X) and a rare missense variant (p.S80Y) in SIGIRR, a gene that inhibits intestinal Toll-like receptor signaling. Functional studies carried out in human embryonic kidney cells and intestinal epithelial cells demonstrated that SIGIRR inhibited inflammation induced by lipopolysaccharide, a cell wall component of Gram-negative bacteria implicated in NEC. The genetic variants identified in the infant with NEC resulted in loss of SIGIRR function and exaggerated inflammation in response to lipopolysaccharide. Additionally, Sanger sequencing identified missense, stop, or splice region SIGIRR variants in 10 of 17 premature infants with stage II+ NEC. To the best of our knowledge, this is one of the first reports of a phenotype associated with SIGIRR in humans. Our data provide novel mechanistic insight into the probable causation of NEC and support additional investigation of the hypothesis that inherited defects in the regulation of innate immune signaling can contribute to NEC susceptibility in premature infants."
+        },
+        {
+            "pmid": "27148268",
+            "title": "Regulatory Role of IL-1R8 in Immunity and Disease.",
+            "pubdate": "2016",
+            "abstract": "Interleukin-1 receptor family members (ILRs) and toll-like receptors (TLRs) are characterized by the presence of a conserved intracellular domain and the toll-IL-1resistance (TIR) domain and are key players in immunity and inflammation. ILR and TLR signaling is tightly regulated at different levels. All cell types of the innate immune system express ILRs and TLRs. In addition, IL-1 family members are emerging as key players in the differentiation and function of innate and adaptive lymphoid cells. IL-1R8, also known as TIR8 or SIGIRR, is a fringe member of the ILR family and acts as a negative regulator of ILR and TLR signaling, which dampens ILR- and TLR-mediated cell activation. IL-1R8 is a component of the receptor recognizing human IL-37. Here, we summarize our current understanding of the structure and function of IL-1R8, focusing on its role in different pathological conditions, ranging from infectious and sterile inflammation to autoimmunity and cancer-related inflammation."
+        },
+        {
+            "pmid": "34248996",
+            "title": "Current Understanding of IL-37 in Human Health and Disease.",
+            "pubdate": "2021",
+            "abstract": "IL-37 is a recently discovered cytokine in the IL-1 family exerting broad protective effects on inflammatory diseases, autoimmune diseases, and cancer. Immune and non-immune cells produce the IL-37 precursor upon pro-inflammatory stimuli. Intracellularly, caspase-1 cleaves and activates IL-37, and its mature form binds to Smad3; this complex translocates into the nucleus where it suppresses cytokine production, consequently reducing inflammation. Extracellularly, IL-37 forms a complex with IL-18R\u03b1 and IL-1R8 (formerly TIR8 or SIGIRR) that transduces anti-inflammatory signals by the suppression of NF-\u03baB and MAPK and the activation of Mer-PTEN-DOK pathways. During inflammation, IL-37 suppresses the expression of several pro-inflammatory cytokine in favor to the expression of the anti-inflammatory ones by the regulation of macrophage polarization, lipid metabolism, inflammasome function, TSLP synthesis and miRNAs function. Moreover, IL-37 not only regulates the innate and acquired immunity, but also improves aging-associated immunosenescence. Furthermore, IL-37 exerts an inhibitory effect on tumor angiogenesis and metastasis, and progression. Finally, IL-37 may have a potential ability to reduce excessive inflammation since it is aberrantly expressed in patients with inflammatory diseases, autoimmune diseases, and cancer, thus, it may be used as a marker for different types of diseases. Therefore, this review provides an updated view of the role of IL-37 in human health and disease, and discusses the potential of IL-37 as a therapeutic target and biomarker in inflammatory diseases, autoimmune diseases, and cancer."
+        },
+        {
+            "pmid": "31396542",
+            "title": "Cross-Disease Innate Gene Signature: Emerging Diversity and Abundance in RA Comparing to SLE and SSc.",
+            "pubdate": "2019",
+            "abstract": "Overactivation of the innate immune system together with the impaired downstream pathway of type I interferon-responding genes is a hallmark of rheumatoid arthritis (RA), systemic lupus erythematosus (SLE), and systemic sclerosis (SSc). To date, limited data on the cross-disease innate gene signature exists among those diseases. We compared therefore an innate gene signature of Toll-like receptors (TLRs), seven key members of the interleukin (IL)1/IL1R family, and CXCL8/IL8 in peripheral blood mononuclear cells from well-defined patients with active stages of RA (n = 36, DAS28 \u2265 3.2), SLE (n = 28, SLEDAI > 6), and SSc (n = 22, revised\u2009EUSTAR\u2009index > 2.25). Emerging diversity and abundance of the innate signature in RA patients were detected: RA was characterized by the upregulation of TLR3, TLR5, IL1RAP/IL1R3, IL18R1, and SIGIRR/IL1R8 when compared to SSc (P corr < 0.02) and of TLR2, TLR5, and SIGIRR/IL1R8 when compared to SLE (P corr < 0.02). Applying the association rule analysis, six rules (combinations and expression of genes describing disease) were identified for RA (most frequently included high TLR3 and/or IL1RAP/IL1R3) and three rules for SLE (low IL1RN and IL18R1) and SSc (low TLR5 and IL18R1). This first cross-disease study identified emerging heterogeneity in the innate signature of RA patients with many upregulated innate genes compared to that of SLE and SSc."
+        },
+        {
+            "pmid": "35887095",
+            "title": "A Splice Switch in SIGIRR Causes a Defect of IL-37-Dependent Anti-Inflammatory Activity in Cystic Fibrosis Airway Epithelial Cells.",
+            "pubdate": "2022 Jul 13",
+            "abstract": "Cystic fibrosis (CF) is a hereditary disease typically characterized by infection-associated chronic lung inflammation. The persistent activation of toll-like receptor (TLR) signals is considered one of the mechanisms for the CF hyperinflammatory phenotype; however, how negative regulatory signals of TLRs associate with CF inflammation is still elusive. Here, we showed that the cell surface expression of a single immunoglobulin interleukin-1 receptor (IL-1R)-related molecule (SIGIRR), a membrane protein essential for suppressing TLRs- and IL-1R-dependent signals, was remarkably decreased in CF airway epithelial cells compared to non-CF cells. Notably, CF airway epithelial cells specifically and highly expressed a unique, alternative splice isoform of the SIGIRR that lacks exon 8 (\u03948-SIGIRR), which results in the production of a C-terminal truncated form of the SIGIRR. \u03948-SIGIRR was expressed intracellularly, and its over-expression abolished the cell surface expression and function of the full-length SIGIRR (WT-SIGIRR), indicating its dominant-negative effect leading to the deficiency of anti-inflammatory activity in CF cells. Consistently, IL-37, a ligand for the SIGIRR, failed to suppress viral dsRNA analogue poly(I:C)-dependent JNK activation and IL-8 production, confirming the reduction in the functional WT-SIGIRR expression in the CF cells. Together, our studies reveal that SIGIRR-dependent anti-inflammatory activity is defective in CF airway epithelial cells due to the unique splicing switch of the SIGIRR gene and provides the first evidence of IL-37-SIGIRR signaling as a target of CF airway inflammation."
+        },
+        {
+            "pmid": "31204278",
+            "title": "The deubiquitinase USP13 stabilizes the anti-inflammatory receptor IL-1R8/Sigirr to suppress lung inflammation.",
+            "pubdate": "2019 Jul",
+            "abstract": "The Single immunoglobin interleukin-1 (IL-1)-related receptor (Sigirr), also known as IL-1R8, has been shown to exhibit broad anti-inflammatory effects against inflammatory diseases including acute lung injury, while molecular regulation of IL-1R8/Sigirr protein stability has not been reported. This study is designed to determine whether stabilization of IL-1R8/Sigirr by a deubiquitinating enzyme (DUB) is sufficient to suppress inflammatory responses and lessen lung inflammation."
+        },
+        {
+            "pmid": "33400290",
+            "title": "IL-37-induced activation of glycogen synthase kinase 3\u03b2 promotes IL-1R8/Sigirr phosphorylation, internalization, and degradation in lung epithelial cells.",
+            "pubdate": "2021 Aug",
+            "abstract": "Interleukin (IL)-37 diminishes a variety of inflammatory responses through ligation to its receptor IL-1R8/Sigirr. Sigirr is a Toll like receptor/IL-1R family member. We have shown that Sigirr is not stable in response to IL-37 treatment. IL-37-induced Sigirr degradation is mediated by the ubiquitin-proteasome system, and the process is reversed by a deubiquitinase, USP13. However, the molecular mechanisms by which USP13 regulates Sigirr stability have not been revealed. In this study, we investigate the roles of glycogen synthesis kinase 3\u03b2 (GSK3\u03b2) in Sigirr phosphorylation and stability. IL-37 stimulation induced Sigirr phosphorylation and degradation, as well as activation of GSK3\u03b2. Inhibition of GSK3\u03b2 attenuated IL-37-induced Sigirr phosphorylation, while exogenous expressed GSK3\u03b2 promoted Sigirr phosphorylation at threonine (T)372 residue. Sigirr association with GSK3\u03b2 was detected. Amino acid residues 51-101 in GSK3\u03b2 were identified as the Sigirr binding domain. These data indicate that GSK3\u03b2 mediates IL-37-induced threonine phosphorylation of Sigirr. Further, we investigated the role of GSK3\u03b2-mediated phosphorylation of Sigirr in Sigirr degradation. Inhibition of GSK3\u03b2 attenuated IL-37-induced Sigirr degradation, while T372 mutant of Sigirr was resistant to IL-37-mediated degradation. Furthermore, inhibition of Sigirr phosphorylation prevented Sigirr internalization and association with USP13, suggesting GSK3\u03b2 promotes Sigirr degradation through disrupting Sigirr association with USP13."
+        },
+        {
+            "pmid": "28153604",
+            "title": "Ectopic expression of SIGIRR in the colon ameliorates colitis in mice by downregulating TLR4/NF-\u03baB overactivation.",
+            "pubdate": "2017 Mar",
+            "abstract": "Inflammatory bowel disease (IBD) is characterized by uncontrolled immune responses in inflamed mucosa, especially the TLR (Toll-like receptor) signaling pathway. Single Ig domain containing IL-1 receptor-related molecule (SIGIRR), a negative regulator of the TLR signaling pathway, whether had a therapeutic effect in a mouse model of IBD, and the underlying mechanism has not been investigated."
+        }
+    ],
+    "pubmed_pmids": [
+        "21793795",
+        "36600293",
+        "39116634",
+        "39013482",
+        "34740617",
+        "36401167",
+        "34253575",
+        "38766461",
+        "29247987",
+        "22634523",
+        "40440802",
+        "34036103",
+        "25963006",
+        "27148268",
+        "34248996",
+        "31396542",
+        "35887095",
+        "31204278",
+        "33400290",
+        "28153604"
+    ],
+    "llm_raw_response": "Let me analyze this systematically.\n\n**Step 1: Understanding the phenotype**\nLymphocytes [#/volume] in Blood by Automated count = lymphocyte count in blood, a standard hematological measurement.\n\n**Step 2: Reviewing the literature**\nI need to identify studies that directly link SIGIRR variants/expression to lymphocyte counts in blood.\n\n**Step 3: Analyzing each article**\n\n- Most articles focus on SIGIRR's role in inflammatory diseases (RA, SLE, psoriasis, IBD, NEC, CF, etc.)\n- Several mention SIGIRR's function as a negative regulator of TLR/IL-1R signaling\n- Articles discuss immune cell activation, dendritic cells, CD4 T cells, neutrophil infiltration\n- **Critical observation**: While many articles discuss immune cells and inflammation, NONE directly measure or report lymphocyte counts in blood as an outcome\n- The articles mention lymphocytes in context (e.g., \"lymphocyte specific protein,\" CD4 T cell abnormalities) but do not present data showing SIGIRR variants/expression correlate with or cause changes in blood lymphocyte numbers\n\n**Step 4: Checking for human genetic studies**\n- PMID 22634523: Association study of SIGIRR with SLE - does not measure lymphocyte counts\n- PMID 40440802: SIGIRR polymorphisms in autoimmune thyroid disease - no lymphocyte count data\n- PMID 34036103: SIGIRR SNP in RA - no lymphocyte count measurements\n- PMID 25963006: SIGIRR variants in NEC - focuses on intestinal inflammation, not blood lymphocytes\n\n**Step 5: Checking for mechanistic relevance**\nWhile SIGIRR regulates immune signaling and affects lymphocyte activation/differentiation (particularly CD4 T cells per PMID 36401167), this is distinct from affecting peripheral blood lymphocyte counts. The literature shows SIGIRR influences lymphocyte function and tissue infiltration, not necessarily circulating lymphocyte numbers.\n\n**Conclusion**\nThere is no direct evidence that SIGIRR variants or expression changes are associated with or cause changes in blood lymphocyte counts. The biological plausibility exists (SIGIRR affects immune cell function), but no human studies measure this phenotype, and no animal studies specifically report lymphocyte count changes.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While SIGIRR is a well-characterized negative regulator of TLR and IL-1R signaling pathways that are central to immune cell activation and differentiation, no studies in this literature directly measure or report an association between SIGIRR variants/expression and blood lymphocyte counts in humans. The biological plausibility exists because SIGIRR influences CD4 T cell abnormalities and immune cell infiltration in various inflammatory diseases, but the specific phenotype of circulating lymphocyte numbers has not been investigated. The relationship remains at the level of mechanistic hypothesis rather than demonstrated genetic association.</justification>\n  <pmids>\n    <pmid>36401167</pmid>\n    <pmid>27148268</pmid>\n    <pmid>34248996</pmid>\n    <pmid>29247987</pmid>\n    <pmid>22634523</pmid>\n    <pmid>40440802</pmid>\n    <pmid>34036103</pmid>\n    <pmid>25963006</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Hypothesized",
+        "justification": "While SIGIRR is a well-characterized negative regulator of TLR and IL-1R signaling pathways that are central to immune cell activation and differentiation, no studies in this literature directly measure or report an association between SIGIRR variants/expression and blood lymphocyte counts in humans. The biological plausibility exists because SIGIRR influences CD4 T cell abnormalities and immune cell infiltration in various inflammatory diseases, but the specific phenotype of circulating lymphocyte numbers has not been investigated. The relationship remains at the level of mechanistic hypothesis rather than demonstrated genetic association.",
+        "pmids": [
+            "36401167",
+            "27148268",
+            "34248996",
+            "29247987",
+            "22634523",
+            "40440802",
+            "34036103",
+            "25963006"
+        ]
+    },
+    "api_response": {
+        "gene_name": "SIGIRR",
+        "gene_aliases": [
+            "IL-1R8",
+            "TIR8"
+        ],
+        "phenotype": "Lymphocytes [#/volume] in Blood by Automated count",
+        "synonyms": [
+            "Lymphocyte count",
+            "Absolute lymphocyte count",
+            "WBC differential - lymphocytes",
+            "Lymphocytes per microliter",
+            "Lymphocytes per cubic millimeter",
+            "Automated lymphocyte enumeration",
+            "Blood lymphocyte number",
+            "Lymphocyte concentration in blood",
+            "Blood lymphocyte concentration",
+            "Lymphocyte number in blood",
+            "Lymphocyte number",
+            "Lymphocyte absolute value",
+            "Automated lymphocyte count",
+            "Lymphocyte enumeration"
+        ],
+        "verdict": "Hypothesized",
+        "justification": "While SIGIRR is a well-characterized negative regulator of TLR and IL-1R signaling pathways that are central to immune cell activation and differentiation, no studies in this literature directly measure or report an association between SIGIRR variants/expression and blood lymphocyte counts in humans. The biological plausibility exists because SIGIRR influences CD4 T cell abnormalities and immune cell infiltration in various inflammatory diseases, but the specific phenotype of circulating lymphocyte numbers has not been investigated. The relationship remains at the level of mechanistic hypothesis rather than demonstrated genetic association.",
+        "articles_found": 20,
+        "cited_articles": [
+            {
+                "pmid": "36401167",
+                "title": "SIGIRR deficiency contributes to CD4 T cell abnormalities by facilitating the IL1/C/EBP\u03b2/TNF-\u03b1 signaling axis in rheumatoid arthritis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36401167/"
+            },
+            {
+                "pmid": "27148268",
+                "title": "Regulatory Role of IL-1R8 in Immunity and Disease.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27148268/"
+            },
+            {
+                "pmid": "34248996",
+                "title": "Current Understanding of IL-37 in Human Health and Disease.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34248996/"
+            },
+            {
+                "pmid": "29247987",
+                "title": "Suppression of inflammation and acquired immunity by IL-37.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29247987/"
+            },
+            {
+                "pmid": "22634523",
+                "title": "Association study of IRAK-M and SIGIRR genes with SLE in a large European-descent population.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/22634523/"
+            },
+            {
+                "pmid": "40440802",
+                "title": "Implementation of TRAF3IP2 and SIGIRR gene polymorphisms and their expression levels in autoimmune thyroid diseases.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40440802/"
+            },
+            {
+                "pmid": "34036103",
+                "title": "Single Immunoglobulin IL-1-Related Receptor (SIGIRR) Gene rs7396562 Polymorphism and Expression Level in Rheumatoid Arthritis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34036103/"
+            },
+            {
+                "pmid": "25963006",
+                "title": "SIGIRR genetic variants in premature infants with necrotizing enterocolitis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25963006/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "34662886",
+                "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                "abstract": "",
+                "year": "2021 Nov",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38351177",
+                "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                "abstract": "",
+                "year": "2024 Feb 13",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.015148,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000996,
+                "output_cost": 0.002535,
+                "total_cost": 0.003531
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.007,
+                "output_cost": 0.004145,
+                "total_cost": 0.011145
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000437,
+                "output_cost": 3.5e-05,
+                "total_cost": 0.000472
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000185187",
+            "traits_count": 33,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_SIGIRR_Lymphocytes_volume_in_Blood_by_Automated_count.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.37791411415485715,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.34899979949512433,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.3321935910604178,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.3211403130358243,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007993",
+                    "name": "lymphocyte percentage of leukocytes",
+                    "score": 0.24751272225547707,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022329",
+                    "name": "triglycerides to total lipids in IDL percentage ",
+                    "score": 0.22471045330926398,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.21322213037467735,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022237",
+                    "name": "cholesterol to total lipids in medium HDL percentage ",
+                    "score": 0.2101569695898995,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004614",
+                    "name": "apolipoprotein A 1 measurement",
+                    "score": 0.2053079895969693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022321",
+                    "name": "triglycerides in medium HDL measurement ",
+                    "score": 0.18070318841357538,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021903",
+                    "name": "cholesterol in medium HDL measurement ",
+                    "score": 0.1771961461012337,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.17635386453139398,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022251",
+                    "name": "cholesteryl esters to total lipids in medium HDL percentage ",
+                    "score": 0.17362140446646832,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022341",
+                    "name": "triglycerides to total lipids in very small VLDL percentage ",
+                    "score": 0.17362140446646832,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.17119481088442645,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022149",
+                    "name": "triglycerides in IDL measurement",
+                    "score": 0.16509339426803066,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.162649962516806,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000110",
+                    "name": "bone tissue density",
+                    "score": 0.08801383555153536,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004536",
+                    "name": "total blood protein measurement",
+                    "score": 0.08787337141265218,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.08714526467573855,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000544",
+                    "name": "infection",
+                    "score": 0.08498766100478798,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.08431288477886008,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003869",
+                    "name": "breast neoplasm",
+                    "score": 0.07428555079162505,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001370",
+                    "name": "Rheumatoid arthritis",
+                    "score": 0.07406051608942003,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.07402177576898421,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000195",
+                    "name": "metabolic syndrome",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.06406864967474175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045206",
+                    "name": "level of serum globulin type protein",
+                    "score": 0.06321233752106506,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006527",
+                    "name": "smoking status measurement",
+                    "score": 0.06307082530673257,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000681",
+                    "name": "renal cell carcinoma",
+                    "score": 0.05728487747612879,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004246",
+                    "name": "mucocutaneous lymph node syndrome",
+                    "score": 0.05125867262335322,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.05106040710860195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1002029",
+                    "name": "chronic rhinosinusitis with nasal polyps",
+                    "score": 0.051002019946488834,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "34662886",
+                    "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2021 Nov",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38351177",
+                    "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                    "abstract": "",
+                    "year": "2024 Feb 13",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "lymphocyte count",
+                "input_tokens": 437,
+                "output_tokens": 7
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.37791411415485715,
+        "raw_response": "Let me analyze this systematically.\n\n**Step 1: Understanding the phenotype**\nLymphocytes [#/volume] in Blood by Automated count = lymphocyte count in blood, a standard hematological measurement.\n\n**Step 2: Reviewing the literature**\nI need to identify studies that directly link SIGIRR variants/expression to lymphocyte counts in blood.\n\n**Step 3: Analyzing each article**\n\n- Most articles focus on SIGIRR's role in inflammatory diseases (RA, SLE, psoriasis, IBD, NEC, CF, etc.)\n- Several mention SIGIRR's function as a negative regulator of TLR/IL-1R signaling\n- Articles discuss immune cell activation, dendritic cells, CD4 T cells, neutrophil infiltration\n- **Critical observation**: While many articles discuss immune cells and inflammation, NONE directly measure or report lymphocyte counts in blood as an outcome\n- The articles mention lymphocytes in context (e.g., \"lymphocyte specific protein,\" CD4 T cell abnormalities) but do not present data showing SIGIRR variants/expression correlate with or cause changes in blood lymphocyte numbers\n\n**Step 4: Checking for human genetic studies**\n- PMID 22634523: Association study of SIGIRR with SLE - does not measure lymphocyte counts\n- PMID 40440802: SIGIRR polymorphisms in autoimmune thyroid disease - no lymphocyte count data\n- PMID 34036103: SIGIRR SNP in RA - no lymphocyte count measurements\n- PMID 25963006: SIGIRR variants in NEC - focuses on intestinal inflammation, not blood lymphocytes\n\n**Step 5: Checking for mechanistic relevance**\nWhile SIGIRR regulates immune signaling and affects lymphocyte activation/differentiation (particularly CD4 T cells per PMID 36401167), this is distinct from affecting peripheral blood lymphocyte counts. The literature shows SIGIRR influences lymphocyte function and tissue infiltration, not necessarily circulating lymphocyte numbers.\n\n**Conclusion**\nThere is no direct evidence that SIGIRR variants or expression changes are associated with or cause changes in blood lymphocyte counts. The biological plausibility exists (SIGIRR affects immune cell function), but no human studies measure this phenotype, and no animal studies specifically report lymphocyte count changes.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While SIGIRR is a well-characterized negative regulator of TLR and IL-1R signaling pathways that are central to immune cell activation and differentiation, no studies in this literature directly measure or report an association between SIGIRR variants/expression and blood lymphocyte counts in humans. The biological plausibility exists because SIGIRR influences CD4 T cell abnormalities and immune cell infiltration in various inflammatory diseases, but the specific phenotype of circulating lymphocyte numbers has not been investigated. The relationship remains at the level of mechanistic hypothesis rather than demonstrated genetic association.</justification>\n  <pmids>\n    <pmid>36401167</pmid>\n    <pmid>27148268</pmid>\n    <pmid>34248996</pmid>\n    <pmid>29247987</pmid>\n    <pmid>22634523</pmid>\n    <pmid>40440802</pmid>\n    <pmid>34036103</pmid>\n    <pmid>25963006</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "21793795",
+            "36600293",
+            "39116634",
+            "39013482",
+            "34740617",
+            "36401167",
+            "34253575",
+            "38766461",
+            "29247987",
+            "22634523",
+            "40440802",
+            "34036103",
+            "25963006",
+            "27148268",
+            "34248996",
+            "31396542",
+            "35887095",
+            "31204278",
+            "33400290",
+            "28153604"
+        ]
+    }
+}

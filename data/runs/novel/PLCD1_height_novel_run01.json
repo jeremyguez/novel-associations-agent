@@ -1,0 +1,562 @@
+{
+    "gene_name": "PLCD1",
+    "phenotype": "height",
+    "synonyms": [
+        "Stature",
+        "Body height",
+        "Standing height",
+        "Linear growth",
+        "Tallness",
+        "Vertical measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "36849889",
+            "title": "Phospholipase C delta 1 inhibits WNT/\u03b2-catenin and EGFR-FAK-ERK signaling and is disrupted by promoter CpG methylation in renal cell carcinoma.",
+            "pubdate": "2023 Feb 27",
+            "abstract": "PLCD1, located at 3p22, encodes an enzyme that mediates cellular metabolism and homeostasis, intracellular signal transduction and movement. PLCD1 plays a pivotal role in tumor suppression of several types of cancers; however, its expression and underlying molecular mechanisms in renal cell carcinoma (RCC) pathogenesis remain elusive."
+        },
+        {
+            "pmid": "29793503",
+            "title": "Abnormalities of hair structure and skin histology derived from CRISPR/Cas9-based knockout of phospholipase C-delta 1 in mice.",
+            "pubdate": "2018 May 25",
+            "abstract": "Hairless mice have been widely applied in skin-related researches, while hairless pigs will be an ideal model for skin-related study and other biomedical researches because of the similarity of skin structure with humans. The previous study revealed that hairlessness phenotype in nude mice is caused by insufficient expression of phospholipase C-delta 1 (PLCD1), an essential molecule downstream of Foxn1, which encouraged us to generate PLCD1-deficient pigs. In this study, we plan to firstly produce PLCD1 knockout (KO) mice by CRISPR/Cas9 technology, which will lay a solid foundation for the generation of hairless PLCD1 KO pigs."
+        },
+        {
+            "pmid": "41214543",
+            "title": "PLCD1 expression for early detection and prognosis in High-Grade serous ovarian cancer.",
+            "pubdate": "2025 Nov 10",
+            "abstract": "High-grade serous ovarian cancer (HGSOC) is the most common and aggressive subtype of epithelial ovarian cancer, characterized by rapid progression and poor prognosis. Despite advances in treatment, most cases are diagnosed at an advanced stage, and current diagnostic markers such as CA-125 have limited utility for early detection or treatment stratification. This study aimed to investigate the clinical significance and biological Function of phospholipase C delta 1 (PLCD1) in HGSOC."
+        },
+        {
+            "pmid": "31049339",
+            "title": "Spontaneous Quick Resolution of Uncombable Hair Syndrome-Like Disease.",
+            "pubdate": "2019 Apr",
+            "abstract": "Uncombable hair syndrome (UHS) is a unique hair shaft disease characterized by frizzy, straw-colored hair, which is resistant to combing and brushing. Familial cases have been described, and recently mutations in genes related to trichohyalin production have been reported as the cause for this condition. UHS usually manifests during early childhood, and gradually resolves at puberty. Herein, we report on a 2-year-old boy whose hair changed to a UHS-like phenotype \"overnight\" with no apparent trigger. The condition resolved abruptly after 9 months. Genetic analysis revealed a heterozygous variant in the PLCD1 gene, which has been connected to hair development. This case raises the possibility that a genetic cause can lead to a temporary change in hair shaft appearance, possibly after exposure to a yet unknown external trigger."
+        },
+        {
+            "pmid": "35761947",
+            "title": "Origin recognition complex 1 regulates phospholipase C\u03b41 to inhibit cell proliferation, migration and epithelial-mesenchymal transition in lung adenocarcinoma.",
+            "pubdate": "2022 Aug",
+            "abstract": "As a common pulmonary malignant disease, lung adenocarcinoma exhibits high mortality and morbidity rate. Phospholipase C\u03b41 (PLCD1), an enzyme involved in the homeostasis of energy metabolism, is downregulated in lung adenocarcinoma. According to GEPIA, origin recognition complex 1 (ORC1) is a highly expressed gene in lung adenocarcinoma and is negatively associated with PLCD1. To the best of our knowledge, the present study was the first to investigate the role of ORC1 in regulating PLCD1 in lung adenocarcinoma. According to TCGA database, low expression of PLCD1 was correlated with the low overall survival rate of patients suffering from lung adenocarcinoma. The protein and mRNA expression levels of PLCD1 and ORC1 were detected in A549 cells by western blot analysis and reverse transcription-quantitative PCR, respectively. Cell proliferation, invasion and migration were analyzed by MTT, colony formation, Transwell and wound healing assay. Immunofluorescence staining was adopted to estimate the content of Ki67 and western blot was applied for the evaluation of PLCD1, MMP2, MMP9, E-cadherin, N-cadherin, vimentin, Snail and ORC. The binding interaction between ORC1 and PLCD1 was analyzed using chromatin immunoprecipitation and luciferase reporter enzyme gene assays. The results indicated that PLCD1 was lowly expressed in lung adenocarcinoma cells in comparison with that in 16HBE. When PLCD1 was overexpressed in cancer cells, cell proliferation, invasion and migration were significantly inhibited. However, in the presence of both ORC1 and PLCD1 overexpression, the suppressive effects of PLCD1 overexpression alone on cell proliferation, invasion, migration and EMT were attenuated. In conclusion, ORC1 was indicated to inhibit PLCD1, thus regulating the proliferation, migration and EMT processes of lung adenocarcinoma cells, which suggested that ORC1 might be a target for the treatment of lung adenocarcinoma."
+        },
+        {
+            "pmid": "36794559",
+            "title": "One recurrent heterozygous mutation of the PLCD1 gene in a Chinese family with hereditary leukonychia: A case report and genotype-phenotype correlation analysis.",
+            "pubdate": "2023 Aug",
+            "abstract": ""
+        },
+        {
+            "pmid": "21665001",
+            "title": "Hereditary leukonychia, or porcelain nails, resulting from mutations in PLCD1.",
+            "pubdate": "2011 Jun 10",
+            "abstract": "Hereditary leukonychia (porcelain nails or white nails) is a rare nail disorder with an unknown genetic basis. To identify variants in a gene underlying this phenotype, we identified four families of Pakistani origin showing features of hereditary leukonychia. All 20 nails of each affected individual were chalky and white in appearance, consistent with total leukonychia, with no other cutaneous, appendageal, or systemic findings. By using Affymetrix 10K chip, we established linkage to chromosome 3p21.3-p22 with a LOD score (Z) of 5.1. We identified pathogenic mutations in PLCD1 in all four families, which encodes phosphoinositide-specific phospholipase C delta 1 subunit, a key enzyme in phosphoinositide metabolism. We then identified localization of PLCD1 in the nail matrix. It was recently shown that PLCD1 is a component of the human nail plate by proteomic analysis and is localized in the matrix of human nails. Furthermore, mutations detected in PLCD1 resulted in reduced enzymatic activity in\u00a0vitro. Our data show that mutations in PLCD1 underlie hereditary leukonychia, revealing a gene involved in molecular control of nail growth."
+        },
+        {
+            "pmid": "40511413",
+            "title": "PI(4,5)P(2) Imaging Using a GFP Reporter in Living Cells.",
+            "pubdate": "2025 Jun 5",
+            "abstract": "Phosphatidylinositol 4,5-bisphosphate [PI(4,5)P2] is a phospholipid enriched on the cytoplasmic leaflet of the plasma membrane, where it plays important roles in membrane trafficking and cytoskeletal dynamics through proteins that directly bind to it. PI(4,5)P2 can be metabolized to other phosphorylated forms of phosphatidylinositol to regulate numerous processes such as cell growth and development. PI(4,5)P2 can also be hydrolyzed to generate the second messengers diacylglycerol (DAG) and inositol triphosphate (IP3). Altered metabolism or mislocalization of PI(4,5)P2 can perturb one or more of its functions and contribute to disease states. Here, we present a protocol to visualize and quantify the localization of PI(4,5)P2 in live cells. The protocol uses a highly specific PI(4,5)P2 protein binding domain coupled to enhanced green fluorescence protein (PH-PLCD1-GFP), enabling localization and quantification of cytosol-facing PI(4,5)P2 to be determined. Localization and quantification of the PH-PLCD1-GFP, PI(4,5)P2 specific probe, is enabled by fluorescence imaging and confocal microscopy. This approach can be used to study the dynamics of PI(4,5)P2 localization temporally in live cells under both physiological and pathological conditions. Key features \u2022 Protocol for the quantification of PI(4,5)P2 membrane localization in live cells. \u2022 Uses the expression of the highly specific PH-PLCD1-GFP, PI(4,5)P2 probe, in cells, followed by fluorescence image acquisition using confocal microscopy and subsequent image processing. \u2022 Adaptable to various cell types and experimental conditions. \u2022 Presents detailed instructions for reagent preparation, fluorescence measurement, and quantification."
+        },
+        {
+            "pmid": "30425913",
+            "title": "Mutation in Phospholipase C, \u03b41 (PLCD1) Gene Underlies Hereditary Leukonychia in a Pashtun Family and Review of the Literature.",
+            "pubdate": "2018 Jun",
+            "abstract": "Human hereditary leukonychia is a rare nail disorder characterized by nail plates whitening on all finger and toe nails. Inheritance pattern is both autosomal dominant and recessive. To date, the only gene, phospholipase C, \u03b41 (PLCD1), on chromosome 3p22.2 has been reported to be involved in hereditary leukonychia. In the present study, a family of Pakhtun ethnicity, carrying leukonychia phenotype was investigated. The family inherited the phenotype in an autosomal dominant fashion. Affected individuals exhibited characteristic features of hereditary leukonychia with involvement of nails on both the hands and feet. Sequence analysis of DNA detected a p.Cys209Arg mutation, reported for the first time in a Pakistani Pashtun family."
+        },
+        {
+            "pmid": "30003652",
+            "title": "Identification of a novel PLCD1 mutation in Chinese Han pedigree with hereditary leukonychia and koilonychia.",
+            "pubdate": "2019 Jun",
+            "abstract": "Hereditary leukonychia is a rare nail dystrophy characterized by distinctive whitening of the nail plate. Mutations in the PLCD1 gene have been identified as a major causative factor in hereditary leukonychia (HL). However, few reports have analyzed the relationship between genotype and phenotype, especially in Chinese HL patients. Our study aims to explore the typical clinical features of hereditary leukonychia cases in Chinese Han pedigree and the correlations with PLCD1 gene mutation."
+        },
+        {
+            "pmid": "38967113",
+            "title": "Evaluation of secretome biomarkers in glioblastoma cancer stem cells: A bioinformatics analysis.",
+            "pubdate": "2024 Jul",
+            "abstract": "Glioblastoma (GBM) is a malignant brain tumor that frequently occurs alongside other central nervous system (CNS) conditions. The secretome of GBM cells contains a diverse array of proteins released into the extracellular space, influencing the tumor microenvironment. These proteins can serve as potential biomarkers for GBM due to their involvement in key biological processes, exploring the secretome biomarkers in GBM research represents a cutting-edge strategy with significant potential for advancing diagnostic precision, treatment monitoring, and ultimately improving outcomes for patients with this challenging brain cancer."
+        },
+        {
+            "pmid": "23969236",
+            "title": "Genetic ablation of phospholipase C delta 1 increases survival in SOD1(G93A) mice.",
+            "pubdate": "2013 Dec",
+            "abstract": "Amyotrophic Lateral Sclerosis (ALS) is a devastating progressive neurodegenerative disease, resulting in selective motor neuron degeneration and paralysis. Patients die approximately 3-5 years after diagnosis. Disease pathophysiology is multifactorial, including excitotoxicity, but is not yet fully understood. Genetic analysis has proven fruitful in the past to further understand genes modulating the disease and increase knowledge of disease mechanisms. Here, we revisit a previously performed microsatellite analysis in ALS and focus on another hit, PLCD1, encoding phospholipase C delta 1 (PLC\u03b41), to investigate its role in ALS. PLC\u03b41 may contribute to excitotoxicity as it increases inositol 1,4,5-trisphosphate (IP3) formation, which releases calcium from the endoplasmic reticulum through IP3 receptors. We find that expression of PLC\u03b41 is increased in ALS mouse spinal cord and in neurons from ALS mice. Furthermore, genetic ablation of this protein in ALS mice significantly increases survival, but does not affect astrogliosis, microgliosis, aggregation or the amount of motor neurons at end stage compared to ALS mice with PLC\u03b41. Interestingly, genetic ablation of PLC\u03b41 prevents nuclear shrinkage of motor neurons in ALS mice at end stage. These results indicate that PLCD1 contributes to ALS and that PLC\u03b41 may be a new target for future studies."
+        },
+        {
+            "pmid": "33786625",
+            "title": "Identification of two novel mutations in the PLCD1 gene in Chinese patients with hereditary leukonychia.",
+            "pubdate": "2021 Jun",
+            "abstract": "Hereditary leukonychia (HL) is a rare nail dystrophy disease, and several different clinical manifestations and mutations in the phospholipase C \u03b4 1 (PLCD1) gene have been reported. The present study reports on one Chinese family and one sporadic case of with HL. The family members exhibited an autosomal dominant pattern of inheritance with the involvement of all the fingers and toenails in all the patients. Of interest, most of the affected members had koilonychia during their childhood. Thus, the present study first used gene mapping with an aim to identify the pathogenic gene underlying koilonychia. Through genome\u2011wide linkage analysis, the pathogenic area of koilonychia was identified on chromosome 3 with multipoint Log of Odds scores >2. A novel pathogenic mutation c.1384G>A (p.E462K) was identified in the PLCD1 gene in all the patients in the family, which confirmed the diagnosis of hereditary leukonychia. A novel mutation c.770G>A (p.R257H) was also detected in one sporadic case of leukonychia. On the basis of these findings and of previous studies, it is suggested that hereditary leukonychia may initially present as koilonychia, whereas hereditary koilonychia does not progress to leukonychia. Moreover, the present study identified two pathogenic variants of the PLCD1 associated with hereditary leukonychia, and highlights the significance of genetic diagnosis."
+        },
+        {
+            "pmid": "29122566",
+            "title": "Mutations of candidate tumor suppressor genes at chromosome 3p in intrahepatic cholangiocarcinoma.",
+            "pubdate": "2017 Dec",
+            "abstract": "The genetic status of candidate tumor suppressor genes (TSGs) at chromosome 3p has not yet been elucidated in intrahepatic cholangiocarcinoma (iCCA). Herein, we retrospectively investigated 32 fresh iCCA case samples from a single medical institution to clarify mutations of 11 TSGs by next-generation sequencing. Validation of the mutations was performed on the MassARRAY platform or by high-resolution melting curve analysis. We then integrated the gene mutations into copy number alterations at chromosome 3p that had been generated in a previous study using the same fresh iCCA samples, and correlated the integration results with the clinicopathologic features. Nine of the 32 (28.1%) iCCA patients had gene mutations at chromosome 3p, totaling 11 mutations across five genes. Those included five (15.6%) BAP1 mutations, two each (6.3%) of CACNA2D3 and RASSF1 mutations, and one each (3.1%) of ATG7 and PLCD1 mutations. Six (18.8%) cases had concurrent loss of chromosome 3p and gene mutations. Patients with TSG mutations had shorter disease-free and survival times than those without the mutations. Our data showed that iCCA patients with TSG mutations at chromosome 3p faced an adverse prognosis. BAP1 was the common target of mutational inactivation and may be a principal driver of 3p21 losses."
+        },
+        {
+            "pmid": "36987828",
+            "title": "Identification of a Novel PLCD1 Variant in a Danish Family with Hereditary Leukonychia.",
+            "pubdate": "2023",
+            "abstract": "A 1-year-old girl presented with porcelain white fingernails, accidentally discovered when she was referred for an infantile hemangioma consultation. The family reported that the nails had been milky white since birth and her father had similar white finger and toenails. The father remembered that additional family members on his side of the family presented with white nails; however, he could not provide exact information about the number of other relatives affected by this nail abnormality. The girl and her father were the only available family members with white nails presented for this study (Figure 1). The girl presented with leukonychia totalis on all fingernails only, while the father had this abnormality on all finger and toenails (Figure 2). We were not aware of any association with other diseases or features in this family, except hemangioma in the girl. (SKINmed. 2023;21:44-46)."
+        },
+        {
+            "pmid": "28375666",
+            "title": "Glucocorticoid Receptor ChIP-Seq Identifies PLCD1 as a KLF15 Target that Represses Airway Smooth Muscle Hypertrophy.",
+            "pubdate": "2017 Aug",
+            "abstract": "Glucocorticoids exert important therapeutic effects on airway smooth muscle (ASM), yet few direct targets of glucocorticoid signaling in ASM have been definitively identified. Here, we show that the transcription factor, Kr\u00fcppel-like factor 15 (KLF15), is directly induced by glucocorticoids in primary human ASM, and that KLF15 represses ASM hypertrophy. We integrated transcriptome data from KLF15 overexpression with genome-wide analysis of RNA polymerase (RNAP) II and glucocorticoid receptor (GR) occupancy to identify phospholipase C delta 1 as both a KLF15-regulated gene and a novel repressor of ASM hypertrophy. Our chromatin immunoprecipitation sequencing data also allowed us to establish numerous direct transcriptional targets of GR in ASM. Genes with inducible GR occupancy and putative antiinflammatory properties included IRS2, APPL2, RAMP1, and MFGE8. Surprisingly, we also observed GR occupancy in the absence of supplemental ligand, including robust GR binding peaks within the IL11 and LIF loci. Detection of antibody-GR complexes at these areas was abrogated by dexamethasone treatment in association with reduced RNA polymerase II occupancy, suggesting that noncanonical pathways contribute to cytokine repression by glucocorticoids in ASM. Through defining GR interactions with chromatin on a genome-wide basis in ASM, our data also provide an important resource for future studies of GR in this therapeutically relevant cell type."
+        },
+        {
+            "pmid": "30453719",
+            "title": "[Study on relevance mining of \"core drug action target\" in Dictionary of Traditional Chinese Medicine Prescriptions].",
+            "pubdate": "2018 Oct",
+            "abstract": "Based on the database of \"Dictionary of Traditional Chinese Medicine Prescriptions\", high-frequency herbs of Xiaoke disease is mined by traditional Chinese medicine inheritance support system, and core herbs and combinations are discovered through association rules and cluster analysis. On this basis, based on the integrative pharmacology of traditional Chinese medicine to explore the herb-disease relationship, the \"herb-compound-target\" network is constructed and enriched for the analysis of key target gene functions, metabolic pathways, and their \"core herb-target interactions\". In order to explore the molecular mechanism of its prevention and treatment of diabetes, 341 diabetes prescriptions are collected, organized, and tapped in the Dictionary of Traditional Chinese Medicine Prescriptions. Herb frequency statistics show that Licorice was the most commonly used, followed by Ophiopogonis Radix, Poria, Ginseng Radix et Rhizoma, Coptidis Rhizoma, etc., the medicinal properties are mostly cold, warm and ping, and the medicinal taste tends to be pungent, bitter, and sour, and they were attributed to lung meridian, stomach meridian, spleen meridian, etc. Among them, the 17 herbs were closely related. Ginseng Radix et Rhizoma, Ophiopogonis Radix, Poria and Glycyrrhizae Radix et Rhizoma were the core Chinese herbs. Ophiopogonis Radix was the key node of Coptidis Rhizoma, Trichosanthis Radix and core Chinese medicine, and Ophiopogonis Radix was the key node for the connection between Coptidis Rhizoma and Trichosanthis Radix and the core Chinese herbs. Using integrated pharmacology platform analysis, 10 crucial core targets for the prevention and treatment of diabetes were obtained, including the known disease targets (PLCD1, PIK3R1, ENPP1), and potential herb targets(GNB1, ADCY1, AKT1, RAC1, PRKAA1, RHOA) , common target (GCK). There were seven similar targets in the 10 crucial core targets predicted with the combination of \"Ophiopogonis Radix, Coptidis Rhizoma and Trichosanthis Radix\", including PLCD1, PIK3R1, ENPP1, ADCY1, AKT1, PRKAA1, GCK. These genes were mainly located in the cytosol, plasma membrane, etc., involved in adenosine triphosphate binding, protein binding, platelet activation, etc., mainly involved in the endocrine system, signal transduction, chemokine signaling pathway, cancer pathway, and other metabolic pathways, and it is speculated that these genes were potentially associated with diabetes. In this study, Traditional Chinese Medicine Inheritance Support System and Integrative Pharmacology of Traditional Chinese Medicine are used to analyze the prescription law of Xiaoke prescription, and the correlation of \"core herbs-functionary targets\" is excavated, which provided the basis and reference for the screening and development of TCM prescriptions for the prevention and treatment of diabetes."
+        },
+        {
+            "pmid": "27293319",
+            "title": "Differential Expression of Inflammation-Related Genes in Children with Down Syndrome.",
+            "pubdate": "2016",
+            "abstract": "The aim of the study was to investigate the expression patterns of a specific set of genes involved in the inflammation process in children with Down Syndrome (DS) and children without the syndrome (control group) to identify differences that may be related to the immune abnormalities observed in DS individuals."
+        },
+        {
+            "pmid": "31836585",
+            "title": "Genome sequencing for early-onset or atypical dementia: high diagnostic yield and frequent observation of multiple contributory alleles.",
+            "pubdate": "2019 Dec",
+            "abstract": "We assessed the results of genome sequencing for early-onset dementia. Participants were selected from a memory disorders clinic. Genome sequencing was performed along with C9orf72 repeat expansion testing. All returned sequencing results were Sanger-validated. Prior clinical diagnoses included Alzheimer's disease, frontotemporal dementia, and unspecified dementia. The mean age of onset was 54 (41-76). Fifty percent of patients had a strong family history, 37.5% had some, and 12.5% had no known family history. Nine of 32 patients (28%) had a variant defined as pathogenic or likely pathogenic (P/LP) by American College of Medical Genetics and Genomics standards, including variants in APP, C9orf72, CSF1R, and MAPT Nine patients (including three with P/LP variants) harbored established risk alleles with moderate penetrance (odds ratios of \u223c2-5) in ABCA7, AKAP9, GBA, PLD3, SORL1, and TREM2 All six patients harboring these moderate penetrance variants but not P/LP variants also had one or two APOE \u03b54 alleles. One patient had two APOE \u03b54 alleles with no other established contributors. In total, 16 patients (50%) harbored one or more genetic variants likely to explain symptoms. We identified variants of uncertain significance (VUSs) in ABI3, ADAM10, ARSA, GRID2IP, MME, NOTCH3, PLCD1, PSEN1, TM2D3, TNK1, TTC3, and VPS13C, also often along with other variants. In summary, genome sequencing for early-onset dementia frequently identified multiple established or possible contributory alleles. These observations add support for an oligogenic model for early-onset dementia."
+        },
+        {
+            "pmid": "31082376",
+            "title": "A Monoallelic Two-Hit Mechanism in PLCD1 Explains the Genetic Pathogenesis of Hereditary Trichilemmal Cyst Formation.",
+            "pubdate": "2019 Oct",
+            "abstract": "Trichilemmal cysts are common hair follicle-derived intradermal cysts. The trait shows an autosomal dominant mode of transmission with incomplete penetrance. Here, we describe the pathogenetic mechanism for the development of hereditary trichilemmal cysts. By whole-exome sequencing of DNA from the blood samples of 5 affected individuals and subsequent Sanger sequencing of a family cohort including 35 affected individuals, this study identified a combination of the Phospholipase C Delta 1 germline variants c.903A>G, p.(Pro301Pro) and c.1379C>T, p.(Ser460Leu) as a high-risk factor for trichilemmal cyst development. Allele-specific PCRs and cloning experiments showed that these two variants are present on the same allele. The analysis of tissue from several cysts revealed that an additional somatic Phospholipase C Delta 1 mutation on the same allele is required for cyst formation. In two different functional in\u00a0vitro assays, this study showed that the protein function of the cyst-specific 1-phosphatidylinositol 4, 5-bisphosphate phosphodiesterase delta-1 protein variant is modified. This pathologic mechanism defines a monoallelic model of the two-hit mechanism proposed for tumor development and other hereditary cyst diseases."
+        }
+    ],
+    "pubmed_pmids": [
+        "36849889",
+        "29793503",
+        "41214543",
+        "31049339",
+        "35761947",
+        "36794559",
+        "21665001",
+        "40511413",
+        "30425913",
+        "30003652",
+        "38967113",
+        "23969236",
+        "33786625",
+        "29122566",
+        "36987828",
+        "28375666",
+        "30453719",
+        "27293319",
+        "31836585",
+        "31082376"
+    ],
+    "llm_raw_response": "I'll analyze the provided literature systematically to evaluate the genetic association between PLCD1 and Height.\n\n## Step-by-step analysis:\n\n**Reviewing all articles for relevance to Height:**\n\n1. PMID 36849889 - PLCD1 in renal cell carcinoma (cancer, not height)\n2. PMID 29793503 - PLCD1 knockout mice with hairlessness phenotype (hair structure, not height)\n3. PMID 41214543 - PLCD1 in ovarian cancer (cancer, not height)\n4. PMID 31049339 - PLCD1 variant in uncombable hair syndrome (hair phenotype, not height)\n5. PMID 35761947 - PLCD1 in lung adenocarcinoma (cancer, not height)\n6. PMID 36794559 - PLCD1 in hereditary leukonychia (nail disorder, not height)\n7. PMID 21665001 - PLCD1 in hereditary leukonychia (nail disorder, not height)\n8. PMID 40511413 - PI(4,5)P2 imaging protocol using PLCD1 domain (methodology, not height)\n9. PMID 30425913 - PLCD1 in hereditary leukonychia (nail disorder, not height)\n10. PMID 30003652 - PLCD1 in hereditary leukonychia (nail disorder, not height)\n11. PMID 38967113 - Glioblastoma secretome biomarkers (cancer, not height)\n12. PMID 23969236 - PLCD1 in ALS mouse model (neurodegeneration, not height)\n13. PMID 33786625 - PLCD1 in hereditary leukonychia (nail disorder, not height)\n14. PMID 29122566 - PLCD1 mutations in cholangiocarcinoma (cancer, not height)\n15. PMID 36987828 - PLCD1 in hereditary leukonychia (nail disorder, not height)\n16. PMID 28375666 - PLCD1 in airway smooth muscle (respiratory physiology, not height)\n17. PMID 30453719 - Traditional Chinese medicine targets including PLCD1 for diabetes (metabolic disease, not height)\n18. PMID 27293319 - Inflammation genes in Down Syndrome (not PLCD1-specific, not height)\n19. PMID 31836585 - Genome sequencing for dementia, mentions PLCD1 as VUS (neurodegeneration, not height)\n20. PMID 31082376 - PLCD1 in hereditary trichilemmal cysts (hair follicle cysts, not height)\n\n**Conclusion:**\n\nNone of the provided articles discuss or investigate any association between PLCD1 and Height. The literature focuses exclusively on PLCD1's roles in:\n- Cancer pathogenesis (renal, ovarian, lung, cholangiocarcinoma)\n- Nail disorders (hereditary leukonychia)\n- Hair structure abnormalities\n- Neurodegeneration (ALS, dementia)\n- Airway smooth muscle physiology\n- Metabolic disease (diabetes)\n\nThere is no evidence\u2014direct, indirect, mechanistic, or biological\u2014linking PLCD1 to height regulation or growth.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles discuss or investigate any association between PLCD1 and Height. The literature exclusively addresses PLCD1's roles in cancer, nail disorders, hair structure, neurodegeneration, and metabolic disease. There is no evidence\u2014genetic, mechanistic, or biological\u2014suggesting that PLCD1 variants or expression influence height. The gene and phenotype are not meaningfully connected in the provided literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles discuss or investigate any association between PLCD1 and Height. The literature exclusively addresses PLCD1's roles in cancer, nail disorders, hair structure, neurodegeneration, and metabolic disease. There is no evidence\u2014genetic, mechanistic, or biological\u2014suggesting that PLCD1 variants or expression influence height. The gene and phenotype are not meaningfully connected in the provided literature.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "PLCD1",
+        "gene_aliases": [],
+        "phenotype": "height",
+        "synonyms": [
+            "Stature",
+            "Body height",
+            "Standing height",
+            "Linear growth",
+            "Tallness",
+            "Vertical measurement"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles discuss or investigate any association between PLCD1 and Height. The literature exclusively addresses PLCD1's roles in cancer, nail disorders, hair structure, neurodegeneration, and metabolic disease. There is no evidence\u2014genetic, mechanistic, or biological\u2014suggesting that PLCD1 variants or expression influence height. The gene and phenotype are not meaningfully connected in the provided literature.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34662886",
+                "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                "abstract": "",
+                "year": "2021 Nov",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "38351177",
+                "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                "abstract": "",
+                "year": "2024 Feb 13",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36653562",
+                "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                "abstract": "",
+                "year": "2023 Jan",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38351177",
+                "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                "abstract": "",
+                "year": "2024 Feb 13",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40436827",
+                "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                "abstract": "",
+                "year": "2025 May 28",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.014556,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.0015400000000000001,
+                "total_cost": 0.00248
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006986,
+                "output_cost": 0.004725,
+                "total_cost": 0.011711
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.00032,
+                "output_cost": 4.5e-05,
+                "total_cost": 0.00036500000000000004
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000187091",
+            "traits_count": 29,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_PLCD1_Height.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0007900",
+                    "name": "nonsyndromic congenital nail disorder 3",
+                    "score": 0.6305463143759191,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.6187489883200955,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_1000243",
+                    "name": "Epidermal Inclusion Cyst",
+                    "score": 0.5032306416848061,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000763",
+                    "name": "sebaceous gland disease",
+                    "score": 0.45017748092052595,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001329",
+                    "name": "Follicular Cyst",
+                    "score": 0.44154639965637926,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0025246",
+                    "name": "Trichilemmal cyst",
+                    "score": 0.4393146741478529,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019278",
+                    "name": "hair anomaly",
+                    "score": 0.43672761516506003,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000786",
+                    "name": "osteoarthritis, hip",
+                    "score": 0.43672761516506003,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024481",
+                    "name": "skin appendage disorder",
+                    "score": 0.4123015694206344,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016557",
+                    "name": "leukonychia totalis",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000701",
+                    "name": "skin disease",
+                    "score": 0.34938209213204807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005763",
+                    "name": "pulse pressure measurement",
+                    "score": 0.34938209213204807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009806",
+                    "name": "total hip arthroplasty",
+                    "score": 0.34938209213204807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005178",
+                    "name": "osteoarthritis",
+                    "score": 0.34938209213204807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002725",
+                    "name": "neck of femur size",
+                    "score": 0.34938209213204807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000840",
+                    "name": "alcohol consumption quality",
+                    "score": 0.34938209213204807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.2762449790566092,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.12598396169409612,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.08353613817094198,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000333",
+                    "name": "chondrosarcoma",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000199",
+                    "name": "oral squamous cell carcinoma",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000681",
+                    "name": "renal cell carcinoma",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004329",
+                    "name": "alcohol drinking",
+                    "score": 0.06913298475738884,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009595",
+                    "name": "guilt measurement",
+                    "score": 0.06913298475738884,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.06706497367570462,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005537",
+                    "name": "triple-negative breast cancer",
+                    "score": 0.0639451171018301,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000571",
+                    "name": "lung adenocarcinoma",
+                    "score": 0.05636092783941702,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_540",
+                    "name": "Familial hemophagocytic lymphohistiocytosis",
+                    "score": 0.05246103908392744,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0033551",
+                    "name": "immunodeficiency 72 with autoinflammation",
+                    "score": 0.05086732862167042,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34662886",
+                    "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2021 Nov",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "38351177",
+                    "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                    "abstract": "",
+                    "year": "2024 Feb 13",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36653562",
+                    "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                    "abstract": "",
+                    "year": "2023 Jan",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38351177",
+                    "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                    "abstract": "",
+                    "year": "2024 Feb 13",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40436827",
+                    "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                    "abstract": "",
+                    "year": "2025 May 28",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body height\nsitting height measurement",
+                "input_tokens": 320,
+                "output_tokens": 9
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.6187489883200955,
+        "raw_response": "I'll analyze the provided literature systematically to evaluate the genetic association between PLCD1 and Height.\n\n## Step-by-step analysis:\n\n**Reviewing all articles for relevance to Height:**\n\n1. PMID 36849889 - PLCD1 in renal cell carcinoma (cancer, not height)\n2. PMID 29793503 - PLCD1 knockout mice with hairlessness phenotype (hair structure, not height)\n3. PMID 41214543 - PLCD1 in ovarian cancer (cancer, not height)\n4. PMID 31049339 - PLCD1 variant in uncombable hair syndrome (hair phenotype, not height)\n5. PMID 35761947 - PLCD1 in lung adenocarcinoma (cancer, not height)\n6. PMID 36794559 - PLCD1 in hereditary leukonychia (nail disorder, not height)\n7. PMID 21665001 - PLCD1 in hereditary leukonychia (nail disorder, not height)\n8. PMID 40511413 - PI(4,5)P2 imaging protocol using PLCD1 domain (methodology, not height)\n9. PMID 30425913 - PLCD1 in hereditary leukonychia (nail disorder, not height)\n10. PMID 30003652 - PLCD1 in hereditary leukonychia (nail disorder, not height)\n11. PMID 38967113 - Glioblastoma secretome biomarkers (cancer, not height)\n12. PMID 23969236 - PLCD1 in ALS mouse model (neurodegeneration, not height)\n13. PMID 33786625 - PLCD1 in hereditary leukonychia (nail disorder, not height)\n14. PMID 29122566 - PLCD1 mutations in cholangiocarcinoma (cancer, not height)\n15. PMID 36987828 - PLCD1 in hereditary leukonychia (nail disorder, not height)\n16. PMID 28375666 - PLCD1 in airway smooth muscle (respiratory physiology, not height)\n17. PMID 30453719 - Traditional Chinese medicine targets including PLCD1 for diabetes (metabolic disease, not height)\n18. PMID 27293319 - Inflammation genes in Down Syndrome (not PLCD1-specific, not height)\n19. PMID 31836585 - Genome sequencing for dementia, mentions PLCD1 as VUS (neurodegeneration, not height)\n20. PMID 31082376 - PLCD1 in hereditary trichilemmal cysts (hair follicle cysts, not height)\n\n**Conclusion:**\n\nNone of the provided articles discuss or investigate any association between PLCD1 and Height. The literature focuses exclusively on PLCD1's roles in:\n- Cancer pathogenesis (renal, ovarian, lung, cholangiocarcinoma)\n- Nail disorders (hereditary leukonychia)\n- Hair structure abnormalities\n- Neurodegeneration (ALS, dementia)\n- Airway smooth muscle physiology\n- Metabolic disease (diabetes)\n\nThere is no evidence\u2014direct, indirect, mechanistic, or biological\u2014linking PLCD1 to height regulation or growth.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles discuss or investigate any association between PLCD1 and Height. The literature exclusively addresses PLCD1's roles in cancer, nail disorders, hair structure, neurodegeneration, and metabolic disease. There is no evidence\u2014genetic, mechanistic, or biological\u2014suggesting that PLCD1 variants or expression influence height. The gene and phenotype are not meaningfully connected in the provided literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "36849889",
+            "29793503",
+            "41214543",
+            "31049339",
+            "35761947",
+            "36794559",
+            "21665001",
+            "40511413",
+            "30425913",
+            "30003652",
+            "38967113",
+            "23969236",
+            "33786625",
+            "29122566",
+            "36987828",
+            "28375666",
+            "30453719",
+            "27293319",
+            "31836585",
+            "31082376"
+        ]
+    }
+}

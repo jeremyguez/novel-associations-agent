@@ -1,0 +1,413 @@
+{
+    "gene_name": "ZNF518A",
+    "phenotype": "weight",
+    "synonyms": [
+        "body weight",
+        "body mass",
+        "BW",
+        "body weight measurement",
+        "corporal weight",
+        "weight status",
+        "body weight status"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "39261734",
+            "title": "Genetic links between ovarian ageing, cancer risk and de novo mutation rates.",
+            "pubdate": "2024 Sep",
+            "abstract": "Human genetic studies of common variants have provided substantial insight into the biological mechanisms that govern ovarian ageing1. Here we report analyses of rare protein-coding variants in 106,973 women from the UK Biobank study, implicating genes with effects around five times larger than previously found for common variants (ETAA1, ZNF518A, PNPLA8, PALB2 and SAMHD1). The SAMHD1 association reinforces the link between ovarian ageing and cancer susceptibility1, with damaging germline variants being associated with extended reproductive lifespan and increased all-cause cancer risk in both men and women. Protein-truncating variants in ZNF518A are associated with shorter reproductive lifespan-that is, earlier age at menopause (by 5.61 years) and later age at menarche (by 0.56 years). Finally, using 8,089 sequenced trios from the 100,000 Genomes Project (100kGP), we observe that common genetic variants associated with earlier ovarian ageing associate with an increased rate of maternally derived de novo mutations. Although we were unable to replicate the finding in independent samples from the deCODE study, it is consistent with the expected role of DNA damage response genes in maintaining the genetic integrity of germ cells. This study provides evidence of genetic links between age of menopause and cancer risk."
+        },
+        {
+            "pmid": "38679185",
+            "title": "The CC2D2B is a novel genetic modifier of the clinical phenotype in patients with hereditary angioedema due to C1 inhibitor deficiency.",
+            "pubdate": "2024 Aug 15",
+            "abstract": "Hereditary angioedema due to C1 inhibitor deficiency (HAE-C1-INH) is a rare genetic disorder caused by pathogenic variants in the SERPING1 gene and characterised by swelling and a highly variable clinical phenotype. We aimed to identify novel modifying genetic factors predisposing to the clinical symptoms. We performed whole exome sequencing (WES) and comprehensive bioinformatic analysis in symptomatic and asymptomatic (three duos) family members with HAE-C1-INH. Selected variants identified using WES (present in all asymptomatic and absent in symptomatic patients) were determined using Sanger sequencing. We included 88 clinically well-characterised HAE-C1-INH patients from south-eastern Europe (nine asymptomatic) from 42 unrelated families. We identified 39 variants in 23 genes (ANKRD36C, ARGFX, CC2D2B, IL5RA, IRF2BP2, LGR6, MRPL45, MUC3A, NPIPA1, NRG1, OR5M1, OR5M3, OR5M10, OR8U3, PLCL1, PRSS3, PSKH2, PTPRA, RTP4, SEZ6, SLC25A5, VWA3A, and ZNF790). We selected variants in CC2D2B and PLCL1, which were analysed using Sanger sequencing in the entire group of HAE-C1-INH. We found significant differences in the frequencies of the CC2D2B c.190A>G (rs17383738) variant between symptomatic and asymptomatic patients, where heterozygotes were more common in asymptomatic HAE-C1-INH patients in comparison to symptomatic patients (55\u00a0% vs 23%; P\u00a0=\u00a00.049, OR\u00a0=\u00a04.24, 95% CI 1.07-14.69). Our study identified novel genetic factors that modify the clinical variability of HAE-C1-INH. We further demonstrated, in a large cohort, the importance of the CC2D2B gene as a disease-modifying factor. Based on linkage disequilibrium analysis, the CCNJ and ZNF518A genes might also be involved in the clinical variability of HAE-C1-INH."
+        },
+        {
+            "pmid": "25680957",
+            "title": "Functional Proteomic Analysis of Repressive Histone Methyltransferase Complexes Reveals ZNF518B as a G9A Regulator.",
+            "pubdate": "2015 Jun",
+            "abstract": "Cell-type specific gene silencing by histone H3 lysine 27 and lysine 9 methyltransferase complexes PRC2 and G9A-GLP is crucial both during development and to maintain cell identity. Although studying their interaction partners has yielded valuable insight into their functions, how these factors are regulated on a network level remains incompletely understood. Here, we present a new approach that combines quantitative interaction proteomics with global chromatin profiling to functionally characterize repressive chromatin modifying protein complexes in embryonic stem cells. We define binding stoichiometries of 9 new and 12 known interaction partners of PRC2 and 10 known and 29 new interaction partners of G9A-GLP, respectively. We demonstrate that PRC2 and G9A-GLP interact physically and share several interaction partners, including the zinc finger proteins ZNF518A and ZNF518B. Using global chromatin profiling by targeted mass spectrometry, we discover that even sub-stoichiometric binding partners such as ZNF518B can positively regulate global H3K9me2 levels. Biochemical analysis reveals that ZNF518B directly interacts with EZH2 and G9A. Our systematic analysis suggests that ZNF518B may mediate the structural association between PRC2 and G9A-GLP histone methyltransferases and additionally regulates the activity of G9A-GLP."
+        }
+    ],
+    "pubmed_pmids": [
+        "39261734",
+        "38679185",
+        "25680957"
+    ],
+    "llm_raw_response": "Let me analyze the provided articles systematically:\n\n**Article 1 (PMID: 39261734):** \"Genetic links between ovarian ageing, cancer risk and de novo mutation rates\"\n- Mentions ZNF518A in association with reproductive lifespan (earlier age at menopause, later age at menarche)\n- No mention of weight or body mass phenotypes\n- Focuses on ovarian aging and cancer risk\n\n**Article 2 (PMID: 38679185):** \"The CC2D2B is a novel genetic modifier of the clinical phenotype in patients with hereditary angioedema\"\n- Mentions ZNF518A only in passing as a gene that \"might also be involved in the clinical variability of HAE-C1-INH\" based on linkage disequilibrium analysis\n- No direct evidence or association with ZNF518A\n- Focuses on hereditary angioedema, not weight\n\n**Article 3 (PMID: 25680957):** \"Functional Proteomic Analysis of Repressive Histone Methyltransferase Complexes Reveals ZNF518B as a G9A Regulator\"\n- Discusses ZNF518B (not ZNF518A, though they are related zinc finger proteins)\n- Focuses on histone methyltransferase complexes and chromatin modification\n- No mention of weight or metabolic phenotypes\n\n**Analysis:**\nNone of the three articles provide evidence linking ZNF518A variants to weight. Article 1 associates ZNF518A with reproductive lifespan traits (menopause age), which are not recognized precursors or mechanisms directly linked to weight. Articles 2 and 3 either mention ZNF518A tangentially or discuss a different gene (ZNF518B). There is no human genetic evidence, functional evidence, or biological pathway evidence connecting ZNF518A to weight regulation.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence linking ZNF518A variants or biological activity to weight or weight-related phenotypes. While one study associates ZNF518A with reproductive lifespan traits (age at menopause and menarche), these are not recognized precursors or mechanisms of weight regulation. The other articles either mention ZNF518A only incidentally in linkage disequilibrium context or discuss a related but distinct gene (ZNF518B). No human genetic, functional, or mechanistic evidence supports a relationship between ZNF518A and weight.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence linking ZNF518A variants or biological activity to weight or weight-related phenotypes. While one study associates ZNF518A with reproductive lifespan traits (age at menopause and menarche), these are not recognized precursors or mechanisms of weight regulation. The other articles either mention ZNF518A only incidentally in linkage disequilibrium context or discuss a related but distinct gene (ZNF518B). No human genetic, functional, or mechanistic evidence supports a relationship between ZNF518A and weight.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "ZNF518A",
+        "gene_aliases": [
+            "KIAA0335",
+            "ZNF518"
+        ],
+        "phenotype": "weight",
+        "synonyms": [
+            "body weight",
+            "body mass",
+            "BW",
+            "body weight measurement",
+            "corporal weight",
+            "weight status",
+            "body weight status"
+        ],
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence linking ZNF518A variants or biological activity to weight or weight-related phenotypes. While one study associates ZNF518A with reproductive lifespan traits (age at menopause and menarche), these are not recognized precursors or mechanisms of weight regulation. The other articles either mention ZNF518A only incidentally in linkage disequilibrium context or discuss a related but distinct gene (ZNF518B). No human genetic, functional, or mechanistic evidence supports a relationship between ZNF518A and weight.",
+        "articles_found": 3,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "40436827",
+                "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                "abstract": "",
+                "year": "2025 May 28",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "31669095",
+                "title": "Shared genetic and experimental links between obesity-related traits and asthma subtypes in UK Biobank.",
+                "abstract": "",
+                "year": "2020 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37377600",
+                "title": "Variants in JAZF1 are associated with asthma, type 2 diabetes, and height in the United Kingdom biobank population.",
+                "abstract": "",
+                "year": "2023",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34021172",
+                "title": "GWAS of allometric body-shape indices in UK Biobank identifies loci suggesting associations with morphogenesis, organogenesis, adrenal cell renewal and cancer.",
+                "abstract": "",
+                "year": "2021 May 21",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.007677,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.00133,
+                "total_cost": 0.00227
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.001947,
+                "output_cost": 0.002985,
+                "total_cost": 0.004932
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000405,
+                "output_cost": 7e-05,
+                "total_cost": 0.00047499999999999994
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000177853",
+            "traits_count": 40,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_ZNF518A_weight.txt",
+            "traits": [
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.5256030586453001,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.47845445612956616,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.4509973258419898,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.43301549019124297,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004611",
+                    "name": "low density lipoprotein cholesterol measurement",
+                    "score": 0.4273311311458479,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004703",
+                    "name": "age at menarche",
+                    "score": 0.41237317913899385,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.39710810983125155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.3922967742020867,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.39012513061487764,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004615",
+                    "name": "apolipoprotein B measurement",
+                    "score": 0.3769217700649419,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.3670200454384089,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005670",
+                    "name": "smoking initiation",
+                    "score": 0.3662800306198962,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.3647941358478981,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004574",
+                    "name": "total cholesterol measurement",
+                    "score": 0.3343678036964037,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.32041841449941966,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_1001754",
+                    "name": "Abruptio Placentae",
+                    "score": 0.307067891379769,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.30150717067986776,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000110",
+                    "name": "bone tissue density",
+                    "score": 0.30100573192911273,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050078",
+                    "name": "blood metabolite level",
+                    "score": 0.30100573192911273,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.2975671877846519,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009749",
+                    "name": "age at first sexual intercourse measurement",
+                    "score": 0.2964486211841971,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0800019",
+                    "name": "N-acetylphenylalanine measurement",
+                    "score": 0.28483538408653875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007789",
+                    "name": "BMI-adjusted waist circumference",
+                    "score": 0.27260351139869304,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004736",
+                    "name": "aspartate aminotransferase measurement",
+                    "score": 0.27186804978511875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.2690857476991689,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000712",
+                    "name": "stroke",
+                    "score": 0.24368392293717248,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003888",
+                    "name": "attention deficit hyperactivity disorder",
+                    "score": 0.23667633677189573,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002491",
+                    "name": "substance abuse",
+                    "score": 0.23667633677189573,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000278",
+                    "name": "social inhibition quality",
+                    "score": 0.23667633677189573,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.22870757338869097,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004533",
+                    "name": "alkaline phosphatase measurement",
+                    "score": 0.21670999310899114,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004704",
+                    "name": "age at menopause",
+                    "score": 0.18484393454201678,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001087",
+                    "name": "heart rate",
+                    "score": 0.17309365865785056,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007874",
+                    "name": "gut microbiome measurement",
+                    "score": 0.17116395765856365,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008360",
+                    "name": "environmental exposure measurement",
+                    "score": 0.17116395765856365,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.1678234851794528,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007993",
+                    "name": "lymphocyte percentage of leukocytes",
+                    "score": 0.1326306707324321,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045260",
+                    "name": "red blood cell density",
+                    "score": 0.12144727368150728,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006527",
+                    "name": "smoking status measurement",
+                    "score": 0.06812683049033047,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001064",
+                    "name": "Down syndrome",
+                    "score": 0.057809680869781055,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40436827",
+                    "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                    "abstract": "",
+                    "year": "2025 May 28",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "31669095",
+                    "title": "Shared genetic and experimental links between obesity-related traits and asthma subtypes in UK Biobank.",
+                    "abstract": "",
+                    "year": "2020 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37377600",
+                    "title": "Variants in JAZF1 are associated with asthma, type 2 diabetes, and height in the United Kingdom biobank population.",
+                    "abstract": "",
+                    "year": "2023",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34021172",
+                    "title": "GWAS of allometric body-shape indices in UK Biobank identifies loci suggesting associations with morphogenesis, organogenesis, adrenal cell renewal and cancer.",
+                    "abstract": "",
+                    "year": "2021 May 21",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body weight\nBMI-adjusted waist circumference",
+                "input_tokens": 405,
+                "output_tokens": 14
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.32041841449941966,
+        "raw_response": "Let me analyze the provided articles systematically:\n\n**Article 1 (PMID: 39261734):** \"Genetic links between ovarian ageing, cancer risk and de novo mutation rates\"\n- Mentions ZNF518A in association with reproductive lifespan (earlier age at menopause, later age at menarche)\n- No mention of weight or body mass phenotypes\n- Focuses on ovarian aging and cancer risk\n\n**Article 2 (PMID: 38679185):** \"The CC2D2B is a novel genetic modifier of the clinical phenotype in patients with hereditary angioedema\"\n- Mentions ZNF518A only in passing as a gene that \"might also be involved in the clinical variability of HAE-C1-INH\" based on linkage disequilibrium analysis\n- No direct evidence or association with ZNF518A\n- Focuses on hereditary angioedema, not weight\n\n**Article 3 (PMID: 25680957):** \"Functional Proteomic Analysis of Repressive Histone Methyltransferase Complexes Reveals ZNF518B as a G9A Regulator\"\n- Discusses ZNF518B (not ZNF518A, though they are related zinc finger proteins)\n- Focuses on histone methyltransferase complexes and chromatin modification\n- No mention of weight or metabolic phenotypes\n\n**Analysis:**\nNone of the three articles provide evidence linking ZNF518A variants to weight. Article 1 associates ZNF518A with reproductive lifespan traits (menopause age), which are not recognized precursors or mechanisms directly linked to weight. Articles 2 and 3 either mention ZNF518A tangentially or discuss a different gene (ZNF518B). There is no human genetic evidence, functional evidence, or biological pathway evidence connecting ZNF518A to weight regulation.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence linking ZNF518A variants or biological activity to weight or weight-related phenotypes. While one study associates ZNF518A with reproductive lifespan traits (age at menopause and menarche), these are not recognized precursors or mechanisms of weight regulation. The other articles either mention ZNF518A only incidentally in linkage disequilibrium context or discuss a related but distinct gene (ZNF518B). No human genetic, functional, or mechanistic evidence supports a relationship between ZNF518A and weight.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "39261734",
+            "38679185",
+            "25680957"
+        ]
+    }
+}

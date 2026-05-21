@@ -1,0 +1,792 @@
+{
+    "gene_name": "THBS3",
+    "phenotype": "Mononeuropathies",
+    "synonyms": [
+        "Single nerve palsy",
+        "Isolated nerve injury",
+        "Focal neuropathy",
+        "Mononeuropathy",
+        "Single peripheral nerve disorder",
+        "Localized neuropathy",
+        "Single nerve lesion",
+        "Localized peripheral neuropathy"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "38831441",
+            "title": "Single-cell and genome-wide Mendelian randomization identifies causative genes for gout.",
+            "pubdate": "2024 Jun 3",
+            "abstract": "Gout is a prevalent manifestation of metabolic osteoarthritis induced by elevated blood uric acid levels. The purpose of this study was to investigate the mechanisms of gene expression regulation in gout disease and elucidate its pathogenesis."
+        },
+        {
+            "pmid": "40412796",
+            "title": "Multi-omics analysis unraveling stemness features associated with oncogenic dedifferentiation in 12 cancers.",
+            "pubdate": "2025 Aug 10",
+            "abstract": "Tumorigenesis is typically accompanied by cellular dedifferentiation and the acquisition of stem cell-like attributes. However, few studies have comprehensively evaluated the putative relationships between these characteristics and various cancers. Here, we integrated gene expression and DNA methylation quantitative trait loci (cis-eQTL and cis-mQTL) data from the blood to perform multi-omics Mendelian randomization analysis. Our analyses revealed 967 stem cell-associated genes (P\u00a0<\u00a00.05) and 11,262 methylation sites (P\u00a0<\u00a00.01) significantly related to 12 cancers. SMAD7 (cg14321542) in colon cancer, IGF2 (cg13508136) in prostate cancer, and FADS1 (cg07005513) in rectal cancer were prioritized as candidate causal genes and regulatory elements. Notably, using cis-eQTL data from the corresponding tissue sites, we detected 16 stem cell-associated genes dramatically causally associated with six cancers (FDR<0.2). The gene THBS3 was particularly common in both blood and stomach tissues and exhibited prognostic significance. Furthermore, it was markedly associated with one microbial metabolic pathway and four immunophenotypes. Functional validation using the ECC12 gastric cancer cell line revealed that the inhibition of its expression could accelerate oxidative phosphorylation and reactive oxygen species production, reduce clonal proliferation ability, and promote the apoptosis of stomach tumor cells. Additionally, based on spatial transcriptomic data from gastrointestinal cancers, the results demonstrated the clusters enriched with the most stem cell-associated genes exhibited significantly enhanced tumor-promoting potency, and the THBS3-expressing cells displayed suppressed oxidative phosphorylation. Overall, this study enhances our understanding of tumorigenic mechanisms and aids in the identification of therapeutic targets."
+        },
+        {
+            "pmid": "36648234",
+            "title": "Association of THBS3 with Glycoprotein D Promotes Pseudorabies Virus Attachment, Fusion, and Entry.",
+            "pubdate": "2023 Feb 28",
+            "abstract": "Pseudorabies virus (PRV) is a neurotropic virus causing obvious neurological disorders and reproductive failure in pigs. PRV entry into target cells is a complex multistep process initiated by interacting viral envelope glycoproteins with cellular receptors. In the current study, we found that thrombospondin 3 (THBS3) plays an important role in PRV entry into target cells, indicating that THBS3 is a new PRV coreceptor. To confirm this hypothesis, the knockdown of THBS3 in several permissive cells inhibited PRV primary infection, and overexpression of THBS3 in PK15 cells promoted PRV infection. CRISPR-Cas9 knockout markedly reduced PRV infection in PK15 cells. Antibodies against THBS3 blocked PRV infection in naturally permissive target cells. Moreover, soluble THBS3 protein neutralized the infectivity of PRV. Mechanistically, THBS3 interacted with the PRV gD via its N and C termini to facilitate PRV binding in permissive and nonpermissive cells. Also, in the absence of Nectin-1, THBS3 promoted cell-to-cell fusion mediated by virus glycoproteins. While THBS3 alone could not increase virus entry, overexpression of it in the presence of Nectin-1 promoted virus entry into CHO-K1 cells. Our results have identified THBS3 as a critical player in PRV binding and subsequent membrane fusion and entry. IMPORTANCE Herpesvirus entry occurs through a cascade of virus-cell interactions, and multiple surface glycoproteins play a role in virus binding and entry during the virus invasion process. Early studies showed that attachment to cells by PRV, as well as other alphaherpesviruses, is mediated by interactions between the viral glycoprotein gC and cell membrane proteoglycans carrying heparan sulfate chains (HSPGs). However, gD may also be involved in virus binding in an HSPG-independent manner. To date, the respective cellular receptors are still unknown. In this report, we identified a host molecule, THBS3, involved in gD-mediated PRV binding and subsequent membrane fusion and entry, which increases our understanding of the initial events in alpha herpesvirus infections."
+        },
+        {
+            "pmid": "37524613",
+            "title": "Hyperuricemia and coronary heart disease: The mediating role of blood pressure and thrombospondin 3.",
+            "pubdate": "2023 Oct",
+            "abstract": "Although hyperuricemia is a known risk factor for coronary heart disease (CHD), little is known about the role of blood pressure in mediating this association. The purpose of this study is to investigate the role of blood pressure-related indicators and Thrombospondin 3 (THBS3) in the association between hyperuricemia and CHD."
+        },
+        {
+            "pmid": "36995485",
+            "title": "Cross-phenotype association analysis of gastric cancer: in-silico functional annotation based on the disease-gene network.",
+            "pubdate": "2023 Jul",
+            "abstract": "A gene or variant has pleiotropic effects, and genetic variant identification across multiple phenotypes can provide a comprehensive understanding of biological pathways shared among different diseases or phenotypes. Discovery of genetic loci associated with multiple diseases can simultaneously support general interventions. Several meta-analyses have shown genetic associations with gastric cancer (GC); however, no study has identified associations with other phenotypes using this approach."
+        },
+        {
+            "pmid": "34983129",
+            "title": "Identification of adhesion-associated extracellular matrix component thrombospondin 3 as a prognostic signature for clear cell renal cell carcinoma.",
+            "pubdate": "2022 Jan",
+            "abstract": "Clear cell renal cell carcinoma (ccRCC) is a highly aggressive disease, and approximately 30% of patients are diagnosed at the metastatic stage. Even with targeted therapies, the prognosis of advanced ccRCC is poor. The aim of this study was to investigate clinical prognosis signatures by analyzing the ccRCC datasets in The Cancer Genome Atlas (TCGA) and the Clinical Proteomic Tumor Analysis Consortium (CPTAC) and the function of thrombospondin 3 (THBS3) in ccRCC."
+        },
+        {
+            "pmid": "36336864",
+            "title": "Correlation Between Low THBS3 Expression in Peripheral Blood and Acute Myocardial Infarction.",
+            "pubdate": "2022 Oct 27",
+            "abstract": "Thrombospondin (THBS) 3 is an adhesive glycoprotein involved in cell-cell and cell-matrix interactions. The purpose of this study is to determine whether THBS3 expression in peripheral blood can be used as a biomarker to predict the risk of acute myocardial infarction (AMI)."
+        },
+        {
+            "pmid": "39175753",
+            "title": "GWAS-significant loci and severe COVID-19: analysis of associations, link with thromboinflammation syndrome, gene-gene, and gene-environmental interactions.",
+            "pubdate": "2024",
+            "abstract": "The aim of this study was to replicate associations of GWAS-significant loci with severe COVID-19 in the population of Central Russia, to investigate associations of the SNPs with thromboinflammation parameters, to analyze gene-gene and gene-environmental interactions."
+        },
+        {
+            "pmid": "39161423",
+            "title": "Mendelian randomization analysis identified potential genes pleiotropically associated with gout.",
+            "pubdate": "2024",
+            "abstract": "This study aims to prioritize genes potentially involved in multifactorial or causal relationships with gout."
+        },
+        {
+            "pmid": "39734218",
+            "title": "Genetic insights into therapeutic targets for gout: evidence from a multi-omics mendelian randomization study.",
+            "pubdate": "2024 Dec 30",
+            "abstract": "Considering that the treatment of gout is poor, we performed a Mendelian randomization (MR) study to identify candidate biomarkers and therapeutic targets for gout."
+        },
+        {
+            "pmid": "7558000",
+            "title": "Structure and organization of the human thrombospondin 3 gene (THBS3).",
+            "pubdate": "1995 May 20",
+            "abstract": "The promoter/5' flank sequence, cDNA sequence, and exon/intron structures of the human thrombospondin 3 (THBS3) gene have been determined. THBS3 cDNA clones were obtained by PCR amplification of human fetal lung cDNA using THBS3-specific primers. Analysis of cDNA and genomic sequences showed the THBS3 gene to be composed of 23 exons, 1 more than the number of exons in the previously characterized mouse TSP3 gene. The additional exon results from the division of mouse exon F into exons F1 and F2. The cDNA encodes a polypeptide of 956 amino acids that is highly acidic, with a clustering of acidic side chains in the third quarter of the polypeptide. This region corresponds to seven type III (Ca(2+)-binding) repeats, a feature shared with other thrombospondins. In addition to these type III repeats, four type II (EGF-like) repeats and NH2- and COOH-terminal domains are present in thrombospondin 3. The THBS3 and mouse TSP3 genes differ in intron sizes, but exon sequences and sizes and positions of insertion of introns are conserved to a high degree. The structural organization of the THBS3 gene is of interest because of its close proximity to that of metaxin, with which it shares a common promoter sequence, and to the gene encoding glucocerebrosidase, a deficiency in which causes Gaucher disease."
+        },
+        {
+            "pmid": "30622267",
+            "title": "Thrombospondin-3 augments injury-induced cardiomyopathy by intracellular integrin inhibition and sarcolemmal instability.",
+            "pubdate": "2019 Jan 8",
+            "abstract": "Thrombospondins (Thbs) are a family of five secreted matricellular glycoproteins in vertebrates that broadly affect cell-matrix interaction. While Thbs4 is known to protect striated muscle from disease by enhancing sarcolemmal stability through increased integrin and dystroglycan attachment complexes, here we show that Thbs3 antithetically promotes sarcolemmal destabilization by reducing integrin function, augmenting disease-induced decompensation. Deletion of Thbs3 in mice enhances integrin membrane expression and membrane stability, protecting the heart from disease stimuli. Transgene-mediated overexpression of \u03b17\u03b21D integrin in the heart ameliorates the disease predisposing effects of Thbs3 by augmenting sarcolemmal stability. Mechanistically, we show that mutating Thbs3 to contain the conserved RGD integrin binding domain normally found in Thbs4 and Thbs5 now rescues the defective expression of integrins on the sarcolemma. Thus, Thbs proteins mediate the intracellular processing of integrin plasma membrane attachment complexes to regulate the dynamics of cellular remodeling and membrane stability."
+        },
+        {
+            "pmid": "31235756",
+            "title": "Discovery of Biomarker Panels for Neural Dysfunction in Inborn Errors of Amino Acid Metabolism.",
+            "pubdate": "2019 Jun 24",
+            "abstract": "Patients with inborn errors of amino acid metabolism frequently show neuropsychiatric symptoms despite accurate metabolic control. This study aimed to gain insight into the underlying mechanisms of neural dysfunction. Here we analyzed the expression of brain-derived neurotrophic factor (BDNF) and 10 genes required for correct brain functioning in plasma and blood of patients with Urea Cycle Disorders (UCD), Maple Syrup Urine Disease (MSUD) and controls. Receiver-operating characteristic (ROC) analysis was used to evaluate sensitivity and specificity of potential biomarkers. CACNA2D2 (\u03b12\u03b42 subunit of voltage-gated calcium channels) and MECP2 (methyl-CpG binding protein 2) mRNA and protein showed an excellent neural function biomarker signature (AUC\u2009\u2265\u20090,925) for recognition of MSUD. THBS3 (thrombospondin 3) mRNA and AABA gave a very good biomarker signature (AUC 0,911) for executive-attention deficits. THBS3, LIN28A mRNA, and alanine showed a perfect biomarker signature (AUC 1) for behavioral and mood disorders. Finally, a panel of BDNF protein and at least two large neural AAs showed a perfect biomarker signature (AUC 1) for recognition of psychomotor delay, pointing to excessive protein restriction as central causative of psychomotor delay. To conclude, our study has identified promising biomarker panels for neural function evaluation, providing a base for future studies with larger samples."
+        },
+        {
+            "pmid": "31396565",
+            "title": "A genome-wide association study identifies genetic loci associated with specific lobar brain volumes.",
+            "pubdate": "2019",
+            "abstract": "Brain lobar volumes are heritable but genetic studies are limited. We performed genome-wide association studies of frontal, occipital, parietal and temporal lobe volumes in 16,016 individuals, and replicated our findings in 8,789 individuals. We identified six genetic loci associated with specific lobar volumes independent of intracranial volume. Two loci, associated with occipital (6q22.32) and temporal lobe volume (12q14.3), were previously reported to associate with intracranial and hippocampal volume, respectively. We identified four loci previously unknown to affect brain volumes: 3q24 for parietal lobe volume, and 1q22, 4p16.3 and 14q23.1 for occipital lobe volume. The associated variants were located in regions enriched for histone modifications (DAAM1 and THBS3), or close to genes causing Mendelian brain-related diseases (ZIC4 and FGFRL1). No genetic overlap between lobar volumes and neurological or psychiatric diseases was observed. Our findings reveal part of the complex genetics underlying brain development and suggest a role for regulatory regions in determining brain volumes."
+        },
+        {
+            "pmid": "36081994",
+            "title": "Systematic review of gastric cancer-associated genetic variants, gene-based meta-analysis, and gene-level functional analysis to identify candidate genes for drug development.",
+            "pubdate": "2022",
+            "abstract": "Objective: Despite being a powerful tool to identify novel variants, genome-wide association studies (GWAS) are not sufficient to explain the biological function of variants. In this study, we aimed to elucidate at the gene level the biological mechanisms involved in gastric cancer (GC) development and to identify candidate drug target genes. Materials and methods: We conducted a systematic review for GWAS on GC following the PRISMA guidelines. Single nucleotide polymorphism (SNP)-level meta-analysis and gene-based analysis (GBA) were performed to identify SNPs and genes significantly associated with GC. Expression quantitative trait loci (eQTL), disease network, pathway enrichment, gene ontology, gene-drug, and chemical interaction analyses were conducted to elucidate the function of the genes identified by GBA. Results: A review of GWAS on GC identified 226 SNPs located in 91 genes. In the comprehensive GBA, 44 genes associated with GC were identified, among which 12 genes (THBS3, GBAP1, KRTCAP2, TRIM46, HCN3, MUC1, DAP3, EFNA1, MTX1, PRKAA1, PSCA, and ABO) were eQTL. Using disease network and pathway analyses, we identified that PRKAA, THBS3, and EFNA1 were significantly associated with the PI3K-Alt-mTOR-signaling pathway, which is involved in various oncogenic processes, and that MUC1 acts as a regulator in both the PI3K-Alt-mTOR and P53 signaling pathways. Furthermore, RPKAA1 had the highest number of interactions with drugs and chemicals. Conclusion: Our study suggests that PRKAA1, a gene in the PI3K-Alt-mTOR-signaling pathway, could be a potential target gene for drug development associated with GC in the future. Systematic Review Registration: website, identifier registration number."
+        },
+        {
+            "pmid": "34905898",
+            "title": "[Transcriptomics study of coronary slow flow disease and verification of differentially expressed genes].",
+            "pubdate": "2021 Dec 24",
+            "abstract": "Objective: To determine the differentially expressed genes between patients with coronary slow flow (SCF) and healthy controls, as well as to define the signal pathways and protein interactions related to the pathogenesis of the disease. Methods: A total of 43 hospitalized SCF patients in the year of 2018 and 43 healthy subjects, who underwent health checkup in the same year, were enrolled in this study. General data were obtained, blood samples were collected to determine the related indicators of glucose metabolism, lipid metabolism and kidney metabolism. RNA was extracted from blood monocytes, and the differential gene expression profiles were investigated by RNA-Seq. GO function annotation, KEGG pathway enrichment, protein interaction network analysis (PPI) and phenotype analysis were performed. The levels of related cytokines were detected by ELISA, and qPCR was used to verify differentially expressed genes of the two groups. Results: In the SCF group, there were 27 (62.79%) males and 16 females (37.21%), the average age was (54.3\u00b18.8) years. In the control group, there were 29 males (67.44%) and 14 females (31.56%), the average age was (57.2\u00b18.3) years. The percent of smoking history, abnormal fasting blood glucose, abnormal blood lipid levels and body mass index were significantly higher in the SCF group than in the control group (all P<0.01). There were 117 differentially expressed genes between SCF patients and healthy controls, of which 73 were up-regulated and 44 were down-regulated. Biological function analysis of the differentially expressed genes showed that these genes were mainly related to antigen processing and presentation, cell phagocytosis, immunoglobulin, intestinal immune network, Th1 and Th2 cell differentiation and Th17 cell differentiation pathways. The expression levels of inflammatory cytokines IL-6, IL-10, tumor necrosis factor-\u03b1 and interferon-\u03b3 were significantly higher in SCF patients than in healthy controls (all P<0.05). Among the top 12 genes with the most significant differences between the two groups, qPCR analysis indicated consistent results with the transcriptome results in 11 out of 12 genes. PPI analysis showed that FPR2 and THBS3 proteins were at the core of the entire protein interaction network. Conclusion: Genes such as FPR2 and THBS3 may play important roles in the pathogenesis of SCF through immune-related pathways such as antigen processing and presentation and Th17 cell differentiation."
+        },
+        {
+            "pmid": "34638981",
+            "title": "Pleiotropic Effects of Functional MUC1 Variants on Cardiometabolic, Renal, and Hematological Traits in the Taiwanese Population.",
+            "pubdate": "2021 Sep 30",
+            "abstract": "MUC1 is a transmembrane mucin involved in carcinogenesis and cell signaling. Functional MUC1 variants are associated with multiple metabolic and biochemical traits. This study investigated the association of functional MUC1 variants with MUC1 DNA methylation and various metabolic, biochemical, and hematological parameters. In total, 80,728 participants from the Taiwan Biobank were enrolled for association analysis using functional MUC1 variants and a nearby gene regional plot association study. A subgroup of 1686 participants was recruited for MUC1 DNA methylation analysis. After Bonferroni correction, we found that two MUC1 variants, rs4072037 and rs12411216, were significantly associated with waist circumference, systolic blood pressure, hemoglobin A1C, renal functional parameters (blood urea nitrogen, serum creatinine levels, and estimated glomerular filtration rate), albuminuria, hematocrit, hemoglobin, red blood cell count, serum uric acid level, and gout risk, with both favorable and unfavorable effects. Causal inference analysis revealed that the association between the variants and gout was partially dependent on the serum uric acid level. Both gene variants showed genome-wide significant associations with MUC1 gene-body methylation. Regional plot association analysis further revealed lead single-nucleotide polymorphisms situated at the nearby TRIM46-MUC1-THBS3-MTX1 gene region for the studied phenotypes. In conclusion, our data demonstrated the pleiotropic effects of MUC1 variants with novel associations for gout, red blood cell parameters, and MUC1 DNA methylation. These results provide further evidence in understanding the critical role of TRIM46-MUC1-THBS3-MTX1 gene region variants in the pathogenesis of cardiometabolic, renal, and hematological disorders."
+        },
+        {
+            "pmid": "33961290",
+            "title": "Serum levels of the IgA isotype switch factor TGF-\u03b21 are elevated in patients with COVID-19.",
+            "pubdate": "2021 Jul",
+            "abstract": "We previously observed enhanced immunoglobulin A (IgA) responses in severe COVID-19, which might confer damaging effects. Given the important role of IgA in immune and inflammatory responses, the aim of this study was to investigate the dynamic response of the IgA isotype switch factor TGF-\u03b21 in COVID-19 patients. We observed, in a total of 153 COVID-19 patients, that the serum levels of TGF-\u03b21 were increased significantly at the early and middle stages of COVID-19, and correlated with the levels of SARS-CoV-2-specific IgA, as well as with the APACHE II score in patients with severe disease. In view of the genetic association of the TGF-\u03b21 activator THBS3 with severe COVID-19 identified by the COVID-19 Host Genetics Initiative, this study suggests TGF-\u03b21 may play a key role in COVID-19."
+        },
+        {
+            "pmid": "31791257",
+            "title": "Comparative gene expression profiling of muscle reveals potential candidate genes affecting drip loss in pork.",
+            "pubdate": "2019 Dec 2",
+            "abstract": "Drip loss is a key aspect of meat quality. Transcriptome profiles of muscle with divergent drip loss would offer important insight into the genetic factors responsible for the trait. In this study, drip loss and other meat quality traits of 28 purebred Duroc pigs were measured, muscles of these individuals were RNA sequenced, and eight individuals with extremely low and high drip loss were selected for analyzing their transcriptome differences and identifying potential candidate genes affecting drip loss."
+        },
+        {
+            "pmid": "39344392",
+            "title": "GWAS-Identified Loci are Associated with Obesity and Type 2 Diabetes Mellitus in Patients with Severe COVID-19.",
+            "pubdate": "2024 Aug 5",
+            "abstract": "Comorbidities such as obesity and type 2 diabetes mellitus (T2DM) have emerged as critical risk factors exacerbating the severity and mortality of COVID-19. Meanwhile, numerous genome-wide association studies (GWAS) have identified single nucleotide polymorphisms (SNPs) associated with increased susceptibility to severe COVID-19."
+        }
+    ],
+    "pubmed_pmids": [
+        "38831441",
+        "40412796",
+        "36648234",
+        "37524613",
+        "36995485",
+        "34983129",
+        "36336864",
+        "39175753",
+        "39161423",
+        "39734218",
+        "7558000",
+        "30622267",
+        "31235756",
+        "31396565",
+        "36081994",
+        "34905898",
+        "34638981",
+        "33961290",
+        "31791257",
+        "39344392"
+    ],
+    "llm_raw_response": "I'll analyze the provided literature systematically to evaluate the genetic association between THBS3 and Mononeuropathies.\n\n## Step-by-step analysis:\n\n1. **Search for direct THBS3-Mononeuropathies associations**: None of the abstracts explicitly mention mononeuropathies or peripheral nerve disorders in relation to THBS3.\n\n2. **Search for THBS3 mentions**: THBS3 appears in multiple papers, but in contexts including:\n   - Cancer (gastric, renal, colon, prostate)\n   - Cardiovascular disease (coronary heart disease, acute myocardial infarction, coronary slow flow)\n   - Viral infection (pseudorabies virus)\n   - Metabolic disorders (gout, hyperuricemia)\n   - COVID-19 severity\n   - Brain volume development\n   - Amino acid metabolism disorders\n\n3. **Evaluate relevance to Mononeuropathies**: \n   - One paper (PMID: 31235756) on \"Discovery of Biomarker Panels for Neural Dysfunction in Inborn Errors of Amino Acid Metabolism\" mentions THBS3 as a biomarker for neural dysfunction (behavioral/mood disorders and executive-attention deficits), but this is about central nervous system dysfunction in metabolic disorders, not peripheral mononeuropathies.\n   - No papers establish THBS3 variants as causative or associated with mononeuropathies specifically.\n   - No mechanistic studies link THBS3 biology to peripheral nerve injury or mononeuropathy pathogenesis.\n\n4. **Consider biological plausibility**: While THBS3 is involved in cell-matrix interactions and has roles in various tissues, there is no evidence presented that connects these functions to mononeuropathy mechanisms.\n\n5. **Homonym check**: THBS3 is consistently the gene thrombospondin 3; no homonym issues detected.\n\n## Conclusion:\n\nThe literature provides no evidence\u2014direct, indirect, or mechanistic\u2014linking THBS3 variants or biology to mononeuropathies. The single neural dysfunction reference involves central nervous system biomarkers in metabolic disease, not peripheral nerve pathology.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No studies in the provided literature establish or suggest an association between THBS3 and mononeuropathies. While THBS3 is implicated in various diseases (cancer, cardiovascular disease, metabolic disorders, and central nervous system dysfunction in metabolic disorders), none of these associations relate to peripheral mononeuropathies. The single reference to neural dysfunction (PMID: 31235756) concerns central nervous system biomarkers in inborn errors of amino acid metabolism, not peripheral nerve disorders. There is no biological mechanism, genetic variant data, or clinical evidence linking THBS3 to mononeuropathy pathogenesis.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "No studies in the provided literature establish or suggest an association between THBS3 and mononeuropathies. While THBS3 is implicated in various diseases (cancer, cardiovascular disease, metabolic disorders, and central nervous system dysfunction in metabolic disorders), none of these associations relate to peripheral mononeuropathies. The single reference to neural dysfunction (PMID: 31235756) concerns central nervous system biomarkers in inborn errors of amino acid metabolism, not peripheral nerve disorders. There is no biological mechanism, genetic variant data, or clinical evidence linking THBS3 to mononeuropathy pathogenesis.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "THBS3",
+        "gene_aliases": [],
+        "phenotype": "Mononeuropathies",
+        "synonyms": [
+            "Single nerve palsy",
+            "Isolated nerve injury",
+            "Focal neuropathy",
+            "Mononeuropathy",
+            "Single peripheral nerve disorder",
+            "Localized neuropathy",
+            "Single nerve lesion",
+            "Localized peripheral neuropathy"
+        ],
+        "verdict": "Novel",
+        "justification": "No studies in the provided literature establish or suggest an association between THBS3 and mononeuropathies. While THBS3 is implicated in various diseases (cancer, cardiovascular disease, metabolic disorders, and central nervous system dysfunction in metabolic disorders), none of these associations relate to peripheral mononeuropathies. The single reference to neural dysfunction (PMID: 31235756) concerns central nervous system biomarkers in inborn errors of amino acid metabolism, not peripheral nerve disorders. There is no biological mechanism, genetic variant data, or clinical evidence linking THBS3 to mononeuropathy pathogenesis.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "36653562",
+                "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                "abstract": "",
+                "year": "2023 Jan",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            }
+        ],
+        "run_price_total": 0.01318,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00096,
+                "output_cost": 0.001805,
+                "total_cost": 0.002765
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006256,
+                "output_cost": 0.0033799999999999998,
+                "total_cost": 0.009636
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000664,
+                "output_cost": 0.000115,
+                "total_cost": 0.000779
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000169231",
+            "traits_count": 76,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_THBS3_Mononeuropathies.txt",
+            "traits": [
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.5539175908649117,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.4411810806919553,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.4079079073988266,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007800",
+                    "name": "body fat percentage",
+                    "score": 0.3587680114150078,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.3194332436610175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.31446282345858007,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100096",
+                    "name": "COVID-19",
+                    "score": 0.2884889063171923,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004324",
+                    "name": "body weights and measures",
+                    "score": 0.259042573688203,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.24682751442608908,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004713",
+                    "name": "FEV/FVC ratio",
+                    "score": 0.23146815306765134,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004302",
+                    "name": "anthropometric measurement",
+                    "score": 0.22403393523132906,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004143",
+                    "name": "carpal tunnel syndrome",
+                    "score": 0.2157403558265266,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_2045210",
+                    "name": "brain attribute",
+                    "score": 0.2127944142054559,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009507",
+                    "name": "knee injury",
+                    "score": 0.18620321035030174,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007915",
+                    "name": "systemic lupus erythematosus",
+                    "score": 0.18614711406791518,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004840",
+                    "name": "cortical thickness",
+                    "score": 0.18473263350977742,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0600019",
+                    "name": "COVID-19 symptoms measurement",
+                    "score": 0.18185231528909823,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000999",
+                    "name": "joint disease",
+                    "score": 0.1598629457294819,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002999",
+                    "name": "Patellar dislocation",
+                    "score": 0.1598629457294819,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009805",
+                    "name": "whole body water mass",
+                    "score": 0.15826040738837024,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009558",
+                    "name": "mononeuropathy",
+                    "score": 0.15780965344074677,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.1455778864996374,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005921",
+                    "name": "FEV change measurement",
+                    "score": 0.1455778864996374,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_77259",
+                    "name": "Gaucher disease type 1",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009265",
+                    "name": "Gaucher disease type I",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.11695424295989065,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009559",
+                    "name": "nerve plexus disease",
+                    "score": 0.11336305542508836,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0009387",
+                    "name": "peripheral nervous system disease",
+                    "score": 0.11336305542508836,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000618",
+                    "name": "nervous system disease",
+                    "score": 0.11336305542508836,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008315",
+                    "name": "prostate cancer",
+                    "score": 0.11142832618743759,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1331",
+                    "name": "Familial prostate cancer",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0004528",
+                    "name": "fat pad mass",
+                    "score": 0.11051102736045536,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.10971347186820925,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004617",
+                    "name": "cystatin C measurement",
+                    "score": 0.10355831190712828,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.10210397204461162,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004348",
+                    "name": "hematocrit",
+                    "score": 0.10170510692701241,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004531",
+                    "name": "urate measurement",
+                    "score": 0.1014188921382147,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.10020794381316955,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050065",
+                    "name": "serum urea amount",
+                    "score": 0.09640630555336654,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010968",
+                    "name": "phosphate measurement",
+                    "score": 0.09519470761146427,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004346",
+                    "name": "neuroimaging measurement",
+                    "score": 0.09259475347438624,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004980",
+                    "name": "appendicular lean mass",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004274",
+                    "name": "gout",
+                    "score": 0.09151191333582889,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.08943800807092168,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050095",
+                    "name": "urine potassium amount",
+                    "score": 0.08867508442213695,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004838",
+                    "name": "calcium measurement",
+                    "score": 0.08371707671008459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009792",
+                    "name": "valine measurement",
+                    "score": 0.08132231456479717,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004458",
+                    "name": "C-reactive protein measurement",
+                    "score": 0.08090623113338914,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.07799010406298466,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007789",
+                    "name": "BMI-adjusted waist circumference",
+                    "score": 0.07430085767656099,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.07403689363625418,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045260",
+                    "name": "red blood cell density",
+                    "score": 0.07363715661658567,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007763",
+                    "name": "nonpapillary renal cell carcinoma",
+                    "score": 0.07207833777059143,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004532",
+                    "name": "serum gamma-glutamyl transferase measurement",
+                    "score": 0.06805169067664925,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.06779279066853082,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000178",
+                    "name": "gastric carcinoma",
+                    "score": 0.06759035043998227,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000110",
+                    "name": "bone tissue density",
+                    "score": 0.06707385977969953,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009793",
+                    "name": "isoleucine measurement",
+                    "score": 0.06540826057643258,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010972",
+                    "name": "blood phosphate measurement",
+                    "score": 0.06539565466661755,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021116",
+                    "name": "luminal A breast carcinoma",
+                    "score": 0.06239208325038773,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050068",
+                    "name": "serum albumin amount",
+                    "score": 0.061332167999662096,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000385",
+                    "name": "benign digestive system neoplasm",
+                    "score": 0.06024604413171945,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.058850872781735356,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022303",
+                    "name": "polyunsaturated fatty acids to total fatty acids percentage ",
+                    "score": 0.05833074109033417,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010119",
+                    "name": "omega-3 polyunsaturated fatty acid measurement",
+                    "score": 0.05833074109033417,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009770",
+                    "name": "leucine measurement",
+                    "score": 0.058299141588001695,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008381",
+                    "name": "total cortical area measurement",
+                    "score": 0.0581398142724818,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.057783077295586543,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005265",
+                    "name": "blood urea nitrogen amount",
+                    "score": 0.057085417667010654,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010732",
+                    "name": "omega-6:omega-3 polyunsaturated fatty acid ratio",
+                    "score": 0.057025172371304444,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009270",
+                    "name": "heel bone mineral density",
+                    "score": 0.05631116638215609,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011005",
+                    "name": "urea measurement",
+                    "score": 0.05475089882273532,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008563",
+                    "name": "thumb stiffness-brachydactyly-intellectual disability syndrome",
+                    "score": 0.051859445209357355,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1078",
+                    "name": "Thumb stiffness - brachydactyly - intellectual disability",
+                    "score": 0.051859445209357355,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005134",
+                    "name": "amino acid measurement",
+                    "score": 0.051802897495185546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004761",
+                    "name": "uric acid measurement",
+                    "score": 0.05053208520803935,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "36653562",
+                    "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                    "abstract": "",
+                    "year": "2023 Jan",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "mononeuropathy\nperipheral nervous system disease\nnerve plexus disease\ncarpal tunnel syndrome",
+                "input_tokens": 664,
+                "output_tokens": 23
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.2157403558265266,
+        "raw_response": "I'll analyze the provided literature systematically to evaluate the genetic association between THBS3 and Mononeuropathies.\n\n## Step-by-step analysis:\n\n1. **Search for direct THBS3-Mononeuropathies associations**: None of the abstracts explicitly mention mononeuropathies or peripheral nerve disorders in relation to THBS3.\n\n2. **Search for THBS3 mentions**: THBS3 appears in multiple papers, but in contexts including:\n   - Cancer (gastric, renal, colon, prostate)\n   - Cardiovascular disease (coronary heart disease, acute myocardial infarction, coronary slow flow)\n   - Viral infection (pseudorabies virus)\n   - Metabolic disorders (gout, hyperuricemia)\n   - COVID-19 severity\n   - Brain volume development\n   - Amino acid metabolism disorders\n\n3. **Evaluate relevance to Mononeuropathies**: \n   - One paper (PMID: 31235756) on \"Discovery of Biomarker Panels for Neural Dysfunction in Inborn Errors of Amino Acid Metabolism\" mentions THBS3 as a biomarker for neural dysfunction (behavioral/mood disorders and executive-attention deficits), but this is about central nervous system dysfunction in metabolic disorders, not peripheral mononeuropathies.\n   - No papers establish THBS3 variants as causative or associated with mononeuropathies specifically.\n   - No mechanistic studies link THBS3 biology to peripheral nerve injury or mononeuropathy pathogenesis.\n\n4. **Consider biological plausibility**: While THBS3 is involved in cell-matrix interactions and has roles in various tissues, there is no evidence presented that connects these functions to mononeuropathy mechanisms.\n\n5. **Homonym check**: THBS3 is consistently the gene thrombospondin 3; no homonym issues detected.\n\n## Conclusion:\n\nThe literature provides no evidence\u2014direct, indirect, or mechanistic\u2014linking THBS3 variants or biology to mononeuropathies. The single neural dysfunction reference involves central nervous system biomarkers in metabolic disease, not peripheral nerve pathology.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No studies in the provided literature establish or suggest an association between THBS3 and mononeuropathies. While THBS3 is implicated in various diseases (cancer, cardiovascular disease, metabolic disorders, and central nervous system dysfunction in metabolic disorders), none of these associations relate to peripheral mononeuropathies. The single reference to neural dysfunction (PMID: 31235756) concerns central nervous system biomarkers in inborn errors of amino acid metabolism, not peripheral nerve disorders. There is no biological mechanism, genetic variant data, or clinical evidence linking THBS3 to mononeuropathy pathogenesis.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "38831441",
+            "40412796",
+            "36648234",
+            "37524613",
+            "36995485",
+            "34983129",
+            "36336864",
+            "39175753",
+            "39161423",
+            "39734218",
+            "7558000",
+            "30622267",
+            "31235756",
+            "31396565",
+            "36081994",
+            "34905898",
+            "34638981",
+            "33961290",
+            "31791257",
+            "39344392"
+        ]
+    }
+}

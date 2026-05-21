@@ -1,0 +1,339 @@
+{
+    "gene_name": "SPIN4",
+    "phenotype": "height",
+    "synonyms": [
+        "stature",
+        "body height",
+        "standing height",
+        "linear growth",
+        "tallness",
+        "vertical measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "37450557",
+            "title": "Epigenetic Causes of Overgrowth Syndromes.",
+            "pubdate": "2024 Jan 18",
+            "abstract": "Human overgrowth disorders are characterized by excessive prenatal and/or postnatal growth of various tissues. These disorders often present with tall stature, macrocephaly, and/or abdominal organomegaly and are sometimes associated with additional phenotypic abnormalities such as intellectual disability and increased cancer risk. As the genetic etiology of these disorders have been elucidated, a surprising pattern has emerged. Multiple monogenic overgrowth syndromes result from variants in epigenetic regulators: variants in histone methyltransferases NSD1 and EZH2 cause Sotos syndrome and Weaver syndrome, respectively, variants in DNA methyltransferase DNMT3A cause Tatton-Brown-Rahman syndrome, and variants in chromatin remodeler CHD8 cause an autism spectrum disorder with overgrowth. In addition, very recently, a variant in histone reader protein SPIN4 was identified in a new X-linked overgrowth disorder. In this review, we discuss the genetics of these overgrowth disorders and explore possible common underlying mechanisms by which epigenetic pathways regulate human body size."
+        },
+        {
+            "pmid": "36927955",
+            "title": "Loss-of-function variant in SPIN4 causes an X-linked overgrowth syndrome.",
+            "pubdate": "2023 May 8",
+            "abstract": "Overgrowth syndromes can be caused by pathogenic genetic variants in epigenetic writers, such as DNA and histone methyltransferases. However, no overgrowth disorder has previously been ascribed to variants in a gene that acts primarily as an epigenetic reader. Here, we studied a male individual with generalized overgrowth of prenatal onset. Exome sequencing identified a hemizygous frameshift variant in Spindlin 4 (SPIN4), with X-linked inheritance. We found evidence that SPIN4 binds specific histone modifications, promotes canonical WNT signaling, and inhibits cell proliferation in vitro and that the identified frameshift variant had lost all of these functions. Ablation of Spin4 in mice recapitulated the human phenotype with generalized overgrowth, including increased longitudinal bone growth. Growth plate analysis revealed increased cell proliferation in the proliferative zone and an increased number of progenitor chondrocytes in the resting zone. We also found evidence of decreased canonical Wnt signaling in growth plate chondrocytes, providing a potential explanation for the increased number of resting zone chondrocytes. Taken together, our findings provide strong evidence that SPIN4 is an epigenetic reader that negatively regulates mammalian body growth and that loss of SPIN4 causes an overgrowth syndrome in humans, expanding our knowledge of the epigenetic regulation of human growth."
+        },
+        {
+            "pmid": "41024711",
+            "title": "CRISPR Screen Identifies BAP1 as a Deubiquitinase Regulating SPIN4 Stability.",
+            "pubdate": "2025 Oct 21",
+            "abstract": "Protein homeostasis is tightly controlled by the coordinated actions of E3 ubiquitin ligases and deubiquitinases (DUBs). We previously identified Spindlin-4 (SPIN4), a histone H3K4me3 reader, as a degradation substrate of DCAF16. In this study, we confirmed this degradation pathway using an E3 ligase-focused CRISPR-Cas9 knockout screen. Furthermore, through a DUB-focused CRISPR-Cas9 knockout screen and biochemical analyses, we demonstrated that the deubiquitinase BAP1 interacts with and stabilizes SPIN4 via its deubiquitination activity. Inhibition or loss of BAP1 reduces SPIN4 levels, highlighting its critical role in maintaining SPIN4 homeostasis. Proteomics and interactome analyses further support this regulatory axis. These findings reveal a dynamic balance controlling SPIN4 stability, with potential implications for epigenetic regulation and disease processes."
+        },
+        {
+            "pmid": "41158422",
+            "title": "Clinical Observation of a Rare Binder Phenotype With Fetal Overgrowth Due to a SPIN4 Mutation.",
+            "pubdate": "2025 Oct",
+            "abstract": ""
+        },
+        {
+            "pmid": "34575061",
+            "title": "High SPIN4 Expression Is Linked to Advanced Nodal Status and Inferior Prognosis in Nasopharyngeal Carcinoma Patients.",
+            "pubdate": "2021 Sep 1",
+            "abstract": "Nasopharyngeal carcinoma (NPC), characterized by the infiltration of lymphocytes, is a malignancy derived from the epithelium of the nasopharynx. Despite its sensitivity to radiation and chemotherapy, NPC has a high propensity for recurrence and metastasis. Although lymph node levels have been indicated as an independent prognostic factor for NPC, there has been no precise prognostic biomarker to predict clinical outcomes for NPC before advanced disease. In the present study, we surveyed differentially expressed genes in NPC via the next-generation sequencing (NGS)-based Oncomine database and identified the spindlin family member 4 (SPIN4) gene as the most relevant to advanced nodal status. We collected 124 tumor samples from NPC patients receiving biopsy, and the expression level of SPIN4 was evaluated by immunohistochemistry. The results showed that tumors with high SPIN4 expression were significantly correlated with advanced nodal status (p < 0.001) and advanced AJCC stages (p < 0.001). High SPIN4 expression in tumor samples was an unfavorable prognostic factor for all three endpoints at the univariate level: disease-specific survival (DSS), distal metastasis-free survival (DMeFS), and local recurrence-free survival (LRFS) (all p < 0.05). High SPIN4 expression remained independently prognostic of worse DMeFS (p = 0.049) at the multivariate level. Using bioinformatics analysis, we further found that high SPIN4 level may link tight junctions to cancer cell survival. Collectively, these results imply that high SPIN4 expression is linked to an aggressive clinical course, including advanced nodal status and poor survival in NPC patients, emphasizing the promising prognostic utility of SPIN4 expression."
+        }
+    ],
+    "pubmed_pmids": [
+        "37450557",
+        "36927955",
+        "41024711",
+        "41158422",
+        "34575061"
+    ],
+    "llm_raw_response": "Let me analyze the provided articles systematically.\n\n**Step 1: Identify relevant articles**\n\n1. PMID 37450557 - Mentions SPIN4 variant in X-linked overgrowth disorder\n2. PMID 36927955 - Loss-of-function SPIN4 variant causes X-linked overgrowth syndrome with increased longitudinal bone growth\n3. PMID 41024711 - SPIN4 protein stability regulation (mechanistic, not height-related)\n4. PMID 41158422 - Clinical observation of fetal overgrowth due to SPIN4 mutation (title only, no abstract)\n5. PMID 34575061 - SPIN4 in nasopharyngeal carcinoma (not height-related)\n\n**Step 2: Evaluate evidence for height association**\n\n- **PMID 36927955** provides the strongest evidence: A human study identifying a hemizygous frameshift variant in SPIN4 causing overgrowth syndrome with \"increased longitudinal bone growth\" in both humans and mouse models. This directly links SPIN4 loss-of-function to increased height/growth.\n\n- **PMID 37450557** reviews SPIN4 as a histone reader protein variant identified in a new X-linked overgrowth disorder, confirming the association.\n\n- **PMID 41158422** mentions fetal overgrowth due to SPIN4 mutation (clinical observation), supporting the height/growth phenotype.\n\n- **PMID 41024711** is mechanistic but doesn't address height directly.\n\n- **PMID 34575061** is about cancer prognosis, unrelated to height.\n\n**Step 3: Categorize**\n\nThe evidence shows:\n- Human genetic variants in SPIN4 are associated with overgrowth and increased longitudinal bone growth\n- Multiple human studies confirm this relationship\n- The mechanism involves epigenetic regulation of growth pathways\n- This meets the criteria for \"Existing\" (at least one credible human study reporting association between SPIN4 variation and height/growth phenotype)\n\nWhile the evidence is strong, it comes from case studies/clinical observations rather than large-scale genetic association studies, so \"Established\" (which typically requires multiple replicated studies) may be premature. However, the direct causal evidence from functional studies and human cases is substantial.\n\nGiven the clear human genetic evidence linking SPIN4 loss-of-function to increased longitudinal bone growth, this qualifies as **Existing** rather than Hypothesized.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple human studies demonstrate that loss-of-function variants in SPIN4 cause overgrowth syndromes with increased longitudinal bone growth. PMID 36927955 provides direct evidence that a hemizygous frameshift variant in SPIN4 leads to generalized overgrowth including increased bone growth, with mechanistic support from mouse models showing increased growth plate proliferation. PMID 37450557 and 41158422 further confirm SPIN4 variants are associated with overgrowth phenotypes in humans. While evidence is limited to case studies rather than large-scale association studies, the causal relationship between SPIN4 loss-of-function and increased height/growth is well-documented in human subjects.</justification>\n  <pmids>\n    <pmid>36927955</pmid>\n    <pmid>37450557</pmid>\n    <pmid>41158422</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "Multiple human studies demonstrate that loss-of-function variants in SPIN4 cause overgrowth syndromes with increased longitudinal bone growth. PMID 36927955 provides direct evidence that a hemizygous frameshift variant in SPIN4 leads to generalized overgrowth including increased bone growth, with mechanistic support from mouse models showing increased growth plate proliferation. PMID 37450557 and 41158422 further confirm SPIN4 variants are associated with overgrowth phenotypes in humans. While evidence is limited to case studies rather than large-scale association studies, the causal relationship between SPIN4 loss-of-function and increased height/growth is well-documented in human subjects.",
+        "pmids": [
+            "36927955",
+            "37450557",
+            "41158422"
+        ]
+    },
+    "api_response": {
+        "gene_name": "SPIN4",
+        "gene_aliases": [
+            "TDRD28",
+            "FLJ44984"
+        ],
+        "phenotype": "height",
+        "synonyms": [
+            "stature",
+            "body height",
+            "standing height",
+            "linear growth",
+            "tallness",
+            "vertical measurement"
+        ],
+        "verdict": "Existing",
+        "justification": "Multiple human studies demonstrate that loss-of-function variants in SPIN4 cause overgrowth syndromes with increased longitudinal bone growth. PMID 36927955 provides direct evidence that a hemizygous frameshift variant in SPIN4 leads to generalized overgrowth including increased bone growth, with mechanistic support from mouse models showing increased growth plate proliferation. PMID 37450557 and 41158422 further confirm SPIN4 variants are associated with overgrowth phenotypes in humans. While evidence is limited to case studies rather than large-scale association studies, the causal relationship between SPIN4 loss-of-function and increased height/growth is well-documented in human subjects.",
+        "articles_found": 5,
+        "cited_articles": [
+            {
+                "pmid": "36927955",
+                "title": "Loss-of-function variant in SPIN4 causes an X-linked overgrowth syndrome.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36927955/"
+            },
+            {
+                "pmid": "37450557",
+                "title": "Epigenetic Causes of Overgrowth Syndromes.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37450557/"
+            },
+            {
+                "pmid": "41158422",
+                "title": "Clinical Observation of a Rare Binder Phenotype With Fetal Overgrowth Due to a SPIN4 Mutation.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/41158422/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "36653562",
+                "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                "abstract": "",
+                "year": "2023 Jan",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.00889,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.00148,
+                "total_cost": 0.00242
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.002058,
+                "output_cost": 0.00408,
+                "total_cost": 0.006138
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000302,
+                "output_cost": 3e-05,
+                "total_cost": 0.00033200000000000005
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000186767",
+            "traits_count": 29,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_SPIN4_height.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0957919",
+                    "name": "Lui-Jee-Baron syndrome",
+                    "score": 0.40838573942659545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.3671081931852413,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.36175572608064605,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.36175572608064605,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000685",
+                    "name": "rheumatoid arthritis",
+                    "score": 0.31119862058007597,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.30889715263104084,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.23130892045708085,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.21143429379842096,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002272",
+                    "name": "reticulocyte amount",
+                    "score": 0.19539089721537348,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000400",
+                    "name": "diabetes mellitus",
+                    "score": 0.18911428860429894,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010701",
+                    "name": "mean reticulocyte volume",
+                    "score": 0.17276620238978513,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001375",
+                    "name": "Myocardial Ischemia",
+                    "score": 0.1606001061045246,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007825",
+                    "name": "balding measurement",
+                    "score": 0.15832600878536313,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003777",
+                    "name": "heart disease",
+                    "score": 0.12346665342060546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002050",
+                    "name": "depressive disorder",
+                    "score": 0.12346665342060546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "GO_0009410",
+                    "name": "response to xenobiotic stimulus",
+                    "score": 0.12346665342060546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000537",
+                    "name": "hypertension",
+                    "score": 0.12346665342060546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008315",
+                    "name": "prostate cancer",
+                    "score": 0.09765078546718874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002146",
+                    "name": "hypogonadism",
+                    "score": 0.09765078546718874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.09625467407121265,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.09481134420832783,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_552",
+                    "name": "MODY",
+                    "score": 0.07916272161007881,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019182",
+                    "name": "inherited obesity",
+                    "score": 0.06978694267154627,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001513",
+                    "name": "Obesity",
+                    "score": 0.06978694267154627,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001073",
+                    "name": "obesity",
+                    "score": 0.06978694267154627,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007489",
+                    "name": "dysplasia epiphysealis hemimelica",
+                    "score": 0.06628286367431695,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011565",
+                    "name": "metabolic syndrome X",
+                    "score": 0.062178987371255566,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000195",
+                    "name": "metabolic syndrome",
+                    "score": 0.062178987371255566,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001422",
+                    "name": "Sertoli Cell-Only Syndrome",
+                    "score": 0.061147756915614505,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "36653562",
+                    "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                    "abstract": "",
+                    "year": "2023 Jan",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body mass index",
+                "input_tokens": 302,
+                "output_tokens": 6
+            }
+        },
+        "open_targets_verdict": "Hypothesized",
+        "open_targets_max_score": 0.09625467407121265,
+        "raw_response": "Let me analyze the provided articles systematically.\n\n**Step 1: Identify relevant articles**\n\n1. PMID 37450557 - Mentions SPIN4 variant in X-linked overgrowth disorder\n2. PMID 36927955 - Loss-of-function SPIN4 variant causes X-linked overgrowth syndrome with increased longitudinal bone growth\n3. PMID 41024711 - SPIN4 protein stability regulation (mechanistic, not height-related)\n4. PMID 41158422 - Clinical observation of fetal overgrowth due to SPIN4 mutation (title only, no abstract)\n5. PMID 34575061 - SPIN4 in nasopharyngeal carcinoma (not height-related)\n\n**Step 2: Evaluate evidence for height association**\n\n- **PMID 36927955** provides the strongest evidence: A human study identifying a hemizygous frameshift variant in SPIN4 causing overgrowth syndrome with \"increased longitudinal bone growth\" in both humans and mouse models. This directly links SPIN4 loss-of-function to increased height/growth.\n\n- **PMID 37450557** reviews SPIN4 as a histone reader protein variant identified in a new X-linked overgrowth disorder, confirming the association.\n\n- **PMID 41158422** mentions fetal overgrowth due to SPIN4 mutation (clinical observation), supporting the height/growth phenotype.\n\n- **PMID 41024711** is mechanistic but doesn't address height directly.\n\n- **PMID 34575061** is about cancer prognosis, unrelated to height.\n\n**Step 3: Categorize**\n\nThe evidence shows:\n- Human genetic variants in SPIN4 are associated with overgrowth and increased longitudinal bone growth\n- Multiple human studies confirm this relationship\n- The mechanism involves epigenetic regulation of growth pathways\n- This meets the criteria for \"Existing\" (at least one credible human study reporting association between SPIN4 variation and height/growth phenotype)\n\nWhile the evidence is strong, it comes from case studies/clinical observations rather than large-scale genetic association studies, so \"Established\" (which typically requires multiple replicated studies) may be premature. However, the direct causal evidence from functional studies and human cases is substantial.\n\nGiven the clear human genetic evidence linking SPIN4 loss-of-function to increased longitudinal bone growth, this qualifies as **Existing** rather than Hypothesized.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple human studies demonstrate that loss-of-function variants in SPIN4 cause overgrowth syndromes with increased longitudinal bone growth. PMID 36927955 provides direct evidence that a hemizygous frameshift variant in SPIN4 leads to generalized overgrowth including increased bone growth, with mechanistic support from mouse models showing increased growth plate proliferation. PMID 37450557 and 41158422 further confirm SPIN4 variants are associated with overgrowth phenotypes in humans. While evidence is limited to case studies rather than large-scale association studies, the causal relationship between SPIN4 loss-of-function and increased height/growth is well-documented in human subjects.</justification>\n  <pmids>\n    <pmid>36927955</pmid>\n    <pmid>37450557</pmid>\n    <pmid>41158422</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "37450557",
+            "36927955",
+            "41024711",
+            "41158422",
+            "34575061"
+        ]
+    }
+}

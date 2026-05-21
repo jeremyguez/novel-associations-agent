@@ -1,0 +1,831 @@
+{
+    "gene_name": "ERF",
+    "phenotype": "height",
+    "synonyms": [
+        "Stature",
+        "Body height",
+        "Standing height",
+        "Linear growth",
+        "Tallness",
+        "Vertical measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "36512035",
+            "title": "The AP2/ERF transcription factor SlERF.J2 functions in hypocotyl elongation and plant height in tomato.",
+            "pubdate": "2023 Feb",
+            "abstract": "Our findings indicated that the SlERF.J2-IAA23 module integrates hormonal signals to regulate hypocotyl elongation and plant height in tomato. Light and phytohormones can synergistically regulate photomorphogenesis-related hypocotyl elongation and plant height in tomato. AP2/ERF family genes have been extensively demonstrated to play a role in light signaling and various hormones. In this study, we identified a novel AP2/ERF family gene in tomato, SlERF.J2. Overexpression of SlERF.J2 inhibits hypocotyl elongation and plant height. However, the plant height in the slerf.j2ko knockout mutant was not significantly changed compared with the WT. we found that hypocotyl cell elongation and plant height were regulated by a network involving light, auxin and gibberellin signaling, which is mediated by regulatory relationship between SlERF.J2 and IAA23. SlERF.J2 protein could bind to IAA23 promoter and inhibit its expression. In addition, light-dark alternation can activate the transcription of SlERF.J2 and promote the function of SlERF.J2 in photomorphogenesis. Our findings indicated that the SlERF.J2-IAA23 module integrates hormonal signals to regulate hypocotyl elongation and plant height in tomato."
+        },
+        {
+            "pmid": "38824261",
+            "title": "Loss-of-function variants in ERF are associated with a Noonan syndrome-like phenotype with or without craniosynostosis.",
+            "pubdate": "2024 Aug",
+            "abstract": "Pathogenic, largely truncating variants in the ETS2 repressor factor (ERF) gene, encoding a transcriptional regulator negatively controlling RAS-MAPK signaling, have been associated with syndromic craniosynostosis involving various cranial sutures and Chitayat syndrome, an ultrarare condition with respiratory distress, skeletal anomalies, and facial dysmorphism. Recently, a single patient with craniosynostosis and a phenotype resembling Noonan syndrome (NS), the most common disorder among the RASopathies, was reported to carry a de novo loss-of-function variant in ERF. Here, we clinically profile 26 individuals from 15 unrelated families carrying different germline heterozygous variants in ERF and showing a phenotype reminiscent of NS. The majority of subjects presented with a variable degree of global developmental and/or language delay. Their shared facial features included absolute/relative macrocephaly, high forehead, hypertelorism, palpebral ptosis, wide nasal bridge, and low-set/posteriorly angulated ears. Stature was below the 3rd centile in two-third of the individuals, while no subject showed typical NS cardiac involvement. Notably, craniosynostosis was documented only in three unrelated individuals, while a dolichocephalic aspect of the skull in absence of any other evidence supporting a premature closing of sutures was observed in other 10 subjects. Unilateral Wilms tumor was diagnosed in one individual. Most cases were familial, indicating an overall low impact on fitness. Variants were nonsense and frameshift changes, supporting ERF haploinsufficiency. These findings provide evidence that heterozygous loss-of-function variants in ERF cause a \"RASopathy\" resembling NS with or without craniosynostosis, and allow a first dissection of the molecular circuits contributing to MAPK signaling pleiotropy."
+        },
+        {
+            "pmid": "36388558",
+            "title": "OsDREB2B, an AP2/ERF transcription factor, negatively regulates plant height by conferring GA metabolism in rice.",
+            "pubdate": "2022",
+            "abstract": "The AP2/ERF family is a large group of plant-specific transcription factors that play an important role in many biological processes, such as growth, development, and abiotic stress responses. OsDREB2B, a dehydration responsive factor (DRE/CRT) in the DREB subgroup of the AP2/ERF family, is associated with abiotic stress responses, such as cold, drought, salt, and heat stress, in Arabidopsis or rice. However, its role in regulating plant growth and development in rice is unclear. In this study, we reported a new function of OsDREB2B, which negatively regulates plant height in rice. Compared with wild type (WT), OsDREB2B-overexpressing (OE) rice exhibited dwarf phenotypes, such as reduction in plant height, internode length, and seed length, as well as grain yield, while the knockout mutants developed by CRISPR/Cas9 technology exhibited similar phenotypes. Spatial expression analysis revealed that OsDREB2B was highly expressed in the leaf sheaths. Under exogenous GA3 application, OsDREB2B expression was induced, and the length of the second leaf sheath of the OsDREB2B-OE lines recovered to that of the WT. OsDREB2B localized to the nucleus of the rice protoplast acted as a transcription activator and upregulated OsAP2-39 by directly binding to its promoter. OsDREB2B-OE lines reduced endogenous bioactive GA levels by downregulating seven GA biosynthesis genes and upregulating eight GA deactivation genes but not GA signaling genes. The yeast two-hybrid assay and bimolecular fluorescence complementation assay showed that OsDREB2B interacted with OsWRKY21. In summary, our study suggests that OsDREB2B plays a negative role in rice growth and development by regulating GA metabolic gene expression, which is mediated by OsAP2-39 and OsWRKY21, thereby reducing GA content and rice plant height."
+        },
+        {
+            "pmid": "39967053",
+            "title": "ERF-Related Craniosynostosis in a Patient With Hypochondroplasia: A Case Report.",
+            "pubdate": "2025 Feb 18",
+            "abstract": "We report a case of multiple suture craniosynostosis in a patient with hypochondroplasia. The patient presented with short stature marked by a relatively long trunk and short extremities. The clinical and radiological findings were suggestive of hypochondroplasia. Additionally, craniosynostosis was identified during the evaluation, which is an unusual finding in hypochondroplasia. To further investigate, exome sequencing was performed, revealing previously reported pathogenic heterozygous variants in FGFR3 and ERF genes. Exome sequencing not only enhances the accuracy of diagnosing individual cases of genetic skeletal disorders but also contributes to the collective knowledge base, advancing future research in the field."
+        },
+        {
+            "pmid": "40840652",
+            "title": "Further delineation of ERF-related Chitayat syndrome.",
+            "pubdate": "2025 Oct",
+            "abstract": "Chitayat syndrome (CHYTS) is an autosomal dominant disorder caused by variants in the ETS2 repressor factor (ERF) gene, located on 19q13.2. This gene encodes the ERF protein. The syndrome is extremely rare, with only 13 patients reported to date. We present a patient of CHYTS resulting from a c.1201_1202del (p.Lys401Glufs\u221710) frameshift variant in the ERF (NM_001429.3) gene. The patient, a 10-year-old girl, exhibited typical features of the syndrome such as short stature, facial dysmorphism, and early developmental delay. She was treated with recombinant human growth hormone for \u223c5 years due to her short stature. During treatment, no complications such as increased intracranial pressure, hypothyroidism, or pancreatic dysfunction were noted. However, the growth response was suboptimal, with a total height increase of 25.4 cm. This patient provides valuable insights into the clinical manifestations and treatment outcomes associated with ERF(NM_001429.3) gene variants, contributing to the existing knowledge and potentially aiding clinicians in understanding similar patients."
+        },
+        {
+            "pmid": "39105946",
+            "title": "A novel AP2/ERF transcription factor, NtERF10, positively regulates plant height in tobacco.",
+            "pubdate": "2024 Aug",
+            "abstract": "Ethylene response factors have been shown to be involved in the effects of plant developmental processes and to regulate stress tolerance. The aim of this study was to recognize the regulatory mechanisms of ethylene response factors on tobacco plant height. In this study, a gene-edited mutant (ERF10-KO) and wild type (WT) were utilized as experimental materials. Transcriptome and metabolome analyses were used to investigate the regulatory mechanism of NtERF10 gene editing on plant height in tobacco. Here, through the analysis of differentially expressed genes (DEGs), 2051 genes were upregulated and 1965 genes were downregulated. We characterized the different ERF10-KO and WT plant heights and identified key genes for photosynthesis, the plant hormone signal transduction pathway and the terpene biosynthesis pathway. NtERF10 was found to affect the growth and development of tobacco by regulating the expression levels of the PSAA, PSBA, GLY17 and GGP3 genes. Amino acid metabolism was analyzed by combining analyses of differentially expressed genes (DEGs) and differentially accumulated metabolites (DAMs). In addition, we found that members of the bHLH, NAC, MYB, and WRKY transcription factor families have vital roles in regulating plant height. This study not only provides important insights into the positive regulation of the ethylene response factor NtERF10 on plant height during plant growth and development but also provides new research ideas for tobacco molecular breeding."
+        },
+        {
+            "pmid": "39563037",
+            "title": "Natural variation in TaERF-A1 confers semi-dwarf and lodging-resistant plant architecture in wheat.",
+            "pubdate": "2025 Mar 10",
+            "abstract": "The introduction of Reduced height (Rht) genes into wheat varieties has been pivotal in developing semi-dwarf plant architectures, significantly improving lodging resistance and harvest indices. Therefore, identifying new Rht gene resources for breeding semi-dwarf wheat cultivars has been a key strategy for ensuring high and stable grain yields since the 1960s. In this study, we report the map-based cloning of TaERF-A1, which encodes an AP2/ERF (APETALA2/ethylene responsive factor) transcription factor that acts as a positive regulator of wheat stem elongation, as a novel gene that regulates plant height and spike length. The natural variant, TaERF-A1JD6, features a Phe (derived from 'Nongda3338') to Ser (derived from 'Jingdong6') substitution at position 178, which significantly reduces the stability of the TaERF-A1 protein. This substitution leads to partially attenuated transcriptional activation of downstream target genes, including TaPIF4 (Triticum aestivum Phytochrome Interacting Factor 4), thereby restricting stem and spike elongation. Importantly, the introgression of the semi-dwarfing allele TaERF-A1JD6 into wheat can significantly enhance lodging resistance, particularly in dense cropping systems. Therefore, our study identifies TaERF-A1JD6 as a new Rht gene resource for breeding semi-dwarf wheat varieties with increased yield stability."
+        },
+        {
+            "pmid": "37501108",
+            "title": "Physiological responses and Ethylene-Response AP2/ERF Factor expression in Indica rice seedlings subjected to submergence and osmotic stress.",
+            "pubdate": "2023 Jul 27",
+            "abstract": "The increased frequency of heavy rains in recent years has led to submergence stress in rice paddies, severely affecting rice production. Submergence causes not only hypoxic stress from excess water in the surrounding environment but also osmotic stress in plant cells. We assessed physiological responses and Ethylene-Response AP2/ERF Factor regulation under submergence conditions alone and with ionic or nonionic osmotic stress in submergence-sensitive IR64 and submergence-tolerant IR64-Sub1 Indica rice cultivars."
+        },
+        {
+            "pmid": "32513101",
+            "title": "Identification of a novel ERF gene, TaERF8, associated with plant height and yield in wheat.",
+            "pubdate": "2020 Jun 8",
+            "abstract": "Ethylene Responsive Factor (ERF) is involved in various processes of plant development and stress responses. In wheat, several ERFs have been identified and their roles in mediating biotic or abiotic stresses have been elucidated. However, their effects on wheat plant architecture and yield-related traits remain poorly studied."
+        },
+        {
+            "pmid": "36913259",
+            "title": "Citrus ACC synthase CiACS4 regulates plant height by inhibiting gibberellin biosynthesis.",
+            "pubdate": "2023 Jul 3",
+            "abstract": "Dwarfism is an agronomic trait that has substantial effects on crop yield, lodging resistance, planting density, and a high harvest index. Ethylene plays an important role in plant growth and development, including the determination of plant height. However, the mechanism by which ethylene regulates plant height, especially in woody plants, remains unclear. In this study, a 1-aminocyclopropane-1-carboxylic acid synthase (ACC) gene (ACS), which is involved in ethylene biosynthesis, was isolated from lemon (Citrus limon L. Burm) and named CiACS4. Overexpression of CiACS4 resulted in a dwarf phenotype in Nicotiana tabacum and lemon and increased ethylene release and decreased gibberellin (GA) content in transgenic plants. Inhibition of CiACS4 expression in transgenic citrus significantly increased plant height compared with the controls. Yeast two-hybrid assays revealed that CiACS4 interacted with an ethylene response factor (ERF), CiERF3. Further experiments revealed that the CiACS4-CiERF3 complex can bind to the promoters of 2 citrus GA20-oxidase genes, CiGA20ox1 and CiGA20ox2, and suppress their expression. In addition, another ERF transcription factor, CiERF023, identified using yeast one-hybrid assays, promoted CiACS4 expression by binding to its promoter. Overexpression of CiERF023 in N. tabacum caused a dwarfing phenotype. CiACS4, CiERF3, and CiERF023 expression was inhibited and induced by GA3 and ACC treatments, respectively. These results suggest that the CiACS4-CiERF3 complex may be involved in the regulation of plant height by regulating CiGA20ox1 and CiGA20ox2 expression levels in citrus."
+        },
+        {
+            "pmid": "33938720",
+            "title": "Influence of Movement Velocity on Accuracy of Estimated Repetitions to Failure in Resistance-Trained Men.",
+            "pubdate": "2022 Oct 1",
+            "abstract": "Hackett, DA. Influence of movement velocity on accuracy of estimated repetitions to failure in resistance-trained men. J Strength Cond Res 36(10): 2701-2708, 2022-This study explored the accuracy in estimated repetitions to failure (ERF) and changes in mean concentric velocity (MCV) during resistance exercise. Twenty male resistance trainers (age, 26.3 \u00b1 6.9 years; body mass, 82.0 \u00b1 6.0 kg; stature, 178.0 \u00b1 5.5 cm) completed 5 sets of 10 repetitions for the bench press and squat at 70% one-repetition maximum. Subjects' reported their rating of perceived exertion (RPE) and ERF after the 10th repetition of each set and then continued repetitions to momentary muscle failure (5-minute recovery between sets). Barbell velocity was assessed using a linear position transducer. For the bench press, MCV at repetitions 9-10 decreased as sets progressed ( p \u2264 0.005) with a greater loss of MCV for sets 3-5 vs. set 1 ( p \u2264 0.005). No significant changes in MCV variables were found across sets for the squat. Error in ERF was greater in set 1 for the bench press ( p \u2264 0.005) with no differences for the remaining sets. There were no differences between sets for error in ERF for the squat. Moderate to strong relationships were found between most MCV variables and RPE and ERF, for the bench press ( rs = -049 to 0.73; p \u2264 0.005). For the squat only, MCV at repetitions 9-10 was moderately related with RPE ( rs = -0.33; p \u2264 0.003) and actual repetitions to failure ( rs = 0.31; p \u2264 0.003). No significant relationships were found for error in ERF for either the bench press or squat. Changes in MCV across sets may influence perception of effort and performance for the bench press; however, it does not influence the accuracy in ERF for either exercise."
+        },
+        {
+            "pmid": "39710152",
+            "title": "An AP2/ERF transcription factor GhERF109 negatively regulates plant growth and development in cotton.",
+            "pubdate": "2025 Mar",
+            "abstract": "Cotton is an important source of natural fibers. The AP2/ethylene response factor (ERF) family is one of the largest plant-specific transcription factors (TFs) groups, playing key roles in plant growth and development. However, the role of ERF TFs in cotton's growth and development remains unclear. In this study, we identified GhERF109, a nuclear-localized ERF, which showed significant expression differences between ZM24 and pag1 cotton. Heterologous overexpression of GhERF109 in Arabidopsis resulted in reduced plant height, shortened root length, and reduced silique lengths compared to wild-type (WT) plants. In contrast, silencing GhERF109 in cotton led to a significant increase in plant height due to the elongation of stem cells. Overexpression of GhERF109 in cotton also produced a compact plant type with a notable reduction in height. RNA-seq analysis of GhERF109-silenced plants revealed 4123 differentially expressed genes (DEGs), with many upregulated genes involved in auxin response, polar transport, cell expansion, cell cycle regulation, brassinolide (BL) biosynthesis, and very long-chain fatty acid (VLCFA) pathways. These findings suggest that GhERF109 integrates auxin and other signaling pathways to suppress plant growth, providing valuable genetic material for breeding programs to improve mechanized cotton harvesting."
+        },
+        {
+            "pmid": "32528516",
+            "title": "A Novel AP2/ERF Transcription Factor, OsRPH1, Negatively Regulates Plant Height in Rice.",
+            "pubdate": "2020",
+            "abstract": "The APETALA 2/ethylene response factors (AP2/ERF) are widespread in the plant kingdom and play essential roles in regulating plant growth and development as well as defense responses. In this study, a novel rice AP2/ERF transcription factor gene, OsRPH1, was isolated and functionally characterized. OsRPH1 falls into group-IVa of the AP2/ERF family. OsRPH1 protein was found to be localized in the nucleus and possessed transcriptional activity. Overexpression of OsRPH1 resulted in a decrease in plant height and length of internode and leaf sheath as well as other abnormal characters in rice. The length of the second leaf sheath of OsRPH1-overexpressing (OE) plants recovered to that of Kitaake (non-transgenic recipient) in response to exogenous gibberellin A3 (GA3) application. The expression of GA biosynthesis genes (OsGA20ox1-OsGA20ox4, OsGA3ox1, and OsGA3ox2) was significantly downregulated, whereas that of GA inactivation genes (OsGA2ox7, OsGA2ox9, and OsGA2ox10) was significantly upregulated in OsRPH1-OE plants. Endogenous bioactive GA contents significantly decreased in OsRPH1-OE plants. OsRPH1 interacted with a blue light receptor, OsCRY1b, in a blue light-dependent manner. Taken together, our results demonstrate that OsRPH1 negatively regulates plant height and bioactive GA content by controlling the expression of GA metabolism genes in rice. OsRPH1 is involved in blue light inhibition of leaf sheath elongation by interacting with OsCRY1b."
+        },
+        {
+            "pmid": "36614232",
+            "title": "Transcription Factor ERF194 Modulates the Stress-Related Physiology to Enhance Drought Tolerance of Poplar.",
+            "pubdate": "2023 Jan 2",
+            "abstract": "Drought is one of the main environmental factors limiting plant growth and development. The AP2/ERF transcription factor (TF) ERF194 play key roles in poplar growth and drought-stress tolerance. However, the physiological mechanism remains to be explored. In this study, the ERF194-overexpression (OX), suppressed-expression (RNA interference, RNAi), and non-transgenic (WT) poplar clone 717 were used to study the physiology role of ERF194 transcription factor in poplar growth and drought tolerance. Morphological and physiological methods were used to systematically analyze the growth status, antioxidant enzyme activity, malondialdehyde (MDA), soluble sugars, starch, and non-structural carbohydrate (NSC) contents of poplar. Results showed that, compared with WT, OX plants had decrease in plant height, internode length, and leaf area and increased number of fine roots under drought stress. In addition, OX had higher water potential, activities of superoxide dismutase (SOD), catalase (CAT) and peroxidase (POD), contents of chlorophyll, soluble sugar, starch, and NSC, implying that ERF194 positively regulates drought tolerance in poplar. The growth status of RNAi was similar to those of WT, but the relative water content and CAT activity of RNAi were lower than those of WT under drought treatment. Based on the transcriptome data, functional annotation and expression pattern analysis of differentially expressed genes were performed and further confirmed by RT-qPCR analysis. Gene ontology (GO) enrichment and gene expression pattern analysis indicated that overexpression of ERF194 upregulated the expression of oxidoreductases and metabolism-related genes such as POD and SOD. Detection of cis-acting elements in the promoters suggested that ERF194 may bind to these genes through MeJA-responsive elements, ABA-responsive elements, or elements involved in defense and stress responses. The above results show that ERF194 improved tolerance to drought stress in poplar by regulating its growth and physiological factors. This study provides a new idea for the role of ERF194 transcription factor in plant growth and drought-stress response."
+        },
+        {
+            "pmid": "39795306",
+            "title": "Transcriptomic Analysis of Wheat Under Multi LED Light Conditions.",
+            "pubdate": "2024 Dec 27",
+            "abstract": "Light is a vital environmental cue that profoundly influences the development of plants. LED lighting offers significant advantages in controlled growth environments over fluorescent lighting. Under monochromatic blue LED light, wheat plants exhibited reduced stature, accelerated spike development, and a shortened flowering period with increased blue light intensity promoting an earlier heading date. In this study, we conducted a comprehensive transcriptome analysis to investigate the molecular mechanisms underlying wheat plants' response to varying light conditions. We identified 34 types of transcription factors (TFs) and highlighted the dynamic changes of key families such as WRKY, AP2/ERF, MYB, bHLH, and NAC, which play crucial roles in light-induced gene regulation. Additionally, this study revealed differential effects of blue and red light on the expression levels of genes related to hormones such as cytokinin (CK) and salicylic acid (SA) synthesis as well as significant changes in pathways such as flavonoid biosynthesis, circadian rhythms, chlorophyll synthesis, and flowering. Particularly, blue light upregulated genes involved in chlorophyll synthesis, contrasting with the downregulation observed under red light. Furthermore, blue light enhanced the expression of anthocyanin synthesis-related genes, such as CHS, underscoring its role in promoting anthocyanin accumulation. These findings provide valuable insights into how light quality impacts crop growth and development."
+        },
+        {
+            "pmid": "36233144",
+            "title": "Physiological and Transcriptomic Responses of Growth in Neolamarckia cadamba Stimulated by Exogenous Gibberellins.",
+            "pubdate": "2022 Oct 6",
+            "abstract": "(1) The phytohormones gibberellins (GAs) play a crucial role in plant growth and development, such as seed germination, flowering, fruiting, and stem elongation. Although many biological roles of GAs have been studied intensively, the molecular mechanisms of GAs in woody plants are still unclear. (2) In this study, we investigated the effects of exogenous application of GAs on Neolamarckia cadamba. (3) The height and biomass of N. cadamba increased after 7 days of GA treatment, especially on the second internode. Transcriptome analysis showed that although the majority of genes involved in the GA signaling pathway were up-regulated, the expression of GA20 oxidase (GA20ox) and GA3 oxidase (GA3ox) was down-regulated in the 3 days GA-treated group compared to the CK group. The expression of the cell elongation-related basic helix-loop-helix genes bHLH74 and bHLH49 was up-regulated in the GA-treated group compared with the CK group. Transcriptional expression levels of transcription factors involved in hormone signaling were changed, mainly including bHLH, ethylene response factor (ERF), and WRKY families. In addition, the transcriptional expression level of the key enzymes engaged in the phenylalanine pathway was downregulated after GA treatment. (4) In brief, our findings reveal the physiological and molecular mechanisms of exogenous GA treatment stimulation in N. cadamba."
+        },
+        {
+            "pmid": "34328188",
+            "title": "The wheat SHORT ROOT LENGTH 1 gene TaSRL1 controls root length in an auxin-dependent pathway.",
+            "pubdate": "2021 Oct 26",
+            "abstract": "The root is the main organ for water and nutrient uptake and sensing environmental stimuli in the soil. The optimization of root system architecture contributes to stress tolerance and yield improvement. ERF (ETHYLENE RESPONSIVE FACTOR) is one of the plant-specific transcription factor families associated with various developmental processes and stress tolerance. We cloned a novel ERF transcription factor gene TaSRL1 (SHORT ROOT LENGTH 1) from wheat (Triticum aestivum) which is mainly expressed in root. Ectopic expression of TaSRL1 in rice resulted in short root length and plant height. TaSRL1 regulated expression of genes related to auxin synthesis, transport, and signaling. Further studies revealed that TaSRL1 induced expression of the auxin transport gene TaPIN2 by directly binding to its promoter, while the interaction of TaSRL1 and TaTIFY9 repressed TaPIN2 expression. Sequence polymorphisms and association analysis showed that TaSRL1-4A was associated with root depth and angle, plant height, and 1000-grain weight of wheat. The haplotype Hap-4A-2 with shallow roots, short plant height, and high 1000-grain weight has been positively selected in the Chinese wheat breeding process. We demonstrated that TaSRL1 functions as a direct regulator of TaPIN2 in the auxin-dependent pathway, and integrates auxin and jasmonate signaling by interacting with TaTIFY9 to repress root growth. Furthermore, the molecular marker of TaSRL1-4A is valuable for the improvement of the root system, plant architecture, and yield in the wheat breeding process."
+        },
+        {
+            "pmid": "39524429",
+            "title": "Enhancing genomic association studies in slash pine through close-range UAV-based morphological phenotyping.",
+            "pubdate": "2024",
+            "abstract": "In forestry genetics and industry, tree morphological traits such as height, crown size, and shape are critical for understanding growth dynamics and productivity. Traditional methods for measuring these traits are limited in efficiency, scalability, and accuracy, posing challenges for large-scale forest assessments. This study focuses on integrating unmanned aerial vehicle (UAV) technology with GWAS to improve genomic association studies in slash pine (Pinus elliottii). Seven key morphological traits have been identified (canopy area (CA), crown base height (CBH), crown length (CL), canopy volume (CV), crown width (CW), crown width height (CWH), and tree height (H)) through advanced UAV-based phenotyping. These associations account for a remarkable range of heritability in slash pine, with traits such as CBH, CL, CV, and H showing relatively high heritability across both Single nucleotide polymorphisms (SNP) and pedigree methods, indicating strong genetic influence, while traits such as CWH show lower heritability, suggesting greater environmental influence or non-additive genetic variance. The GWAS identified 28 associations, including 22 different SNPs localized to 16 candidate genes, that were significantly associated with the morphological traits of Slash Pine. Notably, two of these candidate genes, annotated as putative DEAD-like helicase and ethylene-responsive element binding factor (ERF), were present at different mutation sites and were significantly associated with CW and CA traits, respectively. These results demonstrate that the UAV imaging enables a comprehensive analysis of the Morphological growth response of slash pine and can facilitate the discovery of informative alleles to elucidate the genetic structure underlying complex phenotypic variation in conifers."
+        },
+        {
+            "pmid": "39178145",
+            "title": "Early Versus Late Rapid Force Production During Single-Joint Isometric Hamstring Assessment Using Force Plates.",
+            "pubdate": "2024 Dec 1",
+            "abstract": "Ripley, NJ, Barber, R, Fahey, JT, and Comfort, P. Early versus late rapid force production during single-joint isometric hamstring assessment using force plates. J Strength Cond Res 38(12): 2074-2078, 2024-The aim of this study was to assess differences in time-matched early versus late rapid force (RF) development in female soccer players in the 90-90 isometric hamstring assessment. Twenty-one elite female soccer players (age: 20.7 \u00b1 4.7 years; height: 168.2 \u00b1 5.5 cm; body mass: 62.8 \u00b1 7.0 kg), with no recent (>6 months) history of hamstring strain injury, volunteered to participate in the study. Following a standardized warm-up, each subject performed 3 maximal isometric unilateral hamstring contractions, with their heel resting on a force plate, elevated on a box, to ensure that their hips and knees were at 90\u00b0. Data were analyzed to determine peak force, early RF (ERF) 0-100 milliseconds and late RF (LRF) 100-200 milliseconds. Significant and large differences were observed in the percentage of peak force achieved between ERF (52.85 \u00b1 11.53%; 54.99 \u00b1 9.80%) and LRF (15.82 \u00b1 5.58%; 15.25 \u00b1 3.91%) for the left and right limbs, respectively ( p < 0.001, g = 2.13-3.06). The large differences between ERF and LRF can be used by practitioners to streamline performance assessment, which in turn will allow practitioners to act upon data collected more effectively. Additionally, regular monitoring ERF production could inform practitioners of any interventions that maybe required, such as reduction of load or introduction of specific recovery modalities and during return to play protocols."
+        },
+        {
+            "pmid": "38127946",
+            "title": "The tomato EAR-motif repressor, SlERF36, accelerates growth transitions and reduces plant life cycle by regulating GA levels and responses.",
+            "pubdate": "2024 Apr",
+            "abstract": "Faster vegetative growth and early maturity/harvest reduce plant life cycle time and are important agricultural traits facilitating early crop rotation. GA is a key hormone governing developmental transitions that determine growth speed in plants. An EAR-motif repressor, SlERF36 that regulates various growth transitions, partly through regulation of the GA pathway and GA levels, was identified in tomato. Suppression of SlERF36 delayed germination, slowed down organ growth and delayed the onset of flowering time, fruit harvest and whole-plant senescence by 10-15\u2009days. Its over-expression promoted faster growth by accelerating all these transitions besides increasing organ expansion and plant height substantially. The plant life cycle and fruit harvest were completed 20-30\u2009days earlier than control without affecting yield, in glasshouse as well as net-house conditions, across seasons and generations. These changes in life cycle were associated with reciprocal changes in expression of GA pathway genes and basal GA levels between suppression and over-expression lines. SlERF36 interacted with the promoters of two GA2 oxidase genes, SlGA2ox3 and SlGA2ox4, and the DELLA gene, SlDELLA, reducing their transcription and causing a 3-5-fold increase in basal GA3/GA4 levels. Its suppression increased SlGA2ox3/4 transcript levels and reduced GA3/GA4 levels by 30%-50%. SlERF36 is conserved across families making it an important candidate in agricultural and horticultural crops for manipulation of plant growth and developmental transitions to reduce life cycles for faster harvest."
+        },
+        {
+            "pmid": "34149765",
+            "title": "PagERF16 of Populus Promotes Lateral Root Proliferation and Sensitizes to Salt Stress.",
+            "pubdate": "2021",
+            "abstract": "The aggravation of soil salinization limits the growth and development of plants. The AP2/ERF transcription factors (TFs) have been identified and play essential roles in plant development and stress response processes. In this study, the function of PagERF16 was detected using the overexpressing (OX) and RNAi transgenic poplar 84K hybrids. Plant growth, stomatal conductance, antioxidant enzymes activity, and PagERF16 co-expressed TFs were analyzed using morphological, physiological, and molecular methods. OX showed a more robust lateral root system with a bigger diameter and volume compared to the wild-type plants (WT). Physiological parameters indicated the bigger stomatal aperture and lower stomatal density of OX along with the lower Catalase (CAT) activity and higher malondialdehyde (MDA) content contributed to the salt sensitivity. The plant height and rooting rate of OX and RNAi were significantly worse compared to WT. Other than that, the morphology and physiology of RNAi plants were similar to WTs, suggesting that the function of PagERF16 may be redundant with other TFs. Our results indicate that when PagERF16 expression is either too high or too low, poplar growth and rooting is negatively affected. In addition, a downstream target TF, NAC45, involved in Auxin biosynthesis, was identified and PagERF16 could directly bind to its promoter to negatively regulate its expression. These results shed new light on the function of ERF TFs in plant root growth and salt stress tolerance."
+        },
+        {
+            "pmid": "35216327",
+            "title": "BnERF114.A1, a Rapeseed Gene Encoding APETALA2/ETHYLENE RESPONSE FACTOR, Regulates Plant Architecture through Auxin Accumulation in the Apex in Arabidopsis.",
+            "pubdate": "2022 Feb 17",
+            "abstract": "Plant architecture is crucial for rapeseed breeding. Here, we demonstrate the involvement of BnERF114.A1, a transcription factor for ETHYLENE RESPONSE FACTOR (ERF), in the regulation of plant architecture in Brassica napus. BnERF114.A1 is a member of the ERF family group X-a, encoding a putative 252-amino acid (aa) protein, which harbours the AP2/ERF domain and the conserved CMX-1 motif. BnERF114.A1 is localised to the nucleus and presents transcriptional activity, with the functional region located at 142-252 aa of the C-terminus. GUS staining revealed high BnERF114.A1 expression in leaf primordia, shoot apical meristem, leaf marginal meristem, and reproductive organs. Ectopic BnERF114.A1 expression in Arabidopsis reduced plant height, increased branch and silique number per plant, and improved seed yield per plant. Furthermore, in Arabidopsis, BnERF114.A1 overexpression inhibited indole-3-acetic acid (IAA) efflux, thus promoting auxin accumulation in the apex and arresting apical dominance. Therefore, BnERF114.A1 probably plays an important role in auxin-dependent plant architecture regulation."
+        },
+        {
+            "pmid": "36147224",
+            "title": "An APETALA2/ethylene responsive factor transcription factor GmCRF4a regulates plant height and auxin biosynthesis in soybean.",
+            "pubdate": "2022",
+            "abstract": "Plant height is one of the key agronomic traits affecting soybean yield. The cytokinin response factors (CRFs), as a branch of the APETALA2/ethylene responsive factor (AP2/ERF) super gene family, have been reported to play important roles in regulating plant growth and development. However, their functions in soybean remain unknown. This study characterized a soybean CRF gene named GmCRF4a by comparing the performance of the homozygous Gmcrf4a-1 mutant, GmCRF4a overexpression (OX) and co-silencing (CS) lines. Phenotypic analysis showed that overexpression of GmCRF4a resulted in taller hypocotyls and epicotyls, more main stem nodes, and higher plant height. While down-regulation of GmCRF4a conferred shorter hypocotyls and epicotyls, as well as a reduction in plant height. The histological analysis results demonstrated that GmCRF4a promotes epicotyl elongation primarily by increasing cell length. Furthermore, GmCRF4a is required for the expression of GmYUCs genes to elevate endogenous auxin levels, which may subsequently enhance stem elongation. Taken together, these observations describe a novel regulatory mechanism in soybean, and provide the basis for elucidating the function of GmCRF4a in auxin biosynthesis pathway and plant heigh regulation in plants."
+        },
+        {
+            "pmid": "32455618",
+            "title": "Chronic Fatigue, Physical Impairments and Quality of Life in Women with Endometriosis: A Case-Control Study.",
+            "pubdate": "2020 May 21",
+            "abstract": "To explore endometriosis-related fatigue (ERF), health-related fitness, sleep quality, and health-related quality of life (HRQoL) in women with endometriosis in comparison with matched controls."
+        },
+        {
+            "pmid": "21753115",
+            "title": "Rice ethylene-response AP2/ERF factor OsEATB restricts internode elongation by down-regulating a gibberellin biosynthetic gene.",
+            "pubdate": "2011 Sep",
+            "abstract": "Plant height is a decisive factor in plant architecture. Rice (Oryza sativa) plants have the potential for rapid internodal elongation, which determines plant height. A large body of physiological research has shown that ethylene and gibberellin are involved in this process. The APETALA2 (AP2)/Ethylene-Responsive Element Binding Factor (ERF) family of transcriptional factors is only present in the plant kingdom. This family has various developmental and physiological functions. A rice AP2/ERF gene, OsEATB (for ERF protein associated with tillering and panicle branching) was cloned from indica rice variety 9311. Bioinformatic analysis suggested that this ERF has a potential new function. Ectopic expression of OsEATB showed that the cross talk between ethylene and gibberellin, which is mediated by OsEATB, might underlie differences in rice internode elongation. Analyses of gene expression demonstrated that OsEATB restricts ethylene-induced enhancement of gibberellin responsiveness during the internode elongation process by down-regulating the gibberellin biosynthetic gene, ent-kaurene synthase A. Plant height is negatively correlated with tiller number, and higher yields are typically obtained from dwarf crops. OsEATB reduces rice plant height and panicle length at maturity, promoting the branching potential of both tillers and spikelets. These are useful traits for breeding high-yielding crops."
+        },
+        {
+            "pmid": "37312746",
+            "title": "Genome-wide association study reveals genomic loci influencing agronomic traits in Ethiopian sorghum (Sorghum bicolor (L.) Moench) landraces.",
+            "pubdate": "2023 May",
+            "abstract": "Uncovering the genetic basis of agronomic traits in sorghum landraces that have adapted to various agro-climatic conditions would contribute to sorghum improvement efforts around the world. To identify quantitative trait nucleotides (QTNs) associated with nine agronomic traits in a panel of 304 sorghum accessions collected from diverse environments across Ethiopia (considered to be the center of origin and diversity), multi-locus genome-wide association studies (ML-GWAS) were performed using 79,754 high quality single nucleotide polymorphism (SNP) markers. Association analyses using six ML-GWAS models identified a set of 338 significantly (LOD\u2009\u2265\u20093)-associated QTNs for nine agronomic traits of sorghum accessions evaluated in two environments (E1 and E2) and their combined dataset (Em). Of these, 121 reliable QTNs, including 13 for flowering time (DF), 13 for plant height (PH), 9 for tiller number (TN), 15 for panicle weight (PWT), 30 for grain yield per panicle (GYP), 12 for structural panicle mass (SPM), 13 for hundred seed weight (HSW), 6 for grain number per panicle (GNP), and 10 for panicle exertion (PE) were consistently detected by at least three ML-GWAS methods and/or in two different environments. Notably, Ethylene responsive transcription factor gene AP2/ERF, known for regulation of plant growth, and the sorghum Terminal flower1/TF1 gene, which functions in the control of floral architecture, were identified as strong candidate genes associated with PH and HSW, respectively. This study provides an entry point for further validation studies to elucidate complex mechanisms controlling important agronomic traits in sorghum."
+        },
+        {
+            "pmid": "38741564",
+            "title": "Noonan syndrome-like phenotype associated with an ERF frameshift variant.",
+            "pubdate": "2024 Sep",
+            "abstract": "Noonan syndrome is a so-called \"RASopathy,\" that is characterized by short stature, distinctive facial features, congenital heart defects, and developmental delay. Of individuals with a clinical diagnosis of Noonan syndrome, 80%-90% have pathogenic variants in the known genes implicated in the disorder, but the molecular mechanism is unknown in the remaining cases. Heterozygous pathogenic variants of ETS2 repressor factor (ERF), which functions as a repressor in the RAS/MAPK signaling pathway, cause syndromic craniosynostosis. Here, we report an ERF frameshift variant cosegregating with a Noonan syndrome-like phenotype in a family. The proband was a 3-year-old female who presented with dysmorphic facial features, including proptosis, hypertelorism, slightly down slanted palpebral fissures, low-set posteriorly rotated ears, depressed nasal bridge, short stature, and developmental delay. Exome sequencing of the proband identified a heterozygous ERF variant [NM_006494.4: c.185del p.(Glu62Glyfs*15)]. Her mother and sister showed a similar phenotype and had the same heterozygous ERF variant. A large proportion of the previously reported patients with syndromic craniosynostosis and pathogenic ERF variants also showed characteristic features that overlap with those of Noonan syndrome. The present finding supports an association between heterozygous ERF variants and a Noonan syndrome-like phenotype."
+        },
+        {
+            "pmid": "34847401",
+            "title": "Integrative analysis of the metabolome and transcriptome reveal the phosphate deficiency response pathways of alfalfa.",
+            "pubdate": "2022 Jan 1",
+            "abstract": "Understanding the mechanisms underlying the responses to inorganic phosphate (Pi) deficiency in alfalfa will help enhance Pi acquisition efficiency and the sustainable use of phosphorous resources. Integrated global metabolomic and transcriptomic analyses of mid-vegetative alfalfa seedlings under 12-day Pi deficiency were conducted. Limited seedling growth were found, including 13.24%, 16.85% and 33.36% decreases in height, root length and photosynthesis, and a 24.10% increase in root-to-shoot ratio on day 12. A total of 322 and 448 differentially abundant metabolites and 1199 and 1061 differentially expressed genes were identified in roots and shoots. Increased (>3.68-fold) inorganic phosphate transporter 1;4 and SPX proteins levels in the roots (>2.15-fold) and shoots (>2.50-fold) were related to Pi absorption and translocation. The levels of phospholipids and Pi-binding carbohydrates and nucleosides were decreased, while those of phosphatases and pyrophosphatases in whole seedlings were induced under reduced Pi. In addition, nitrogen assimilation was affected by inhibiting high-affinity nitrate transporters (NRT2.1 and NRT3.1), and nitrate reductase. Increased delphinidin-3-glucoside might contribute to the gray-green leaves induced by Pi limitation. Stress-induced MYB, WRKY and ERF transcription factors were identified. The responses of alfalfa to Pi deficiency were summarized as local systemic signaling pathways, including root growth, stress-related responses consisting of enzymatic and nonenzymatic systems, and hormone signaling and systemic signaling pathways including Pi recycling and Pi sensing in the whole plant, as well as Pi recovery, and nitrate and metal absorption in the roots. This study provides important information on the molecular mechanism of the response to Pi deficiency in alfalfa."
+        },
+        {
+            "pmid": "35852485",
+            "title": "Intrafamilial variability in six family members with ERF-related craniosynostosis syndrome type 4.",
+            "pubdate": "2022 Oct",
+            "abstract": "ERF-related craniosynostosis syndrome type 4 (CRS4, OMIM #600775) is a rare autosomal dominant malformation syndrome, caused by pathogenic variants in the ERF gene and characterized by craniosynostosis, developmental delay, and dysmorphic features such as hypertelorism, exophthalmos, depressed nasal bridge, and retrognathia. So far, there are mostly individual reports and only a few descriptions of families with more than two affected patients, allowing statements about the penetrance of a certain variant and its variability only to a limited extent. In this study, we report an in-depth analysis of the clinical course of six family members from three generations with the novel heterozygous nonsense variant c.286A>T (p.Lys96*) in the ERF gene. At the time of examination, all of the six patients showed mild dysmorphic features and brachydactyly, five were overweight/obese and had delayed speech development, and four were short in stature. Hyperactivity, a short concentration span and a history of learning difficulties were found in half of the affected family members. To this day, none of the patients developed increased intracranial hypertension that would require surgical intervention. This work provides further information on the expressive variability of an ERF variant in six members of one family and focuses on the need for close neuropediatric surveillance."
+        },
+        {
+            "pmid": "27123829",
+            "title": "Over-expression of poplar transcription factor ERF76 gene confers salt tolerance in transgenic tobacco.",
+            "pubdate": "2016 Jul 1",
+            "abstract": "Ethylene response factors (ERFs) belong to a large plant-specific transcription factor family, which play a significant role in plant development and stress responses. Poplar ERF76 gene, a member of ERF TF family, can be up-regulated in response to salt stress, osmotic stress, and ABA treatment. The ERF76 protein was confirmed to be targeted preferentially in the nucleus of onion cell by particle bombardment. In order to understand the functions of ERF76 gene in salt stress response, we conducted temporal and spatial expression analysis of ERF76 gene in poplar. Then the ERF76 cDNA fragment containing an ORF was cloned from di-haploid Populus simonii\u00d7P. nigra and transferred into tobacco (Nicotiana tobacum) genome by Agrobacterium-mediated leaf disc method. Under salt stress, transgenic tobacco over-expressing ERF76 gene showed a significant increase in seed germination rate, plant height, root length, and fresh weight, as well as in relative water content (RWC), superoxide dismutase (SOD) activity, peroxidase (POD) activity, and proline content, compared to control tobacco lines. In contrast, transgenic tobacco lines displayed a decrease in malondialdehyde (MDA) accumulation, relative electrical conductivity (REC) and reactive oxygen species (ROS) accumulation in response to salt stress, compared to control tobacco lines. Over all, the results indicated that ERF76 gene plays a critical role in salt tolerance in transgenic tobacco."
+        },
+        {
+            "pmid": "36264565",
+            "title": "TaERF87 and TaAKS1 synergistically regulate TaP5CS1/TaP5CR1-mediated proline biosynthesis to enhance drought tolerance in wheat.",
+            "pubdate": "2023 Jan",
+            "abstract": "Drought stress limits wheat production and threatens food security world-wide. While ethylene-responsive factors (ERFs) are known to regulate plant response to drought stress, the regulatory mechanisms responsible for a tolerant phenotype remain unclear. Here, we describe the positive regulatory role of TaERF87 in mediating wheat tolerance to drought stress. TaERF87 overexpression (OE) enhances drought tolerance, while silencing leads to drought sensitivity in wheat. RNA sequencing with biochemical assays revealed that TaERF87 activates the expression of the proline biosynthesis genes TaP5CS1 and TaP5CR1 via direct binding to GCC-box elements. Furthermore, proline accumulates to higher levels in TaERF87- and TaP5CS1-OE lines than that in wild-type plants under well-watered and drought stress conditions concomitantly with enhanced drought tolerance in these transgenic lines. Moreover, the interaction between TaERF87 and the bHLH transcription factor TaAKS1 synergistically enhances TaP5CS1 and TaP5CR1 transcriptional activation. TaAKS1 OE also increases wheat drought tolerance by promoting proline accumulation. Additionally, our findings verified that TaERF87 and TaAKS1 are targets of abscisic acid-responsive element binding factor 2 (TaABF2). Together, our study elucidates the mechanisms underlying a positive response to drought stress mediated by the TaABF2-TaERF87/TaAKS1-TaP5CS1/TaP5CR1 module, and identifies candidate genes for the development of elite drought-tolerant wheat varieties."
+        },
+        {
+            "pmid": "38754983",
+            "title": "Single-cell transcriptomes and chromatin accessibility of endothelial cells unravel transcription factors associated with dysregulated angiogenesis in systemic sclerosis.",
+            "pubdate": "2024 Sep 30",
+            "abstract": "Vasculopathy emerges early in systemic sclerosis (SSc) and links to endothelial cell (EC) injury and angiogenesis. Understanding EC transcriptomes and epigenomes is crucial for unravelling the mechanisms involved."
+        },
+        {
+            "pmid": "37020418",
+            "title": "Calcium-dependent activation of CPK12 facilitates its cytoplasm-to-nucleus translocation to potentiate plant hypoxia sensing by phosphorylating ERF-VII transcription factors.",
+            "pubdate": "2023 Jun 5",
+            "abstract": "Calcium-dependent protein kinases (CDPKs/CPKs) are key regulators of plant stress signaling that translate calcium signals into cellular responses by phosphorylating diverse substrate proteins. However, the molecular mechanism by which plant cells relay calcium signals in response to hypoxia remains elusive. Here, we show that one member of the CDPK family in Arabidopsis thaliana, CPK12, is rapidly activated during hypoxia through calcium-dependent phosphorylation of its Ser-186 residue. Phosphorylated CPK12 shuttles from the cytoplasm to the nucleus, where it interacts with and phosphorylates the group VII ethylene-responsive transcription factors (ERF-VII) that are core regulators of plant hypoxia sensing, to enhance their stabilities. Consistently, CPK12 knockdown lines show attenuated tolerance of hypoxia, whereas transgenic plants overexpressing CPK12 display improved hypoxia tolerance. Nonethelss, loss of function of five ERF-VII proteins in an erf-vii pentuple mutant could partially suppress the enhanced hypoxia-tolerance phenotype of CPK12-overexpressing lines. Moreover, we also discovered that phosphatidic acid and 14-3-3\u03ba protein serve as positive and negative modulators of the CPK12 cytoplasm-to-nucleus translocation, respectively. Taken together, these findings uncover a CPK12-ERF-VII regulatory module that is key to transducing calcium signals from the cytoplasm into the nucleus to potentiate hypoxia sensing in plants."
+        },
+        {
+            "pmid": "40763971",
+            "title": "[Chitayat syndrome due to variant of ERF gene: A case report and literature review].",
+            "pubdate": "2025 Jun 10",
+            "abstract": "To explore the clinical features and management of a child with Chitayat syndrome."
+        },
+        {
+            "pmid": "35313736",
+            "title": "Primary Delayed Onset Craniosynostosis in a Child With ERF-Related Craniosynostosis Syndrome and Familial Cerebral Cavernous Malformation Syndrome.",
+            "pubdate": "2023 Oct",
+            "abstract": "Primary delayed onset craniosynostosis is defined as premature suture fusion that developed despite clear radiographic evidence of normal postnatal calvarial configuration and patent sutures earlier in life. It is rare in the literature and typically presents as secondary synostosis. In this brief clinical study, primary delayed onset craniosynostosis is described in its unique presentation at 4 years of age with a complex genetic history including ERF-related craniosynostosis syndrome and familial cerebral cavernous malformation syndrome. Although the delayed onset clinical course of ERF-related craniosynostosis syndrome has not been well described in the literature, our review suggests that it is distinctive to ERF-related craniosynostosis and should be considered when cases present without a history of trauma, when there is a positive family history, and particularly when cases present late onset; after 1 year of age."
+        },
+        {
+            "pmid": "40517382",
+            "title": "An integrated proteomic portrait of prostate cancer progression.",
+            "pubdate": "2025 Jun 24",
+            "abstract": "Cancer forms a local tumor that subsequently metastasizes to distant organs. In prostate cancer, the latter part of the trajectory is influenced by the inhibition of the androgen receptor (AR). The study of proteomic changes along disease progression may reveal insights into how prostate cancer evolves and open new therapeutic avenues. Here, we profile changes in protein abundance and post-translational modifications (PTMs) along the disease trajectory in patient-derived xenograft models. Our results suggest new therapeutic opportunities, such as USP1 inhibition and a key early involvement of the receptor tyrosine kinase (RTK)-RAS-mitogen-activated protein kinase (MAPK) pathway during disease progression. We highlight multiple alterations within the latter, including the tumor suppressors NF1 and ERF. Specific PTMs suggest changes in mitochondrial ATP synthesis, proteasomal activity, gene splicing, and transforming growth factor beta (TGF-\u03b2) signaling. Finally, we show how different transcription factors engage with disease progression. A web resource is provided, enabling the investigation of proteomic resources."
+        },
+        {
+            "pmid": "40307313",
+            "title": "Missense and truncated variants in ERF in individuals with a Noonan-like phenotype without craniosynostosis.",
+            "pubdate": "2025 Apr 30",
+            "abstract": "ETS2 repressor factor (ERF) is a member of the ETS family of transcriptional repressors downstream of ERK. Although germline truncated variants in ERF have been identified in individuals with Noonan-like syndrome with or without craniosynostosis, the clinical spectrum of ERF variant-positive individuals and the functional characterization of ERF variants are currently not fully understood. In this study, we identified one missense variant (p.G53R) and two truncating variants in ERF using whole exome sequencing (WES) in three individuals and one truncating variant using Sanger sequencing in one of 81 individuals with suspected Noonan syndrome without any pathogenic variants by targeted analysis in the previous study. Four Individuals with pathogenic ERF variants were diagnosed with Noonan-like syndrome, where craniosynostosis was not evident. Our investigation revealed that wild-type ERF undergoes nuclear-cytoplasmic shift, whereas truncated mutant ERF are predominantly localized in the nucleus. Moreover, R183* and G299Rfs variants lost their ability to repress the proliferation of osteoblast-like cells (MC3T3-E1). A luciferase assay examining the transcriptional activity of RUNX2 binding motifs indicated that the truncated variants were defective in their suppressive function. Further experimentation demonstrated that MC3T3-E1 cells expressing the p.G53R and three truncating variants induced ossification compared to the wild-type. These results suggest that loss-of-function mutations in ERF, which result in reduced ossification suppressor activity in MC3T3-E1 cells, can lead to craniofacial abnormalities in individuals with Noonan syndrome-like symptoms."
+        },
+        {
+            "pmid": "37175668",
+            "title": "Development of Erf-Mediated Craniosynostosis and Pharmacological Amelioration.",
+            "pubdate": "2023 Apr 27",
+            "abstract": "ETS2 repressor factor (ERF) insufficiency causes craniosynostosis (CRS4) in humans and mice. ERF is an ETS domain transcriptional repressor regulated by Erk1/2 phosphorylation via nucleo-cytoplasmic shuttling. Here, we analyze the onset and development of the craniosynostosis phenotype in an Erf-insufficient mouse model and evaluate the potential of the residual Erf activity augmented by pharmacological compounds to ameliorate the disease. Erf insufficiency appears to cause an initially compromised frontal bone formation and subsequent multisuture synostosis, reflecting distinct roles of Erf on the cells that give rise to skull and facial bones. We treated animals with Mek1/2 and nuclear export inhibitors, U0126 and KPT-330, respectively, to increase Erf activity by two independent pathways. We implemented both a low dosage locally over the calvaria and a systemic drug administration scheme to evaluate the possible indirect effects from other systems and minimize toxicity. The treatment of mice with either the inhibitors or the administration scheme alleviated the synostosis phenotype with minimal adverse effects. Our data suggest that the ERF level is an important regulator of cranial bone development and that pharmacological modulation of its activity may represent a valid intervention approach both in CRS4 and in other syndromic forms of craniosynostosis mediated by the FGFR-RAS-ERK-ERF pathway."
+        },
+        {
+            "pmid": "38674371",
+            "title": "An Ultra-Rare Mixed Phenotype with Combined AP-4 and ERF Mutations: The First Report in a Pediatric Patient and a Literature Review.",
+            "pubdate": "2024 Mar 29",
+            "abstract": "The adaptor protein 4 (AP-4) constitutes a conserved hetero-tetrameric complex within the family of adaptor protein (AP) complex, crucial for the signal-mediated trafficking of integral membrane proteins. Mutations affecting all subunits of the AP-4 complex have been linked to autosomal-recessive cerebral palsy and a complex hereditary spastic paraparesis (HSP) phenotype. Our report details the case of a 14-year-old boy born to consanguineous parents, presenting psychomotor delay, severe intellectual disability, microcephaly, and trigonocephaly. Despite a history of febrile seizures, subsequent years were devoid of seizures, with normal EEG. Exome sequencing revealed pathogenic variants in both the AP4B1 and ERF genes. Significantly, the patient exhibited features associated with AP4B1 mutations, including distinctive traits such as cranial malformations. The ERF gene variant, linked to craniosynostosis, likely contributes to the observed trigonocephaly. This case represents the initial documentation of a concurrent mutation in the AP4B1 and ERF genes, underscoring the critical role of exome analysis in unraveling complex phenotypes. Understanding these complex genotypes offers valuable insights into broader syndromic conditions, facilitating comprehensive patient management."
+        },
+        {
+            "pmid": "36603451",
+            "title": "SHINE clade of ERF transcription factors: A significant player in abiotic and biotic stress tolerance in plants.",
+            "pubdate": "2023 Feb",
+            "abstract": "SHINE (SHN) clade transcription factors (TFs) represents a subfamily of APETALA2/ethylene-responsive factor (AP2/ERF) proteins. The latter, is characterized by its responsiveness to the phytohormone ethylene and the presence of AP2 DNA-binding domain. They are involved in many biological processes and in responses to different environmental constraints. SHN TFs were among the first identified regulators of cuticle formation. Cuticle plays crucial role in plant tolerance to drought, salinity and high temperature as well as in defense against pathogens. In addition, SHN were shown to be involved in the regulation of stomatal development which influences resistance to drought and diseases. Interestingly, recent studies have also shown that SHN TFs are involved in mediating the beneficial effects of arbuscular mycorrhizal fungi (AMF) as well as disease resistance conferred by nanoparticles. To fulfill their roles, SHN TFs are controlled upstream by other TFs and they control, in their turn, different downstream genes. In this review, we highlight the role of SHN TFs in different abiotic and biotic stresses through their involvement in cuticle biosynthesis, stomatal development and molecular regulation of biochemical and physiological traits. In addition, we discuss the regulation of SHN TFs by plant hormones and their influence on hormone biosynthesis and signaling pathways. Knowledge of this complex regulation can be put into contribution to increase multiple abiotic stress tolerances through transgenesis, gene editing and classical breeding."
+        },
+        {
+            "pmid": "36611825",
+            "title": "Ethylene: A Master Regulator of Plant-Microbe Interactions under Abiotic Stresses.",
+            "pubdate": "2022 Dec 21",
+            "abstract": "The plant phytohormone ethylene regulates numerous physiological processes and contributes to plant-microbe interactions. Plants induce ethylene production to ward off pathogens after recognition of conserved microbe-associated molecular patterns (MAMPs). However, plant immune responses against pathogens are essentially not different from those triggered by neutral and beneficial microbes. Recent studies indicate that ethylene is an important factor for beneficial plant-microbial association under abiotic stress such as salt and heat stress. The association of beneficial microbes with plants under abiotic stresses modulates ethylene levels which control the expression of ethylene-responsive genes (ERF), and ERFs further regulate the plant transcriptome, epi-transcriptome, Na+/K+ homeostasis and antioxidant defense mechanisms against reactive oxygen species (ROS). Understanding ethylene-dependent plant-microbe interactions is crucial for the development of new strategies aimed at enhancing plant tolerance to harsh environmental conditions. In this review, we underline the importance of ethylene in beneficial plant-microbe interaction under abiotic stresses."
+        },
+        {
+            "pmid": "38318288",
+            "title": "The value of genome-wide analysis in craniosynostosis.",
+            "pubdate": "2023",
+            "abstract": "Background: This study assessed the diagnostic yield of high-throughput sequencing methods in a cohort of craniosynostosis (CS) patients not presenting causal variants identified through previous targeted analysis. Methods: Whole-genome or whole-exome sequencing (WGS/WES) was performed in a cohort of 59 patients (from 57 families) assessed by retrospective phenotyping as having syndromic or nonsyndromic CS. Results: A syndromic form was identified in 51% of the unrelated cases. A genetic cause was identified in 38% of syndromic cases, with novel variants detected in FGFR2 (a rare Alu insertion), TWIST1, TCF12, KIAA0586, HDAC9, FOXP1, and NSD2. Additionally, we report two patients with rare recurrent variants in KAT6A and YY1 as well as two patients with structural genomic aberrations: one with a 22q13 duplication and one with a complex rearrangement involving chromosome 2 (2p25 duplication including SOX11 and deletion of 2q22). Moreover, we identified potentially relevant variants in 87% of the remaining families with no previously detected causal variants, including novel variants in ADAMTSL4, ASH1L, ATRX, C2CD3, CHD5, ERF, H4C5, IFT122, IFT140, KDM6B, KMT2D, LTBP1, MAP3K7, NOTCH2, NSD1, SOS1, SPRY1, POLR2A, PRRX1, RECQL4, TAB2, TAOK1, TET3, TGFBR1, TCF20, and ZBTB20. Conclusion: These results confirm WGS/WES as a powerful diagnostic tool capable of either targeted in silico or broad genomic analysis depending on phenotypic presentation (e.g., classical or unusual forms of syndromic CS)."
+        },
+        {
+            "pmid": "34117072",
+            "title": "Deletion of ERF and CIC causes abnormal skull morphology and global developmental delay.",
+            "pubdate": "2021 Jun",
+            "abstract": "The ETS2 repressor factor (ERF) is a transcription factor in the RAS-MEK-ERK signal transduction cascade that regulates cell proliferation and differentiation, and pathogenic sequence variants in the ERF gene cause variable craniosynostosis inherited in an autosomal dominant pattern. The reported ERF variants are largely loss-of-function, implying haploinsufficiency as a primary disease mechanism; however, ERF gene deletions have not been reported previously. Here we describe three probands with macrocephaly, craniofacial dysmorphology, and global developmental delay. Clinical genetic testing for fragile X and other relevant sequencing panels were negative; however, chromosomal microarray identified heterozygous deletions (63.7-583.2 kb) on Chromosome 19q13.2 in each proband that together included five genes associated with Mendelian diseases (ATP1A3, ERF, CIC, MEGF8, and LIPE). Parental testing indicated that the aberrations were apparently de novo in two of the probands and were inherited in the one proband with the smallest deletion. Deletion of ERF is consistent with the reported loss-of-function ERF variants, prompting clinical copy-number-variant classifications of likely pathogenic. Moreover, the recent characterization of heterozygous loss-of-function CIC sequence variants as a cause of intellectual disability and neurodevelopmental disorders inherited in an autosomal dominant pattern is also consistent with the developmental delays and intellectual disabilities identified among the two probands with CIC deletions. Taken together, this case series adds to the previously reported patients with ERF and/or CIC sequence variants and supports haploinsufficiency of both genes as a mechanism for a variable syndromic cranial phenotype with developmental delays and intellectual disability inherited in an autosomal dominant pattern."
+        },
+        {
+            "pmid": "30758909",
+            "title": "ERF-related craniosynostosis: The phenotypic and developmental profile of a new craniosynostosis syndrome.",
+            "pubdate": "2019 Apr",
+            "abstract": "Mutations in the ERF gene, coding for ETS2 repressor factor, a member of the ETS family of transcription factors cause a recently recognized syndromic form of craniosynostosis (CRS4) with facial dysmorphism, Chiari-1 malformation, speech and language delay, and learning difficulties and/or behavioral problems. The overall prevalence of ERF mutations in patients with syndromic craniosynostosis is around 2%, and 0.7% in clinically nonsyndromic craniosynostosis. Here, we present findings from 16 unrelated probands with ERF-related craniosynostosis, with additional data from 20 family members sharing the mutations. Most of the probands exhibited multisutural (including pan-) synostosis but a pattern involving the sagittal and lambdoid sutures (Mercedes-Benz pattern) predominated. Importantly the craniosynostosis was often postnatal in onset, insidious and progressive with subtle effects on head morphology resulting in a median age at presentation of 42\u2009months among the probands and, in some instances, permanent visual impairment due to unsuspected raised intracranial pressure (ICP). Facial dysmorphism (exhibited by all of the probands and many of the affected relatives) took the form of orbital hypertelorism, mild exorbitism and malar hypoplasia resembling Crouzon syndrome but, importantly, a Class I occlusal relationship. Speech delay, poor gross and/or fine motor control, hyperactivity and poor concentration were common. Cranial vault surgery for raised ICP and/or Chiari-1 malformation was expected when multisutural synostosis was observed. Variable expressivity and nonpenetrance among genetically affected relatives was encountered. These observations form the most complete phenotypic and developmental profile of this recently identified craniosynostosis syndrome yet described and have important implications for surgical intervention and follow-up."
+        },
+        {
+            "pmid": "34077334",
+            "title": "Roles of single gene in plant hypoxia and pathogen responses.",
+            "pubdate": "2021 Oct 3",
+            "abstract": "Hypoxia stress can be caused by submergence or pathogen infection. These two stresses often occur sequentially or at the same time in nature. Therefore, plants have evolved economical and efficient strategies to deal with them, such as \"single-gene multi-functions\", that is, one gene could play roles in hypoxia or pathogen responses at the corresponding stress. This review mainly introduces the ERF-VII (ethylene response factor VII) and WRKYs (WRKY transcription factors) that can play roles in these two stresses. Meanwhile, the relationship between hypoxia and pathology has certain similarities in animals and plants, so we can learn from their related studies and develop new ideas for disease therapy and breeding."
+        },
+        {
+            "pmid": "34817108",
+            "title": "Targeting plant cysteine oxidase activity for improved submergence tolerance.",
+            "pubdate": "2022 Feb",
+            "abstract": "Plant cysteine oxidases (PCOs) are plant O2 -sensing enzymes. They catalyse the O2 -dependent step which initiates the proteasomal degradation of Group VII ethylene response transcription factors (ERF-VIIs) via the N-degron pathway. When submerged, plants experience a reduction in O2 availability; PCO activity therefore decreases and the consequent ERF-VII stabilisation leads to upregulation of hypoxia-responsive genes which enable adaptation to low O2 conditions. Resulting adaptations include entering an anaerobic quiescent state to maintain energy reserves and rapid growth to escape floodwater and allow O2 transport to submerged tissues. Stabilisation of ERF-VIIs has been linked to improved survival post-submergence in Arabidopsis, rice (Oryza sativa) and barley (Hordeum vulgare). Due to climate change and increasing flooding events, there is an interest in manipulating the PCO/ERF-VII interaction as a method of improving yields in flood-intolerant crops. An effective way of achieving this may be through PCO inhibition; however, complete ablation of PCO activity is detrimental to growth and phenotype, likely due to other PCO-mediated roles. Targeting PCOs will therefore require either temporary chemical inhibition or careful engineering of the enzyme structure to manipulate their O2 sensitivity and/or substrate specificity. Sufficient PCO structural and functional information should make this possible, given the potential to engineer site-directed mutagenesis in\u2009vivo using CRISPR-mediated base editing. Here, we discuss the knowledge still required for rational manipulation of PCOs to achieve ERF-VII stabilisation without a yield penalty. We also take inspiration from the biocatalysis field to consider how enzyme engineering could be accelerated as a wider strategy to improve plant stress tolerance and productivity."
+        },
+        {
+            "pmid": "37532503",
+            "title": "[An infant with premature closure of cranial sutures due to variant of ERF gene and a literature review].",
+            "pubdate": "2023 Aug 10",
+            "abstract": "To analyze the clinical and genetic characteristics of an infant with craniosynostosis."
+        },
+        {
+            "pmid": "12117397",
+            "title": "Risks and benefits of estrogen plus progestin in healthy postmenopausal women: principal results From the Women's Health Initiative randomized controlled trial.",
+            "pubdate": "2002 Jul 17",
+            "abstract": "Despite decades of accumulated observational evidence, the balance of risks and benefits for hormone use in healthy postmenopausal women remains uncertain."
+        },
+        {
+            "pmid": "37499553",
+            "title": "What echocardiographic findings differentiate acute pulmonary embolism and chronic pulmonary hypertension?",
+            "pubdate": "2023 Oct",
+            "abstract": "Pulmonary embolism (PE) and pulmonary hypertension (PH) are potentially fatal disease states. Early diagnosis and goal-directed management improve outcomes and survival. Both conditions share several echocardiographic findings of right ventricular dysfunction. This can inadvertently lead to incorrect diagnosis, inappropriate and potentially harmful management, and delay in time-sensitive therapies. Fortunately, bedside echocardiography imparts a few critical distinctions."
+        },
+        {
+            "pmid": "35294257",
+            "title": "In vivo prime editing of a metabolic liver disease in mice.",
+            "pubdate": "2022 Mar 16",
+            "abstract": "Prime editing is a highly versatile CRISPR-based genome editing technology that works without DNA double-strand break formation. Despite rapid technological advances, in vivo application for the treatment of genetic diseases remains challenging. Here, we developed a size-reduced SpCas9 prime editor (PE) lacking the RNaseH domain (PE2\u0394RnH) and an intein-split construct (PE2 p.1153) for adeno-associated virus-mediated delivery into the liver. Editing efficiencies reached 15% at the Dnmt1 locus and were further elevated to 58% by delivering unsplit PE2\u0394RnH via human adenoviral vector 5 (AdV). To provide proof of concept for correcting a genetic liver disease, we used the AdV approach for repairing the disease-causing Pahenu2 mutation in a mouse model of phenylketonuria (PKU) via prime editing. Average correction efficiencies of 11.1% (up to 17.4%) in neonates led to therapeutic reduction of blood phenylalanine, without inducing detectable off-target mutations or prolonged liver inflammation. Although the current in vivo prime editing approach for PKU has limitations for clinical application due to the requirement of high vector doses (7 \u00d7 1014 vg/kg) and the induction of immune responses to the vector and the PE, further development of the technology may lead to curative therapies for PKU and other genetic liver diseases."
+        }
+    ],
+    "pubmed_pmids": [
+        "36512035",
+        "38824261",
+        "36388558",
+        "39967053",
+        "40840652",
+        "39105946",
+        "39563037",
+        "37501108",
+        "32513101",
+        "36913259",
+        "33938720",
+        "39710152",
+        "32528516",
+        "36614232",
+        "39795306",
+        "36233144",
+        "34328188",
+        "39524429",
+        "39178145",
+        "38127946",
+        "34149765",
+        "35216327",
+        "36147224",
+        "32455618",
+        "21753115",
+        "37312746",
+        "38741564",
+        "34847401",
+        "35852485",
+        "27123829",
+        "36264565",
+        "38754983",
+        "37020418",
+        "40763971",
+        "35313736",
+        "40517382",
+        "40307313",
+        "37175668",
+        "38674371",
+        "36603451",
+        "36611825",
+        "38318288",
+        "34117072",
+        "30758909",
+        "34077334",
+        "34817108",
+        "37532503",
+        "12117397",
+        "37499553",
+        "35294257"
+    ],
+    "llm_raw_response": "Let me analyze the evidence for a genetic association between ERF and Height.\n\n## Step-by-step analysis:\n\n**Human genetic studies on ERF and Height:**\n\n1. **PMID 38824261** - Loss-of-function variants in ERF associated with Noonan syndrome-like phenotype: \"Stature was below the 3rd centile in two-third of the individuals\" - This is a human study showing ERF variants are associated with short stature.\n\n2. **PMID 39967053** - ERF-related craniosynostosis with hypochondroplasia: \"The patient presented with short stature marked by a relatively long trunk and short extremities\" - Human case report linking ERF variants to short stature.\n\n3. **PMID 40840652** - Chitayat syndrome (ERF-related): \"The patient, a 10-year-old girl, exhibited typical features of the syndrome such as short stature\" - Human case report documenting short stature with ERF variants.\n\n4. **PMID 38741564** - Noonan syndrome-like phenotype with ERF frameshift variant: \"short stature, and developmental delay\" - Human family study showing ERF variants associated with short stature.\n\n5. **PMID 40307313** - Missense and truncated variants in ERF in Noonan-like phenotype: Individuals with ERF variants show growth/stature issues as part of the syndrome phenotype.\n\n6. **PMID 30758909** - ERF-related craniosynostosis phenotypic profile: Describes the syndrome but focuses primarily on craniosynostosis rather than height as a primary feature.\n\n**Plant studies (not applicable to human height):**\nMultiple papers (36512035, 36388558, 39105946, 39563037, 32513101, 39710152, 32528516, etc.) describe ERF's role in plant height regulation, but these are in plants (tomato, rice, wheat, cotton, tobacco) and are not relevant to human height genetics.\n\n**Assessment:**\n\nThe human evidence shows that **loss-of-function variants in ERF are associated with short stature** as part of syndromic presentations (Noonan syndrome-like phenotype, Chitayat syndrome, craniosynostosis syndrome). Multiple independent human studies document this association. However, the height phenotype appears to be secondary to the primary syndromic features (developmental delay, facial dysmorphism, craniosynostosis) rather than being the primary focus of investigation. The evidence is credible and replicated across multiple families and studies.\n\nThis qualifies as **Existing** rather than **Established** because: (1) the studies are limited in number and scope, (2) height is not the primary phenotype being investigated, and (3) the association is part of a broader syndromic presentation rather than isolated height variation.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple human genetic studies document that loss-of-function variants in ERF are associated with short stature as part of syndromic presentations including Noonan syndrome-like phenotype, Chitayat syndrome, and ERF-related craniosynostosis. However, height is a secondary feature within these broader syndromes rather than the primary phenotype under investigation. The evidence is credible and replicated across independent families and studies, but limited in scope and specificity to height as an isolated trait. This supports a genetic association between ERF variants and height, though the relationship is context-dependent within syndromic disease.</justification>\n  <pmids>\n    <pmid>38824261</pmid>\n    <pmid>39967053</pmid>\n    <pmid>40840652</pmid>\n    <pmid>38741564</pmid>\n    <pmid>40307313</pmid>\n    <pmid>30758909</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "Multiple human genetic studies document that loss-of-function variants in ERF are associated with short stature as part of syndromic presentations including Noonan syndrome-like phenotype, Chitayat syndrome, and ERF-related craniosynostosis. However, height is a secondary feature within these broader syndromes rather than the primary phenotype under investigation. The evidence is credible and replicated across independent families and studies, but limited in scope and specificity to height as an isolated trait. This supports a genetic association between ERF variants and height, though the relationship is context-dependent within syndromic disease.",
+        "pmids": [
+            "38824261",
+            "39967053",
+            "40840652",
+            "38741564",
+            "40307313",
+            "30758909"
+        ]
+    },
+    "api_response": {
+        "gene_name": "ERF",
+        "gene_aliases": [
+            "PE2",
+            "PE-2"
+        ],
+        "phenotype": "height",
+        "synonyms": [
+            "Stature",
+            "Body height",
+            "Standing height",
+            "Linear growth",
+            "Tallness",
+            "Vertical measurement"
+        ],
+        "verdict": "Existing",
+        "justification": "Multiple human genetic studies document that loss-of-function variants in ERF are associated with short stature as part of syndromic presentations including Noonan syndrome-like phenotype, Chitayat syndrome, and ERF-related craniosynostosis. However, height is a secondary feature within these broader syndromes rather than the primary phenotype under investigation. The evidence is credible and replicated across independent families and studies, but limited in scope and specificity to height as an isolated trait. This supports a genetic association between ERF variants and height, though the relationship is context-dependent within syndromic disease.",
+        "articles_found": 50,
+        "cited_articles": [
+            {
+                "pmid": "38824261",
+                "title": "Loss-of-function variants in ERF are associated with a Noonan syndrome-like phenotype with or without craniosynostosis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38824261/"
+            },
+            {
+                "pmid": "39967053",
+                "title": "ERF-Related Craniosynostosis in a Patient With Hypochondroplasia: A Case Report.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39967053/"
+            },
+            {
+                "pmid": "40840652",
+                "title": "Further delineation of ERF-related Chitayat syndrome.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40840652/"
+            },
+            {
+                "pmid": "38741564",
+                "title": "Noonan syndrome-like phenotype associated with an ERF frameshift variant.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38741564/"
+            },
+            {
+                "pmid": "40307313",
+                "title": "Missense and truncated variants in ERF in individuals with a Noonan-like phenotype without craniosynostosis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40307313/"
+            },
+            {
+                "pmid": "30758909",
+                "title": "ERF-related craniosynostosis: The phenotypic and developmental profile of a new craniosynostosis syndrome.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/30758909/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39134668",
+                "title": "A Genomics England haplotype reference panel and imputation of UK Biobank.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37377600",
+                "title": "Variants in JAZF1 are associated with asthma, type 2 diabetes, and height in the United Kingdom biobank population.",
+                "abstract": "",
+                "year": "2023",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36224396",
+                "title": "A saturated map of common genetic variants associated with human height.",
+                "abstract": "",
+                "year": "2022 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40796553",
+                "title": "Modeling the genomic architecture of adiposity and anthropometrics across the lifespan.",
+                "abstract": "",
+                "year": "2025 Aug 13",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.02599,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.0015400000000000001,
+                "total_cost": 0.00248
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.01857,
+                "output_cost": 0.004535,
+                "total_cost": 0.023105
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.00036,
+                "output_cost": 4.5e-05,
+                "total_cost": 0.00040500000000000003
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000105722",
+            "traits_count": 34,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_ERF_Height.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0010929",
+                    "name": "craniosynostosis 4",
+                    "score": 0.789586542261277,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014956",
+                    "name": "Chitayat syndrome",
+                    "score": 0.7167490306541099,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007399",
+                    "name": "TWIST1-related craniosynostosis",
+                    "score": 0.560963684239681,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0004443",
+                    "name": "Lambdoidal craniosynostosis",
+                    "score": 0.5584153490720102,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018971",
+                    "name": "isolated oxycephaly",
+                    "score": 0.5469958756066912,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.5261379875719714,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.525024144152346,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018997",
+                    "name": "Noonan syndrome",
+                    "score": 0.4896227279710922,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_207",
+                    "name": "Crouzon disease",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007405",
+                    "name": "Crouzon syndrome",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.33667654689518134,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000256",
+                    "name": "Macrocephaly",
+                    "score": 0.3326218692162316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.295376180380659,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.27515986741363396,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.2690727823111674,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010642",
+                    "name": "Neurodevelopmental disorder",
+                    "score": 0.2673910248643817,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001378",
+                    "name": "multiple myeloma",
+                    "score": 0.25870589827929125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.2530628391615514,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045223",
+                    "name": "myeloid leukocyte count",
+                    "score": 0.23834167499654338,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004302",
+                    "name": "anthropometric measurement",
+                    "score": 0.18479193195186275,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.18479193195186275,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015469",
+                    "name": "craniosynostosis",
+                    "score": 0.16495527464645182,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045210",
+                    "name": "brain attribute",
+                    "score": 0.15464609643846752,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0015058",
+                    "name": "brain physiology trait",
+                    "score": 0.15157396627549793,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019042",
+                    "name": "multiple congenital anomalies/dysmorphic syndrome",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.09952536658994772,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.08076782654907863,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018899",
+                    "name": "posterior cortical atrophy",
+                    "score": 0.07667755374000103,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.06690656850733114,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_100033",
+                    "name": "Hypomaturation amelogenesis imperfecta",
+                    "score": 0.06660733408690604,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_100031",
+                    "name": "Hypoplastic amelogenesis imperfecta",
+                    "score": 0.0647039220336974,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.057799456772664286,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019507",
+                    "name": "amelogenesis imperfecta",
+                    "score": 0.05599134798473231,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005410",
+                    "name": "tooth agenesis",
+                    "score": 0.053659299101671845,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39134668",
+                    "title": "A Genomics England haplotype reference panel and imputation of UK Biobank.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37377600",
+                    "title": "Variants in JAZF1 are associated with asthma, type 2 diabetes, and height in the United Kingdom biobank population.",
+                    "abstract": "",
+                    "year": "2023",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36224396",
+                    "title": "A saturated map of common genetic variants associated with human height.",
+                    "abstract": "",
+                    "year": "2022 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40796553",
+                    "title": "Modeling the genomic architecture of adiposity and anthropometrics across the lifespan.",
+                    "abstract": "",
+                    "year": "2025 Aug 13",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body height\nanthropometric measurement",
+                "input_tokens": 360,
+                "output_tokens": 9
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.27515986741363396,
+        "raw_response": "Let me analyze the evidence for a genetic association between ERF and Height.\n\n## Step-by-step analysis:\n\n**Human genetic studies on ERF and Height:**\n\n1. **PMID 38824261** - Loss-of-function variants in ERF associated with Noonan syndrome-like phenotype: \"Stature was below the 3rd centile in two-third of the individuals\" - This is a human study showing ERF variants are associated with short stature.\n\n2. **PMID 39967053** - ERF-related craniosynostosis with hypochondroplasia: \"The patient presented with short stature marked by a relatively long trunk and short extremities\" - Human case report linking ERF variants to short stature.\n\n3. **PMID 40840652** - Chitayat syndrome (ERF-related): \"The patient, a 10-year-old girl, exhibited typical features of the syndrome such as short stature\" - Human case report documenting short stature with ERF variants.\n\n4. **PMID 38741564** - Noonan syndrome-like phenotype with ERF frameshift variant: \"short stature, and developmental delay\" - Human family study showing ERF variants associated with short stature.\n\n5. **PMID 40307313** - Missense and truncated variants in ERF in Noonan-like phenotype: Individuals with ERF variants show growth/stature issues as part of the syndrome phenotype.\n\n6. **PMID 30758909** - ERF-related craniosynostosis phenotypic profile: Describes the syndrome but focuses primarily on craniosynostosis rather than height as a primary feature.\n\n**Plant studies (not applicable to human height):**\nMultiple papers (36512035, 36388558, 39105946, 39563037, 32513101, 39710152, 32528516, etc.) describe ERF's role in plant height regulation, but these are in plants (tomato, rice, wheat, cotton, tobacco) and are not relevant to human height genetics.\n\n**Assessment:**\n\nThe human evidence shows that **loss-of-function variants in ERF are associated with short stature** as part of syndromic presentations (Noonan syndrome-like phenotype, Chitayat syndrome, craniosynostosis syndrome). Multiple independent human studies document this association. However, the height phenotype appears to be secondary to the primary syndromic features (developmental delay, facial dysmorphism, craniosynostosis) rather than being the primary focus of investigation. The evidence is credible and replicated across multiple families and studies.\n\nThis qualifies as **Existing** rather than **Established** because: (1) the studies are limited in number and scope, (2) height is not the primary phenotype being investigated, and (3) the association is part of a broader syndromic presentation rather than isolated height variation.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple human genetic studies document that loss-of-function variants in ERF are associated with short stature as part of syndromic presentations including Noonan syndrome-like phenotype, Chitayat syndrome, and ERF-related craniosynostosis. However, height is a secondary feature within these broader syndromes rather than the primary phenotype under investigation. The evidence is credible and replicated across independent families and studies, but limited in scope and specificity to height as an isolated trait. This supports a genetic association between ERF variants and height, though the relationship is context-dependent within syndromic disease.</justification>\n  <pmids>\n    <pmid>38824261</pmid>\n    <pmid>39967053</pmid>\n    <pmid>40840652</pmid>\n    <pmid>38741564</pmid>\n    <pmid>40307313</pmid>\n    <pmid>30758909</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "36512035",
+            "38824261",
+            "36388558",
+            "39967053",
+            "40840652",
+            "39105946",
+            "39563037",
+            "37501108",
+            "32513101",
+            "36913259",
+            "33938720",
+            "39710152",
+            "32528516",
+            "36614232",
+            "39795306",
+            "36233144",
+            "34328188",
+            "39524429",
+            "39178145",
+            "38127946",
+            "34149765",
+            "35216327",
+            "36147224",
+            "32455618",
+            "21753115",
+            "37312746",
+            "38741564",
+            "34847401",
+            "35852485",
+            "27123829",
+            "36264565",
+            "38754983",
+            "37020418",
+            "40763971",
+            "35313736",
+            "40517382",
+            "40307313",
+            "37175668",
+            "38674371",
+            "36603451",
+            "36611825",
+            "38318288",
+            "34117072",
+            "30758909",
+            "34077334",
+            "34817108",
+            "37532503",
+            "12117397",
+            "37499553",
+            "35294257"
+        ]
+    }
+}

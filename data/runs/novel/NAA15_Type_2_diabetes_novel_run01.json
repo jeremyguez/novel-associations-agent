@@ -1,0 +1,415 @@
+{
+    "gene_name": "NAA15",
+    "phenotype": "Type 2 diabetes",
+    "synonyms": [
+        "T2DM",
+        "Type 2 diabetes mellitus",
+        "Non-insulin-dependent diabetes mellitus",
+        "NIDDM",
+        "Adult-onset diabetes",
+        "Insulin-resistant diabetes"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "35617665",
+            "title": "Supercomplex supercomplexes: Raison d'etre and functional significance of supramolecular organization in oxidative phosphorylation.",
+            "pubdate": "2022 May 26",
+            "abstract": "Following structural determination by recent advances in electron cryomicroscopy, it is now well established that the respiratory Complexes I-IV in oxidative phosphorylation (OXPHOS) are organized into supercomplexes in the respirasome. Nonetheless, the reason for the existence of the OXPHOS supercomplexes and their functional role remains an enigma. Several hypotheses have been proposed for the existence of these supercomplex supercomplexes. A commonly-held view asserts that they enhance catalysis by substrate channeling. However, this\u2009-\u2009and other views\u2009-\u2009has been challenged based on structural and biophysical information. Hence, new ideas, concepts, and frameworks are needed. Here, a new model of energy transfer in OXPHOS is developed on the basis of biochemical data on the pure competitive inhibition of anionic substrates like succinate by the classical anionic uncouplers of OXPHOS (2,4-dinitrophenol, carbonyl cyanide 4-(trifluoromethoxy)phenylhydrazone, and dicoumarol), and pharmacological data on the unique site-selective, energy-linked inhibition of energy conservation pathways in mitochondria induced by the guanidine derivatives. It is further found that uncouplers themselves are site-specific and exhibit differential selectivity and efficacy in reversing the inhibition caused by the Site 1/Complex I or Site 2/Complexes II-III-selective guanidine derivatives. These results lead to new vistas and sufficient complexity in the network of energy conservation pathways in the mitochondrial respiratory chain that necessitate discrete points of interaction with two classes of guanidine derivatives and uncoupling agents and thereby separate and distinct energy transfer pathways between Site 1 and Site 2 and the intermediate that energizes adenosine triphosphate (ATP) synthesis by Complex V. Interpretation based on Mitchell's single-ion chemiosmotic theory that postulates only a single energy pool is inadequate to rationalize the data and account for the required complexity. The above results and available information are shown to be explained by Nath's two-ion theory of energy coupling and ATP synthesis, involving coupled movement of succinate anions and protons, along with the requirement postulated by the theory for maintenance of homeostasis and ion translocation across the energy-transducing membrane of both succinate monoanions and succinate dianions by Complexes I-V in the OXPHOS supercomplexes. The new model of energy transfer in mitochondria is mapped onto the solved structures of the supercomplexes and integrated into a consistent model with the three-dimensional electron microscope computer tomography visualization of the internal structure of the cristae membranes in mammalian mitochondria. The model also offers valuable insights into diseased states induced in type 2 diabetes and especially in Alzheimer's and other neurodegenerative diseases that involve mitochondrial dysfunction."
+        },
+        {
+            "pmid": "28191889",
+            "title": "Targeted sequencing identifies 91 neurodevelopmental-disorder risk genes with autism and developmental-disability biases.",
+            "pubdate": "2017 Apr",
+            "abstract": "Gene-disruptive mutations contribute to the biology of neurodevelopmental disorders (NDDs), but most of the related pathogenic genes are not known. We sequenced 208 candidate genes from >11,730 cases and >2,867 controls. We identified 91 genes, including 38 new NDD genes, with an excess of de novo mutations or private disruptive mutations in 5.7% of cases. Drosophila functional assays revealed a subset with increased involvement in NDDs. We identified 25 genes showing a bias for autism versus intellectual disability and highlighted a network associated with high-functioning autism (full-scale IQ >100). Clinical follow-up for NAA15, KMT5B, and ASH1L highlighted new syndromic and nonsyndromic forms of disease."
+        },
+        {
+            "pmid": "37130971",
+            "title": "Expanding the phenotypic spectrum of NAA10-related neurodevelopmental syndrome and NAA15-related neurodevelopmental syndrome.",
+            "pubdate": "2023 Jul",
+            "abstract": "Amino-terminal (Nt-) acetylation (NTA) is a common protein modification, affecting 80% of cytosolic proteins in humans. The human essential gene, NAA10, encodes for the enzyme NAA10, which is the catalytic subunit in the N-terminal acetyltransferase A (NatA) complex, also including the accessory protein, NAA15. The full spectrum of human genetic variation in this pathway is currently unknown. Here we reveal the genetic landscape of variation in NAA10 and NAA15 in humans. Through a genotype-first approach, one clinician interviewed the parents of 56 individuals with NAA10 variants and 19 individuals with NAA15 variants, which were added to all known cases (N\u2009=\u2009106 for NAA10 and N\u2009=\u200966 for NAA15). Although there is clinical overlap between the two syndromes, functional assessment demonstrates that the overall level of functioning for the probands with NAA10 variants is significantly lower than the probands with NAA15 variants. The phenotypic spectrum includes variable levels of intellectual disability, delayed milestones, autism spectrum disorder, craniofacial dysmorphology, cardiac anomalies, seizures, and visual abnormalities (including cortical visual impairment and microphthalmia). One female with the p.Arg83Cys variant and one female with an NAA15 frameshift variant both have microphthalmia. The frameshift variants located toward the C-terminal end of NAA10 have much less impact on overall functioning, whereas the females with the p.Arg83Cys missense in NAA10 have substantial impairment. The overall data are consistent with a phenotypic spectrum for these alleles, involving multiple organ systems, thus revealing the widespread effect of alterations of the NTA pathway in humans."
+        },
+        {
+            "pmid": "29656860",
+            "title": "Truncating Variants in NAA15 Are Associated with Variable Levels of Intellectual Disability, Autism Spectrum Disorder, and Congenital Anomalies.",
+            "pubdate": "2018 May 3",
+            "abstract": "N-alpha-acetylation is a common co-translational protein modification that is essential for normal cell function in humans. We previously identified the genetic basis of an X-linked infantile lethal Mendelian disorder involving a c.109T>C (p.Ser37Pro) missense variant in NAA10, which encodes the catalytic subunit of the N-terminal acetyltransferase A (NatA) complex. The auxiliary subunit of the NatA complex, NAA15, is the dimeric binding partner for NAA10. Through a genotype-first approach with whole-exome or genome sequencing (WES/WGS) and targeted sequencing analysis, we identified and phenotypically characterized 38 individuals from 33 unrelated families with 25 different de novo or inherited, dominantly acting likely gene disrupting (LGD) variants in NAA15. Clinical features of affected individuals with LGD variants in NAA15 include variable levels of intellectual disability, delayed speech and motor milestones, and autism spectrum disorder. Additionally, mild craniofacial dysmorphology, congenital cardiac anomalies, and seizures are present in some subjects. RNA analysis in cell lines from two individuals showed degradation of the transcripts with LGD variants, probably as a result of nonsense-mediated decay. Functional assays in yeast confirmed a deleterious effect for two of the LGD variants in NAA15. Further supporting a mechanism of haploinsufficiency, individuals with copy-number variant (CNV) deletions involving NAA15 and surrounding genes can present with mild intellectual disability, mild dysmorphic features, motor delays, and decreased growth. We propose that defects in NatA-mediated N-terminal acetylation (NTA) lead to variable levels of neurodevelopmental disorders in humans, supporting the importance of the NatA complex in normal human development."
+        },
+        {
+            "pmid": "39991982",
+            "title": "Natural History of NAA15 -Related Neurodevelopmental Disorder Through Adolescence.",
+            "pubdate": "2025 Jun",
+            "abstract": "The NatA N-terminal acetyltransferase complex is composed of the NAA10 catalytic subunit and the auxiliary subunits NAA15 and HYPK. While those with variants in the enzymatic subunit develop Ogden Syndrome, individuals with variants in the NAA15 coding region develop NAA15-related neurodevelopmental syndrome, which presents with a wide array of manifestations that affect the heart, brain, musculoskeletal system, and behavioral and cognitive development. We tracked a cohort of 27 participants (9 females and 18 males) with pathogenic NAA15 variants over time and administered the Vineland-3 assessment to assess their adaptive functioning. We found that this cohort performed significantly worse compared to the normalized Vineland values. On average, females performed better than males, and they performed significantly better on the motor domain and fine motor sub-domain portions of the assessment. Over time, females showed a significant decrease in adaptive functioning, primarily in the daily living skills and motor domains. Males (after excluding one outlier) showed a moderate positive correlation between age and adaptive behavior composite (ABC) standard score. Despite a similar etiology caused by dysfunction in the NatA complex, NAA15-related neurodevelopmental disorder appears to have a weaker effect on adaptive behavior than Ogden Syndrome. However, these differences are based on comparisons to similar literature, as opposed to head-to-head testing. Lastly, comparisons between probands with loss of function variants in NAA15 and those with missense variants showed no significant differences in adaptive behavior metrics. Ultimately, additional longitudinal data should be collected to determine the validity of the between sex differences and to better understand the change in adaptive behavioral outcomes of individuals with NAA15-neurodevelopmental disorder as they age."
+        },
+        {
+            "pmid": "39012200",
+            "title": "Ophthalmic manifestations of NAA10-related and NAA15-related neurodevelopmental syndromes: Analysis of cortical visual impairment and refractive errors.",
+            "pubdate": "2024 Dec",
+            "abstract": "NAA10-related (Ogden syndrome) and NAA15-related neurodevelopmental syndrome are known to present with varying degrees of intellectual disability, hypotonia, congenital cardiac abnormalities, seizures, and delayed speech and motor development. However, the ophthalmic manifestations of NAA10 and NAA15 variants are not yet fully characterized or understood. This study analyzed the prevalence of six ophthalmic conditions (cortical visual impairment, myopia, hyperopia, strabismus, nystagmus, and astigmatism) in 67 patients with pathogenic (P) or likely pathogenic (LP) variants in the NAA10 cohort (54 inherited, 10 de novo; 65 missense, 2 frameshift) and 19 patients with (L)P variants in the NAA15 cohort (18 de novo; 8 frameshift, 4 missense, 4 nonsense, and 1 splice site). Patients were interviewed virtually or in-person to collect a comprehensive medical history verified by medical records. These records were then analyzed to calculate the prevalence of these ophthalmic manifestations in each cohort. Analysis revealed a higher prevalence of ophthalmic conditions in our NAA10 cohort compared to existing literature (myopia 25.4% vs. 4.7%; astigmatism 37.3% vs. 13.2%; strabismus 28.4% vs. 3.8%; CVI 22.4% vs. 8.5%, respectively). No statistically significant differences were identified in the prevalence of these conditions between the NAA10 and NAA15 variants. Our study includes novel neuroimaging of 13 NAA10 and 5 NAA15 probands, which provides no clear correlation between globe size and severity of comorbid ophthalmic disease. Finally, anecdotal evidence was compiled to underscore the importance of early ophthalmologic evaluations and therapeutic interventions."
+        },
+        {
+            "pmid": "39825710",
+            "title": "Naa15 Haploinsufficiency and De Novo Missense Variants Associate With Neurodevelopmental Disorders and Interfere With Neurogenesis and Neuron Development.",
+            "pubdate": "2025 May",
+            "abstract": "Neurodevelopmental disorders (NDDs) encompass a group of conditions that impact brain development and function, exhibiting significant genetic and clinical heterogeneity. NAA15, the auxiliary subunit of the N-terminal acetyltransferase complex, has garnered attention due to its association with NDDs. However, the precise role of NAA15 in cortical development and its contribution to NDDs remain elusive. By employing targeted sequencing on a large Chinese cohort affected by ASD and conducting an extensive literature review, we have compiled 64 distinct variants in the NAA15 gene identified among individuals with neurodevelopmental disorders. Our research demonstrates that loss of NAA15 leads to a substantial increase in neuronal count, potentially resulting in aberrant brain development and triggering repetitive as well as anxious behaviors in mice models. Furthermore, disorder-associated variants within NAA15 impair axon and synapse formation processes crucial for neural connectivity establishment. These findings shed light on the consequences of NAA15 deficiency along with its de novo mutations on brain development while unraveling the cellular mechanisms underlying NDDs."
+        },
+        {
+            "pmid": "38352572",
+            "title": "Ophthalmic Manifestations of NAA10-Related and NAA15-Related Neurodevelopmental Syndrome: Analysis of Cortical Visual Impairment and Refractive Errors.",
+            "pubdate": "2024 Feb 2",
+            "abstract": "NAA10-related and NAA15-related neurodevelopmental syndrome, otherwise known as Ogden Syndrome, is known to present with varying degrees of intellectual disability, hypotonia, congenital cardiac abnormalities, seizures, and delayed speech and motor development. However, the ophthalmic manifestations of NAA10 and NAA15 mutations are not yet fully characterized or understood. This study analyzed the prevalence of six ophthalmic conditions (cortical visual impairment, myopia, hyperopia, strabismus, nystagmus, and astigmatism) in 67 patients with pathogenic mutations in the NAA10 cohort (54 inherited, 10 de novo; 65 missense, 2 frameshift) and 19 patients with pathogenic mutations in the NAA15 cohort (18 de novo; 8 frameshift, 4 missense, 4 nonsense, and 1 splice site). Patients were interviewed virtually or in-person to collect a comprehensive medical history verified by medical records. These records were then analyzed to calculate the prevalence of these ophthalmic manifestations in each cohort. Analysis revealed a higher prevalence of ophthalmic conditions in our NAA10 cohort compared to existing literature (myopia 25.4% vs. 4.7%; astigmatism 37.3% vs. 13.2%; strabismus 28.4% vs. 3.8%; CVI 22.4% vs. 8.5%, respectively). No statistically significant differences were identified between the NAA10 and NAA15 mutations. Our study includes novel neuroimaging of 13 NAA10 and 5 NAA15 probands, which provides no clear correlation between globe size and severity of comorbid ophthalmic disease. Finally, anecdotal evidence was compiled to underscore the importance of early ophthalmologic evaluations and therapeutic interventions."
+        },
+        {
+            "pmid": "40293509",
+            "title": "The Cardiovascular Manifestations and Management Recommendations for Ogden Syndrome.",
+            "pubdate": "2025 Apr 28",
+            "abstract": "The NatA complex is composed of the NAA10, NAA15, and HYPK sub-units. It is primarily responsible for N-terminal acetylation, a critical post-translational modification in eukaryotes. Pathogenic variants within NAA10 cause Ogden Syndrome (OS), which is characterized by varying degrees of intellectual disability, hypotonia, developmental delay, and cardiac abnormalities. Although the cardiac manifestations of the disease have been described extensively in case reports, there has not been a study focusing on the cardiac manifestations and their recommended clinical cardiac management. In this study, we describe the cardiac manifestations of OS in a cohort of 85 probands. We found increased incidence of structural and electrophysiologic abnormalities, with particularly high prevalence of QT interval prolongation. Sub-analysis showed that male probands and those with variants within the NAA15-binding domain had more severe phenotypes than females or those with variants outside of the NAA15-binding domain. Our results suggest that an OS diagnosis should be accompanied by full cardiac workup with emphasis on echocardiogram for structural defects and EKG/Holter monitoring for electrophysiologic abnormalities. Additionally, we strongly recommend that the use of QT-prolonging drugs be followed up with routine electrophysiological monitoring or consultation with a pediatric cardiologist. We hope this study guides clinicians and caregivers treating patients with OS and moves the field toward a standardized diagnostic workup for patients with this condition."
+        },
+        {
+            "pmid": "40204117",
+            "title": "Neuroanatomical features of NAA10 and NAA15-related neurodevelopmental syndromes.",
+            "pubdate": "2025 Jun",
+            "abstract": "NAA10-related and NAA15-related neurodevelopmental (ND) syndromes present with intellectual disability, hypotonia, cardiac abnormalities, and delayed development. While data exists on the clinical manifestations of these conditions, there are few reports describing the neuroanatomical abnormalities present on imaging."
+        },
+        {
+            "pmid": "39386428",
+            "title": "A repository of Ogden syndrome patient derived iPSC lines and isogenic pairs by X-chromosome screening and genome-editing.",
+            "pubdate": "2024 Sep 28",
+            "abstract": "Amino-terminal (Nt-) acetylation (NTA) is a common protein modification, affecting 80% of cytosolic proteins in humans. The human essential gene, NAA10, encodes the enzyme NAA10, as the catalytic subunit for the N-terminal acetyltransferase A (NatA) complex, including the accessory protein, NAA15. The first human disease directly involving NAA10 was discovered in 2011, and it was named Ogden syndrome (OS), after the location of the first affected family residing in Ogden, Utah, USA. Since that time, other variants have been found in NAA10 and NAA15. Here we describe the generation of 31 iPSC lines, with 16 from females and 15 from males. This cohort includes CRISPR-mediated correction to the wild-type genotype in 4 male lines, along with editing one female line to generate homozygous wild-type or mutant clones. Following the monoclonalizaiton and screening for X-chromosome activation status in female lines, 3 additional pairs of female lines, in which either the wild type allele is on the active X chromosome (Xa) or the pathogenic variant allele is on Xa, have been generated. Subsets of this cohort have been successfully used to make cardiomyocytes and neural progenitor cells (NPCs). These cell lines are made available to the community via the NYSCF Repository."
+        },
+        {
+            "pmid": "40234403",
+            "title": "Dysregulation of N-terminal acetylation causes cardiac arrhythmia and cardiomyopathy.",
+            "pubdate": "2025 Apr 16",
+            "abstract": "N-terminal acetyltransferases including NAA10 catalyze N-terminal acetylation, an evolutionarily conserved co- and post-translational modification. However, little is known about the role of N-terminal acetylation in cardiac homeostasis. To gain insight into cardiac-dependent NAA10 function, we studied a previously unidentified NAA10 variant p.(Arg4Ser) segregating with QT-prolongation, cardiomyopathy, and developmental delay in a large kindred. Here, we show that the NAA10R4S variant reduced enzymatic activity, decreased NAA10-NAA15 complex formation, and destabilized the enzymatic complex N-terminal acetyltransferase A. In NAA10R4S/Y-induced pluripotent stem-cell-derived cardiomyocytes (iPSC-CMs), dysregulation of the late sodium and slow delayed rectifier potassium currents caused severe repolarization abnormalities, consistent with clinical QT prolongation. Engineered heart tissues generated from NAA10R4S/Y-iPSC-CMs had significantly decreased contractile force and sarcomeric disorganization, consistent with the pedigree's cardiomyopathic phenotype. Proteomic studies revealed dysregulation of metabolic pathways and cardiac structural proteins. We identified small molecule and genetic therapies that normalized the phenotype of NAA10R4S/Y-iPSC-CMs. Our study defines the roles of N-terminal acetylation in cardiac regulation and delineates mechanisms underlying QT prolongation, arrhythmia, and cardiomyopathy caused by NAA10 dysfunction."
+        },
+        {
+            "pmid": "39586716",
+            "title": "Rare Causes and Differential Diagnosis in Patients With Silver-Russell Syndrome.",
+            "pubdate": "2025 Apr",
+            "abstract": "Silver-Russell syndrome (SRS) is an imprinting disorder mainly characterized by pre- and postnatal growth restriction. Most SRS cases are due to 11p15.5 loss of methylation (11p15.5 LOM) or maternal uniparental disomy of chromosome 7 [UPD(7)mat], but several patients remain molecularly undiagnosed. This study describes the molecular investigation of children with a clinical diagnosis or suspicion of SRS at a tertiary center specialized in growth disorders. Thirty-nine patients were evaluated with multiplex ligation-dependent probe amplification, chromosomal microarray and/or massively parallel sequencing. The most common result was 11p15.5 LOM (n\u2009=\u200917; 43.5%), followed by UPD(7)mat (n\u2009=\u20092; 5.1%). Additionally, we found maternal duplications of the imprinting centers in 11p15.5 (n\u2009=\u20092; 5.1%), and genetic defects in SRS-causing genes (IGF2 and HMGA2) (n\u2009=\u20093; 7.7%; two mutations and one deletion). Alternative molecular diagnoses included UPD(14)mat (n\u2009=\u20091; 2,6%), UPD(20)mat (n\u2009=\u20091;2,6%), copy number variants (n\u2009=\u20092; 5.1%), and mutations in genes associated with other growth disorders (n\u2009=\u20094; 10.3%), leading to diagnoses of Temple syndrome, Mulchandani-Bhoj-Conlin syndrome, IGF-1 resistance (IGF1R), Bloom syndrome (BLM), Gabriele-De Vries syndrome (YY1), Intellectual developmental disorder autosomal dominant 50 with behavioral abnormalities (NAA15), and Intellectual developmental disorder 64 (ZNF292). These findings underscore the importance of establishing the molecular diagnosis of SRS and its differential diagnoses to guide appropriate management and genetic counseling."
+        },
+        {
+            "pmid": "38978667",
+            "title": "Neuroanatomical Features of NAA10- and NAA15-Related Neurodevelopmental Syndromes.",
+            "pubdate": "2024 Jun 25",
+            "abstract": "NAA10-related (Ogden Syndrome) and NAA15-related neurodevelopmental syndromes present with varying degrees of intellectual disability, hypotonia, congenital cardiac abnormalities, seizures, and delayed speech and motor development. While there is much data on the clinical manifestations of these conditions, there are few radiologic reports describing the neuroanatomical abnormalities present on imaging."
+        },
+        {
+            "pmid": "33103328",
+            "title": "Variants in NAA15 cause pediatric hypertrophic cardiomyopathy.",
+            "pubdate": "2021 Jan",
+            "abstract": "The NatA N-acetyltransferase complex is important for cotranslational protein modification and regulation of multiple cellular processes. The NatA complex includes the core components of NAA10, the catalytic subunit, and NAA15, the auxiliary component. Both NAA10 and NAA15 have been associated with neurodevelopmental disorders with overlapping clinical features, including variable intellectual disability, dysmorphic facial features, and, less commonly, congenital anomalies such as cleft lip or palate. Cardiac arrhythmias, including long QT syndrome, ventricular tachycardia, and ventricular fibrillation were among the first reported cardiac manifestations in patients with NAA10-related syndrome. Recently, three individuals with NAA10-related syndrome have been reported to also have hypertrophic cardiomyopathy (HCM). The general and cardiac phenotypes of NAA15-related syndrome are not as well described as NAA10-related syndrome. Congenital heart disease, including ventricular septal defects, and arrhythmias, such as ectopic atrial tachycardia, have been reported in a small proportion of patients with NAA15-related syndrome. Given the relationship between NAA10 and NAA15, we propose that HCM is also likely to occur in NAA15-related disorder. We present two patients with pediatric HCM found to have NAA15-related disorder via exome sequencing, providing the first evidence that variants in NAA15 can cause HCM."
+        },
+        {
+            "pmid": "38712024",
+            "title": "A Natural History of NAA15 -related Neurodevelopmental Disorder Through Adolescence.",
+            "pubdate": "2024 Jul 26",
+            "abstract": "NAA15 is a member of the NatA N-terminal acetyltransferase complex, which also includes the NAA10 enzymatic sub-unit. Individuals with variants in the NAA15 coding region develop NAA15 -related neurodevelopmental syndrome, which presents with a wide array of manifestations that affect the heart, brain, musculoskeletal system, and behavioral and cognitive development. We tracked a cohort of 27 participants (9 females and 18 males) over time, each with a pathogenic NAA15 variant, and administered the Vineland-3 assessment to assess their adaptive functioning. We found that the cohort performed significantly worse compared to the normalized Vineland values. On average, females performed better than males, and they performed significantly better on the Motor Domain and Fine Motor Sub-Domain portions of the assessment. Over time, females showed a decrease in adaptive functioning, with the decline being especially correlated at the Coping, Domestic, and Fine motor sub-domains. Males (after excluding one outlier) showed a moderate positive correlation between age and ABC standard score. Ultimately, additional longitudinal data should be collected to determine the validity of the between sex-differences and to better understand the change in adaptive behavioral outcomes of individuals with NAA15 -neurodevelopmental disorder as they age."
+        },
+        {
+            "pmid": "39154063",
+            "title": "Shared genes of polycystic ovary syndrome and sedentary behavior as a novel immune landscape biomarker for endometrial cancer.",
+            "pubdate": "2024 Aug 17",
+            "abstract": "Endometrial cancer (EC) is associated with significant risk factors such as polycystic ovarian syndrome (PCOS) and sedentary behavior. In our study, we aim to employ machine learning algorithms to investigate the potential molecular processes that underlie their interaction and explore their respective roles in the diagnosis and immunotherapy of EC. The GEO database provides access to microarray data, which was utilized in this study to identify gene expression modules associated with PCOS and sedentary behavior, using weighted gene expression network analysis (WGCNA). Cluego software was then employed to investigate the energy enrichment of shared pathways in both PCOS and sedentary individuals, and differential gene analysis was used to confirm another two databases. The miRNAs-mRNAs controlled network was constructed to verify the pathway. The immune-related factors of the shared pathway in EC were then analyzed. Finally, to validate our findings, we conducted cell experiments using EC cell lines (AN3CA, KLE, Ishikawa, RL95-2, and HEC-1A). We found that increased intracellular aromatic compound anabolism is a common feature of both PCOS and sedentary individuals. We then developed a disease pathway model that was based on the common genetic characteristics of PCOS and sedentary behavior. We utilized pathway typing in EC samples and found a significant survival difference between the two subgroups, with the upregulated expression type exhibiting an immune-hot phenotype. Finally, the experimental results confirmed the expression of the hub gene (NAA15) in EC. The findings of our study suggest that genes related to the intracellular aromatic compound metabolic pathway can be used for immunotherapy of EC."
+        },
+        {
+            "pmid": "31127942",
+            "title": "Phenotypic and biochemical analysis of an international cohort of individuals with variants in NAA10 and NAA15.",
+            "pubdate": "2019 Sep 1",
+            "abstract": "N-alpha-acetylation is one of the most common co-translational protein modifications in humans and is essential for normal cell function. NAA10 encodes for the enzyme NAA10, which is the catalytic subunit in the N-terminal acetyltransferase A (NatA) complex. The auxiliary and regulatory subunits of the NatA complex are NAA15 and Huntington-interacting protein (HYPK), respectively. Through a genotype-first approach with exome sequencing, we identified and phenotypically characterized 30 individuals from 30 unrelated families with 17 different de novo or inherited, dominantly acting missense variants in NAA10 or NAA15. Clinical features of affected individuals include variable levels of intellectual disability, delayed speech and motor milestones and autism spectrum disorder. Additionally, some subjects present with mild craniofacial dysmorphology, congenital cardiac anomalies and seizures. One of the individuals is an 11-year-old boy with a frameshift variant in exon 7 of NAA10, who presents most notably with microphthalmia, which confirms a prior finding with a single family with Lenz microphthalmia syndrome. Biochemical analyses of variants as part of the human NatA complex, as well as enzymatic analyses with and without the HYPK regulatory subunit, help to explain some of the phenotypic differences seen among the different variants."
+        },
+        {
+            "pmid": "27385766",
+            "title": "Protein N-terminal acetylation is required for embryogenesis in Arabidopsis.",
+            "pubdate": "2016 Aug",
+            "abstract": "Early embryonic development generates precursors of all major cell types in Arabidopsis. Among these precursors, the hypophysis divides asymmetrically to form the progenitors of the quiescent center and columella stem cells. A great deal has been learnt about the mechanisms that control the asymmetric division of the hypophysis and embryogenesis at the transcriptional level; however, no evidence of regulation at the co- or post-translational level has been reported. Here, we show that mutation of the catalytic subunit (Naa10) or auxiliary subunit (Naa15) of NatA, an N-terminal acetyltransferase that catalyzes protein N-terminal acetylation, produces an embryo-lethal phenotype. In addition, Naa10 and Naa15 were found to interact physically in planta Further analysis revealed that the observed embryonic patterning defects started at the early globular stage and that the asymmetric division of the hypophysis was irregular; thus, no quiescent center progenitor cells were generated in naa10 and naa15 embryos. We further observed that the polar distributions of auxin and its efflux carrier PIN1 were disturbed in naa10 embryos. Our results suggest that NatA is required for asymmetric division of the hypophysis and early embryonic patterning in Arabidopsis, and provides a link between protein N-terminal acetylation and embryogenesis in plants."
+        },
+        {
+            "pmid": "28990276",
+            "title": "Exome sequencing reveals NAA15 and PUF60 as candidate genes associated with intellectual disability.",
+            "pubdate": "2018 Jan",
+            "abstract": "Intellectual Disability (ID) is a clinically heterogeneous condition that affects 2-3% of population worldwide. In recent years, exome sequencing has been a successful strategy for studies of genetic causes of ID, providing a growing list of both candidate and validated ID genes. In this study, exome sequencing was performed on 28 ID patients in 27 patient-parent trios with the aim to identify de novo variants (DNVs) in known and novel ID associated genes. We report the identification of 25 DNVs out of which five were classified as pathogenic or likely pathogenic. Among these, a two base pair deletion was identified in the PUF60 gene, which is one of three genes in the critical region of the 8q24.3 microdeletion syndrome (Verheij syndrome). Our result adds to the growing evidence that PUF60 is responsible for the majority of the symptoms reported for carriers of a microdeletion across this region. We also report variants in several genes previously not associated with ID, including a de novo missense variant in NAA15. We highlight NAA15 as a novel candidate ID gene based on the vital role of NAA15 in the generation and differentiation of neurons in neonatal brain, the fact that the gene is highly intolerant to loss of function and coding variation, and previously reported DNVs in neurodevelopmental disorders."
+        },
+        {
+            "pmid": "33557580",
+            "title": "Mechanisms of Congenital Heart Disease Caused by NAA15 Haploinsufficiency.",
+            "pubdate": "2021 Apr 16",
+            "abstract": "[Figure: see text]."
+        }
+    ],
+    "pubmed_pmids": [
+        "35617665",
+        "28191889",
+        "37130971",
+        "29656860",
+        "39991982",
+        "39012200",
+        "39825710",
+        "38352572",
+        "40293509",
+        "40204117",
+        "39386428",
+        "40234403",
+        "39586716",
+        "38978667",
+        "33103328",
+        "38712024",
+        "39154063",
+        "31127942",
+        "27385766",
+        "28990276",
+        "33557580"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nI need to find papers that discuss NAA15 and Type 2 diabetes specifically. Let me review the abstracts:\n\n1. PMID 35617665 - Discusses OXPHOS supercomplexes and mentions type 2 diabetes in context of mitochondrial dysfunction, but does NOT discuss NAA15.\n2. PMID 28191889 - NAA15 identified as NDD risk gene; no mention of Type 2 diabetes.\n3. PMID 37130971 - NAA15-related neurodevelopmental syndrome; no Type 2 diabetes.\n4. PMID 29656860 - NAA15 truncating variants and neurodevelopmental disorders; no Type 2 diabetes.\n5. PMID 39991982 - NAA15-related neurodevelopmental disorder; no Type 2 diabetes.\n6. PMID 39012200 - Ophthalmic manifestations of NAA10/NAA15; no Type 2 diabetes.\n7. PMID 38352572 - Ophthalmic manifestations; no Type 2 diabetes.\n8. PMID 39825710 - NAA15 and neurodevelopmental disorders; no Type 2 diabetes.\n9. PMID 40293509 - Cardiovascular manifestations of Ogden Syndrome (NAA10); no Type 2 diabetes.\n10. PMID 40204117 - Neuroanatomical features of NAA10/NAA15; no Type 2 diabetes.\n11. PMID 39386428 - iPSC lines for Ogden syndrome; no Type 2 diabetes.\n12. PMID 40234403 - NAA10 variant and cardiac dysfunction; no Type 2 diabetes.\n13. PMID 39586716 - Silver-Russell Syndrome differential diagnosis; mentions NAA15 as alternative diagnosis but NOT in context of Type 2 diabetes.\n14. PMID 38978667 - Neuroanatomical features; no Type 2 diabetes.\n15. PMID 33103328 - NAA15 variants and hypertrophic cardiomyopathy; no Type 2 diabetes.\n16. PMID 38712024 - NAA15-related neurodevelopmental disorder; no Type 2 diabetes.\n17. PMID 39154063 - **PCOS, sedentary behavior, and endometrial cancer** - mentions NAA15 as a hub gene in aromatic compound metabolism pathway; discusses PCOS (polycystic ovary syndrome) which is associated with metabolic dysfunction but NOT Type 2 diabetes specifically.\n18. PMID 31127942 - NAA10/NAA15 variants and neurodevelopmental features; no Type 2 diabetes.\n19. PMID 27385766 - Plant embryogenesis and NatA; not human, not relevant to Type 2 diabetes.\n20. PMID 28990276 - NAA15 as candidate ID gene; no Type 2 diabetes.\n21. PMID 33557580 - Congenital heart disease and NAA15; no Type 2 diabetes.\n\n**Step 2: Critical Analysis**\n\nThe only paper that mentions both NAA15 and a metabolic condition is PMID 39154063, which discusses PCOS and NAA15 in the context of aromatic compound metabolism. However:\n- PCOS is not Type 2 diabetes (though it is a risk factor)\n- The paper focuses on endometrial cancer, not diabetes\n- NAA15 is mentioned as a hub gene in a metabolic pathway, but there is no direct evidence linking NAA15 variants to Type 2 diabetes\n\nNo papers in this list provide evidence that NAA15 variants cause, contribute to, or are associated with Type 2 diabetes in humans.\n\n**Step 3: Verdict**\n\nThere is **no evidence** in the provided literature that NAA15 is associated with Type 2 diabetes. The literature focuses exclusively on NAA15's role in neurodevelopmental disorders, cardiac abnormalities, and ophthalmic manifestations.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence linking NAA15 variants or dysfunction to Type 2 diabetes. All identified papers focus on NAA15's association with neurodevelopmental disorders, cardiac abnormalities, and ophthalmic manifestations. While one paper (PMID 39154063) mentions NAA15 in the context of metabolic pathways related to PCOS and endometrial cancer, this does not establish a connection to Type 2 diabetes. No human genetic studies, clinical reports, or mechanistic investigations in this collection demonstrate that NAA15 contributes to Type 2 diabetes pathogenesis or susceptibility.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence linking NAA15 variants or dysfunction to Type 2 diabetes. All identified papers focus on NAA15's association with neurodevelopmental disorders, cardiac abnormalities, and ophthalmic manifestations. While one paper (PMID 39154063) mentions NAA15 in the context of metabolic pathways related to PCOS and endometrial cancer, this does not establish a connection to Type 2 diabetes. No human genetic studies, clinical reports, or mechanistic investigations in this collection demonstrate that NAA15 contributes to Type 2 diabetes pathogenesis or susceptibility.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "NAA15",
+        "gene_aliases": [
+            "FLJ13340",
+            "NARG1",
+            "TBDN100",
+            "NATH"
+        ],
+        "phenotype": "Type 2 diabetes",
+        "synonyms": [
+            "T2DM",
+            "Type 2 diabetes mellitus",
+            "Non-insulin-dependent diabetes mellitus",
+            "NIDDM",
+            "Adult-onset diabetes",
+            "Insulin-resistant diabetes"
+        ],
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence linking NAA15 variants or dysfunction to Type 2 diabetes. All identified papers focus on NAA15's association with neurodevelopmental disorders, cardiac abnormalities, and ophthalmic manifestations. While one paper (PMID 39154063) mentions NAA15 in the context of metabolic pathways related to PCOS and endometrial cancer, this does not establish a connection to Type 2 diabetes. No human genetic studies, clinical reports, or mechanistic investigations in this collection demonstrate that NAA15 contributes to Type 2 diabetes pathogenesis or susceptibility.",
+        "articles_found": 21,
+        "cited_articles": [],
+        "open_targets_articles": [],
+        "run_price_total": 0.017485999999999998,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000956,
+                "output_cost": 0.00188,
+                "total_cost": 0.002836
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.008519,
+                "output_cost": 0.005815,
+                "total_cost": 0.014334
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000296,
+                "output_cost": 1.9999999999999998e-05,
+                "total_cost": 0.000316
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000164134",
+            "traits_count": 26,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_NAA15_Type_2_diabetes.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0030916",
+                    "name": "intellectual disability, autosomal dominant 50",
+                    "score": 0.7779908332767695,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.539058199399906,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001249",
+                    "name": "Intellectual disability",
+                    "score": 0.5212779911288581,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010642",
+                    "name": "Neurodevelopmental disorder",
+                    "score": 0.46077291387012137,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.45055654147808527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000508",
+                    "name": "syndromic intellectual disability",
+                    "score": 0.3991462430594779,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100038",
+                    "name": "complex neurodevelopmental disorder",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001263",
+                    "name": "Global developmental delay",
+                    "score": 0.34217129935593055,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0012758",
+                    "name": "Neurodevelopmental delay",
+                    "score": 0.34149373628900864,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000717",
+                    "name": "Autism",
+                    "score": 0.3405678360919527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003758",
+                    "name": "autism",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003769",
+                    "name": "endocrine neoplasm",
+                    "score": 0.2655985784650535,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004329",
+                    "name": "alcohol drinking",
+                    "score": 0.2576033145846753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009595",
+                    "name": "guilt measurement",
+                    "score": 0.2576033145846753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000538",
+                    "name": "hypertrophic cardiomyopathy",
+                    "score": 0.1866378266157744,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.15233049429313583,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005921",
+                    "name": "FEV change measurement",
+                    "score": 0.15233049429313583,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004713",
+                    "name": "FEV/FVC ratio",
+                    "score": 0.14234098786851945,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003756",
+                    "name": "autism spectrum disorder",
+                    "score": 0.14181600312817974,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.12018976975399621,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005548",
+                    "name": "developmental disorder of mental health",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.10126542684723078,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042371",
+                    "name": "level of MIT domain-containing protein 1 in blood serum",
+                    "score": 0.10126542684723078,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.06509013436055189,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.05924309503701247,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.05210566084132119,
+                    "matched": false
+                }
+            ],
+            "articles": [],
+            "ot_synonym_selection_usage": {
+                "text": "None",
+                "input_tokens": 296,
+                "output_tokens": 4
+            }
+        },
+        "open_targets_verdict": "Novel",
+        "open_targets_max_score": 0.0,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nI need to find papers that discuss NAA15 and Type 2 diabetes specifically. Let me review the abstracts:\n\n1. PMID 35617665 - Discusses OXPHOS supercomplexes and mentions type 2 diabetes in context of mitochondrial dysfunction, but does NOT discuss NAA15.\n2. PMID 28191889 - NAA15 identified as NDD risk gene; no mention of Type 2 diabetes.\n3. PMID 37130971 - NAA15-related neurodevelopmental syndrome; no Type 2 diabetes.\n4. PMID 29656860 - NAA15 truncating variants and neurodevelopmental disorders; no Type 2 diabetes.\n5. PMID 39991982 - NAA15-related neurodevelopmental disorder; no Type 2 diabetes.\n6. PMID 39012200 - Ophthalmic manifestations of NAA10/NAA15; no Type 2 diabetes.\n7. PMID 38352572 - Ophthalmic manifestations; no Type 2 diabetes.\n8. PMID 39825710 - NAA15 and neurodevelopmental disorders; no Type 2 diabetes.\n9. PMID 40293509 - Cardiovascular manifestations of Ogden Syndrome (NAA10); no Type 2 diabetes.\n10. PMID 40204117 - Neuroanatomical features of NAA10/NAA15; no Type 2 diabetes.\n11. PMID 39386428 - iPSC lines for Ogden syndrome; no Type 2 diabetes.\n12. PMID 40234403 - NAA10 variant and cardiac dysfunction; no Type 2 diabetes.\n13. PMID 39586716 - Silver-Russell Syndrome differential diagnosis; mentions NAA15 as alternative diagnosis but NOT in context of Type 2 diabetes.\n14. PMID 38978667 - Neuroanatomical features; no Type 2 diabetes.\n15. PMID 33103328 - NAA15 variants and hypertrophic cardiomyopathy; no Type 2 diabetes.\n16. PMID 38712024 - NAA15-related neurodevelopmental disorder; no Type 2 diabetes.\n17. PMID 39154063 - **PCOS, sedentary behavior, and endometrial cancer** - mentions NAA15 as a hub gene in aromatic compound metabolism pathway; discusses PCOS (polycystic ovary syndrome) which is associated with metabolic dysfunction but NOT Type 2 diabetes specifically.\n18. PMID 31127942 - NAA10/NAA15 variants and neurodevelopmental features; no Type 2 diabetes.\n19. PMID 27385766 - Plant embryogenesis and NatA; not human, not relevant to Type 2 diabetes.\n20. PMID 28990276 - NAA15 as candidate ID gene; no Type 2 diabetes.\n21. PMID 33557580 - Congenital heart disease and NAA15; no Type 2 diabetes.\n\n**Step 2: Critical Analysis**\n\nThe only paper that mentions both NAA15 and a metabolic condition is PMID 39154063, which discusses PCOS and NAA15 in the context of aromatic compound metabolism. However:\n- PCOS is not Type 2 diabetes (though it is a risk factor)\n- The paper focuses on endometrial cancer, not diabetes\n- NAA15 is mentioned as a hub gene in a metabolic pathway, but there is no direct evidence linking NAA15 variants to Type 2 diabetes\n\nNo papers in this list provide evidence that NAA15 variants cause, contribute to, or are associated with Type 2 diabetes in humans.\n\n**Step 3: Verdict**\n\nThere is **no evidence** in the provided literature that NAA15 is associated with Type 2 diabetes. The literature focuses exclusively on NAA15's role in neurodevelopmental disorders, cardiac abnormalities, and ophthalmic manifestations.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence linking NAA15 variants or dysfunction to Type 2 diabetes. All identified papers focus on NAA15's association with neurodevelopmental disorders, cardiac abnormalities, and ophthalmic manifestations. While one paper (PMID 39154063) mentions NAA15 in the context of metabolic pathways related to PCOS and endometrial cancer, this does not establish a connection to Type 2 diabetes. No human genetic studies, clinical reports, or mechanistic investigations in this collection demonstrate that NAA15 contributes to Type 2 diabetes pathogenesis or susceptibility.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "35617665",
+            "28191889",
+            "37130971",
+            "29656860",
+            "39991982",
+            "39012200",
+            "39825710",
+            "38352572",
+            "40293509",
+            "40204117",
+            "39386428",
+            "40234403",
+            "39586716",
+            "38978667",
+            "33103328",
+            "38712024",
+            "39154063",
+            "31127942",
+            "27385766",
+            "28990276",
+            "33557580"
+        ]
+    }
+}

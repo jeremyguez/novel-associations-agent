@@ -1,0 +1,357 @@
+{
+    "gene_name": "ZFR",
+    "phenotype": "height",
+    "synonyms": [
+        "stature",
+        "body height",
+        "standing height",
+        "linear growth",
+        "tallness",
+        "vertical measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "16277607",
+            "title": "The zinc-finger protein ZFR is critical for Staufen 2 isoform specific nucleocytoplasmic shuttling in neurons.",
+            "pubdate": "2006 Jan",
+            "abstract": "In mammalian neurons, transport and translation of mRNA to individual potentiated synapses is believed to occur via a heterogeneous population of RNA granules. To identify components of Staufen2-containing granules, we used the yeast two-hybrid system. A mouse fetal cDNA library was screened with the N-terminal fragment of Staufen2 as bait. ZFR, a three zinc finger protein, was identified as an interacting protein. Confocal microscopy showed that ZFR, although mainly nuclear, was also found in the somatodendritic compartment of primary hippocampal neurons where it localized as granule-like structures. Co-localization with Staufen2 was observed in several granules. Biochemical analyses (immunoprecipitation, cell fractionation) further confirmed the ZFR/Staufen2 association. ZFR was shown to interact with at least the Staufen2(62) isoform, but not with Staufen1. ZFR also co-fractionated with ribosomes and Staufen2(59) and Staufen2(52) in a sucrose gradient. Interestingly, knockdown expression of ZFR through RNA interference in neurons relocated specifically the Staufen2(62), but not the Staufen2(59), isoform to the nucleus. Our results demonstrate that ZFR is a native component of Staufen2-containing granules and likely plays its role during early steps of RNA transport and localization. They also suggest that one of these roles may be linked to Staufen2(62)-containing RNA granule formation in the nucleus and/or to their nucleo-cytoplasmic shuttling."
+        },
+        {
+            "pmid": "30914198",
+            "title": "O- glycosylation can regulate the proliferation and migration of human retinal microvascular endothelial cells through ZFR in high glucose condition.",
+            "pubdate": "2019 May 7",
+            "abstract": "Angiogenesis is an essential part of the diabetes retinopathy (DR) process, and Zinc Finger RNA Binding Protein (ZFR) is important for vascularization to occur. However, the function and regulation of ZFR in DR development are not well understood. We hypothesized that high glucose condition could result in ZFR up-regulation in human retinal microvascular endothelial cells (HRMECs), thus contributing to disease progression, and O-glycosylation may be participated in this regulation."
+        },
+        {
+            "pmid": "22833610",
+            "title": "NF45 dimerizes with NF90, Zfr and SPNR via a conserved domain that has a nucleotidyltransferase fold.",
+            "pubdate": "2012 Oct",
+            "abstract": "Nuclear factors NF90 and NF45 form a complex involved in a variety of cellular processes and are thought to affect gene expression both at the transcriptional and translational level. In addition, this complex affects the replication of several viruses through direct interactions with viral RNA. NF90 and NF45 dimerize through their common 'DZF' domain (domain associated with zinc fingers). NF90 has additional double-stranded RNA-binding domains that likely mediate its association with target RNAs. We present the crystal structure of the NF90/NF45 dimerization complex at 1.9-\u00c5 resolution. The DZF domain shows structural similarity to the template-free nucleotidyltransferase family of RNA modifying enzymes. However, both NF90 and NF45 have lost critical catalytic residues during evolution and are therefore not functional enzymes. Residues on NF90 that make up its interface with NF45 are conserved in two related proteins, spermatid perinuclear RNA-binding protein (SPNR) and zinc-finger RNA-binding protein (Zfr). Using a co-immunoprecipitation assay and site-specific mutants, we demonstrate that NF45 is also able to recognize SPNR and Zfr through the same binding interface, revealing that NF45 is able to form a variety of cellular complexes with other DZF-domain proteins."
+        },
+        {
+            "pmid": "39655704",
+            "title": "Differential Expression Analyses on Human Aortic Tissue Reveal Novel Genes and Pathways Associated With Abdominal Aortic Aneurysm Onset and Progression.",
+            "pubdate": "2024 Dec 17",
+            "abstract": "Abdominal aortic aneurysms (AAAs) are focal dilatations of the abdominal aorta that expand progressively, increasing their risk of rupture. Rupture of an AAA is associated with high mortality rates, but the mechanisms underlying the initiation, expansion, and rupture of AAAs are not yet fully understood. We aimed to characterize the pathophysiology of AAAs and identify new genes associated with AAA initiation and progression."
+        },
+        {
+            "pmid": "41158508",
+            "title": "CircZFR functions in cancer from molecular networks to precision therapy.",
+            "pubdate": "2025",
+            "abstract": "CircRNAs are a class of covalently closed circular non-coding RNAs formed through back-splicing of precursor mRNAs, lacking 5' caps and 3' poly(A) tails, and are widely present in eukaryotic cells. Advances in high-throughput sequencing have revealed that circRNAs regulate gene expression and participate in disease pathogenesis, often exhibiting dual oncogenic or tumor-suppressive roles in cancer. CircZFR primarily comprises two subtypes-hsa_circ_0072088 and hsa_circ_0000345-which are derived from exons of the ZFR gene located on chromosome 5q13.3. CircZFR plays a critical regulatory role in the progression of multiple malignancies. This review systematically summarizes recent research progress on circZFR across different cancer types, elucidating its molecular mechanisms in influencing tumor proliferation, invasion, metastasis, and drug resistance through acting as a miRNA sponge, modulating signaling pathways, or directly binding to proteins. Furthermore, this review integrates the interaction networks between circZFR and key regulatory factors, unveiling its multifaceted functions in remodeling the tumor microenvironment. This review emphasizes the aberrant expression patterns of circZFR and their clinical prognostic relevance in multiple cancers, including colorectal, pancreatic, thyroid, bladder, hepatocellular, breast, lung, and cervical carcinomas, discusses its potential as a novel diagnostic biomarker or therapeutic target, and aims to provide a theoretical basis for precision cancer therapy while highlighting its translational research prospects."
+        },
+        {
+            "pmid": "10764961",
+            "title": "Secretin, glucagon, gastric inhibitory polypeptide, parathyroid hormone, and related peptides in the regulation of the hypothalamus- pituitary-adrenal axis.",
+            "pubdate": "2000 Feb",
+            "abstract": "Secretin, glucagon, gastric inhibitory polypeptide (GIP), and parathyroid hormone (PTH) belong, together with vasoactive intestinal peptide (VIP) and pituitary adenylate cyclase (AC)-activating polypeptide, to a family of peptides (the VIP-secretin-glucagon family), which also includes growth hormone-releasing hormone and exendins. All the members of this peptide family possess a remarkable amino-acid sequence homology, and bind to G-protein-coupled receptors, whose signaling mechanism primarily involves AC/protein kinase A and phospholipase C/protein kinase C cascades. VIP and pituitary AC-activating polypeptide play a role in the regulation of the hypothalamus-pituitary-adrenal (HPA) axis, and in this review we survey findings that also other members of the VIP-secretin-glucagon family may have the same function. Secretin and secretin receptors are expressed in the hypothalamus and pituitary gland, and secretin inhibits adrenocorticotropic hormone (ACTH) release. No evidence is available for the presence of secretin receptors in adrenal glands, but secretin selectively depresses the glucocorticoid response to ACTH of dispersed zona fasciculata-reticularis (ZF/R) cells. Glucagon and glucagon-like peptide-1 are contained in the hypothalamus, and all the components of the HPA axis are provided with glucagon and glucagons-like-1 receptors. These peptides exert a short-term inhibitory effect on stress-induced pituitary ACTH release and depress the ZF/R cell response to ACTH by inhibiting the AC/protein kinase A cascade; they also stimulate hypothalamic arginine-vasopressin release. GIP receptors are present in the ZF/R of the normal adrenals, and are particularly abundant in some types of adrenocortical adenomas and hyperplasias. GIP, through the activation of the AC/protein kinase A cascade, evokes a sizeable glucocorticoid secretagogue effect, leading to the identification of a food/GIP-dependent Cushing's syndrome. PTH and PTH-related protein are expressed in the hypothalamus and pituitary gland, and PTH and PTH-related protein receptors in all the components of the HPA axis. Both peptides enhance ACTH and arginine-vasopressin release, as well as stimulate aldosterone and glucocorticoid secretion of dispersed zona glomerulosa and ZF/R cells, respectively. The involvement of growth hormone-releasing hormone and exendins in the functional regulation of the HPA axis has not yet been extensively investigated."
+        },
+        {
+            "pmid": "33928018",
+            "title": "Circ-ZFR Promotes Progression of Bladder Cancer by Upregulating WNT5A Via Sponging miR-545 and miR-1270.",
+            "pubdate": "2020",
+            "abstract": "Bladder cancer is one of the most common cancers all over the world. CircZFR is a circular RNA and has been implicated in tumor generation and invasion. However, the exact role of circZFR in the development of bladder cancer (BCa) remains unknown. This study aimed to investigate the function of circZFR in BCa, and further to probe into the association between circ-ZFR, miR-545/miR-1270 and WNT5A."
+        },
+        {
+            "pmid": "27738521",
+            "title": "Kynurenic acid, an aryl hydrocarbon receptor ligand, is elevated in serum of Zucker fatty rats.",
+            "pubdate": "2016",
+            "abstract": "Obesity is an increasingly urgent global problem and the molecular mechanisms of obesity are not fully understood. Dysregulation of the tryptophan (Trp) - kynurenine (Kyn) metabolic pathway (TKP) have been suggested as a mechanism of obesity and described in obese humans and in animal models of obesity. However, to the best of our knowledge, TKP metabolism has not been studied in leptin-receptor-deficient Zucker fatty rats (ZFR) (fa/fa), the best-known and most widely used rat model of obesity. We were interested to determine if there are any deviations of TKP in ZFR. Concentrations of major TKP metabolites were evaluated (HPLC- MS method) in serum of ZFR (fa/fa) and age-matched lean rats (FA/-). Concentrations of kynurenic acid (KYNA) were 50% higher in ZFR than in lean rats (p<0.004, Mann-Whitney two-tailed test). Anthranilic acid (AA) concentrations, while elevated by 33%, did not reach statistical significance (p<0.04, one-tailed test). Elevated KYNA serum concentrations might contribute to development of obesity via KYNA-induced activation of aryl hydrocarbon receptor. Present results warrant further studies of KYNA and AA in ZFR and other animal models of obesity."
+        },
+        {
+            "pmid": "14577612",
+            "title": "Effects of niacin-bound chromium, Maitake mushroom fraction SX and (-)-hydroxycitric acid on the metabolic syndrome in aged diabetic Zucker fatty rats.",
+            "pubdate": "2003 Oct",
+            "abstract": "Previous studies in our laboratories have demonstrated that niacin-bound chromium (NBC), Maitake mushroom and (-)-hydroxycitric acid (HCA-SX) can ameliorate hypertension, dyslipidemias and diabetes mellitus, and therefore may be useful in weight management. In the present study, we used aged, diabetic Zucker fatty rats (ZFR) (70-75 weeks) in order to determine whether NBC, fraction SX of Maitake mushroom (MSX) and 60% (-)-hydroxycitric acid (HCA-SX) from Garcinia cambogia, alone or in combination, can affect certain aspects of the metabolic syndrome. Syndrome X or metabolic syndrome has been described as a concurrence of disturbed glucose and insulin metabolism, overweight and abdominal fat distribution, mild dyslipidemia, and hypertension, which are associated with subsequent development of type 2 diabetes mellitus and cardiovascular disease. Four groups of eight ZFR were gavaged daily with different supplements. For the initial three weeks, the control group of ZFR received only water, the second group received NBC 40 mcg elemental chromium/day, the third group received MSX 100 mg/day and the last group received HCA-SX 200 mg/day. During weeks 4-6, the doses of each treatment were doubled. The control animals lost approximately 50 g body weight (BW) per rat over 6 weeks of treatment, which is characteristic of these animals in declining health. In contrast, eight ZFR receiving NBC lost approximately 9 g BW per rat, while rats consuming MSX lost 16 g BW per rat. However, ZFR receiving HCA-SX simulated the pattern in the control group because these animals lost approximately 46 g BW per rat. The wide individual variations resulted in a lack of statistical significance among groups. Nevertheless, 75% of the ZFR in the control group lost more than 50 g BW over the 6 weeks duration, whereas none of the ZFR receiving NBC, 25% of the ZFR receiving MSX and 57% of the ZFR receiving HCA-SX lost over 50 g BW over the 6 weeks of the study. ZFR in all 3 treatment groups showed significantly lower blood pressures as compared to control, which seemed to be dose related. The general trend was for renal and liver blood parameters, hepatic and renal lipid peroxidation and DNA fragmentation to improve due to the supplementation of these natural products. Treatment of animals with a combination of these three novel supplements resulted in a lower SBP and maintenance of BW compared to control animals. These results demonstrate that elderly diabetics and even aging individuals might benefit from a similar regimen."
+        },
+        {
+            "pmid": "40906351",
+            "title": "Genome-wide polygenic risk score for estimated glomerular filtration slope predicts chronic kidney disease in a Taiwanese population.",
+            "pubdate": "2025 Sep 4",
+            "abstract": "Kidney function decline is associated with cardiovascular disease and various other morbidities. Previous studies regarding polygenic risk scores of estimated glomerular filtration rate (eGFR) change were generally based on individuals of European ancestry and not validated on populations of East Asian ancestry."
+        },
+        {
+            "pmid": "28748226",
+            "title": "Peripheral kynurenine-3-monooxygenase deficiency as a potential risk factor for metabolic syndrome in schizophrenia patients.",
+            "pubdate": "2017",
+            "abstract": "Increased predisposition of schizophrenia patients (SP) to development of obesity and insulin resistance suggested common signaling pathway between metabolic syndrome (MetS) and schizophrenia. Deficiency of kynurenine-3-monooxygenase (KMO), enzyme catalyzing formation of 3-hydroxykynurenine (3-HK) from kynurenine (Kyn), a tryptophan (Trp) metabolite, might contribute to development of MetS as suggested by non-expression of KMO genes in human fat tissue and elevated serum concentrations of Kyn and its metabolites, kynurenic (KYNA) and anthranilic (ANA) acids, in diabetic patients and Zucker fatty rats (ZFR). Markers of KMO deficiency: decreased 3-HK and elevated Kyn, KYNA and ANA, were observed in brains and spinal fluids of SP, and in brains and serum of experimental animals with genetically- or pharmacologically-induced KMO deficiency. However, elevated concentrations of ANA and decreased 3-HK were reported in serum of SP without concurrent increase of Kyn and KYNA. Present study aimed to re-assess serum Kyn metabolites (HPLC-MS) in a sub-group of SP with elevated KYNA. We found increased Kyn concentrations (by 30%) and Kyn:Trp ratio (by 20%) in serum of SP with elevated KYNA concentrations (by 40%). Obtained results and our previous data suggest that peripheral KMO deficiency might be manifested by, at least, two different patterns: elevated ANA with decreased 3-HK; and elevated KYNA and KYN. The latter pattern was previously described in type 2 diabetes patients and might underline increased predisposition of SP to development of MetS. Assessment of peripheral KMO deficiency might identify SP predisposed to MetS. Attenuation of the consequences of peripheral KMO deficiency might be a new target for prevention/treatment of obesity and diabetes in SP."
+        },
+        {
+            "pmid": "33512269",
+            "title": "Zingerone Administered Neonatally Prevents the Subsequent Development of High Dietary Fructose-Induced Fatty Liver in Sprague Dawley Rats.",
+            "pubdate": "2021 Sep",
+            "abstract": "Consumption of high-fructose diets early in life increases the risk of developing metabolic disorders, including nonalcoholic fatty liver disease (NAFLD). Zingerone, an alkaloid isolated from Zingiber officinale, has been demonstrated to reverse obesity and fatty liver in adult male rats. We investigated the potential preventive effects of neonatally administered zingerone on the development of fructose-induced NAFLD in male and female rats. Four-day-old male (n\u2009=\u200935) and female (n\u2009=\u200944) rat pups were randomized and gavaged with: 10\u2009mL/kg body weight (bwt) of distilled water (C), 10\u2009mL/kg bwt of 20% fructose solution (Fr), 10\u2009mL/kg bwt of 20% fructose solution +40\u2009mg/kg bwt of zingerone (ZFr), and 40\u2009mg/kg bwt of zingerone (Z) daily for 14 days. After weaning, all groups continued on unlimited standard rat feed; however, groups C and Z had plain drinking water, whereas groups Fr and ZFr had unlimited 20% fructose solution to drink for 10 weeks. Rats on the high-fructose diet (Fr) compared with the negative controls (C) had significantly increased hepatic lipid content (in %, males: P\u2009=\u2009.0002; females: P\u2009<\u2009.0001, analysis of variance [ANOVA]) and hepatic steatosis score (in %, males: P\u2009=\u2009.0018; females: P\u2009<\u2009.0022, Kruskal-Wallis ANOVA). Zingerone prevented (P\u2009<\u2009.05) the fructose-induced increase in hepatic steatosis in both sexes. The plasma alanine aminotransferase activity, levels of uric acid, TBARS (thiobarbituric acid reactive substances), IL-6 (interleukin-6), and TNF-\u03b1 (tumor necrosis factor alpha) were not different (P\u2009>\u2009.05, ANOVA) across the different treatment groups in both sexes. No difference (P\u2009>\u2009.05, ANOVA) was observed between the two sexes for treatment, sex and interaction effects with regard to hepatic lipid content, and measured blood parameters. The use of zingerone neonatally should be further investigated as a strategic prophylactic intervention for the prevention of long-term high-fructose diet-induced NAFLD."
+        },
+        {
+            "pmid": "35036886",
+            "title": "Vasoconstrictor antagonism improves functional and structural vascular alterations and liver damage in rats with early NAFLD.",
+            "pubdate": "2022 Feb",
+            "abstract": "Intrahepatic vascular resistance is increased in early non-alcoholic fatty liver disease (NAFLD), potentially leading to tissue hypoxia and triggering disease progression. Hepatic vascular hyperreactivity to vasoconstrictors has been identified as an underlying mechanism. This study investigates vasoconstrictive agonism and antagonism in 2 models of early NAFLD and in non-alcoholic steatohepatitis (NASH)."
+        },
+        {
+            "pmid": "22381691",
+            "title": "A role for MRP8 in in stent restenosis in diabetes.",
+            "pubdate": "2012 Apr",
+            "abstract": "The most common cause of death in diabetes mellitus is cardiovascular disease. Patients frequently undergo vascular intervention such as stenting. The occurrence of in stent restenosis (ISR) has been reduced by the use of drug eluting stents in non-diabetic patients but the incidence of restenosis and stent thrombosis remains higher in diabetic patients. We investigated the pathogenesis of in stent restenosis in an animal model of type 2 diabetes mellitus."
+        },
+        {
+            "pmid": "10617653",
+            "title": "Coregulator small nuclear RING finger protein (SNURF) enhances Sp1- and steroid receptor-mediated transcription by different mechanisms.",
+            "pubdate": "2000 Jan 7",
+            "abstract": "The small nuclear RING finger protein SNURF is not only a coactivator in steroid receptor-dependent transcription but also activates transcription from steroid-independent promoters. In this work, we show that SNURF, via the RING finger domain, enhances protein binding to Sp1 elements/GC boxes and interacts and cooperates with Sp1 in transcriptional activation. The activation of androgen receptor (AR) function requires regions other than the RING finger of SNURF, and SNURF does not influence binding of AR to cognate DNA elements. The zinc finger region (ZFR) together with the hinge region of AR are sufficient for contacting SNURF. The nuclear localization signal in the boundary between ZFR and the hinge region participates in the association of AR with SNURF, and a receptor mutant lacking the C-terminal part of the bipartite nuclear localization signal shows attenuated response to coexpressed SNURF. Some AR ZFR point mutations observed in patients with partial androgen insensitivity syndrome or male breast cancer impair the interaction of AR with SNURF and also render AR refractory to the transcription-activating effect of SNURF. Collectively, SNURF modulates the transcriptional activities of androgen receptor and Sp1 via different domains, and it may act as a functional link between steroid- and Sp1-regulated transcription."
+        },
+        {
+            "pmid": "12684698",
+            "title": "Effects of adrenomedullin and its fragment 22-52 on basal and ACTH-stimulated secretion of cultured rat adrenocortical cells.",
+            "pubdate": "2003 May",
+            "abstract": "Adrenomedullin (ADM) and its receptors are expressed in the adrenal cortex, where ADM is currently known to inhibit agonist-stimulated aldosterone secretion from zona glomerulosa (ZG), without affecting either basal aldosterone release or the secretory activity of zona fasciculata-reticularis (ZF/R) cells. These functional findings have been obtained using freshly dispersed adrenocortical cells, but evidence has been provided that ADM is able to enhance basal aldosterone secretion from rat capsule-ZG preparations. Hence, we investigated the effect of ADM and ADM22-52, a putative antagonist of ADM receptors, on the secretory activity of rat adrenal cell cultured in vitro for 72 h. Cultures were exposed for 3 or 24 h to 10(-7) M ADM and/or ADM22-52, in the absence or the presence of 10(-8) M ACTH, and the concentration of aldosterone and corticosterone in the culture medium was measured by radioimmune assay. ADM and/or ADM22-52 raised basal aldosterone secretion at 3 h, but not 24 h exposure, and did not affect ACTH-stimulated aldosterone production. Corticosterone secretion was not changed at 3 h. In contrast, at 24 h exposure ADM22-52 alone or with ADM decreased basal corticosterone secretion; ADM evoked a small rise in ACTH-stimulated corticosterone production, and the effect was annulled by ADM22-52. These puzzling findings are interpreted in light of the fact that i) our cultures were actually a mixture of ZG, ZF/R and medullary chromaffin cells; ii) ADM stimulates adrenomedullary cells to release catecholamines, which are able to enhance aldosterone secretion from ZG cells; and iii) the prolonged exposure to ADM may modify, under in vitro culture conditions, ZF/R cells, switching their phenotype from an ADM-unresponsive to an ADM-responsive one. Our study casts doubts on the selectivity of ADM22-52 as ADM receptor antagonist, and stresses that great caution must be used in comparing adrenal-secretion findings obtained with different in vitro techniques."
+        },
+        {
+            "pmid": "29614007",
+            "title": "Pepsin Egg White Hydrolysate Improves Glucose Metabolism Complications Related to Metabolic Syndrome in Zucker Fatty Rats.",
+            "pubdate": "2018 Apr 3",
+            "abstract": "The purpose of this study was to evaluate the effect of the administration of two egg white hydrolysates on glucose metabolism complications related to Metabolic Syndrome (MS) in Zucker fatty rats (ZFR). ZFR were given 750 mg/kg/day of egg white hydrolyzed with pepsin (HEW1) or with aminopeptidase (HEW2) for 12 weeks in their drinking water or just water. Zucker lean rats (ZLR), which received water, were used as a control. The presence of tactile allodynia, which is a sign of peripheral neuropathy, was assessed. Blood samples and pancreas were collected to determine the effect of the hydrolysates on glucose metabolism. The intake of HEW1 significantly lowered plasma insulin levels and improved the quantitative indexes of insulin resistance, insulin sensitivity, and pancreatic \u03b2-cell functionality (HOMA-IR, HOMA-\u03b2, and QUICKI, respectively), but non-significant changes were observed in group treated with HEW2. Compared to ZLR, ZFR showed tactile allodynia, but the consumption of both hydrolysates significantly increased mechanical sensitivity in ZFR. In conclusion, HEW1 pepsin could improve the glucose metabolism abnormalities associated with MS in obese Zucker rats."
+        },
+        {
+            "pmid": "11874708",
+            "title": "Oxygen-dependence of ACTH-stimulated aldosterone and corticosterone synthesis in the rat adrenal cortex: developmental aspects.",
+            "pubdate": "2002 Mar",
+            "abstract": "The control of ACTH-stimulated steroidogenesis under decreasing levels of O(2) is not fully understood. The purpose of this study was to examine the effects of decreased O(2) in vitro on rat adrenocortical steroid synthesis at different stages of development. Of interest was the evaluation of the effect of low O(2) on steroidogenesis during the stress hyporesponsive period of the neonate. Rats were killed at 7, 14, or 42 days of age, adrenals collected and capsules (zona glomerulosa, ZG) separated from subcapsules (zona fasciculata/reticularis, ZFR). Cells were dispersed and placed into glass vials each gassed with a different level of O(2) (21, 5, 2, 1, or 0% O(2)). The entire steroidogenic pathway was analyzed by measuring ACTH-stimulated cAMP, corticosterone and aldosterone production during a 2 h incubation. In addition, the early (P450 scc) and late (P450c11 beta and P450 aldo) pathway activities were examined in the presence of cyanoketone. The PO(2) for half-maximal activity (P(50)) for aldosterone synthesis in ZG cells from 7- and 42-day-old rats was approximately 28 mmHg and 7 mmHg respectively, indicating that cells from older rats were more resistant to inhibition by low O(2). The P(50) for cAMP production from the ZG was approximately 14 mmHg for both age groups. The P(50) for corticosterone synthesis was approximately 28 mmHg and <7 mmHg in ZFR cells from 7- and 42-day-old cells respectively. The only enzyme activities affected by low O(2) (<35 mmHg) were P450 aldo and P450 scc. Moderate decreases in O(2) (from approximately 150 mmHg) decreased aldosteronogenesis, possibly due to observed decreases in cAMP generation, but not due to decreases in steroidogenic enzyme activity (7-day-old). Severe decreases in O(2) presumably inhibited P450 aldo through a direct effect on enzyme activity (both ages). P450 scc activity (including cholesterol transport) also seems to be decreased by very low O(2) (7-day-old). These findings illustrate a novel developmental alteration in O(2)-regulated steroid production, and may have implications for neonatal health and disease."
+        },
+        {
+            "pmid": "28264067",
+            "title": "IVGTT-based simple assessment of glucose tolerance in the Zucker fatty rat: Validation against minimal models.",
+            "pubdate": "2017",
+            "abstract": "For the assessment of glucose tolerance from IVGTT data in Zucker rat, minimal model methodology is reliable but time- and money-consuming. This study aimed to validate for the first time in Zucker rat, simple surrogate indexes of insulin sensitivity and secretion against the glucose-minimal-model insulin sensitivity index (SI) and against first- (\u03a61) and second-phase (\u03a62) \u03b2-cell responsiveness indexes provided by C-peptide minimal model. Validation of the surrogate insulin sensitivity index (ISI) and of two sets of coupled insulin-based indexes for insulin secretion, differing from the cut-off point between phases (FPIR3-SPIR3, t = 3 min and FPIR5-SPIR5, t = 5 min), was carried out in a population of ten Zucker fatty rats (ZFR) and ten Zucker lean rats (ZLR). Considering the whole rat population (ZLR+ZFR), ISI showed a significant strong correlation with SI (Spearman's correlation coefficient, r = 0.88; P<0.001). Both FPIR3 and FPIR5 showed a significant (P<0.001) strong correlation with \u03a61 (r = 0.76 and r = 0.75, respectively). Both SPIR3 and SPIR5 showed a significant (P<0.001) strong correlation with \u03a62 (r = 0.85 and r = 0.83, respectively). ISI is able to detect (P<0.001) the well-recognized reduction in insulin sensitivity in ZFRs, compared to ZLRs. The insulin-based indexes of insulin secretion are able to detect in ZFRs (P<0.001) the compensatory increase of first- and second-phase secretion, associated to the insulin-resistant state. The ability of the surrogate indexes in describing glucose tolerance in the ZFRs was confirmed by the Disposition Index analysis. The model-based validation performed in the present study supports the utilization of low-cost, insulin-based indexes for the assessment of glucose tolerance in Zucker rat, reliable animal model of human metabolic syndrome."
+        },
+        {
+            "pmid": "25938808",
+            "title": "C-Peptide-based assessment of insulin secretion in the Zucker Fatty rat: a modelistic study.",
+            "pubdate": "2015",
+            "abstract": "A C-peptide-based assessment of \u03b2-cell function was performed here in the Zucker fatty rat, a suitable animal model of human metabolic syndrome. To this aim, a 90-min intravenous glucose tolerance test (IVGTT) was performed in seven Zucker fatty rats (ZFR), 7-to-9 week-old, and seven age-matched Zucker lean rats (ZLR). The minimal model of C-peptide (CPMM), originally introduced for humans, was adapted to Zucker rats and then applied to interpret IVGTT data. For a comprehensive evaluation of glucose tolerance in ZFR, CPMM was applied in combination with the minimal model of glucose kinetics (GKMM). Our results showed that the present CPMM-based interpretation of data is able to: 1) provide a suitable fit of C-Peptide data; 2) achieve a satisfactory estimation of parameters of interest 3) quantify both insulin secretion by estimating the time course of pre-hepatic secretion rate, SR(t), and total insulin secretion, TIS, and pancreatic sensitivity by means of three specific indexes of \u03b2-cell responsiveness to glucose stimulus (first-phase, \u0424(1), second-phase, \u0424(2), and steady-state, \u0424(ss), never assessed in Zucker rats before; 4) detect the significant enhancement of insulin secretion in the ZFR, in face of a severe insulin-resistant state, previously observed only using a purely experimental approach. Thus, the methodology presented here represents a reliable tool to assess \u03b2-cell function in the Zucker rat, and opens new possibilities for the quantification of further processes involved in glucose homeostasis such as the hepatic insulin degradation."
+        }
+    ],
+    "pubmed_pmids": [
+        "16277607",
+        "30914198",
+        "22833610",
+        "39655704",
+        "41158508",
+        "10764961",
+        "33928018",
+        "27738521",
+        "14577612",
+        "40906351",
+        "28748226",
+        "33512269",
+        "35036886",
+        "22381691",
+        "10617653",
+        "12684698",
+        "29614007",
+        "11874708",
+        "28264067",
+        "25938808"
+    ],
+    "llm_raw_response": "I'll analyze the provided articles to evaluate the genetic association between ZFR and height.\n\n**Step-by-step analysis:**\n\n1. **Reviewing all articles for ZFR-height relevance:**\n   - PMID 16277607: ZFR and Staufen2 interaction in neurons - no height relevance\n   - PMID 30914198: ZFR in retinal microvascular endothelial cells and diabetes - no height relevance\n   - PMID 22833610: ZFR protein structure and dimerization - no height relevance\n   - PMID 39655704: AAA and gene pathways - mentions novel genes but no ZFR-height link\n   - PMID 41158508: CircZFR in cancer - no height relevance\n   - PMID 10764961: HPA axis regulation - mentions ZF/R (zona fasciculata/reticularis, adrenal tissue) - this is a homonym acronym, NOT the ZFR gene\n   - PMID 33928018: CircZFR in bladder cancer - no height relevance\n   - PMID 27738521: Zucker fatty rats (ZFR) - homonym acronym for rat strain, not the gene\n   - PMID 14577612: Zucker fatty rats (ZFR) - homonym acronym for rat strain, not the gene\n   - PMID 40906351: Polygenic risk scores for kidney function - no ZFR gene mention\n   - PMID 28748226: Schizophrenia and metabolic syndrome in Zucker fatty rats (ZFR) - homonym acronym\n   - PMID 33512269: Zingerone in rats (ZFr) - homonym acronym for treatment group\n   - PMID 35036886: NAFLD vascular alterations - no ZFR relevance\n   - PMID 22381691: MRP8 in stent restenosis - no ZFR relevance\n   - PMID 10617653: SNURF coregulator mentions \"ZFR\" (zinc finger region of androgen receptor) - homonym acronym, not the ZFR gene\n   - PMID 12684698: Adrenomedullin and adrenocortical cells mentions ZF/R - homonym acronym\n   - PMID 29614007: Egg white hydrolysate in Zucker fatty rats (ZFR) - homonym acronym\n   - PMID 11874708: ACTH-stimulated steroidogenesis mentions ZFR (zona fasciculata/reticularis) - homonym acronym\n   - PMID 28264067: IVGTT in Zucker rats (ZFR/ZLR) - homonym acronym for rat strains\n   - PMID 25938808: C-peptide assessment in Zucker fatty rats (ZFR) - homonym acronym\n\n2. **Critical finding:** Most articles using \"ZFR\" refer to either:\n   - Zucker fatty rats (animal model, homonym)\n   - Zona fasciculata/reticularis (adrenal tissue, homonym)\n   - Zinc finger region of androgen receptor (protein domain, homonym)\n\n3. **Articles about the actual ZFR gene:** Only articles 16277607, 30914198, 22833610, 41158508, and 33928018 discuss the actual ZFR gene (zinc-finger RNA binding protein), but **none of these mention height or growth-related phenotypes.**\n\n4. **Conclusion:** There is no evidence in any of the provided articles linking ZFR gene variants or function to height.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles establish, report, or suggest a relationship between ZFR gene variants and height. While several articles discuss the ZFR gene (zinc-finger RNA binding protein) in contexts such as neuronal RNA transport, retinal endothelial cell function, and cancer progression, height is not mentioned in any of these studies. Many articles use \"ZFR\" as a homonym acronym (Zucker fatty rats, zona fasciculata/reticularis, or zinc finger region), which are unrelated to the ZFR gene itself. There is no biological mechanism, genetic association, or phenotypic data linking ZFR to height in the literature provided.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles establish, report, or suggest a relationship between ZFR gene variants and height. While several articles discuss the ZFR gene (zinc-finger RNA binding protein) in contexts such as neuronal RNA transport, retinal endothelial cell function, and cancer progression, height is not mentioned in any of these studies. Many articles use \"ZFR\" as a homonym acronym (Zucker fatty rats, zona fasciculata/reticularis, or zinc finger region), which are unrelated to the ZFR gene itself. There is no biological mechanism, genetic association, or phenotypic data linking ZFR to height in the literature provided.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "ZFR",
+        "gene_aliases": [
+            "SPG71",
+            "ZFR1"
+        ],
+        "phenotype": "height",
+        "synonyms": [
+            "stature",
+            "body height",
+            "standing height",
+            "linear growth",
+            "tallness",
+            "vertical measurement"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles establish, report, or suggest a relationship between ZFR gene variants and height. While several articles discuss the ZFR gene (zinc-finger RNA binding protein) in contexts such as neuronal RNA transport, retinal endothelial cell function, and cancer progression, height is not mentioned in any of these studies. Many articles use \"ZFR\" as a homonym acronym (Zucker fatty rats, zona fasciculata/reticularis, or zinc finger region), which are unrelated to the ZFR gene itself. There is no biological mechanism, genetic association, or phenotypic data linking ZFR to height in the literature provided.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [],
+        "run_price_total": 0.016575,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.00148,
+                "total_cost": 0.00242
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.008637,
+                "output_cost": 0.00523,
+                "total_cost": 0.013867
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000268,
+                "output_cost": 1.9999999999999998e-05,
+                "total_cost": 0.000288
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000056097",
+            "traits_count": 18,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_ZFR_height.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.4828470229011024,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018423",
+                    "name": "autosomal recessive spastic paraplegia type 71",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.35366722582928994,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042367",
+                    "name": "level of MICAL-like protein 2 in blood serum",
+                    "score": 0.3234985961434506,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009452",
+                    "name": "hyperaldosteronism",
+                    "score": 0.31670783823559523,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001754",
+                    "name": "Abruptio Placentae",
+                    "score": 0.31557913293703227,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007803",
+                    "name": "emotional symptom measurement",
+                    "score": 0.2857407626682737,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0011105",
+                    "name": "Hypervolemia",
+                    "score": 0.2734390908968505,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2043144",
+                    "name": "level of Ras-related protein Rab-21 in blood serum",
+                    "score": 0.2515339297283059,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009003",
+                    "name": "ovarian dysfunction",
+                    "score": 0.2515339297283059,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004725",
+                    "name": "metabolite measurement",
+                    "score": 0.251433379836911,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004238",
+                    "name": "hearing loss",
+                    "score": 0.22955435569238664,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001067",
+                    "name": "parasitic infection",
+                    "score": 0.21492636762545148,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000407",
+                    "name": "Sensorineural hearing impairment",
+                    "score": 0.20636523111715097,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0700073",
+                    "name": "pure or complex autosomal recessive spastic paraplegia",
+                    "score": 0.19315898293771033,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.18238165335794979,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019064",
+                    "name": "hereditary spastic paraplegia",
+                    "score": 0.1196514779541722,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001249",
+                    "name": "Intellectual disability",
+                    "score": 0.11863513335378928,
+                    "matched": false
+                }
+            ],
+            "articles": [],
+            "ot_synonym_selection_usage": {
+                "text": "None",
+                "input_tokens": 268,
+                "output_tokens": 4
+            }
+        },
+        "open_targets_verdict": "Novel",
+        "open_targets_max_score": 0.0,
+        "raw_response": "I'll analyze the provided articles to evaluate the genetic association between ZFR and height.\n\n**Step-by-step analysis:**\n\n1. **Reviewing all articles for ZFR-height relevance:**\n   - PMID 16277607: ZFR and Staufen2 interaction in neurons - no height relevance\n   - PMID 30914198: ZFR in retinal microvascular endothelial cells and diabetes - no height relevance\n   - PMID 22833610: ZFR protein structure and dimerization - no height relevance\n   - PMID 39655704: AAA and gene pathways - mentions novel genes but no ZFR-height link\n   - PMID 41158508: CircZFR in cancer - no height relevance\n   - PMID 10764961: HPA axis regulation - mentions ZF/R (zona fasciculata/reticularis, adrenal tissue) - this is a homonym acronym, NOT the ZFR gene\n   - PMID 33928018: CircZFR in bladder cancer - no height relevance\n   - PMID 27738521: Zucker fatty rats (ZFR) - homonym acronym for rat strain, not the gene\n   - PMID 14577612: Zucker fatty rats (ZFR) - homonym acronym for rat strain, not the gene\n   - PMID 40906351: Polygenic risk scores for kidney function - no ZFR gene mention\n   - PMID 28748226: Schizophrenia and metabolic syndrome in Zucker fatty rats (ZFR) - homonym acronym\n   - PMID 33512269: Zingerone in rats (ZFr) - homonym acronym for treatment group\n   - PMID 35036886: NAFLD vascular alterations - no ZFR relevance\n   - PMID 22381691: MRP8 in stent restenosis - no ZFR relevance\n   - PMID 10617653: SNURF coregulator mentions \"ZFR\" (zinc finger region of androgen receptor) - homonym acronym, not the ZFR gene\n   - PMID 12684698: Adrenomedullin and adrenocortical cells mentions ZF/R - homonym acronym\n   - PMID 29614007: Egg white hydrolysate in Zucker fatty rats (ZFR) - homonym acronym\n   - PMID 11874708: ACTH-stimulated steroidogenesis mentions ZFR (zona fasciculata/reticularis) - homonym acronym\n   - PMID 28264067: IVGTT in Zucker rats (ZFR/ZLR) - homonym acronym for rat strains\n   - PMID 25938808: C-peptide assessment in Zucker fatty rats (ZFR) - homonym acronym\n\n2. **Critical finding:** Most articles using \"ZFR\" refer to either:\n   - Zucker fatty rats (animal model, homonym)\n   - Zona fasciculata/reticularis (adrenal tissue, homonym)\n   - Zinc finger region of androgen receptor (protein domain, homonym)\n\n3. **Articles about the actual ZFR gene:** Only articles 16277607, 30914198, 22833610, 41158508, and 33928018 discuss the actual ZFR gene (zinc-finger RNA binding protein), but **none of these mention height or growth-related phenotypes.**\n\n4. **Conclusion:** There is no evidence in any of the provided articles linking ZFR gene variants or function to height.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles establish, report, or suggest a relationship between ZFR gene variants and height. While several articles discuss the ZFR gene (zinc-finger RNA binding protein) in contexts such as neuronal RNA transport, retinal endothelial cell function, and cancer progression, height is not mentioned in any of these studies. Many articles use \"ZFR\" as a homonym acronym (Zucker fatty rats, zona fasciculata/reticularis, or zinc finger region), which are unrelated to the ZFR gene itself. There is no biological mechanism, genetic association, or phenotypic data linking ZFR to height in the literature provided.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "16277607",
+            "30914198",
+            "22833610",
+            "39655704",
+            "41158508",
+            "10764961",
+            "33928018",
+            "27738521",
+            "14577612",
+            "40906351",
+            "28748226",
+            "33512269",
+            "35036886",
+            "22381691",
+            "10617653",
+            "12684698",
+            "29614007",
+            "11874708",
+            "28264067",
+            "25938808"
+        ]
+    }
+}

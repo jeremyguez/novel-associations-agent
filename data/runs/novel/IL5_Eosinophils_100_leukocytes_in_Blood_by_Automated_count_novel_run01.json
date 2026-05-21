@@ -1,0 +1,936 @@
+{
+    "gene_name": "IL5",
+    "phenotype": "Eosinophils/100 leukocytes in Blood by Automated count",
+    "synonyms": [
+        "Automated eosinophil count",
+        "Eosinophil percentage in blood",
+        "Blood eosinophil differential count",
+        "Eosinophils as percentage of white blood cells",
+        "Automated differential eosinophil count",
+        "Eosinophil relative count",
+        "Eosinophil proportion in leukocytes"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "30995500",
+            "title": "GM-CSF, IL-3, and IL-5 Family of Cytokines: Regulators of Inflammation.",
+            "pubdate": "2019 Apr 16",
+            "abstract": "The \u03b2 common chain cytokines GM-CSF, IL-3, and IL-5 regulate varied inflammatory responses that promote the rapid clearance of pathogens but also contribute to pathology in chronic inflammation. Therapeutic interventions manipulating these cytokines are approved for use in some cancers as well as allergic and autoimmune disease, and others show promising early clinical activity. These approaches are based on our understanding of the inflammatory roles of these cytokines; however, GM-CSF also participates in the resolution of inflammation, and IL-3 and IL-5 may also have such properties. Here, we review the functions of the \u03b2 common cytokines in health and disease. We discuss preclinical and clinical data, highlighting the\u00a0potential inherent in targeting these cytokine pathways, the limitations, and the important gaps in understanding of the basic biology of this cytokine family."
+        },
+        {
+            "pmid": "32319104",
+            "title": "Type 2 immunity in the skin and lungs.",
+            "pubdate": "2020 Jul",
+            "abstract": "There has been extensive progress in understanding the cellular and molecular mechanisms of inflammation and immune regulation in allergic diseases of the skin and lungs during the last few years. Asthma and atopic dermatitis (AD) are typical diseases of type 2 immune responses. interleukin (IL)-25, IL-33, and thymic stromal lymphopoietin are essential cytokines of epithelial cells that are activated by allergens, pollutants, viruses, bacteria, and toxins that derive type 2 responses. Th2 cells and innate lymphoid cells (ILC) produce and secrete type 2 cytokines such as IL-4, IL-5, IL-9, and IL-13. IL-4 and IL-13 activate B cells to class-switch to IgE and also play a role in T-cell and eosinophil migration to allergic inflammatory tissues. IL-13 contributes to maturation, activation, nitric oxide production and differentiation of epithelia, production of mucus as well as smooth muscle contraction, and extracellular matrix generation. IL-4 and IL-13 open tight junction barrier and cause barrier leakiness in the skin and lungs. IL-5 acts on activation, recruitment, and survival of eosinophils. IL-9 contributes to general allergic phenotype by enhancing all of the aspects, such as IgE and eosinophilia. Type 2 ILC contribute to inflammation in AD and asthma by enhancing the activity of Th2 cells, eosinophils, and their cytokines. Currently, five biologics are licensed to suppress type 2 inflammation via IgE, IL-5 and its receptor, and IL-4 receptor alpha. Some patients with severe atopic disease have little evidence of type 2 hyperactivity and do not respond to biologics which target this pathway. Studies in responder and nonresponder patients demonstrate the complexity of these diseases. In addition, primary immune deficiency diseases related to T-cell maturation, regulatory T-cell development, and T-cell signaling, such as Omenn syndrome, severe combined immune deficiencies, immunodysregulation, polyendocrinopathy, enteropathy, X-linked syndrome, and DOCK8, STAT3, and CARD11 deficiencies, help in our understanding of the importance and redundancy of various type 2 immune components. The present review aims to highlight recent advances in type 2 immunity and discuss the cellular sources, targets, and roles of type 2 mechanisms in asthma and AD."
+        },
+        {
+            "pmid": "26471366",
+            "title": "Targeting key proximal drivers of type 2 inflammation in disease.",
+            "pubdate": "2016 Jan",
+            "abstract": "Systemic type 2 inflammation encompassing T helper 2 (TH2)-type responses is emerging as a unifying feature of both classically defined allergic diseases, such as asthma, and a range of other inflammatory diseases. Rather than reducing inflammation with broad-acting immunosuppressants or narrowly targeting downstream products of the TH2 pathway, such as immunoglobulin E (IgE), efforts to target the key proximal type 2 cytokines - interleukin-4 (IL-4), IL-5 and IL-13 - represent a promising strategy to achieve therapeutic benefit across multiple diseases. After several initial disappointing clinical results with therapies targeting IL-4, IL-5 or IL-13 in asthma, applying a personalized approach achieved therapeutic benefit in an asthma subtype exhibiting an 'allergic' phenotype. More recently, efficacy was extended into a broad population of people with asthma. This argues that the Type 2 inflammation is broadly relevant across the severe asthma population if the key upstream drivers are properly blocked. Moreover, the simultaneous inhibition of IL-4 and IL-13 has shown significant clinical activity in diseases that are often co-morbid with asthma - atopic dermatitis and chronic sinusitis with nasal polyps - supporting the hypothesis that targeting a central 'driver pathway' could benefit multiple allergic diseases."
+        },
+        {
+            "pmid": "39359069",
+            "title": "Interleukin-5 as a pleiotropic cytokine orchestrating airway type 2 inflammation: Effects on and beyond eosinophils.",
+            "pubdate": "2024 Oct",
+            "abstract": "Interleukin (IL)-5 is the key cytokine in the maturation, activation, proliferation, migration and survival of eosinophils, which are key effector cells in many upper and lower airway diseases. Through its effects on eosinophils, IL-5 indirectly contributes to various pathophysiological processes including tissue damage, repair and remodelling. Understanding the importance of IL-5 in eosinophil-associated diseases led to the development of anti-IL-5 therapies, which provide clinical benefits across a range of conditions. However, recent evidence suggests that eosinophil-depletion alone may not account for all of the therapeutic effects of anti-IL-5 therapy and that IL-5 may also contribute to disease independently of its effects on eosinophils. Indeed, evidence from ex\u00a0vivo studies and targeted therapy in\u00a0vivo demonstrates that IL-5 and its inhibition affects a much broader range of cells beyond eosinophils, including epithelial cells, plasma cells, mast cells, basophils, neutrophils, type 2 innate lymphoid cells, T regulatory cells and fibroblasts. This review will provide an update on the evidence supporting the breadth of IL-5 biology relevant to disease pathogenesis beyond eosinophil-associated inflammation, where there is a need for additional insight, and the clinical implications of a more central role of IL-5 in type 2 inflammation."
+        },
+        {
+            "pmid": "39115364",
+            "title": "Mepolizumab depletes inflammatory but preserves homeostatic eosinophils in severe asthma.",
+            "pubdate": "2024 Nov",
+            "abstract": "Eosinophils are key therapeutic targets in severe asthma that are suppressed by IL5 (mepolizumab) and IL5 receptor (benralizumab) blockade. The effect of IL5 pathway biologics on recently described homeostatic (hEOs) and inflammatory (iEOs) eosinophil subsets is unknown. We aimed to determine the relative impact of mepolizumab and benralizumab treatment on eosinophil subset and phenotype, and explore clinical associations of eosinophil subsets with severe asthma characteristics and treatment response."
+        },
+        {
+            "pmid": "35243803",
+            "title": "The roles of eosinophils and interleukin-5 in the pathophysiology of chronic rhinosinusitis with nasal polyps.",
+            "pubdate": "2022 Nov",
+            "abstract": "Chronic rhinosinusitis with nasal polyps (CRSwNP) is generally associated with eosinophilic tissue infiltration linked to type 2 inflammation and characterized by elevated levels of interleukin (IL)-5 and other type 2 inflammatory mediators. Although distinct and overlapping contributions of eosinophils and IL-5 to CRSwNP pathology are still being explored, they are both known to play an important role in NP inflammation. Eosinophils secrete numerous type 2 inflammatory mediators including granule proteins, enzymes, cytokines, chemokines, growth factors, lipids, and oxidative products. IL-5 is critical for the differentiation, migration, activation, and survival of eosinophils but is also implicated in the biological functions of mast cells, basophils, innate lymphoid cells, B cells, and epithelial cells. Results from clinical trials of therapeutics that target type 2 inflammatory mediators (including but not limited to anti-IL-5, anti-immunoglobulin-E, and anti-IL-4/13) may provide further evidence of how eosinophils and IL-5 contribute to CRSwNP. Finally, the association between eosinophilia/elevated IL-5 and greater rates of NP recurrence after endoscopic sinus surgery (ESS) suggests that these mediators may have utility as biomarkers of NP recurrence in diagnosing and assessing the severity of CRSwNP. This review provides an overview of eosinophil and IL-5 biology and explores the literature regarding the role of these mediators in CRSwNP pathogenesis and NP recurrence following ESS. Based on current published evidence, we suggest that although eosinophils play a key role in CRSwNP pathophysiology, IL-5, a cytokine that activates these cells, also represents a pertinent and effective treatment target in patients with CRSwNP."
+        },
+        {
+            "pmid": "26949058",
+            "title": "Inflammatory endotypes of chronic rhinosinusitis based on cluster analysis of biomarkers.",
+            "pubdate": "2016 May",
+            "abstract": "Current phenotyping of chronic rhinosinusitis (CRS) into chronic rhinosinusitis with nasal polyps (CRSwNP) and chronic rhinosinusitis without nasal polyps (CRSsNP) might not adequately reflect the pathophysiologic diversity within patients with CRS."
+        },
+        {
+            "pmid": "27767278",
+            "title": "Wells syndrome.",
+            "pubdate": "2016 Oct",
+            "abstract": "A rare eosinophilic dermatosis, Wells syndrome, also referred to as eosinophilic cellulitis, is characterized by great clinical variability. Typical findings include infiltrated erythematous plaques arising on the extremities. Lesions initially resemble erysipelas/cellulitis, however, they do not improve with antibiotic treatment. Eosinophilic cellulitis is a diagnosis of exclusion that may only be made over the course of the disease, taking into account clinical and characteristic histological findings (flame figures). Although multiple potential triggers have been proposed, the exact etiology remains unresolved. Involvement of abnormal Th2 cells, IL-5, and activated eosinophilic granulocytes suggest a nonspecific hypersensitivity response to exogenous or endogenous stimuli. Corticosteroids may have a beneficial effect on the chronic, recurrent course frequently observed. The disease is often self-limiting, healing without sequelae. Given that transitions to hematological and oncological disorders have been observed, patients should be closely followed up."
+        },
+        {
+            "pmid": "25709744",
+            "title": "Anti-IL5 therapy for asthma and beyond.",
+            "pubdate": "2014",
+            "abstract": "Airway inflammation is considered to be the primary component contributing to the heterogeneity and severity of airway disorders. Therapeutic efficacies of diverse novel biologics targeting the inflammatory pathways are under investigation. One such target is IL-5, a type-1 cytokine that is central to the initiation and sustenance of eosinophilic airway inflammation. Over the past decade, anti-IL5 molecules have been documented to have mixed therapeutic benefits in asthmatics. Post hoc analyses of the trials reiterate the importance of identifying the IL-5-responsive patient endotypes. In fact, the currently available anti-IL5 treatments are being considered beyond asthma management; especially in clinical complications with an underlying eosinophilic pathobiology such as hypereosinophilic syndrome (HES) and eosinophilic granulomatosis and polyangitis (EGPA). In addition, closer analyses of the available data indicate alternative mechanisms of tissue eosinophilia that remain uncurbed with the current dosage and delivery platform of the anti-IL5 molecules."
+        },
+        {
+            "pmid": "31391853",
+            "title": "Targeting eosinophils: severe asthma and beyond.",
+            "pubdate": "2019",
+            "abstract": "Recent research in the field of bronchial asthma has mainly focused on eosinophilic disease phenotype. Several trials proved the efficacy and safety profile of eosinophils and interleukin (IL)-5 targeting molecules, currently approved for severe asthma and available on the market. They include mepolizumab and reslizumab, IL-5 blocking molecules, and benralizumab, targeting the IL-5 receptor and eliciting a NK cell-mediated antibody-dependent cellular cytotoxicity against eosinophils. Eosinophilic inflammation represents the common pathophysiological background of several conditions, providing the rationale for the use of the same biologics beyond asthma. Although with different evidence grade, from clinical trials to case reports, anti-IL-5 biologics have been investigated in eosinophilic granulomatosis with polyangitis, allergic bronchopulmonary aspergillosis, chronic eosinophilic pneumonia, nasal polyposis, hypereosinophilic syndrome, and eosinophilic esophagitis. However, non-negligible differences between asthma and other eosinophilic diseases, particularly in eosinophils homing (blood and/or tissues), target organs and thus clinical features, probably account for the different response to the same drug in different clinical conditions and highlights the need for tailoring the therapeutic approach by modulating the drug dose and/or by combination therapy with multiple drugs. The optimal safety and tolerability profile of anti-IL-5 drugs warrants further and larger experimental and real-life investigations, which are needed especially in the field of non-asthma eosinophilic diseases. This review aims at summarizing the rationale for the use of biologics in eosinophilic diseases and their mechanisms of action. The current efficacy and safety evidence about eosinophils and IL-5 targeting molecules in asthma and in eosinophilic conditions beyond bronchi is also discussed."
+        },
+        {
+            "pmid": "31643704",
+            "title": "Reslizumab.",
+            "pubdate": "2012",
+            "abstract": ""
+        },
+        {
+            "pmid": "26603873",
+            "title": "Mepolizumab: First Global Approval.",
+            "pubdate": "2015 Dec",
+            "abstract": "Mepolizumab (Nucala(\u00ae)) is a fully humanized monoclonal antibody against interleukin-5 (IL-5) that is being developed by GlaxoSmithKline. Subcutaneous mepolizumab is approved in the USA for the add-on maintenance treatment of patients aged \u226512 years with severe asthma and an eosinophilic phenotype, and is awaiting approval in the EU. Mepolizumab blocks IL-5 and reduces blood and sputum eosinophil counts in patients with asthma. In the phase III MENSA trial in patients with recurrent asthma exacerbations and evidence of eosinophilic inflammation despite high-dose inhaled glucocorticoid therapy, mepolizumab significantly reduced the annualized exacerbation rate. In the phase III SIRIUS trial, mepolizumab had an oral glucocorticoid-sparing effect in patients with severe eosinophilic asthma requiring systemic glucocorticoid maintenance therapy. This article summarizes the milestones in the development of mepolizumab leading to this first approval for severe asthma with an eosinophilic phenotype."
+        },
+        {
+            "pmid": "23138554",
+            "title": "[Update Churg-Strauss syndrome].",
+            "pubdate": "2012 Nov",
+            "abstract": "The Churg-Strauss syndrome (CSS) is the rarest subtype of the so-called anti-neutrophil cytoplasmic antibody (ANCA)-associated vasculitides (AAV) and has the lowest frequency of ANCA-positivity (around 30%). In addition to asthma and blood eosinophilia, CSS is characterized by end-organ damage, which can be caused by either vasculitis and/or tissue infiltration of eosinophilic granulocytes. The CSS shares many etiological and clinical features of other hypereosinophilic syndromes. Recently, a distinct genetic background could be demonstrated for both the ANCA-positive and ANCA-negative subtypes of CSS as compared to the other two forms of AAV. Among other cytokines, interleukin-5 (IL-5) could be identified as a key mediator of eosinophilia. Therefore, recent clinical trials in CSS aimed to target IL-5. Outside of clinical trials, treatment of CSS is adapted to disease stage and activity, as recommended for other types of AAV."
+        },
+        {
+            "pmid": "33555158",
+            "title": "Biologics in severe asthma.",
+            "pubdate": "2022 Feb",
+            "abstract": "Asthma is a chronic airway disease consisting of usually variable airflow limitation and bronchial hyperresponsiveness. Many different phenotypes characterize the clinical expression of asthma, determined by heterogeneous inflammatory patterns driven by distinct cellular and molecular mechanisms known as endotypes. Inside the complex framework of asthma pathobiology, several molecules such as immunoglobulins E (IgE), pro-inflammatory cytokines and their receptors can be targeted by present and future biological treatments of severe asthma. Within this context, already registered monoclonal antibodies including omalizumab, mepolizumab, reslizumab, benralizumab and dupilumab may interfere at various levels with the pathogenic pathways responsible for type-2 airway inflammation. In particular, these drugs target IgE (omalizumab), IL-5 (mepolizumab and reslizumab), IL-5 receptor (benralizumab) and IL-4/IL-13 receptors (dupilumab), respectively. Moreover, other biological therapies are under evaluation in premarketing trials, mainly aimed to assess the efficacy and safety of monoclonal antibodies directed against innate cytokines such as IL-33 and thymic stromal lymphopoietin (TSLP). Among current and perspective therapeutic approaches, clinicians can choose phenotype/endotype-driven tailored treatments, able to pursue an effective control of difficult to treat type-2 asthma."
+        },
+        {
+            "pmid": "40443809",
+            "title": "Using Olink Proteomics to Identify Inflammatory Biomarkers in the Cerebrospinal Fluid in Guillain-Barr\u00e9 Syndrome.",
+            "pubdate": "2025",
+            "abstract": "The precise etiology of Guillain-Barr\u00e9 syndrome (GBS) is uncertain; however, it is linked to immunological and inflammatory processes. Thus, this research aims to investigate new inflammatory biomarkers for GBS diagnosis."
+        },
+        {
+            "pmid": "28283854",
+            "title": "Management of the Asthma-COPD Overlap Syndrome (ACOS): a Review of the Evidence.",
+            "pubdate": "2017 Mar",
+            "abstract": "Examine the definition of the asthma-COPD overlap syndrome (ACOS) and current treatment strategies."
+        },
+        {
+            "pmid": "39062104",
+            "title": "Insight into IL-5 as a Potential Target for the Treatment of Allergic Diseases.",
+            "pubdate": "2024 Jul 10",
+            "abstract": "Interleukin-5 functions as a B-cell differentiation factor, but more importantly, in the context of this review, it plays a variety of roles in eosinophil biology, including eosinophil differentiation and maturation in the bone marrow, and facilitates eosinophil migration to tissue sites, usually in the context of an allergic reaction. Given the availability of selective anti-IL-5 drugs such as mepolizumab and reslizumab, as well as the IL-5 receptor antagonist benralizumab, it is worth investigating whether they could be used in some cases of allergic disease. Asthma has a well-documented involvement of IL-5 in its pathophysiology and has clear benefits in the case of anti-IL-5 therapy; therefore, current knowledge is presented to provide a reference point for the study of less-described diseases such as atopic dermatitis, chronic rhinosinusitis, chronic spontaneous urticaria, and its association with both IL-5 and anti-IL-5 treatment options. We then review the current literature on these diseases, explain where appropriate potential reasons why anti-IL-5 treatments are ineffective, and then point out possible future directions for further research."
+        },
+        {
+            "pmid": "36831337",
+            "title": "Peripheral Immunophenotype in IgG4-Related Disease and Its Association with Clinical Phenotypes and Disease Activity.",
+            "pubdate": "2023 Feb 20",
+            "abstract": "Diverse immune cell subsets have been described in IgG4-related disease (IgG4-RD). If there is a different immunophenotype according to clinical phenotype and activity status is not known. Levels of IL-4-, IL-13-, IL-5-, and IL-21-producing CD4+ T cells (Th2 subsets), CD4+ cytotoxic T lymphocytes (CD4+CTLs), T helper 9 cells, T follicular helper cells (Tfh; Tfh1/Tfh2/Tfh17/Tf regulatory [Tfr]), Foxp3+ regulatory T cells, Type 1 regulatory T cells (Tr1), T helper 3 regulatory cells (Th3), IL-10-producing regulatory B cells (Bregs), IL-10-expressing regulatory plasmacytoid dendritic (pDC IL-10+) cells, and M1 and M2 monocytes were determined by flow cytometry in 43 IgG4-RD patients and 12 controls. All immune subsets were higher in patients vs. controls. CD4+/IL-4+, CD4+/IL-5+, CD4+CTLs, Tfh2, Tfh17, Tfr, and M1 monocyte cell number was different among IgG4-RD clinical phenotypes. The pancreato-hepato-biliary phenotype was characterized by a higher CD4+CTLs, Tfh17, Tfh2, and Tfr and lower M1 cell number. An increased CD4+CTLs and Th3 cell number distinguished the head and neck-limited phenotype, while the retroperitoneal/aortic and Mikulicz/systemic phenotypes were characterized by increased Th2 subsets. Tfh17, Tr1, Th3, pDC, M1, and M2 monocytes were augmented in active patients. In summary, the clinical heterogeneity of IgG4-RD might be driven by the participation of different immunophenotypes and, consequently, by a different fibroinflammatory process."
+        },
+        {
+            "pmid": "37187735",
+            "title": "Novel targeted inhibition of the IL-5 axis for drug reaction with eosinophilia and systemic symptoms syndrome.",
+            "pubdate": "2023",
+            "abstract": "The drug reaction with eosinophilia and systemic symptoms (DRESS) syndrome represents a severe hypersensitivity reaction. Up-to-date treatment is based on withdrawal of medication, supportive care, and immunosuppression using high-dose corticosteroid (CS) therapy. However, evidence-based data are lacking regarding second-line therapy for steroid-resistant or steroid-dependent patients."
+        },
+        {
+            "pmid": "39673455",
+            "title": "Early Reduction of FeNO on Anti-IL5 Biologics Is Associated With Clinical Remission of Severe Asthma.",
+            "pubdate": "2025 Apr",
+            "abstract": "In patients with severe asthma, treatment with anti-interleukin-5 (IL-5) biologics can lead to a reduction in fractional exhaled nitric oxide (FeNO) in some patients. The clinical implications of varying FeNO responses to anti-IL-5 biologics remain unclear. This study aims to categorise patients based on their FeNO response to anti-IL-5 biologics and evaluate the association of these categories with clinical outcomes."
+        }
+    ],
+    "pubmed_pmids": [
+        "30995500",
+        "32319104",
+        "26471366",
+        "39359069",
+        "39115364",
+        "35243803",
+        "26949058",
+        "27767278",
+        "25709744",
+        "31391853",
+        "31643704",
+        "26603873",
+        "23138554",
+        "33555158",
+        "40443809",
+        "28283854",
+        "39062104",
+        "36831337",
+        "37187735",
+        "39673455"
+    ],
+    "llm_raw_response": "Let me analyze this systematically.\n\n**Step 1: Understanding the relationship**\n- IL5 (Interleukin-5) is a cytokine\n- Eosinophils/100 leukocytes in Blood by Automated count is a measurable phenotype (blood eosinophil count)\n- The question asks about genetic association (variants in IL5 causing/contributing to eosinophil counts)\n\n**Step 2: Reviewing the evidence**\n\nThe articles provided discuss:\n1. IL-5's biological role in eosinophil maturation, activation, recruitment, and survival (multiple papers)\n2. Therapeutic interventions targeting IL-5 (mepolizumab, reslizumab, benralizumab) that reduce blood eosinophil counts\n3. Clinical trials showing anti-IL-5 therapy reduces eosinophilia in various conditions\n\n**Critical Assessment:**\n- The papers demonstrate that IL-5 **functionally regulates eosinophil biology** and that blocking IL-5 therapeutically reduces blood eosinophil counts\n- However, **none of these papers report genetic variants in IL5 and their association with eosinophil counts**\n- The evidence is about IL-5 protein function and therapeutic targeting, not about genetic variation in the IL5 gene\n- These are mechanistic/functional studies showing IL-5 controls eosinophil levels, but not genetic association studies\n\n**Step 3: Category determination**\n\nThe papers provide strong evidence that IL-5 **biologically regulates** eosinophil counts through functional mechanisms (maturation, survival, migration). This is not based on genetic variants but on the protein's biological activity. The therapeutic evidence (anti-IL-5 drugs reducing eosinophils) demonstrates the functional relationship.\n\nThis fits **Hypothesized** rather than \"Existing\" because:\n- No human genetic variant studies are presented\n- The evidence is functional/mechanistic, not genetic association\n- The relationship is biologically plausible but not proven through genetic studies\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>The provided literature demonstrates that IL-5 protein functionally regulates eosinophil maturation, activation, recruitment, and survival, and that therapeutic IL-5 blockade reduces blood eosinophil counts in humans. However, no studies report genetic variants in IL5 and their association with eosinophil counts. The evidence is mechanistic and functional rather than genetic, showing that IL-5 biology is directly relevant to eosinophil regulation, but without direct evidence that IL5 genetic variation influences the phenotype. This biological plausibility supports a hypothesized relationship pending genetic association studies.</justification>\n  <pmids>\n    <pmid>39359069</pmid>\n    <pmid>32319104</pmid>\n    <pmid>30995500</pmid>\n    <pmid>26603873</pmid>\n    <pmid>31391853</pmid>\n    <pmid>39062104</pmid>\n    <pmid>35243803</pmid>\n    <pmid>25709744</pmid>\n    <pmid>39115364</pmid>\n    <pmid>33555158</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Hypothesized",
+        "justification": "The provided literature demonstrates that IL-5 protein functionally regulates eosinophil maturation, activation, recruitment, and survival, and that therapeutic IL-5 blockade reduces blood eosinophil counts in humans. However, no studies report genetic variants in IL5 and their association with eosinophil counts. The evidence is mechanistic and functional rather than genetic, showing that IL-5 biology is directly relevant to eosinophil regulation, but without direct evidence that IL5 genetic variation influences the phenotype. This biological plausibility supports a hypothesized relationship pending genetic association studies.",
+        "pmids": [
+            "39359069",
+            "32319104",
+            "30995500",
+            "26603873",
+            "31391853",
+            "39062104",
+            "35243803",
+            "25709744",
+            "39115364",
+            "33555158"
+        ]
+    },
+    "api_response": {
+        "gene_name": "IL5",
+        "gene_aliases": [
+            "EDF",
+            "TRF",
+            "IL-5"
+        ],
+        "phenotype": "Eosinophils/100 leukocytes in Blood by Automated count",
+        "synonyms": [
+            "Automated eosinophil count",
+            "Eosinophil percentage in blood",
+            "Blood eosinophil differential count",
+            "Eosinophils as percentage of white blood cells",
+            "Automated differential eosinophil count",
+            "Eosinophil relative count",
+            "Eosinophil proportion in leukocytes"
+        ],
+        "verdict": "Hypothesized",
+        "justification": "The provided literature demonstrates that IL-5 protein functionally regulates eosinophil maturation, activation, recruitment, and survival, and that therapeutic IL-5 blockade reduces blood eosinophil counts in humans. However, no studies report genetic variants in IL5 and their association with eosinophil counts. The evidence is mechanistic and functional rather than genetic, showing that IL-5 biology is directly relevant to eosinophil regulation, but without direct evidence that IL5 genetic variation influences the phenotype. This biological plausibility supports a hypothesized relationship pending genetic association studies.",
+        "articles_found": 20,
+        "cited_articles": [
+            {
+                "pmid": "39359069",
+                "title": "Interleukin-5 as a pleiotropic cytokine orchestrating airway type 2 inflammation: Effects on and beyond eosinophils.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39359069/"
+            },
+            {
+                "pmid": "32319104",
+                "title": "Type 2 immunity in the skin and lungs.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/32319104/"
+            },
+            {
+                "pmid": "30995500",
+                "title": "GM-CSF, IL-3, and IL-5 Family of Cytokines: Regulators of Inflammation.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/30995500/"
+            },
+            {
+                "pmid": "26603873",
+                "title": "Mepolizumab: First Global Approval.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/26603873/"
+            },
+            {
+                "pmid": "31391853",
+                "title": "Targeting eosinophils: severe asthma and beyond.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/31391853/"
+            },
+            {
+                "pmid": "39062104",
+                "title": "Insight into IL-5 as a Potential Target for the Treatment of Allergic Diseases.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39062104/"
+            },
+            {
+                "pmid": "35243803",
+                "title": "The roles of eosinophils and interleukin-5 in the pathophysiology of chronic rhinosinusitis with nasal polyps.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35243803/"
+            },
+            {
+                "pmid": "25709744",
+                "title": "Anti-IL5 therapy for asthma and beyond.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25709744/"
+            },
+            {
+                "pmid": "39115364",
+                "title": "Mepolizumab depletes inflammatory but preserves homeostatic eosinophils in severe asthma.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39115364/"
+            },
+            {
+                "pmid": "33555158",
+                "title": "Biologics in severe asthma.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/33555158/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "29403010",
+                "title": "Genetic analysis of quantitative traits in the Japanese population links cell types to complex human diseases.",
+                "abstract": "",
+                "year": "2018 Mar",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "19198610",
+                "title": "Sequence variants affecting eosinophil numbers associate with asthma and myocardial infarction.",
+                "abstract": "",
+                "year": "2009 Mar",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "30595370",
+                "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                "abstract": "",
+                "year": "2019 Jan 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            }
+        ],
+        "run_price_total": 0.014927000000000003,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.001012,
+                "output_cost": 0.0025099999999999996,
+                "total_cost": 0.003522
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006439,
+                "output_cost": 0.0038450000000000003,
+                "total_cost": 0.010284000000000001
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000936,
+                "output_cost": 0.000185,
+                "total_cost": 0.001121
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000113525",
+            "traits_count": 80,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_IL5_Eosinophils_100_leukocytes_in_Blood_by_Automated_count.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0004979",
+                    "name": "asthma",
+                    "score": 0.6233153484029627,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001467",
+                    "name": "Hypereosinophilic syndrome",
+                    "score": 0.5150328107707719,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0006536",
+                    "name": "Airway obstruction",
+                    "score": 0.4645672221016091,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.4465901386059839,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000341",
+                    "name": "chronic obstructive pulmonary disease",
+                    "score": 0.39639503847339,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000391",
+                    "name": "Nasal Cavity Polyp",
+                    "score": 0.3870771558926085,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.38236197695175883,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_1000024",
+                    "name": "chronic rhinosinusitis",
+                    "score": 0.3744544483121744,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006803",
+                    "name": "vasculitis",
+                    "score": 0.3744192603303701,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007208",
+                    "name": "Churg-Strauss syndrome",
+                    "score": 0.3678887778140763,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005297",
+                    "name": "Granulomatosis with Polyangiitis",
+                    "score": 0.3531438172583071,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004232",
+                    "name": "eosinophilic esophagitis",
+                    "score": 0.3012815040512337,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007486",
+                    "name": "sinusitis",
+                    "score": 0.2609494019888335,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004938",
+                    "name": "substance dependence",
+                    "score": 0.26055379755271474,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1002029",
+                    "name": "chronic rhinosinusitis with nasal polyps",
+                    "score": 0.10057705106933595,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.09267713597288758,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001880",
+                    "name": "Increased total eosinophil count",
+                    "score": 0.08835906891774219,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0002725",
+                    "name": "Systemic lupus erythematosus",
+                    "score": 0.08510488019601185,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007140",
+                    "name": "allergic bronchopulmonary aspergillosis",
+                    "score": 0.08399742866182233,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.0832553742408252,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.08265339748948151,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001066",
+                    "name": "experimental autoimmune encephalomyelitis",
+                    "score": 0.08247128113855562,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.08233310257256482,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100096",
+                    "name": "COVID-19",
+                    "score": 0.08107465597028321,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007915",
+                    "name": "systemic lupus erythematosus",
+                    "score": 0.08058191097595054,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005090",
+                    "name": "schizophrenia",
+                    "score": 0.0796912721328133,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001068",
+                    "name": "malaria",
+                    "score": 0.07956184912601202,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005405",
+                    "name": "childhood onset asthma",
+                    "score": 0.077998357641743,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009661",
+                    "name": "bronchitis",
+                    "score": 0.07723449004879675,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016462",
+                    "name": "isolated agammaglobulinemia",
+                    "score": 0.07696800038813352,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000729",
+                    "name": "loiasis",
+                    "score": 0.07511710546466564,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000544",
+                    "name": "infection",
+                    "score": 0.06842550100455473,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005854",
+                    "name": "allergic rhinitis",
+                    "score": 0.06726963821910685,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0043364",
+                    "name": "eosinophil peroxidase deficiency",
+                    "score": 0.06539345948791114,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015517",
+                    "name": "common variable immunodeficiency",
+                    "score": 0.06528607600791107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030483",
+                    "name": "immunodeficiency 88",
+                    "score": 0.06418862916163902,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.06356622498776081,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0001645",
+                    "name": "coronary artery disease",
+                    "score": 0.06289750587348564,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022039",
+                    "name": "ultraviolet radiation exposure measurement",
+                    "score": 0.06252068356282826,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014083",
+                    "name": "agammaglobulinemia 7, autosomal recessive",
+                    "score": 0.061632984466494296,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008061",
+                    "name": "nail-patella syndrome",
+                    "score": 0.06156493682932824,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010514",
+                    "name": "combined immunodeficiency due to moesin deficiency",
+                    "score": 0.06153319790572943,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010938",
+                    "name": "T-B+ severe combined immunodeficiency due to JAK3 deficiency",
+                    "score": 0.05941365743911265,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_70592",
+                    "name": "Immunodeficiency due to interleukin-1 receptor-associated kinase-4 deficiency",
+                    "score": 0.058702626863127605,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_169142",
+                    "name": "Recurrent infection due to specific granule deficiency",
+                    "score": 0.05860242965807974,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.05836818563920275,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014081",
+                    "name": "severe combined immunodeficiency due to CARD11 deficiency",
+                    "score": 0.05824393719903559,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011086",
+                    "name": "severe combined immunodeficiency, autosomal recessive, T cell-negative, B cell-negative, NK cell-positive",
+                    "score": 0.05810904055207566,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.05800035141340921,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013688",
+                    "name": "linear and whorled nevoid hypermelanosis",
+                    "score": 0.05767663212209456,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_572",
+                    "name": "Immunodeficiency by defective expression of HLA class 2",
+                    "score": 0.05764336993517293,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001378",
+                    "name": "multiple myeloma",
+                    "score": 0.05740179496746685,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0100806",
+                    "name": "Sepsis",
+                    "score": 0.057342681072296744,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0042490",
+                    "name": "neutropenia, severe congenital, 1, autosomal dominant",
+                    "score": 0.05677013486740958,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_169446",
+                    "name": "Autosomal recessive hyper-IgE syndrome",
+                    "score": 0.056058693647141535,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0033551",
+                    "name": "immunodeficiency 72 with autoinflammation",
+                    "score": 0.056025688112896786,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009571",
+                    "name": "Meckel syndrome, type 1",
+                    "score": 0.055677071020321184,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001067",
+                    "name": "parasitic infection",
+                    "score": 0.055670381599594386,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004244",
+                    "name": "interstitial lung disease",
+                    "score": 0.05543802540776875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005555",
+                    "name": "gamma chain deficiency",
+                    "score": 0.05466455630641424,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.05413157762711141,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000275",
+                    "name": "atrial fibrillation",
+                    "score": 0.05316135123886865,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004611",
+                    "name": "low density lipoprotein cholesterol measurement",
+                    "score": 0.0531223997456538,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011888",
+                    "name": "immunodeficiency 67",
+                    "score": 0.05298112006832543,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.052835698857001144,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.05209874055286443,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002406",
+                    "name": "dermatitis",
+                    "score": 0.05200014283540765,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018338",
+                    "name": "activated PI3K-delta syndrome",
+                    "score": 0.051907490590466364,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010294",
+                    "name": "X-linked severe congenital neutropenia",
+                    "score": 0.051832342686680466,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004986",
+                    "name": "urinary bladder carcinoma",
+                    "score": 0.05181257324769225,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002428",
+                    "name": "chronic myeloproliferative disorder",
+                    "score": 0.05179292083551411,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014493",
+                    "name": "autoimmune lymphoproliferative syndrome due to CTLA4 haploinsufficiency",
+                    "score": 0.05162845780017941,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000717",
+                    "name": "systemic scleroderma",
+                    "score": 0.05138037931845335,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002099",
+                    "name": "Asthma",
+                    "score": 0.05125972856300331,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014168",
+                    "name": "severe combined immunodeficiency due to CORO1A deficiency",
+                    "score": 0.05120898466511228,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010518",
+                    "name": "Wiskott-Aldrich syndrome",
+                    "score": 0.05113506869417534,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_2442",
+                    "name": "X-linked lymphoproliferative disease",
+                    "score": 0.050505140364079416,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014278",
+                    "name": "immunodeficiency 18",
+                    "score": 0.05033677620805638,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000906",
+                    "name": "dry eye syndrome",
+                    "score": 0.05026193267362426,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009478",
+                    "name": "combined immunodeficiency due to DOCK8 deficiency",
+                    "score": 0.050048503921402324,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "29403010",
+                    "title": "Genetic analysis of quantitative traits in the Japanese population links cell types to complex human diseases.",
+                    "abstract": "",
+                    "year": "2018 Mar",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "19198610",
+                    "title": "Sequence variants affecting eosinophil numbers associate with asthma and myocardial infarction.",
+                    "abstract": "",
+                    "year": "2009 Mar",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "30595370",
+                    "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                    "abstract": "",
+                    "year": "2019 Jan 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "eosinophil percentage of leukocytes\neosinophil count\nIncreased total eosinophil count\nleukocyte quantity",
+                "input_tokens": 936,
+                "output_tokens": 37
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.4465901386059839,
+        "raw_response": "Let me analyze this systematically.\n\n**Step 1: Understanding the relationship**\n- IL5 (Interleukin-5) is a cytokine\n- Eosinophils/100 leukocytes in Blood by Automated count is a measurable phenotype (blood eosinophil count)\n- The question asks about genetic association (variants in IL5 causing/contributing to eosinophil counts)\n\n**Step 2: Reviewing the evidence**\n\nThe articles provided discuss:\n1. IL-5's biological role in eosinophil maturation, activation, recruitment, and survival (multiple papers)\n2. Therapeutic interventions targeting IL-5 (mepolizumab, reslizumab, benralizumab) that reduce blood eosinophil counts\n3. Clinical trials showing anti-IL-5 therapy reduces eosinophilia in various conditions\n\n**Critical Assessment:**\n- The papers demonstrate that IL-5 **functionally regulates eosinophil biology** and that blocking IL-5 therapeutically reduces blood eosinophil counts\n- However, **none of these papers report genetic variants in IL5 and their association with eosinophil counts**\n- The evidence is about IL-5 protein function and therapeutic targeting, not about genetic variation in the IL5 gene\n- These are mechanistic/functional studies showing IL-5 controls eosinophil levels, but not genetic association studies\n\n**Step 3: Category determination**\n\nThe papers provide strong evidence that IL-5 **biologically regulates** eosinophil counts through functional mechanisms (maturation, survival, migration). This is not based on genetic variants but on the protein's biological activity. The therapeutic evidence (anti-IL-5 drugs reducing eosinophils) demonstrates the functional relationship.\n\nThis fits **Hypothesized** rather than \"Existing\" because:\n- No human genetic variant studies are presented\n- The evidence is functional/mechanistic, not genetic association\n- The relationship is biologically plausible but not proven through genetic studies\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>The provided literature demonstrates that IL-5 protein functionally regulates eosinophil maturation, activation, recruitment, and survival, and that therapeutic IL-5 blockade reduces blood eosinophil counts in humans. However, no studies report genetic variants in IL5 and their association with eosinophil counts. The evidence is mechanistic and functional rather than genetic, showing that IL-5 biology is directly relevant to eosinophil regulation, but without direct evidence that IL5 genetic variation influences the phenotype. This biological plausibility supports a hypothesized relationship pending genetic association studies.</justification>\n  <pmids>\n    <pmid>39359069</pmid>\n    <pmid>32319104</pmid>\n    <pmid>30995500</pmid>\n    <pmid>26603873</pmid>\n    <pmid>31391853</pmid>\n    <pmid>39062104</pmid>\n    <pmid>35243803</pmid>\n    <pmid>25709744</pmid>\n    <pmid>39115364</pmid>\n    <pmid>33555158</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "30995500",
+            "32319104",
+            "26471366",
+            "39359069",
+            "39115364",
+            "35243803",
+            "26949058",
+            "27767278",
+            "25709744",
+            "31391853",
+            "31643704",
+            "26603873",
+            "23138554",
+            "33555158",
+            "40443809",
+            "28283854",
+            "39062104",
+            "36831337",
+            "37187735",
+            "39673455"
+        ]
+    }
+}

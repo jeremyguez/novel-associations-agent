@@ -1,0 +1,520 @@
+{
+    "gene_name": "DPP9",
+    "phenotype": "height",
+    "synonyms": [
+        "Stature",
+        "Body height",
+        "Standing height",
+        "Linear growth",
+        "Tallness",
+        "Vertical measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "33307546",
+            "title": "Genetic mechanisms of critical illness in COVID-19.",
+            "pubdate": "2021 Mar",
+            "abstract": "Host-mediated lung inflammation is present1, and drives mortality2, in the critical illness caused by coronavirus disease 2019 (COVID-19). Host genetic variants associated with critical illness may identify mechanistic targets for therapeutic development3. Here we report the results of the GenOMICC (Genetics Of Mortality In Critical Care) genome-wide association study in 2,244 critically ill patients with COVID-19 from 208 UK intensive care units. We have identified and replicated the following new genome-wide significant associations: on chromosome 12q24.13 (rs10735079, P\u00a0=\u00a01.65\u00a0\u00d7\u00a010-8) in a gene cluster that encodes antiviral restriction enzyme activators (OAS1, OAS2 and OAS3); on chromosome 19p13.2 (rs74956615, P\u00a0=\u00a02.3\u00a0\u00d7\u00a010-8) near the gene that encodes tyrosine kinase 2 (TYK2); on chromosome 19p13.3 (rs2109069, P\u00a0=\u00a03.98\u00a0\u00d7\u00a0\u00a010-12) within the gene that encodes dipeptidyl peptidase 9 (DPP9); and on chromosome 21q22.1 (rs2236757, P\u00a0=\u00a04.99\u00a0\u00d7\u00a010-8) in the interferon receptor gene IFNAR2. We identified potential targets for repurposing of licensed medications: using Mendelian randomization, we found evidence that low expression of IFNAR2, or high expression of TYK2, are associated with life-threatening disease; and transcriptome-wide association in lung tissue revealed that high expression of the monocyte-macrophage chemotactic receptor CCR2 is associated with severe COVID-19. Our results identify robust genetic signals relating to key host antiviral defence mechanisms and mediators of inflammatory organ damage in COVID-19. Both mechanisms may be amenable to targeted treatment with existing drugs. However, large-scale randomized clinical trials will be essential before any change to clinical practice."
+        },
+        {
+            "pmid": "36112693",
+            "title": "DPP9 deficiency: An inflammasomopathy that can be rescued by lowering NLRP1/IL-1 signaling.",
+            "pubdate": "2022 Sep 16",
+            "abstract": "Dipeptidyl peptidase 9 (DPP9) is a direct inhibitor of NLRP1, but how it affects inflammasome regulation in vivo is not yet established. Here, we report three families with immune-associated defects, poor growth, pancytopenia, and skin pigmentation abnormalities that segregate with biallelic DPP9 rare variants. Using patient-derived primary cells and biochemical assays, these variants were shown to behave as hypomorphic or knockout alleles that failed to repress NLRP1. The removal of a single copy of Nlrp1a/b/c, Asc, Gsdmd, or Il-1r, but not Il-18, was sufficient to rescue the lethality of Dpp9 mutant neonates in mice. Similarly, dpp9 deficiency was partially rescued by the inactivation of asc, an obligate downstream adapter of the NLRP1 inflammasome, in zebrafish. These experiments suggest that the deleterious consequences of DPP9 deficiency were mostly driven by the aberrant activation of the canonical NLRP1 inflammasome and IL-1\u03b2 signaling. Collectively, our results delineate a Mendelian disorder of DPP9 deficiency driven by increased NLRP1 activity as demonstrated in patient cells and in two animal models of the disease."
+        },
+        {
+            "pmid": "32558991",
+            "title": "The NLRP1 and CARD8 inflammasomes.",
+            "pubdate": "2020 Sep",
+            "abstract": "Inflammasomes are multiprotein complexes that activate inflammatory cytokines and induce pyroptosis in response to intracellular danger-associated signals. NLRP1 and CARD8 are related germline-encoded pattern recognition receptors that form inflammasomes, but their activation mechanisms and biological purposes have not yet been fully established. Both NLRP1 and CARD8 undergo post-translational autoproteolysis to generate two non-covalently associated polypeptide chains. NLRP1 and CARD8 activators induce the proteasome-mediated destruction of the N-terminal fragment, liberating the C-terminal fragment to form an inflammasome. Here, we review the danger-associated stimuli that have been reported to activate NLRP1 and/or CARD8, including anthrax lethal toxin, Toxoplasma gondii, Shigella flexneri and the small molecule DPP8/9 inhibitor Val-boroPro, focusing on recent mechanistic insights and highlighting unresolved questions. In addition, we discuss the recently identified disease-associated mutations in NLRP1 and CARD8, the potential role that DPP9's protein structure plays in inflammasome regulation, and the emerging link between NLRP1 and metabolism. Finally, we summarize all of this latest research and consider the possible biological purposes of these enigmatic inflammasomes."
+        },
+        {
+            "pmid": "40665400",
+            "title": "DPP8 and DPP9 promote tubular epithelial cell ferroptosis in acute kidney injury.",
+            "pubdate": "2025 Jul 16",
+            "abstract": "Renal tubular epithelial cells (TECs) death plays vital role in acute kidney injury (AKI). However, the effects and regulated mechanisms of ferroptosis within TECs during AKI has not been fully elucidated. Here, we found evidence that ferroptosis pathway was significant enriched in injured TECs and associated with excessive expression of Dpp8 and Dpp9, observed in snRNA-seq of AKI mice. Consistently, elevated protein levels of DPP8 and DPP9 were observed in TECs from both AKI patients and murine models, concomitant with ferroptotic cell death. TC-E5007, a combined inhibitor of DPP8 and DPP9, could significantly protect TECs from ferroptosis in vivo, thereby improving the renal function, alleviating tubulointerstitial injury and reducing renal inflammation in cisplatin-related AKI mice. Furthermore, in vitro siRNA-mediated knockdown of DPP8 and DPP9 decreased ferroptosis in cisplatin-treated HK-2 cells, respectively. Collectively, our findings reveal DPP8 and DPP9 as regulators of ferroptosis in TECs and propose them as promising therapeutic targets for mitigating AKI progression."
+        },
+        {
+            "pmid": "35131543",
+            "title": "CCR2 and DPP9 expression in the peripheral blood of COVID-19 patients: Influences of the disease severity and gender.",
+            "pubdate": "2022 Mar",
+            "abstract": "Hyper-inflammatory reactions play a crucial role in the pathogenesis of the severe forms of COVID-19. However, clarification of the molecular basis of the inflammatory-related factors needs more consideration. The aim was to evaluate the gene expression of two fundamental molecules contributing to the induction of inflammatory like CCR2 and DPP9 in cells from peripheral blood samples from patients with various patterns of COVID-19."
+        },
+        {
+            "pmid": "33852894",
+            "title": "Protease-mediated processing of Argonaute proteins controls small RNA association.",
+            "pubdate": "2021 Jun 3",
+            "abstract": "Small RNA pathways defend the germlines of animals against selfish genetic elements, yet pathway activities need to be contained to prevent silencing of self genes. Here, we reveal a proteolytic mechanism that controls endogenous small interfering (22G) RNA activity in the Caenorhabditis elegans germline to protect genome integrity and maintain fertility. We find that DPF-3, a P-granule-localized N-terminal dipeptidase orthologous to mammalian dipeptidyl peptidase (DPP) 8/9, processes the unusually proline-rich N termini of WAGO-1 and WAGO-3 Argonaute (Ago) proteins. Without DPF-3 activity, these WAGO proteins lose their proper complement of 22G RNAs. Desilencing of repeat-containing and transposon-derived transcripts, DNA damage, and acute sterility ensue. These phenotypes are recapitulated when WAGO-1 and WAGO-3 are rendered resistant to DPF-3-mediated processing, identifying them as critical substrates of DPF-3. We conclude that N-terminal processing of Ago proteins regulates their activity and promotes silencing of selfish genetic elements by ensuring Ago association with appropriate small RNAs."
+        },
+        {
+            "pmid": "30467600",
+            "title": "Expression and clinical role of the dipeptidyl peptidases DPP8 and DPP9 in ovarian carcinoma.",
+            "pubdate": "2019 Feb",
+            "abstract": "Dipeptidyl peptidase 9 (DPP9) was recently identified as fusion gene in ovarian high-grade serous carcinoma (HGSC). The aim of this study was to analyze the expression and clinical relevance of DPP8 and DPP9 in ovarian carcinoma, with focus on HGSC. mRNA expression by qRT-PCR of DPP8 and DPP9 was analyzed in 232 carcinomas, including 114 effusions and 118\u00a0surgical specimens (89 ovarian, 29 solid metastases). DPP8 and DPP9 protein expression was analyzed in 92 effusions. DPP8 and DPP9 mRNA was overexpressed in effusions compared to solid lesions in analysis of all histotypes (p\u2009<\u20090.001 both), as well as in analysis limited to HGSC (p\u2009<\u20090.001 for DPP9, p\u2009=\u20090.002 for DPP8). DPP9 mRNA was additionally overexpressed in HGSC compared to other histotypes (p\u2009=\u20090.021). DPP8 and DPP9 protein was expressed in carcinoma cells in 31/92 (37%) and 81/92 (88%) effusions, respectively. DPP8 protein expression in HGSC effusions was significantly related to better (complete) chemoresponse at diagnosis (p\u2009=\u20090.005). DPP8 and DPP9 mRNA and protein expression was unrelated to survival in analysis of the entire effusion cohort. However, higher DPP9 mRNA levels were significantly related to longer overall survival in pre-chemotherapy effusions (p\u2009=\u20090.049). In conclusion, DPP8 and DPP9 mRNA is frequently expressed in ovarian carcinoma, whereas DPP9 is more frequently expressed at the protein level. DPP8 and DPP9 may be related to less\u00a0aggressive disease in advanced-stage HGSC."
+        },
+        {
+            "pmid": "38694517",
+            "title": "Single nucleotide variants in the CCL2, OAS1 and DPP9 genes and their association with the severity of COVID-19 in an Ecuadorian population.",
+            "pubdate": "2024",
+            "abstract": "COVID-19 has a broad clinical spectrum, ranging from asymptomatic-mild form to severe phenotype. The severity of COVID-19 is a complex trait influenced by various genetic and environmental factors. Ethnic differences have been observed in relation to COVID-19 severity during the pandemic. It is currently unknown whether genetic variations may contribute to the increased risk of severity observed in Latin-American individuals The aim of this study is to investigate the potential correlation between gene variants at CCL2, OAS1, and DPP9 genes and the severity of COVID-19 in a population from Quito, Ecuador. This observational case-control study was conducted at the Carrera de Biologia from the Universidad Central del Ecuador and the Hospital Quito Sur of the Instituto Ecuatoriano de Seguridad Social (Quito-SUR-IESS), Quito, Ecuador. Genotyping for gene variants at rs1024611 (A>G), rs10774671 (A>G), and rs10406145 (G>C) of CCL2, OAS1, and DPP9 genes was performed on 100 COVID-19 patients (43 with severe form and 57 asymptomatic-mild) using RFLP-PCR. The genotype distribution of all SNVs throughout the entire sample of 100 individuals showed Hardy Weinberg equilibrium (P=0.53, 0.35, and 0.4 for CCL2, OAS1, and DPP9, respectively). The HWE test did not find any statistically significant difference in genotype distribution between the study and control groups for any of the three SNVs. The multivariable logistic regression analysis showed that individuals with the GG of the CCL2 rs1024611 gene variant had an increased association with the severe COVID-19 phenotype in a recessive model (P\u2009=\u20090.0003, OR\u2009=\u20096.43, 95% CI 2.19-18.89) and for the OAS1 rs10774671 gene variant, the log-additive model showed a significant association with the severe phenotype of COVID-19 (P=0.0084, OR=3.85, 95% CI 1.33-11.12). Analysis of haplotype frequencies revealed that the coexistence of GAG at CCL2, OAS1, and DPP9 variants, respectively, in the same individual increased the presence of the severe COVID-19 phenotype (OR=2.273, 95% CI: 1.271-4.068, P=0.005305). The findings of the current study suggests that the ethnic background affects the allele and genotype frequencies of genes associated with the severity of COVID-19. The experience with COVID-19 has provided an opportunity to identify an ethnicity-based approach to recognize genetically high-risk individuals in different populations for emerging diseases."
+        },
+        {
+            "pmid": "30291141",
+            "title": "Human DPP9 represses NLRP1 inflammasome and protects against autoinflammatory diseases via both peptidase activity and FIIND domain binding.",
+            "pubdate": "2018 Dec 7",
+            "abstract": "The inflammasome is a critical molecular complex that activates interleukin-1 driven inflammation in response to pathogen- and danger-associated signals. Germline mutations in the inflammasome sensor NLRP1 cause Mendelian systemic autoimmunity and skin cancer susceptibility, but its endogenous regulation remains less understood. Here we use a proteomics screen to uncover dipeptidyl dipeptidase DPP9 as a novel interacting partner with human NLRP1 and a related inflammasome regulator, CARD8. DPP9 functions as an endogenous inhibitor of NLRP1 inflammasome in diverse primary cell types from human and mice. DPP8/9 inhibition via small molecule drugs and CRISPR/Cas9-mediated genetic deletion specifically activate the human NLRP1 inflammasome, leading to ASC speck formation, pyroptotic cell death, and secretion of cleaved interleukin-1\u03b2. Mechanistically, DPP9 interacts with a unique autoproteolytic domain (Function to Find Domain (FIIND)) found in NLRP1 and CARD8. This scaffolding function of DPP9 and its catalytic activity act synergistically to maintain NLRP1 in its inactive state and repress downstream inflammasome activation. We further identified a single patient-derived germline missense mutation in the NLRP1 FIIND domain that abrogates DPP9 binding, leading to inflammasome hyperactivation seen in the Mendelian autoinflammatory disease Autoinflammation with Arthritis and Dyskeratosis. These results unite recent findings on the regulation of murine Nlrp1b by Dpp8/9 and uncover a new regulatory mechanism for the NLRP1 inflammasome in primary human cells. Our results further suggest that DPP9 could be a multifunctional inflammasome regulator involved in human autoinflammatory diseases."
+        },
+        {
+            "pmid": "36044633",
+            "title": "A Phenotypic Screen Identifies Potent DPP9 Inhibitors Capable of Killing HIV-1 Infected Cells.",
+            "pubdate": "2022 Sep 16",
+            "abstract": "Although current antiretroviral therapy can control HIV-1 replication and prevent disease progression, it is not curative. Identifying mechanisms that can lead to eradication of persistent viral reservoirs in people living with HIV-1 (PLWH) remains an outstanding challenge to achieving cure. Utilizing a phenotypic screen, we identified a novel chemical class capable of killing HIV-1 infected peripheral blood mononuclear cells. Tool compounds ICeD-1 and ICeD-2 (\"inducer of cell death-1 and 2\"), optimized for potency and selectivity from screening hits, were used to deconvolute the mechanism of action using a combination of chemoproteomic, biochemical, pharmacological, and genetic approaches. We determined that these compounds function by modulating dipeptidyl peptidase 9 (DPP9) and activating the caspase recruitment domain family member 8 (CARD8) inflammasome. Efficacy of ICeD-1 and ICeD-2 was dependent on HIV-1 protease activity and synergistic with efavirenz, which promotes premature activation of HIV-1 protease at high concentrations in infected cells. This in vitro synergy lowers the efficacious cell kill concentration of efavirenz to a clinically relevant dose at concentrations of ICeD-1 or ICeD-2 that do not result in complete DPP9 inhibition. These results suggest engagement of the pyroptotic pathway as a potential approach to eliminate HIV-1 infected cells."
+        },
+        {
+            "pmid": "37794074",
+            "title": "Alternative splicing in lung influences COVID-19 severity and respiratory diseases.",
+            "pubdate": "2023 Oct 4",
+            "abstract": "Alternative splicing generates functional diversity in isoforms, impacting immune response to infection. Here, we evaluate the causal role of alternative splicing in COVID-19 severity and susceptibility by applying two-sample Mendelian randomization to cis-splicing quantitative trait loci and the results from COVID-19 Host Genetics Initiative. We identify that alternative splicing in lung, rather than total expression of OAS1, ATP11A, DPP9 and NPNT, is associated with COVID-19 severity. MUC1 and PMF1 splicing is associated with COVID-19 susceptibility. Colocalization analyses support a shared genetic mechanism between COVID-19 severity with idiopathic pulmonary fibrosis at the ATP11A and DPP9 loci, and with chronic obstructive lung diseases at the NPNT locus. Last, we show that ATP11A, DPP9, NPNT, and MUC1 are highly expressed in lung alveolar epithelial cells, both in COVID-19 uninfected and infected samples. These findings clarify the importance of alternative splicing in lung for COVID-19 and respiratory diseases, providing isoform-based targets for drug discovery."
+        },
+        {
+            "pmid": "36280088",
+            "title": "Genome-wide association studies of COVID-19: Connecting the dots.",
+            "pubdate": "2022 Dec",
+            "abstract": "Genome-wide association studies (GWASs) are a research approach used to identify genetic variants associated with common diseases, like COVID-19. The lead genetic variants (n\u00a0=\u00a041) reported by the eleven largest COVID-19 GWASs are mapped to 22 different chromosomal regions. The loci 3q21.31 (LZTFL1 and chemokine receptor genes) and 9q34.2 (ABO), associated with disease severity and susceptibility to infection, respectively, were the most replicated findings across studies. Genes involved with mucociliary clearance (CEP97, FOXP4), viral-entry (ACE2, SLC6A20) and mucosal immunity (MIR6891) are associated with the risk of SARS-CoV-2 infection while genes of antiviral immune response (IFNAR2, OAS1), leukocyte trafficking (CCR9, CXCR6) and lung injury (DPP9, NOTCH4) are associated with severe disease. The biological processes underlying the risk of infection occur prominently, but not exclusively, in the upper airways whereas the severe COVID-19-associated processes in alveolar-capillary interface. The COVID-19 GWASs has unraveled key genetic mechanisms of SARS-CoV-2 pathogenesis, although the genetic basis of other COVID-19 related phenotypes (long COVID and neurological impairment) remains to be elucidated."
+        },
+        {
+            "pmid": "28462210",
+            "title": "The expression of proline-specific enzymes in the human lung.",
+            "pubdate": "2017 Mar",
+            "abstract": "The pathophysiology of lung diseases is very complex and proteolytic enzymes may play a role or could be used as biomarkers. In this review, the literature was searched to make an overview of what is known on the expression of the proline-specific peptidases dipeptidyl peptidase (DPP) 4, 8, 9, prolyl oligopeptidase (PREP) and fibroblast activation protein \u03b1 (FAP) in the healthy and diseased lung. Search terms included asthma, chronic obstructive pulmonary disease (COPD), lung cancer, fibrosis, ischemia reperfusion injury and pneumonia. Knowledge on the loss or gain of protein expression and activity during disease might tie these enzymes to certain cell types, substrates or interaction partners that are involved in the pathophysiology of the disease, ultimately leading to the elucidation of their functional roles and a potential therapeutic target. Most data could be found on DPP4, while the other enzymes are less explored. Published data however often appear to be conflicting, the applied methods divers and the specificity of the assays used questionable. In conclusion, information on the expression of the proline-specific peptidases in the healthy and diseased lung is lacking, begging for further well-designed research."
+        },
+        {
+            "pmid": "33932609",
+            "title": "Profibrotic mechanisms of DPP8 and DPP9 highly expressed in the proximal renal tubule epithelial cells.",
+            "pubdate": "2021 Jul",
+            "abstract": "DPP8 and DPP9 have been demonstrated to play important roles in multiple diseases. Evidence for increased gene expression of DPP8 and DPP9 in tubulointerstitium was found to be associated with the decline of kidney function in chronic kidney disease (CKD) patients, which was observed in the Nephroseq human database. To examine the role of DPP8 and DPP9 in the tubulointerstitial injury, we determined the efficacy of DPP8 and DPP9 on epithelial-to-mesenchymal transition (EMT) and tubulointerstitial fibrosis (TIF) as well as the underlying mechanisms."
+        },
+        {
+            "pmid": "38660988",
+            "title": "Study on the correlation between DPP9 rs2109069 and IFNAR2 rs2236757 polymorphisms with COVID-19 mortality.",
+            "pubdate": "2025",
+            "abstract": "Understanding the complex mechanisms of the immune system in dealing with the COVID-19 infection, which is probably related to the polymorphism in cytokine and chemokine genes, can explain the pro-inflammatory condition of patients. Therefore, in this study, the relationship between the frequency of single nucleotide polymorphisms in the two pro-inflammatory genes dipeptidylpeptidase 9 (DPP9) and interferon alpha and beta receptor subunit 2 (IFNAR2) and the severity of COVID-19 was assessed. This study involved 954 COVID-19 patients, including 528 recovered and 426 deceased patients. To investigate the polymorphisms of IFNAR2 rs2236757 and DPP9 rs2109069, we used the polymerase chain reaction with the restriction fragment length polymorphism assay. The results showed that IFNAR2 rs2236757 A allele is related to the reduced severity of the disease, whereas the incidence of DPP9 rs2109069 A allele was higher among the deceased than recovered individuals. On the other hand, in people carrying the G allele in the DPP9 gene polymorphism and the allele A in the IFNR2 gene polymorphism, the improvement of the disease was significantly higher. In conclusion, the results showed that IFNAR2 rs2236757 A allele is related to the decrease in the severity of the disease, while the frequency of DPP9 rs2109069 A allele was higher in deceased people than in recovered people. This shows the important role of genes related to inflammatory responses as well as the role of genetic variants of these genes in the severity of COVID-19."
+        },
+        {
+            "pmid": "37626841",
+            "title": "Dipeptidyl-Aminopeptidases 8 and 9 Regulate Autophagy and Tamoxifen Response in Breast Cancer Cells.",
+            "pubdate": "2023 Aug 10",
+            "abstract": "The cytosolic dipeptidyl-aminopeptidases 8 (DPP8) and 9 (DPP9) belong to the DPPIV serine proteases with the unique characteristic of cleaving off a dipeptide post-proline from the N-termini of substrates. To study the role of DPP8 and DPP9 in breast cancer, MCF-7 cells (luminal A-type breast cancer) and MDA.MB-231 cells (basal-like breast cancer) were used. The inhibition of DPP8/9 by 1G244 increased the number of lysosomes in both cell lines. This phenotype was more pronounced in MCF-7 cells, in which we observed a separation of autophagosomes and lysosomes in the cytosol upon DPP8/9 inhibition. Likewise, the shRNA-mediated knockdown of either DPP8 or DPP9 induced autophagy and increased lysosomes. DPP8/9 inhibition as well as the knockdown of the DPPs reduced the cell survival and proliferation of MCF-7 cells. Additional treatment of MCF-7 cells with tamoxifen, a selective estrogen receptor modulator (SERM) used to treat patients with luminal breast tumors, further decreased survival and proliferation, as well as increased cell death. In summary, both DPP8 and DPP9 activities confine macroautophagy in breast cancer cells. Thus, their inhibition or knockdown reduces cell viability and sensitizes luminal breast cancer cells to tamoxifen treatment."
+        },
+        {
+            "pmid": "36309085",
+            "title": "Inflammasome sensor NLRP1 disease variant M1184V promotes autoproteolysis and DPP9 complex formation by stabilizing the FIIND domain.",
+            "pubdate": "2022 Dec",
+            "abstract": "The inflammasome sensor NLRP1 (nucleotide-binding oligomerization domain-like receptor containing a pyrin domain 1) detects a variety of pathogen-derived molecular patterns to induce an inflammatory immune response by triggering pyroptosis and cytokine release. A number of mutations and polymorphisms of NLRP1 are known to cause autoinflammatory diseases, the functional characterization of which contributes to a better understanding of NLRP1 regulation. Here, we assessed the effect of the common NLRP1 variant M1184V, associated with asthma, inflammatory bowel disease, and diabetes, on the protein level. Our size-exclusion chromatography experiments show that M1184V stabilizes the \"function-to-find\" domain (FIIND) in a monomeric conformation. This effect is independent of autoproteolysis. In addition, molecular dynamics simulations reveal that the methionine residue increases flexibility within the ZU5 domain, whereas valine decreases flexibility, potentially indirectly stabilizing the catalytic triad responsible for autocleavage. By keeping the FIIND domain monomeric, formation of a multimer of full-length NLRP1 is promoted. We found that the stabilizing effect of the valine further leads to improved dipeptidyl peptidase 9 (DPP9)-binding capacities for the FIIND domain as well as the full-length protein as determined by surface plasmon resonance. Moreover, our immunoprecipitation experiments confirmed increased DPP9 binding for the M1184V protein in cells, consistent with improved formation of an autoinhibited complex with DPP9 in activity assays. Collectively, our study establishes a molecular rationale for the dichotomous involvement of the NLRP1 variant M1184V in autoimmune syndromes."
+        },
+        {
+            "pmid": "38249892",
+            "title": "Development of the dipeptidyl peptidase 4 family and its association with lung diseases: a narrative review.",
+            "pubdate": "2023 Dec 30",
+            "abstract": "Dipeptidyl peptidase (DPP)4 is a member of a subfamily of serine peptidase S9. DPP4, expressed as a type II transmembrane protein, has a wide tissue distribution and is most active in the lung and small intestine. Many substrates of DPP4 have been identified, including neuropeptides, chemokines, and glucagon-like peptide-1 (GLP-1) and gastric inhibitory polypeptides (GIPs). DPP4 inhibitors are clinically useful in the treatment of type 2 diabetes mellitus. DPP9, an N-terminal dipeptide targeting enzyme with proline or alanine, may have DPP4-like activity. DPP9 is ubiquitously expressed at human and rodent messenger RNA (mRNA) levels and therefore may play a role in the immune system and epithelial cells. It has been shown that DPP9 plays an important signaling role in the regulation of survival and proliferation pathways and is also involved in cell migration, apoptosis, and cell adhesion. In recent years, there has been further progress in DPP9 inhibition through activation of apoptosis by the inflammasome sensor protein Nlrp1b. This study aims to investigate the association of DPP4 family members and DPP9 with lung disease."
+        },
+        {
+            "pmid": "34367930",
+            "title": "Hypotheses and facts for genetic factors related to severe COVID-19.",
+            "pubdate": "2021 Jul 25",
+            "abstract": "Genome-wide association analysis allows the identification of potential candidate genes involved in the development of severe coronavirus disease 2019 (COVID-19). Hence, it seems that genetics matters here, as well. Nevertheless, the virus's nature, including its RNA structure, determines the rate of mutations leading to new viral strains with all epidemiological and clinical consequences. Given these observations, we herein comment on the current hypotheses about the possible role of the genes in association with COVID-19 severity. We discuss some of the major candidate genes that have been identified as potential genetic factors associated with the COVID-19 severity and infection susceptibility: HLA, ABO, ACE2, TLR7, ApoE, TYK2, OAS, DPP9, IFNAR2, CCR2, etc. Further study of genes and genetic variants will be of great benefit for the prevention and assessment of the individual risk and disease severity in different populations. These scientific data will serve as a basis for the development of clinically applicable diagnostic and prognostic tests for patients at high risk of COVID-19."
+        },
+        {
+            "pmid": "39552560",
+            "title": "An Interdisciplinary Approach Provides Insights into the Pronounced Selectivity of Compound 42 for DPP9.",
+            "pubdate": "2025 Mar 3",
+            "abstract": "Dipeptidyl peptidase 8 (DPP8) and 9 (DPP9) are proteases gaining significant attention for their role in health and disease. Distinctive studies of these proteases are hampered by their close homology. Furthermore, designing selective compounds is a major challenge due to the highly conserved catalytic site. Here, we provide mechanistic insights underlying the DPP9-over-DPP8 selectivity of the semi-selective inhibitor \"Compound 42\". We performed enhanced sampling molecular dynamics simulations to investigate the binding pose of \"Compound 42\", which enabled the design of various DPP9 mutants that were characterized through a combination of biochemical (Ki determinations) and in silico approaches. Our findings show that DPP9 residue F253 is an important selectivity-determining factor. This work marks the discovery and validation of a structural feature that can be exploited for the design of DPP8 or DPP9 selective inhibitors."
+        }
+    ],
+    "pubmed_pmids": [
+        "33307546",
+        "36112693",
+        "32558991",
+        "40665400",
+        "35131543",
+        "33852894",
+        "30467600",
+        "38694517",
+        "30291141",
+        "36044633",
+        "37794074",
+        "36280088",
+        "28462210",
+        "33932609",
+        "38660988",
+        "37626841",
+        "36309085",
+        "38249892",
+        "34367930",
+        "39552560"
+    ],
+    "llm_raw_response": "I'll analyze the provided literature to determine the genetic association between DPP9 and Height.\n\n## Step-by-step analysis:\n\n1. **Scanning for Height-related studies**: I reviewed all 24 articles for any mention of height as a phenotype or trait.\n\n2. **Key findings**:\n   - Multiple articles discuss DPP9 in relation to COVID-19 severity, inflammasome regulation, kidney injury, breast cancer, and other diseases\n   - One article (PMID: 36112693) mentions \"poor growth\" as a clinical feature in DPP9 deficiency patients, but this is a symptom of severe systemic disease, not a genetic association with normal height variation\n   - No articles report genetic variants in DPP9 associated with height\n   - No articles discuss DPP9 expression or function in relation to height regulation or skeletal development\n   - No mechanistic studies link DPP9 to growth hormone signaling, bone development, or other height-determining pathways\n\n3. **Homonym check**: DPP9 is consistently referred to as the gene encoding dipeptidyl peptidase 9, not an acronym for another concept.\n\n4. **Conclusion**: There is no evidence\u2014genetic, functional, or mechanistic\u2014linking DPP9 to height variation in the provided literature. The mention of \"poor growth\" in DPP9 deficiency is a secondary consequence of severe systemic inflammation, not a primary genetic association with height.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles report genetic variants in DPP9 associated with height, nor do they discuss DPP9's role in height regulation, skeletal development, or growth hormone signaling. While one study mentions \"poor growth\" as a clinical feature of severe DPP9 deficiency (PMID: 36112693), this represents a secondary consequence of systemic inflammasome dysregulation rather than a primary genetic association with height variation. The literature focuses on DPP9's roles in COVID-19 severity, inflammasome regulation, kidney disease, and cancer, with no mechanistic or epidemiological evidence linking DPP9 to normal height variation.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles report genetic variants in DPP9 associated with height, nor do they discuss DPP9's role in height regulation, skeletal development, or growth hormone signaling. While one study mentions \"poor growth\" as a clinical feature of severe DPP9 deficiency (PMID: 36112693), this represents a secondary consequence of systemic inflammasome dysregulation rather than a primary genetic association with height variation. The literature focuses on DPP9's roles in COVID-19 severity, inflammasome regulation, kidney disease, and cancer, with no mechanistic or epidemiological evidence linking DPP9 to normal height variation.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "DPP9",
+        "gene_aliases": [],
+        "phenotype": "height",
+        "synonyms": [
+            "Stature",
+            "Body height",
+            "Standing height",
+            "Linear growth",
+            "Tallness",
+            "Vertical measurement"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles report genetic variants in DPP9 associated with height, nor do they discuss DPP9's role in height regulation, skeletal development, or growth hormone signaling. While one study mentions \"poor growth\" as a clinical feature of severe DPP9 deficiency (PMID: 36112693), this represents a secondary consequence of systemic inflammasome dysregulation rather than a primary genetic association with height variation. The literature focuses on DPP9's roles in COVID-19 severity, inflammasome regulation, kidney disease, and cancer, with no mechanistic or epidemiological evidence linking DPP9 to normal height variation.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38116116",
+                "title": "Analysis across Taiwan Biobank, Biobank Japan, and UK Biobank identifies hundreds of novel loci for 36 quantitative traits.",
+                "abstract": "",
+                "year": "2023 Dec 13",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.013832,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.0015400000000000001,
+                "total_cost": 0.00248
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.008298,
+                "output_cost": 0.0025900000000000003,
+                "total_cost": 0.010888
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000399,
+                "output_cost": 6.5e-05,
+                "total_cost": 0.000464
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000142002",
+            "traits_count": 36,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_DPP9_Height.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0957229",
+                    "name": "hatipoglu immunodeficiency syndrome",
+                    "score": 0.5820462010406385,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100096",
+                    "name": "COVID-19",
+                    "score": 0.5132873091157459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000768",
+                    "name": "idiopathic pulmonary fibrosis",
+                    "score": 0.40273412014956356,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.3973852028392268,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.33329087895052434,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0600019",
+                    "name": "COVID-19 symptoms measurement",
+                    "score": 0.31186430513874863,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.3115348883185232,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004244",
+                    "name": "interstitial lung disease",
+                    "score": 0.3059563645714037,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041267",
+                    "name": "level of beta-defensin 104 in blood serum",
+                    "score": 0.2999728293422764,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.2950740923834876,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.2948048248629562,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004736",
+                    "name": "aspartate aminotransferase measurement",
+                    "score": 0.29277427658514904,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009686",
+                    "name": "respiratory failure",
+                    "score": 0.2587597020812219,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005178",
+                    "name": "osteoarthritis",
+                    "score": 0.2576644111174355,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.2447738960102844,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0011024",
+                    "name": "Abnormality of the gastrointestinal tract",
+                    "score": 0.2170254360998155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045265",
+                    "name": "optic cup area",
+                    "score": 0.2170254360998155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007777",
+                    "name": "base metabolic rate measurement",
+                    "score": 0.19445837930486243,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.17956747899040887,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004627",
+                    "name": "IGF-1 measurement",
+                    "score": 0.17228515668579503,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005689",
+                    "name": "non-high density lipoprotein cholesterol measurement",
+                    "score": 0.16669075964752816,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.11805402875556267,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.10045859354737882,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042371",
+                    "name": "level of MIT domain-containing protein 1 in blood serum",
+                    "score": 0.09737831277430602,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.09354924308095433,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002691",
+                    "name": "liver cancer",
+                    "score": 0.07950534036294939,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.07794948273685459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000199",
+                    "name": "oral squamous cell carcinoma",
+                    "score": 0.07696447886199206,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.06899325686580868,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.06080336091219053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003108",
+                    "name": "essential tremor",
+                    "score": 0.06006801910404608,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002492",
+                    "name": "acute kidney injury",
+                    "score": 0.05876319689486759,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001919",
+                    "name": "Acute kidney injury",
+                    "score": 0.058393617040182894,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_2828",
+                    "name": "Young adult-onset Parkinsonism",
+                    "score": 0.0555636866026625,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014627",
+                    "name": "dystonia 27",
+                    "score": 0.05437258822121333,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009040",
+                    "name": "Cranio-cervical dystonia with laryngeal and upper-limb involvement",
+                    "score": 0.05004480812285547,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38116116",
+                    "title": "Analysis across Taiwan Biobank, Biobank Japan, and UK Biobank identifies hundreds of novel loci for 36 quantitative traits.",
+                    "abstract": "",
+                    "year": "2023 Dec 13",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body height\nlean body mass\nbody composition measurement",
+                "input_tokens": 399,
+                "output_tokens": 13
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.3115348883185232,
+        "raw_response": "I'll analyze the provided literature to determine the genetic association between DPP9 and Height.\n\n## Step-by-step analysis:\n\n1. **Scanning for Height-related studies**: I reviewed all 24 articles for any mention of height as a phenotype or trait.\n\n2. **Key findings**:\n   - Multiple articles discuss DPP9 in relation to COVID-19 severity, inflammasome regulation, kidney injury, breast cancer, and other diseases\n   - One article (PMID: 36112693) mentions \"poor growth\" as a clinical feature in DPP9 deficiency patients, but this is a symptom of severe systemic disease, not a genetic association with normal height variation\n   - No articles report genetic variants in DPP9 associated with height\n   - No articles discuss DPP9 expression or function in relation to height regulation or skeletal development\n   - No mechanistic studies link DPP9 to growth hormone signaling, bone development, or other height-determining pathways\n\n3. **Homonym check**: DPP9 is consistently referred to as the gene encoding dipeptidyl peptidase 9, not an acronym for another concept.\n\n4. **Conclusion**: There is no evidence\u2014genetic, functional, or mechanistic\u2014linking DPP9 to height variation in the provided literature. The mention of \"poor growth\" in DPP9 deficiency is a secondary consequence of severe systemic inflammation, not a primary genetic association with height.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles report genetic variants in DPP9 associated with height, nor do they discuss DPP9's role in height regulation, skeletal development, or growth hormone signaling. While one study mentions \"poor growth\" as a clinical feature of severe DPP9 deficiency (PMID: 36112693), this represents a secondary consequence of systemic inflammasome dysregulation rather than a primary genetic association with height variation. The literature focuses on DPP9's roles in COVID-19 severity, inflammasome regulation, kidney disease, and cancer, with no mechanistic or epidemiological evidence linking DPP9 to normal height variation.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "33307546",
+            "36112693",
+            "32558991",
+            "40665400",
+            "35131543",
+            "33852894",
+            "30467600",
+            "38694517",
+            "30291141",
+            "36044633",
+            "37794074",
+            "36280088",
+            "28462210",
+            "33932609",
+            "38660988",
+            "37626841",
+            "36309085",
+            "38249892",
+            "34367930",
+            "39552560"
+        ]
+    }
+}

@@ -1,0 +1,460 @@
+{
+    "gene_name": "MYO1B",
+    "phenotype": "weight",
+    "synonyms": [
+        "body weight",
+        "body mass",
+        "BW",
+        "body weight measurement",
+        "corporal weight",
+        "total body weight"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "33098832",
+            "title": "Eucalyptal A inhibits glioma by rectifying oncogenic splicing of MYO1B mRNA via suppressing SRSF1 expression.",
+            "pubdate": "2021 Jan 5",
+            "abstract": "Glioma is the most common primary intracranial tumor, in which glioblastoma (GBM) is the most malignant and lethal. However, the current chemotherapy drugs are still unsatisfactory for GBM therapy. As the natural products mainly extracted from Eucalyptus species, phloroglucinol-terpene adducts have the potential to be anti-cancer lead compounds that attracted increasing attention. In order to discover the new lead compounds with the anti-GBM ability, we isolated Eucalyptal A with a phloroglucinol-terpene skeleton from the fruit of E. globulus and investigated its anti-GBM activity in vitro and in vivo. Functionally, we verified that Eucalyptal A could inhibit the proliferation, growth and invasiveness of GBM cells in vitro. Moreover, Eucalyptal A had the same anti-GBM activity in tumor-bearing mice as in vitro and prolonged the overall survival time by maintaining mice body weight. Further mechanism research revealed that Eucalyptal A downregulated SRSF1 expression and rectified SRSF1-guided abnormal alternative splicing of MYO1B mRNA, which led to anti-GBM activity through the PDK1/AKT/c-Myc and PAK/Cofilin axes. Taken together, we identified Eucalyptal A as an important anti-GBM lead compound, which represents a novel direction for glioma therapy."
+        },
+        {
+            "pmid": "39636728",
+            "title": "Myosin 1b regulates intestinal epithelial morphogenesis via interaction with UNC45A.",
+            "pubdate": "2024 Dec 24",
+            "abstract": "Vesicle trafficking and the establishment of apicobasal polarity are essential processes in epithelial morphogenesis. UNC45A deficiency has been reported in a multi-organ syndrome presenting with severe diarrhea associated with enterocyte polarity defects. Myosin 1b, an actin motor able to bind membranes, regulates membrane shaping and vesicle trafficking. Here, we show that MYO1B is part of the UNC45A interactome. In the absence of UNC45A, myosin 1b is degraded and forms aggregates when proteasome activity is inhibited. In 3D Caco-2 cells, lumen formation is impaired in the absence of myosin 1b, associated with spindle orientation defects, Golgi apparatus fragmentation, and trafficking impairment. In zebrafish larvae, loss of myo1b results in intestinal bulb epithelium folding defects associated with terminal web disorganization and vesicle accumulation, reminiscent of villous atrophy. In conclusion, we show that myosin 1b plays an unexpected role in the development of the intestinal epithelium downstream of UNC45A, establishing its contribution in the gut defects reported in UNC45A patients."
+        },
+        {
+            "pmid": "40025044",
+            "title": "Screening the human druggable genome identifies ABHD17B as an anti-fibrotic target in hepatic stellate cells.",
+            "pubdate": "2025 Mar 2",
+            "abstract": "Hepatic stellate cells (HSCs) are activated with chronic liver injury and transdifferentiate into myofibroblasts, which produce excessive extracellular matrices that form the fibrotic scar. While the progression of fibrosis is understood to be the cause of end-stage liver disease, there are no approved therapies directed at interfering with the activity of HSC myofibroblasts. Here, we perform a high-throughput small interfering RNA (siRNA) screen in primary human HSC myofibroblasts to identify gene products necessary for the fibrotic phenotype of HSCs. We find that depletion of ABHD17B promotes the inactivation of HSCs, characterized by reduced COL1A1 and ACTA2 expression and accumulation of lipid droplets. Mice deficient in Abhd17b are also protected from fibrosis in the setting of in vivo liver injury. While ABHD17B is a depalmitoylase, our data suggest that ABHD17B promotes fibrosis through pathways independent of depalmitoylation that include interaction with MYO1B to modulate gene expression and HSC migration. Together, our results provide an analysis of the phenotypic consequences for siRNAs targeting RNAs from >9500 genes in primary human HSCs and identify ABHD17B as a potential therapeutic target to inhibit liver fibrosis."
+        },
+        {
+            "pmid": "40604770",
+            "title": "MYO1B promotes radioresistance in head and neck squamous cell carcinoma by regulating tumor stemness and DNA damage repair via the PI3K/AKT pathway.",
+            "pubdate": "2025 Jul 2",
+            "abstract": "Head and Neck Squamous Cell Carcinoma is a prevalent malignancy characterized by high recurrence rates. While surgery remains the primary treatment, postoperative radiotherapy is essential for preventing tumor recurrence. However, the mechanisms driving radiotherapy resistance in HNSC remain largely unknown. With a multi-layered approach encompassing bioinformatics analysis, clinical tissue sample validation, in vitro and in vivo experiments, we discovered that MYO1B played a critical role in radiotherapy resistance of HNSC. Our findings underscored that MYO1B was significantly overexpressed in HNSC tissues and was associated with poor prognosis, particularly in patients undergoing radiotherapy. Functional investigations revealed that knockdown of MYO1B reduced the expression of stemness markers (SOX2, OCT4), decreased EMT-related protein levels, inhibited the phosphorylation of the key DNA damage repair protein ATM and increased sensitivity to radiotherapy. Mechanistically, knockdown of MYO1B inhibited the PI3K/AKT signaling pathway to reduce the expression of stemness-and DNA damage repair-related genes, and the use of an AKT activator reversed the observed reductions in tumor stemness and radiotherapy resistance. In vivo, MYO1B knockdown led to reduced tumor growth and enhanced radiotherapy sensitivity in a xenograft model. Clinical sample validation discovered that MYO1B was associated with disease-free survival, potentially due to higher tumor stemness and lower CD8\u2009+\u2009cell infiltration. In summary, our study provides novel insights into the role of MYO1B in HNSC and highlights its potential as a therapeutic target for overcoming radiotherapy resistance."
+        },
+        {
+            "pmid": "36458211",
+            "title": "Myosin 1b Participated in the Modulation of Hypoxia/Reoxygenation-Caused H9c2 Cell Apoptosis and Autophagy.",
+            "pubdate": "2022",
+            "abstract": "Myocardial ischemia/reperfusion (I/R) injury seriously threats the health and life of patients with ischemia heart disease. Herein, we probed the potential influence of myosin 1b (myo1b) on hypoxia/reoxygenation- (H/R-) stimulated cardiomyocyte H9c2 cell apoptosis and autophagy. After H/R stimulation, the myo1b mRNA level in H9c2 cells was tested via qRT-PCR. Myo1b overexpression plasmid (OE-myo1b) and small interfering RNA (siRNA) targeting myo1b (si-myo1b) were transfected into H9c2 cells to alter myo1b expression in H9c2 cells. Following H/R stimulation and/or OE-myo1b (or si-myo1b) transfection, H9c2 cell apoptosis, proliferation, and autophagy were detected, respectively. We found that H/R stimulation reduced the mRNA level of myo1b in H9c2 cells and resulted in H9c2 cell apoptosis, proliferation inhibition, and autophagy. Overexpression of myo1b reversed the H/R-resulted H9c2 cell apoptosis, proliferation inhibition, and autophagy. Silence of myo1b had opposite effects, which promoted H9c2 cell apoptosis, reduced cell proliferation, and accelerated cell autophagy. Taken together, Myo1b took part in the modulation of H/R-stimulated cardiomyocyte apoptosis and autophagy, which might be serve as a potential endogenous target for prevention and therapy of I/R injury."
+        },
+        {
+            "pmid": "29472548",
+            "title": "Arginase-II activates mTORC1 through myosin-1b in vascular cell senescence and apoptosis.",
+            "pubdate": "2018 Feb 22",
+            "abstract": "Type-II L-arginine:ureahydrolase, arginase-II (Arg-II), is shown to activate mechanistic target of rapamycin complex 1 (mTORC1) pathway and contributes to cell senescence and apoptosis. In an attempt to elucidate the underlying mechanism, we identified myosin-1b (Myo1b) as a mediator. Overexpression of Arg-II induces re-distribution of lysosome and mTOR but not of tuberous sclerosis complex (TSC) from perinuclear area to cell periphery, dissociation of TSC from lysosome and activation of mTORC1-ribosomal protein S6 kinase 1 (S6K1) pathway. Silencing Myo1b prevents all these alterations induced by Arg-II. By overexpressing Myo1b or its mutant with point mutation in its pleckstrin homology (PH) domain we further demonstrate that this effect of Myo1b is dependent on its PH domain that is required for Myo1b-lysosome association. Notably, Arg-II promotes association of Myo1b with lysosomes. In addition, we show that in senescent vascular smooth muscle cells with elevated endogenous Arg-II, silencing Myo1b prevents Arg-II-mediated lysosomal positioning, dissociation of TSC from lysosome, mTORC1 activation and cell apoptosis. Taken together, our study demonstrates that Myo1b mediates the effect of Arg-II in activating mTORC1-S6K1 through promoting peripheral lysosomal positioning, that results in spatial separation and thus dissociation of TSC from lysosome, leading to hyperactive mTORC1-S6K1 signaling linking to cellular senescence/apoptosis."
+        },
+        {
+            "pmid": "16981718",
+            "title": "Temperature dependence of nucleotide association and kinetic characterization of myo1b.",
+            "pubdate": "2006 Sep 26",
+            "abstract": "Myo1b is a widely expressed myosin-I isoform that concentrates on endosomal and ruffling membranes and is thought to play roles in membrane trafficking and dynamics. It is one of the best characterized myosin-I isoforms and appears to have unique biochemical properties tuned for tension sensing or tension maintenance. We determined the key biochemical rate constants that define the actomyo1b ATPase cycle at 37 degrees C and measured the temperature dependence of ATP binding, ADP release, and the transition from a nucleotide-inaccessible state to a nucleotide-accessible state (k(alpha)). The rate of ATP binding is highly temperature sensitive, with an Arrhenius activation energy 2-3-fold greater than other characterized myosins (e.g., myosin-II and myosin-V). ATP hydrolysis is fast, and phosphate release is slow and rate limiting with an actin dependence that is nearly identical to the steady-state ATPase parameters (Vmax and K(ATPase)). ADP release is not as temperature dependent as ATP binding. The rates and temperature dependence of ADP release are similar to k(alpha) suggesting that a similar structural change is responsible for both transitions. We calculate a duty ratio of 0.08 based on the biochemical kinetics. However, this duty ratio is likely to be highly sensitive to strain."
+        },
+        {
+            "pmid": "40258522",
+            "title": "Exosomal SLC1A5 from senescent endothelial cells promotes gastric cancer progression by dampening ferroptosis via the EGFR/SRC/YAP1/GPX4 signaling.",
+            "pubdate": "2025 Aug 1",
+            "abstract": "A high-fat diet and obesity significantly increase the risk of gastric cancer (GC), with persistent obesity contributing to a notable rise in GC incidence. However, the underlying molecular mechanisms remain largely unclear. In this study, we identified exosomal SLC1A5 (Exo-SLC1A5) as a novel senescence-associated secretory phenotype (SASP) factor that promotes GC malignancy. Exosomal SLC1A5 drives GC progression by suppressing ferroptosis in a GPX4-dependent manner. Mechanistically, in the context of obesity, senescent endothelial cells release exosomal SLC1A5, which engages EGFR on GC cells, triggering SRC phosphorylation at Tyr416 and subsequent YAP1 activation at Tyr357. This leads to YAP1 interaction with MYO1B to enhance the nuclear translocation of YAP1, and subsequent upregulation of GPX4, resulting in ferroptosis suppression and accelerated GC progression. In vivo, depletion of exosomal SLC1A5 from PA-induced senescent ECs attenuated GC tumor growth and metastasis in a xenograft mouse model. These findings reveal a novel mechanism by which exosomal SLC1A5 promotes GC progression through the EGFR/SRC/YAP1/GPX4 signaling axis. Targeting the Exo-SLC1A5/EGFR/SRC/YAP1/GPX4 axis may provide a therapeutic strategy for GC."
+        },
+        {
+            "pmid": "40296866",
+            "title": "Myosin 1b Inhibits the Phenotype of HemECs to Affect the Progression of Infantile Hemangiomas.",
+            "pubdate": "2025",
+            "abstract": "To investigate the role of myosin 1b (Myo1b) in infantile hemangiomas (IHs)."
+        },
+        {
+            "pmid": "39603013",
+            "title": "Essential role of the interaction between classical swine fever virus core protein and cellular MYO1B in viral components transport to exosomes and titer maintenance.",
+            "pubdate": "2024 Dec",
+            "abstract": "Classical swine fever (CSF) is a severe disease caused by the highly contagious CSFV. Our previous study demonstrated that exosomes from CSFV-infected cells contained significant amounts of viral genome and Core (C) protein and were infectious. To further elucidate the mechanisms underlying the formation of these infectious exosomes, we investigated the intracellular transport of the C protein in this study. We first identified the synchronized transport of the C protein and viral genome to exosomes, distinguishing it from other structural proteins. This suggests that the C protein likely binds to the viral genome and is transported to exosomes as a nucleocapsid. Subsequently, Co-IP and co-localization experiments confirmed the interaction between the host Myosin 1B (MYO1B) protein and the C protein. Key interaction sites were identified by generating and analyzing various C protein point mutations and truncation variants. The results indicate that specific sites at the N-terminus of the C protein significantly impact its interaction with MYO1B. Ultimately, by modulating MYO1B expression, we found that MYO1B knockdown significantly reduced the C protein and viral genome content in exosomes, leading to a decrease in CSFV titers. These findings underscore the critical role of MYO1B in facilitating the transport of the C protein and viral genome into exosomes during CSFV infection. Overall, this study explores the mechanism of infectious exosome formation during CSFV infection, revealing the critical role of the host MYO1B in this process. This is the first study to identify the involvement of MYO1B in viral infection, not only offering important insights into host-virus interactions but also identifying a new target for antiviral drug development."
+        },
+        {
+            "pmid": "26801966",
+            "title": "Selective localization of myosin-I proteins in macropinosomes and actin waves.",
+            "pubdate": "2016 Feb",
+            "abstract": "Class I myosins are widely expressed with roles in endocytosis and cell migration in a variety of cell types. Dictyostelium express multiple myosin Is, including three short-tailed (Myo1A, Myo1E, Myo1F) and three long-tailed (Myo1B, Myo1C, Myo1D). Here we report the molecular basis of the specific localizations of short-tailed Myo1A, Myo1E, and Myo1F compared to our previously determined localization of long-tailed Myo1B. Myo1A and Myo1B have common and unique localizations consistent with the various features of their tail region; specifically the BH sites in their tails are required for their association with the plasma membrane and heads are sufficient for relocalization to the front of polarized cells. Myo1A does not localize to actin waves and macropinocytic protrusions, in agreement with the absence of a tail region which is required for these localizations of Myo1B. However, in spite of the overall similarity of their domain structures, the cellular distributions of Myo1E and Myo1F are quite different from Myo1A. Myo1E and Myo1F, but not Myo1A, are associated with macropinocytic cups and actin waves. The localizations of Myo1E and Myo1F in macropinocytic structures and actin waves differ from the localization of Myo1B. Myo1B colocalizes with F-actin in the actin waves and at the tips of mature macropinocytic cups whereas Myo1E and Myo1F are in the interior of actin waves and along the entire surface of macropinocytic cups. Our results point to different mechanisms of targeting of short- and long-tailed myosin Is, and are consistent with these myosins having both shared and divergent cellular functions."
+        },
+        {
+            "pmid": "40159977",
+            "title": "[High MYO1B expression promotes proliferation, migration and invasion of gastric cancer cells and is associated with poor patient prognosis].",
+            "pubdate": "2025 Mar 20",
+            "abstract": "To analyze MYO1B expression in gastric cancer, its association with long-term prognosis and its role in regulating biological behaviors of gastric cancer cells."
+        },
+        {
+            "pmid": "26545583",
+            "title": "MicroRNA-363 targets myosin 1B to reduce cellular migration in head and neck cancer.",
+            "pubdate": "2015 Nov 6",
+            "abstract": "Squamous cell carcinoma of the head and neck (SCCHN) remains a prevalent and devastating disease. Recently, there has been an increase in SCCHN cases that are associated with high-risk human papillomavirus (HPV) infection. The clinical characteristics of HPV-positive and HPV-negative SCCHN are known to be different but their molecular features are only recently beginning to emerge. MicroRNAs (miRNAs, miRs) are small, non-coding RNAs that are likely to play significant roles in cancer initiation and progression where they may act as oncogenes or tumor suppressors. Previous studies in our laboratory showed that miR-363 is overexpressed in HPV-positive compared to HPV-negative SCCHN cell lines, and the HPV type 16-E6 oncoprotein upregulates miR-363 in SCCHN cell lines. However, the functional role of miR-363 in SCCHN in the context of HPV infection remains to be elucidated."
+        },
+        {
+            "pmid": "35327656",
+            "title": "Transcriptomic Biomarker Signatures for Discrimination of Oral Cancer Surgical Margins.",
+            "pubdate": "2022 Mar 17",
+            "abstract": "Relapse after surgery for oral squamous cell carcinoma (OSCC) contributes significantly to morbidity, mortality and poor outcomes. The current histopathological diagnostic techniques are insufficiently sensitive for the detection of oral cancer and minimal residual disease in surgical margins. We used whole-transcriptome gene expression and small noncoding RNA profiles from tumour, close margin and distant margin biopsies from 18 patients undergoing surgical resection for OSCC. By applying multivariate regression algorithms (sPLS-DA) suitable for higher dimension data, we objectively identified biomarker signatures for tumour and marginal tissue zones. We were able to define molecular signatures that discriminated tumours from the marginal zones and between the close and distant margins. These signatures included genes not previously associated with OSCC, such as MAMDC2, SYNPO2 and ARMH4. For discrimination of the normal and tumour sampling zones, we were able to derive an effective gene-based classifying model for molecular abnormality based on a panel of eight genes (MMP1, MMP12, MYO1B, TNFRSF12A, WDR66, LAMC2, SLC16A1 and PLAU). We demonstrated the classification performance of these gene signatures in an independent validation dataset of OSCC tumour and marginal gene expression profiles. These biomarker signatures may contribute to the earlier detection of tumour cells and complement existing surgical and histopathological techniques used to determine clear surgical margins."
+        },
+        {
+            "pmid": "29070082",
+            "title": "Sex influences eQTL effects of SLE and Sj\u00f6gren's syndrome-associated genetic polymorphisms.",
+            "pubdate": "2017 Oct 25",
+            "abstract": "Systemic lupus erythematosus (SLE) and primary Sj\u00f6gren's syndrome (pSS) are autoimmune disorders characterized by autoantibodies, dysregulated B cells, and notably high female-to-male incidence ratios. Genome-wide association studies have identified several susceptibility SNPs for both diseases. Many SNPs in the genome are expression quantitative trait loci (eQTLs), with context-dependent effects. Assuming that sex is a biological context, we investigated whether SLE/pSS SNPs act as eQTLs in B cells and used a disease-targeted approach to understand if they display sex-specific effects."
+        },
+        {
+            "pmid": "26670045",
+            "title": "Specific Myosins Control Actin Organization, Cell Morphology, and Migration in Prostate Cancer Cells.",
+            "pubdate": "2015 Dec 15",
+            "abstract": "We investigated the myosin expression profile in prostate cancer cell lines and found that Myo1b, Myo9b, Myo10, and Myo18a were expressed at higher levels in cells with high metastatic potential. Moreover, Myo1b and Myo10 were expressed at higher levels in metastatic tumors. Using an siRNA-based approach, we found that knockdown of each myosin resulted in distinct phenotypes. Myo10 knockdown ablated filopodia and decreased 2D migration speed. Myo18a knockdown increased circumferential non-muscle myosin 2A-associated actin filament arrays in the lamella and reduced directional persistence of 2D migration. Myo9b knockdown increased stress fiber formation, decreased 2D migration speed, and increased directional persistence. Conversely, Myo1b knockdown increased numbers of stress fibers but did not affect 2D migration. In all cases, the cell spread area was increased and 3D migration potential was decreased. Therefore, myosins not only act as molecular motors but also directly influence actin organization and cell morphology, which can contribute to the metastatic phenotype."
+        },
+        {
+            "pmid": "35277199",
+            "title": "Chromatin accessibility and transcriptome integrative analysis revealed AP-1-mediated genes potentially modulate histopathology features in psoriasis.",
+            "pubdate": "2022 Mar 11",
+            "abstract": "Psoriasis is a chronic and hyperproliferative skin disease featured by hyperkeratosis with parakeratosis, Munro micro-abscess, elongation of rete pegs, granulosa thinning, and lymphocyte infiltration. We previously profiled gene expression and chromatin accessibility of psoriatic skins by transcriptome sequencing and ATAC-seq. However, integrating both of these datasets to unravel gene expression regulation is lacking. Here, we integrated transcriptome and ATAC-seq of the same psoriatic and normal skin tissues, trying to leverage the potential role of chromatin accessibility and their function in histopathology features."
+        },
+        {
+            "pmid": "17352388",
+            "title": "Clinical and molecular characterization of a patient with a 2q31.2-32.3 deletion identified by array-CGH.",
+            "pubdate": "2007 Apr 15",
+            "abstract": "We report on a patient with a de novo interstitial deletion of the long arm of chromosome 2 involving bands 2q31.2-2q32.3. The patient shows severe mental retardation, absence of speech, sleep disturbances, behavioral problems, and some dysmorphic features. In particular, he presents with macrocephaly, high forehead, thick and coarse hair, thick eyebrows, synophrys, increased inner and outer canthal distance, bifid nasal tip, high palate, micrognathia, dysmorphic right ear, and long and tapering fingers. Array-CGH analysis allowed us to identify and characterize a 2q interstitial deletion of about 13 Mb, involving the segment between cytogenetic bands 2q31.2 and 2q32.3. The deletion was confirmed by quantitative PCR. We compare the phenotype of our patient with those already reported in literature. In particular, we discuss the similarities shared with two recently reported patients, studied by array-CGH, who show an overlapping deletion. The common clinical features are: long face, high forehead, abnormal teeth and ears, midface hypoplasia, high palate, micrognathia, transparent and thin skin, high frequency of inguinal hernia, severe development impairment, and behavioral problems. Some genes located in the deleted region may be good candidates for the neurological phenotype such as ZNF533 and MYO1B, which are both involved in neuronal function. Furthermore, the GLS gene could be a good candidate in generating the behavioral phenotype in the patient. In fact, it encodes for the major enzyme yielding glutamate from glutamine and it can be implicated in behavioral disturbances in which glutamate acts as a neurotransmitter."
+        },
+        {
+            "pmid": "26361046",
+            "title": "Myosin 1b Regulates Amino Acid Transport by Associating Transporters with the Apical Plasma Membrane of Kidney Cells.",
+            "pubdate": "2015",
+            "abstract": "Amino acid transporters (AATers) in the brush border of the apical plasma membrane (APM) of renal proximal tubule (PT) cells mediate amino acid transport (AAT). We found that the membrane-associated class I myosin myosin 1b (Myo1b) localized at the apical brush border membrane of PTs. In opossum kidney (OK) 3B/2 epithelial cells, which are derived from PTs, expressed rat Myo1b-GFP colocalized in patched microvilli with expressed mouse V5-tagged SIT1 (SIT1-V5), which mediates neutral amino acid transport in OK cells. Lentivirus-mediated delivery of opossum Myo1b-specific shRNA resulted in knockdown (kd) of Myo1b expression, less SIT1-V5 at the APM as determined by localization studies, and a decrease in neutral AAT as determined by radioactive uptake assays. Myo1b kd had no effect on Pi transport or noticeable change in microvilli structure as determined by rhodamine phalloidin staining. The studies are the first to define a physiological role for Myo1b, that of regulating renal AAT by modulating the association of AATers with the APM."
+        },
+        {
+            "pmid": "37673066",
+            "title": "Genome-wide association study of esophageal squamous cell cancer identifies shared and distinct risk variants in African and Chinese populations.",
+            "pubdate": "2023 Oct 5",
+            "abstract": "Esophageal squamous cell carcinoma (ESCC) has a high disease burden in sub-Saharan Africa and has a very poor prognosis. Genome-wide association studies (GWASs) of ESCC in predominantly East Asian populations indicate a substantial genetic contribution to its etiology, but no genome-wide studies have been done in populations of African ancestry. Here, we report a GWAS in 1,686 African individuals\u00a0with ESCC and 3,217 population-matched control individuals to investigate its genetic etiology. We identified a genome-wide-significant risk locus on chromosome 9 upstream of FAM120A (rs12379660, p\u00a0= 4.58\u00a0\u00d7\u00a010-8, odds ratio\u00a0= 1.28, 95% confidence interval\u00a0= 1.22-1.34), as well as a potential African-specific risk locus on chromosome 2 (rs142741123, p\u00a0= 5.49\u00a0\u00d7\u00a010-8) within MYO1B. FAM120A is a component of oxidative stress-induced survival signals, and the associated variants at the FAM120A locus co-localized with\u00a0highly significant cis-eQTLs in FAM120AOS in both esophageal mucosa and esophageal muscularis tissue. A trans-ethnic meta-analysis was then performed with the African ESCC study and a Chinese ESCC study in a combined total of 3,699 ESCC-affected individuals and 5,918 control individuals, which identified three genome-wide-significant loci on chromosome 9 at FAM120A (rs12379660, pmeta\u00a0= 9.36\u00a0\u00d7\u00a010-10), chromosome 10 at PLCE1 (rs7099485, pmeta\u00a0= 1.48\u00a0\u00d7\u00a010-8), and chromosome 22 at CHEK2 (rs1033667, pmeta\u00a0= 1.47\u00a0\u00d7\u00a010-9). This indicates the existence of both shared and distinct genetic risk loci for ESCC in African and Asian populations. Our GWAS of ESCC conducted in a population of African ancestry indicates a substantial genetic contribution to ESCC risk in Africa."
+        },
+        {
+            "pmid": "29259037",
+            "title": "Gene expression profiling of fast- and slow-growing non-functioning gonadotroph pituitary adenomas.",
+            "pubdate": "2018 Mar",
+            "abstract": "Reliable biomarkers associated with aggressiveness of non-functioning gonadotroph adenomas (GAs) are lacking. As the growth of tumor remnants is highly variable, molecular markers for growth potential prediction are necessary. We hypothesized that fast- and slow-growing GAs present different gene expression profiles and reliable biomarkers for tumor growth potential could be identified, focusing on the specific role of epithelial-mesenchymal transition (EMT)."
+        }
+    ],
+    "pubmed_pmids": [
+        "33098832",
+        "39636728",
+        "40025044",
+        "40604770",
+        "36458211",
+        "29472548",
+        "16981718",
+        "40258522",
+        "40296866",
+        "39603013",
+        "26801966",
+        "40159977",
+        "26545583",
+        "35327656",
+        "29070082",
+        "26670045",
+        "35277199",
+        "17352388",
+        "26361046",
+        "37673066",
+        "29259037"
+    ],
+    "llm_raw_response": "Let me analyze the provided articles systematically for evidence of a genetic association between MYO1B and weight.\n\n## Step-by-step analysis:\n\n**Screening for relevance to weight:**\n\n1. **PMID 33098832** - Eucalyptal A and glioma: Mentions \"maintaining mice body weight\" but this is a side effect observation in cancer treatment, not a study of weight genetics.\n\n2. **PMID 39636728** - Intestinal epithelial morphogenesis: About intestinal development and polarity, not weight.\n\n3. **PMID 40025044** - Hepatic stellate cells and fibrosis: About liver fibrosis, mentions MYO1B interaction but not weight.\n\n4. **PMID 40604770** - Radioresistance in head and neck cancer: Cancer biology, not weight.\n\n5. **PMID 36458211** - Hypoxia/reoxygenation in cardiomyocytes: Cardiac cell biology, not weight.\n\n6. **PMID 29472548** - Arginase-II and vascular senescence: Vascular biology, not weight.\n\n7. **PMID 16981718** - Biochemical characterization of myo1b: Molecular kinetics, not weight.\n\n8. **PMID 40258522** - Exosomal SLC1A5 and gastric cancer: Mentions obesity context but focuses on cancer progression, not weight genetics.\n\n9. **PMID 40296866** - Myosin 1b and infantile hemangiomas: Vascular disease, not weight.\n\n10. **PMID 39603013** - Classical swine fever virus: Viral infection, not weight.\n\n11. **PMID 26801966** - Myosin-I localization: Cell biology, not weight.\n\n12. **PMID 40159977** - MYO1B in gastric cancer: Cancer biology, not weight.\n\n13. **PMID 26545583** - MicroRNA-363 and head and neck cancer: Cancer biology, not weight.\n\n14. **PMID 35327656** - Oral cancer surgical margins: Cancer biomarkers, not weight.\n\n15. **PMID 29070082** - Sex influences eQTL effects in autoimmune disease: Autoimmune disease, not weight.\n\n16. **PMID 26670045** - Myosins in prostate cancer: Cancer biology, not weight.\n\n17. **PMID 35277199** - Psoriasis chromatin accessibility: Skin disease, not weight.\n\n18. **PMID 17352388** - 2q31.2-32.3 deletion: Mentions MYO1B as candidate for neurological phenotype in a chromosomal deletion patient, but phenotype is developmental/neurological, not weight.\n\n19. **PMID 26361046** - Myosin 1b and amino acid transport in kidney: Renal physiology, not weight.\n\n20. **PMID 37673066** - GWAS of esophageal squamous cell cancer: Identifies MYO1B as a risk locus but for esophageal cancer, not weight.\n\n21. **PMID 29259037** - Gene expression in pituitary adenomas: Pituitary tumors, not weight.\n\n## Conclusion:\n\nNone of the articles provide evidence that MYO1B variants are associated with or cause weight phenotypes in humans. While some articles mention obesity as context (e.g., PMID 40258522) or body weight as a secondary observation (PMID 33098832), none establish a genetic association between MYO1B and weight. The articles focus on cancer, cardiovascular disease, kidney function, and other phenotypes unrelated to weight regulation.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence of a genetic association between MYO1B and weight. While several articles describe MYO1B's roles in cancer biology, intestinal morphogenesis, kidney function, and cardiovascular processes, none investigate or report MYO1B variants as contributors to weight phenotypes. Although one article mentions obesity as a disease context and another notes body weight maintenance as a secondary observation in cancer treatment, neither establishes a causal or associative relationship between MYO1B genetic variation and weight. The gene-phenotype relationship remains unexamined in the provided literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence of a genetic association between MYO1B and weight. While several articles describe MYO1B's roles in cancer biology, intestinal morphogenesis, kidney function, and cardiovascular processes, none investigate or report MYO1B variants as contributors to weight phenotypes. Although one article mentions obesity as a disease context and another notes body weight maintenance as a secondary observation in cancer treatment, neither establishes a causal or associative relationship between MYO1B genetic variation and weight. The gene-phenotype relationship remains unexamined in the provided literature.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "MYO1B",
+        "gene_aliases": [
+            "MYR1"
+        ],
+        "phenotype": "weight",
+        "synonyms": [
+            "body weight",
+            "body mass",
+            "BW",
+            "body weight measurement",
+            "corporal weight",
+            "total body weight"
+        ],
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence of a genetic association between MYO1B and weight. While several articles describe MYO1B's roles in cancer biology, intestinal morphogenesis, kidney function, and cardiovascular processes, none investigate or report MYO1B variants as contributors to weight phenotypes. Although one article mentions obesity as a disease context and another notes body weight maintenance as a secondary observation in cancer treatment, neither establishes a causal or associative relationship between MYO1B genetic variation and weight. The gene-phenotype relationship remains unexamined in the provided literature.",
+        "articles_found": 21,
+        "cited_articles": [],
+        "open_targets_articles": [],
+        "run_price_total": 0.01589,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.00134,
+                "total_cost": 0.00228
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.007903,
+                "output_cost": 0.0052899999999999996,
+                "total_cost": 0.013193
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000397,
+                "output_cost": 1.9999999999999998e-05,
+                "total_cost": 0.000417
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000128641",
+            "traits_count": 34,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_MYO1B_weight.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004532",
+                    "name": "serum gamma-glutamyl transferase measurement",
+                    "score": 0.5615405641619818,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004533",
+                    "name": "alkaline phosphatase measurement",
+                    "score": 0.4898528517072925,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.47291120441591006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.43240777091944854,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004725",
+                    "name": "metabolite measurement",
+                    "score": 0.4155589387197064,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002313",
+                    "name": "strand of hair color",
+                    "score": 0.3798946555355669,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.37061401841323643,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.3651206826781256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005575",
+                    "name": "colorectal cancer",
+                    "score": 0.335997519213958,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002423",
+                    "name": "rectosigmoid junction neoplasm",
+                    "score": 0.3180365639118261,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004979",
+                    "name": "asthma",
+                    "score": 0.31557913293703227,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022256",
+                    "name": "cholesteryl esters to total lipids in small VLDL percentage ",
+                    "score": 0.31366926876044254,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022332",
+                    "name": "triglycerides to total lipids in large VLDL percentage ",
+                    "score": 0.3114538888770381,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022236",
+                    "name": "cholesterol to total lipids in large VLDL percentage ",
+                    "score": 0.3069212464839391,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003924",
+                    "name": "hair color",
+                    "score": 0.3052672453785622,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042293",
+                    "name": "level of mitogen-activated protein kinase 10 in blood serum",
+                    "score": 0.3033213863454626,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005423",
+                    "name": "adolescent idiopathic scoliosis",
+                    "score": 0.2955421576901714,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.28091000620348083,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001061",
+                    "name": "cervical carcinoma",
+                    "score": 0.2806797719987911,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003893",
+                    "name": "ovarian neoplasm",
+                    "score": 0.28006890729818146,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.2768152278023318,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010671",
+                    "name": "arterial embolism",
+                    "score": 0.26643787101892463,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002756",
+                    "name": "Pathologic fracture",
+                    "score": 0.12846788980861118,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.12846788980861118,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022178",
+                    "name": "triglycerides in large VLDL measurement",
+                    "score": 0.12846788980861118,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004705",
+                    "name": "hypothyroidism",
+                    "score": 0.11982986220689106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003047",
+                    "name": "hepatitis C virus infection",
+                    "score": 0.11746257257410354,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.09815161753542805,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.09166507597482271,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009623",
+                    "name": "Nijmegen breakage syndrome",
+                    "score": 0.07557908028302153,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001421",
+                    "name": "liver disease",
+                    "score": 0.061993033785469755,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000544",
+                    "name": "infection",
+                    "score": 0.05483190905152686,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000222",
+                    "name": "acute myeloid leukemia",
+                    "score": 0.05181304240538027,
+                    "matched": false
+                }
+            ],
+            "articles": [],
+            "ot_synonym_selection_usage": {
+                "text": "None",
+                "input_tokens": 397,
+                "output_tokens": 4
+            }
+        },
+        "open_targets_verdict": "Novel",
+        "open_targets_max_score": 0.0,
+        "raw_response": "Let me analyze the provided articles systematically for evidence of a genetic association between MYO1B and weight.\n\n## Step-by-step analysis:\n\n**Screening for relevance to weight:**\n\n1. **PMID 33098832** - Eucalyptal A and glioma: Mentions \"maintaining mice body weight\" but this is a side effect observation in cancer treatment, not a study of weight genetics.\n\n2. **PMID 39636728** - Intestinal epithelial morphogenesis: About intestinal development and polarity, not weight.\n\n3. **PMID 40025044** - Hepatic stellate cells and fibrosis: About liver fibrosis, mentions MYO1B interaction but not weight.\n\n4. **PMID 40604770** - Radioresistance in head and neck cancer: Cancer biology, not weight.\n\n5. **PMID 36458211** - Hypoxia/reoxygenation in cardiomyocytes: Cardiac cell biology, not weight.\n\n6. **PMID 29472548** - Arginase-II and vascular senescence: Vascular biology, not weight.\n\n7. **PMID 16981718** - Biochemical characterization of myo1b: Molecular kinetics, not weight.\n\n8. **PMID 40258522** - Exosomal SLC1A5 and gastric cancer: Mentions obesity context but focuses on cancer progression, not weight genetics.\n\n9. **PMID 40296866** - Myosin 1b and infantile hemangiomas: Vascular disease, not weight.\n\n10. **PMID 39603013** - Classical swine fever virus: Viral infection, not weight.\n\n11. **PMID 26801966** - Myosin-I localization: Cell biology, not weight.\n\n12. **PMID 40159977** - MYO1B in gastric cancer: Cancer biology, not weight.\n\n13. **PMID 26545583** - MicroRNA-363 and head and neck cancer: Cancer biology, not weight.\n\n14. **PMID 35327656** - Oral cancer surgical margins: Cancer biomarkers, not weight.\n\n15. **PMID 29070082** - Sex influences eQTL effects in autoimmune disease: Autoimmune disease, not weight.\n\n16. **PMID 26670045** - Myosins in prostate cancer: Cancer biology, not weight.\n\n17. **PMID 35277199** - Psoriasis chromatin accessibility: Skin disease, not weight.\n\n18. **PMID 17352388** - 2q31.2-32.3 deletion: Mentions MYO1B as candidate for neurological phenotype in a chromosomal deletion patient, but phenotype is developmental/neurological, not weight.\n\n19. **PMID 26361046** - Myosin 1b and amino acid transport in kidney: Renal physiology, not weight.\n\n20. **PMID 37673066** - GWAS of esophageal squamous cell cancer: Identifies MYO1B as a risk locus but for esophageal cancer, not weight.\n\n21. **PMID 29259037** - Gene expression in pituitary adenomas: Pituitary tumors, not weight.\n\n## Conclusion:\n\nNone of the articles provide evidence that MYO1B variants are associated with or cause weight phenotypes in humans. While some articles mention obesity as context (e.g., PMID 40258522) or body weight as a secondary observation (PMID 33098832), none establish a genetic association between MYO1B and weight. The articles focus on cancer, cardiovascular disease, kidney function, and other phenotypes unrelated to weight regulation.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence of a genetic association between MYO1B and weight. While several articles describe MYO1B's roles in cancer biology, intestinal morphogenesis, kidney function, and cardiovascular processes, none investigate or report MYO1B variants as contributors to weight phenotypes. Although one article mentions obesity as a disease context and another notes body weight maintenance as a secondary observation in cancer treatment, neither establishes a causal or associative relationship between MYO1B genetic variation and weight. The gene-phenotype relationship remains unexamined in the provided literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "33098832",
+            "39636728",
+            "40025044",
+            "40604770",
+            "36458211",
+            "29472548",
+            "16981718",
+            "40258522",
+            "40296866",
+            "39603013",
+            "26801966",
+            "40159977",
+            "26545583",
+            "35327656",
+            "29070082",
+            "26670045",
+            "35277199",
+            "17352388",
+            "26361046",
+            "37673066",
+            "29259037"
+        ]
+    }
+}

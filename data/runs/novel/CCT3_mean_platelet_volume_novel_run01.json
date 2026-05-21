@@ -1,0 +1,663 @@
+{
+    "gene_name": "CCT3",
+    "phenotype": "mean platelet volume",
+    "synonyms": [
+        "MPV",
+        "mean platelet size",
+        "average platelet volume",
+        "platelet volume mean"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "35022268",
+            "title": "CCT3-LINC00326 axis regulates hepatocarcinogenic lipid metabolism.",
+            "pubdate": "2022 Jan 12",
+            "abstract": "To better comprehend transcriptional phenotypes of cancer cells, we globally characterised RNA-binding proteins (RBPs) to identify altered RNAs, including long non-coding RNAs (lncRNAs)."
+        },
+        {
+            "pmid": "34505628",
+            "title": "Identification of CCT3 as a prognostic factor and correlates with cell survival and invasion of head and neck squamous cell carcinoma.",
+            "pubdate": "2021 Oct 29",
+            "abstract": "Recurrent locally advanced or metastatic head and neck squamous cell carcinoma (HNSCC) is associated with dismal prognosis because of its highly invasive behavior and resistance to conventional intensive chemotherapy. The identification of effective markers for early diagnosis and prognosis is important for reducing mortality and ensuring that therapy for HNSCC is effective. Chaperonin-containing TCP-1 3 (CCT3) folds cancer-related proteins to control carcinogenesis. The prognostic value and growth association of CCT3 and HNSCC remain unknown."
+        },
+        {
+            "pmid": "31501420",
+            "title": "CCT3 acts upstream of YAP and TFCP2 as a potential target and tumour biomarker in liver cancer.",
+            "pubdate": "2019 Sep 9",
+            "abstract": "Although Yes-associated protein (YAP) is very important to liver cancer, its nuclear localisation prevents consideration as a promising therapeutic target and a diagnostic biomarker. Recently, we reported that the protumourigenic roles of YAP in liver cancer are indispensable for transcription factor CP2 (TFCP2) in a Hippo-independent manner; however, proteins that act upstream to simultaneously control YAP and TFCP2 remain unclear. The aim of this study was to uncover such proteins and evaluate whether they are potential YAP-associated therapeutic targets and diagnostic biomarkers. Mass spectrometry revealed that chaperonin containing TCP1 subunit 3 (CCT3) co-interact with YAP and TFCP2, and notably, CCT3 is a non-nuclear protein. CCT3 was elevated in liver cancer, and its higher expression was associated with poorer overall survival. Inhibiting CCT3 resulted in a suppressed transformative phenotype in liver cancer cells, suggesting that CCT3 might be a potential therapeutic target. CCT3 prolonged half-life of YAP and TFCP2 by blocking their ubiquitination caused by poly(rC) binding protein 2 (PCBP2) in a beta-transducin repeat containing E3 ubiquitin protein ligase (\u03b2TrCP)-independent manner. Interestingly, PCBP2 directly interacted with YAP via a WB motif-WW domain interaction, whereas indirectly interacted with TFCP2 via the aid of YAP. Furthermore, CCT3 was capable of separating PCBP2-YAP interactions, thereby preventing YAP and TFCP2 from PCBP2-induced ubiquitination. Moreover, YAP and TFCP2 were downstream of CCT3 to positively control tumourigenesis, yet such effects were inhibited by PCBP2. Clinically, CCT3 was positively correlated with YAP and TFCP2, and elevated levels of the CCT3-YAP-TFCP2 axis might be critical for liver malignancy. In addition, seral-CCT3 was proven to be a potential biomarker, and its diagnostic capacity was better than that of alpha fetoprotein (AFP) to a certain extent. Together, CCT3 acts as a trigger of YAP and TFCP2 to affect tumourigenesis and serves as a potential therapeutic target and biomarker in liver cancer."
+        },
+        {
+            "pmid": "36918801",
+            "title": "Integrated analyzes identify CCT3 as a modulator to shape immunosuppressive tumor microenvironment in lung adenocarcinoma.",
+            "pubdate": "2023 Mar 14",
+            "abstract": "Chaperonin-containing tailless complex polypeptide 1 (TCP1) subunit 3 (CCT3) has tumor-promoting effects in lung adenocarcinoma (LUAD). This study aims to investigate the molecular mechanisms of CCT3 in LUAD oncogenesis."
+        },
+        {
+            "pmid": "34387610",
+            "title": "Circular RNA circ-CCT3 promotes bortezomib resistance in multiple myeloma via modulating miR-223-3p/BRD4 axis.",
+            "pubdate": "2022 Jan 1",
+            "abstract": "Multiple myeloma is a frequent hematologic malignancy. Bortezomib is the first-line drug for multiple myeloma chemotherapy. The present study aimed to investigate the potential role and mechanism of circular RNA chaperonin containing TCP1 subunit 3 (circ-CCT3) in bortezomib resistance of multiple myeloma. The levels of circ-CCT3, microRNA-223-3p (miR-223-3p), and bromodomain-containing 4 (BRD4) were detected by quantitative real-time PCR or western blot. Cell Counting Kit-8 (CCK-8) method was used to measure the half-inhibitory concentration of bortezomib and cell viability. Cell cycle distribution, apoptosis, proliferation and migration were determined by flow cytometry, 5-ethynyl-2'-deoxyuridine, and wound healing assay. The levels of relevant proteins were checked via western blot. The binding association between miR-223-3p and circ-CCT3/BRD4 was validated via a dual-luciferase reporter assay. Circ-CCT3 and BRD4 were upregulated, while miR-223-3p was downregulated in bortezomib-resistant multiple myeloma patients and cells. Silencing of circ-CCT3 enhanced the sensitivity of bortezomib-resistant multiple myeloma cells to bortezomib. Circ-CCT3 knockdown weakened bortezomib resistance via modulating miR-223-3p. Moreover, miR-223-3p increased bortezomib sensitivity by inhibiting BRD4. Downregulation of circ-CCT3 attenuated bortezomib resistance of multiple myeloma via regulating miR-223-3p/BRD4 pathway, which provided a new potential target for multiple myeloma chemoresistance."
+        },
+        {
+            "pmid": "31902948",
+            "title": "High expression of chaperonin-containing TCP1 subunit 3 may induce dismal prognosis in multiple myeloma.",
+            "pubdate": "2020 Aug",
+            "abstract": "The prognosis role of CCT3 in MM and the possible pathways it involved were studied in our research. By analyzing ten independent datasets (including 48 healthy donors, 2220 MM, 73 MGUS, and 6 PCL), CCT3 was found to express higher in MM than healthy donors, and the expression level was gradually increased from MGUS, SMM, MM to PCL (all P\u2009<\u20090.01). By analyzing three independent datasets (GSE24080, GSE2658, and GSE4204), we found that CCT3 was a significant indicator of poor prognosis (all P\u2009<\u20090.01). KEGG and GSEA analysis showed that CCT3 expression was associated with JAK-STAT3 pathway, Hippo signaling pathway, and WNT signaling pathway. In addition, different expressed genes analysis revealed MYC, which was one of the downstream genes regulated by JAK-STAT3 pathway, was upregulated in MM. This confirms that JAK-STAT3 signaling pathway may promote the progress of disease which was regulated by CCT3 expression. Our study revealed that CCT3 may play a supporting role at the diagnosis of myeloid, and high expression of CCT3 suggested poor prognosis in MM. CCT3 expression may promote the progression of MM mainly by regulating MYC through JAK-STAT3 signaling pathway."
+        },
+        {
+            "pmid": "40860052",
+            "title": "Prognostic Significance of E2F8, LIN28b, MACC1, and CCT3 Genes in Breast Cancer: Implications for Survival and Therapeutic Stratification.",
+            "pubdate": "2025 Apr",
+            "abstract": "Breast cancer remains a leading cause of cancer-related mortality among women, highlighting the urgent need for reliable biomarkers that can aid in prognosis and therapeutic stratification."
+        },
+        {
+            "pmid": "41090353",
+            "title": "ANKRD55 is a key regulator of T cell inflammation in multiple sclerosis.",
+            "pubdate": "2025 Oct 15",
+            "abstract": "Multiple sclerosis (MS) is a progressive, chronic, and highly disabling neuroinflammatory disorder characterized by demyelination and T cell-driven inflammation. Pathogenic T cells play a central role in MS, but effective therapeutic targeting remains challenging. Here, we identified ankyrin repeat domain-containing protein 55 (ANKRD55) as a key regulator of T cell function by single-cell transcriptomic analysis of cerebrospinal fluid and blood from MS patients. ANKRD55 was predominantly expressed in CD4+ T cells in both compartments. Genetic ablation of Ankrd55 led to a robustly reduced disease severity and neuroinflammation in experimental autoimmune encephalomyelitis (EAE), a widely used animal model for MS. Furthermore, T cell-specific deficiency of Ankrd55 significantly impaired Th1 polarization and Th17 differentiation, reducing EAE pathogenicity. Mechanistically, we found that Ankrd55 deficiency disrupted T cell receptor (TCR) signaling integrity. We demonstrated that ANKRD55 regulates the formation of the immune synapse, an essential prerequisite for TCR activation, by interacting with subunits of the chaperonin-containing TCP1 (CCT) complex and modulating its activity, enhancing its assembly by competing with CCT5 for binding to TCP1, CCT3, and CCT6. This facilitates proper microtubule organization and TCR activation. These findings establish ANKRD55 as a critical regulator of TCR signaling and highlight its therapeutic potential in pathogenic T cell-driven autoimmune diseases."
+        },
+        {
+            "pmid": "37423931",
+            "title": "Loss of PMFBP1 Disturbs Mouse Spermatogenesis by Downregulating HDAC3 Expression.",
+            "pubdate": "2023 Aug",
+            "abstract": "Polyamine modulating factor 1 binding protein (PMFBP1) acts as a scaffold protein for the maintenance of sperm structure. The aim of this study was further to identify the new role and molecular mechanism of PMFBP1 during mouse spermatogenesis."
+        },
+        {
+            "pmid": "40400346",
+            "title": "Inhibition of tau aggregation by the CCT3 and CCT7 apical domains.",
+            "pubdate": "2025 Jun",
+            "abstract": "The eukaryotic chaperonin containing t-complex polypeptide 1 (CCT/TRiC) is a molecular chaperone that assists protein folding in an ATP-driven manner. It consists of two stacked identical rings that are each made up of eight distinct subunits. Here, we show that the apical domains of subunits CCT3 and CCT7 from humans are strong inhibitors of tau aggregation, which is associated with several neurological disorders such as Alzheimer's and Parkinson's diseases. Kinetic analyses and negative-stain electron microscopy indicate that the mechanism of inhibition of tau aggregation by the apical domains of subunits CCT3 and CCT7 differ. Aggregation of tau alone, or in the presence of the apical domain of subunit CCT7, can be described by a fragmentation model whereas in the presence of the apical domain of subunit CCT3, it fits a saturating elongation and fragmentation mechanism. Coarse-grained molecular dynamics simulations show that tau interacts with different regions in the apical domains of subunits CCT3 and CCT7, in agreement with their different inhibition mechanisms."
+        },
+        {
+            "pmid": "34860577",
+            "title": "Novel Insight Into the Association Between Obesity and Hepatocellular Carcinoma Occurrence and Recurrence: High-Throughput Microarray Data Set Analysis of Differentially Expressed Genes.",
+            "pubdate": "2021 Dec",
+            "abstract": "This study aims to identify potential biomarkers of hepatocellular carcinoma (HCC) occurrence/recurrence and obesity, along with the molecular mechanisms that involve these biomarkers."
+        },
+        {
+            "pmid": "39857430",
+            "title": "Ferroptosis Transcriptional Regulation and Prognostic Impact in Medulloblastoma Subtypes Revealed by RNA-Seq.",
+            "pubdate": "2025 Jan 15",
+            "abstract": "Medulloblastoma (MB) is the most common malignant brain tumor in children, typically arising during infancy and childhood. Despite multimodal therapies achieving a response rate of 70% in children older than 3 years, treatment remains challenging. Ferroptosis, a form of regulated cell death, can be induced in medulloblastoma cells in vitro using erastin or RSL3. Using two independent medulloblastoma RNA-sequencing cohorts (MB-PBTA and MTAB-10767), we investigated the expression of ferroptosis-related molecules through multiple approaches, including Weighted Gene Co-Expression Network Analysis (WGCNA), molecular subtype stratification, protein-protein interaction (PPI) networks, and univariable and multivariable overall survival analyses. A prognostic expression score was computed based on a cross-validated ferroptosis signature. In training and validation cohorts, the regulation of the ferroptosis transcriptional program distinguished the four molecular subtypes of medulloblastoma. WGCNA identified nine gene modules in the MB tumor transcriptome; five correlated with molecular subtypes, implicating pathways related to oxidative stress, hypoxia, and trans-synaptic signaling. One module, associated with disease recurrence, included epigenetic regulators and nucleosome organizers. Univariable survival analyses identified a 45-gene ferroptosis prognostic signature associated with nutrient sensing, cysteine and methionine metabolism, and trans-sulfuration within a one-carbon metabolism. The top ten unfavorable ferroptosis genes included CCT3, SNX5, SQOR, G3BP1, CARS1, SLC39A14, FAM98A, FXR1, TFAP2C, and ATF4. Patients with a high ferroptosis score showed a worse prognosis, particularly in the G3 and SHH subtypes. The PPI network highlighted IL6 and CBS as unfavorable hub genes. In a multivariable overall survival model, which included gender, age, and the molecular subtype classification, the ferroptosis expression score was validated as an independent adverse prognostic marker (hazard ratio: 5.8; p-value = 1.04 \u00d7 10-9). This study demonstrates that the regulation of the ferroptosis transcriptional program is linked to medulloblastoma molecular subtypes and patient prognosis. A cross-validated ferroptosis signature was identified in two independent RNA-sequencing cohorts, and the ferroptosis score was confirmed as an independent and adverse prognostic factor in medulloblastoma."
+        },
+        {
+            "pmid": "36292594",
+            "title": "Genomic Predictors of Brisk Walking Are Associated with Elite Sprinter Status.",
+            "pubdate": "2022 Sep 23",
+            "abstract": "Brisk walkers are physically more active, taller, have reduced body fat and greater physical fitness and muscle strength. The aim of our study was to determine whether genetic variants associated with increased walking pace were overrepresented in elite sprinters compared to controls. A total of 70 single-nucleotide polymorphisms (SNPs) previously identified in a genome-wide association study (GWAS) of self-reported walking pace in 450,967 European individuals were explored in relation to sprinter status. Genotyping of 137 Russian elite sprinters and 126 controls was performed using microarray technology. Favorable (i.e., high-speed-walking) alleles of 15 SNPs (FHL2 rs55680124 C, SLC39A8 rs13107325 C, E2F3 rs4134943 T, ZNF568 rs1667369 A, GDF5 rs143384 G, PPARG rs2920503 T, AUTS2 rs10452738 A, IGSF3 rs699785 A, CCT3 rs11548200 T, CRTAC1 rs2439823 A, ADAM15 rs11264302 G, C6orf106 rs205262 A, AKAP6 rs12883788 C, CRTC1 rs11881338 A, NRXN3 rs8011870 G) were identified as having positive associations with sprinter status (p < 0.05), of which IGSF3 rs699785 survived correction for multiple testing (p = 0.00004) and was linked (p = 0.042) with increased proportions of fast-twitch muscle fibers of m. vastus lateralis in physically active men (n = 67). Polygenic analysis revealed that individuals with \u226518 favorable alleles of the 15 SNPs have an increased odds ratio of being an elite sprinter when compared to those with \u226417 alleles (OR: 7.89; p < 0.0001). Using UK Biobank data, we also established the association of 14 favorable alleles with low BMI and fat percentage, 8 alleles with increased handgrip strength, and 7 alleles with increased height and fat-free mass. In conclusion, we have identified 15 new genetic markers associated with sprinter status."
+        },
+        {
+            "pmid": "38853921",
+            "title": "Analysis of gene expression profiles to elucidate racial differences in African American and White patients with Triple-negative breast cancer.",
+            "pubdate": "2024 Jun 2",
+            "abstract": "Triple-negative breast cancer (TNBC) is the second most diagnosed subtype of breast cancer. It is known to be the most aggressive one that lacks known targetable receptors. One of the concerns in TNBC is the disparities in its prevalence and tumor pathogenesis among women with non-Hispanic African American backgrounds. Despite extensive research, the genetic underpinnings that lead to these disparities remain elusive. The current study aims to provide initiative for further clinical research in the development of targeted therapy for TNBC. Gene expression profiles from African American (AA) and European American (EA) patients with TNBC were collected from Gene Expression Omnibus and performed differential gene expression (DEG)analysis. Candidate genes for a significant correlation between expression and survival rates for breast invasive carcinoma were analyzed using UALCAN. The DAVID annotation tool, Enrichr web server, KEGG database, and Gene Ontology (GO) database were used for functional enrichment analysis of target genes. The Network Analyst server was used to identify ligands with strong affinities, SeamDock server for molecular docking between the biomarkers/associated ligands and examined protein-protein interactions (PPI) from the STRING server. Data from public breast cancer cohorts was utilized to identify expression patterns associated with poor survival outcomes of AA patients with TNBC. Our results showed three genes of interest ( CCT3 , LSM2 , and MRPS16 ) and potential ligands for molecular docking. Molecular docking was performed for the ICG001 ligand to CCT3 (binding affinities of -9.3 kcal/mol and -8.9 kcal/mol) and other interacting proteins ( CDC20 and PPP2CA ) with high degrees of connectivity. The results determined molecular docking of ICG001 to the CDC20 protein resulted in the highest binding affinity. Our results demonstrated that CCT3 and its interacting partners could serve as potential biomarkers due to their association with the survival outcome of AA patients with TNBC and ICG 001 could be the therapeutic lead for these biomarkers."
+        },
+        {
+            "pmid": "40783519",
+            "title": "Machine learning-driven multi-omics analysis identifies a prognostic gene signature associated with programmed cell death and metabolism in hepatocellular carcinoma.",
+            "pubdate": "2025 Aug 9",
+            "abstract": "Hepatocellular carcinoma (HCC) is the most prevalent primary liver malignancy, contributing significantly to global mortality due to limited therapeutic options. Programmed cell death (PCD) and metabolism are key cancer hallmarks, influencing tumor progression and treatment response. However, their association in HCC remains insufficiently characterized."
+        },
+        {
+            "pmid": "41153715",
+            "title": "A Retrospective Study in Colorectal Adenocarcinoma Uncovers the Potential of Circ-CCT3 as a Predictor of Tumor Recurrence.",
+            "pubdate": "2025 Oct 6",
+            "abstract": "Background/Objectives: Colorectal cancer (CRC) is one of the most prevalent malignancies; this issue underlines the need for accurate molecular biomarkers for early detection and accurate prognosis. Circular RNAs (circRNAs) have recently emerged as very promising cancer biomarkers. The circular transcript of the chaperonin-containing TCP1 subunit 3 (CCT3) gene, namely circ-CCT3, is a significant oncogenic driver. In gastrointestinal malignancies, circ-CCT3 promotes tumor growth by sponging tumor-suppressor miRNAs. In this study, we examined whether circ-CCT3 expression can predict the prognosis of patients diagnosed with colorectal adenocarcinoma, the most frequent type of CRC. Methods: Total RNA was extracted from pulverized, fresh frozen colorectal tissues and reverse-transcribed. A previously developed, highly sensitive quantitative PCR (qPCR) assay was applied to determine circ-CCT3 expression in 216 primary colorectal adenocarcinoma tissue specimens and 86 paired normal colorectal tissues. Results: circ-CCT3 was significantly upregulated in colorectal adenocarcinoma tissues, in comparison to their non-cancerous tissue counterparts. Higher circ-CCT3 expression was associated with a poorer disease-free (DFS) and overall survival (OS) of colorectal adenocarcinoma patients. Interestingly, multivariate Cox regression showed that the prognostic value of circ-CCT3 expression regarding DFS was independent of other established prognosticators used in clinical practice, including TNM staging. Furthermore, the stratification of patients based on the TNM classification of the tumors revealed that increased circ-CCT3 levels predicted shorter DFS and OS intervals, especially in the subgroup of TNM stage II or III patients. Conclusions: Our study provides evidence that circ-CCT3 overexpression constitutes a promising molecular biomarker of poor prognosis in colorectal adenocarcinoma, independently predicting tumor recurrence."
+        },
+        {
+            "pmid": "39936033",
+            "title": "Proteomic analysis of whole blood to investigate the therapeutic effects of nervonic acid on cerebral ischemia-reperfusion injury in rats.",
+            "pubdate": "2025",
+            "abstract": "Blood proteomics offers a powerful approach for identifying disease-specific biomarkers. However, no reliable blood markers are currently available for the diagnosis stroke. Nervonic acid (NA), a vital long-chain monounsaturated fatty acid found in mammalian nervous tissue, shows promising therapeutic potential in neurological disorders. This study aimed to develop a reliable methodology for whole blood proteomics to identify early warning biomarkers and evaluate drug treatment efficacy."
+        },
+        {
+            "pmid": "27601642",
+            "title": "TRiC subunits enhance BDNF axonal transport and rescue striatal atrophy in Huntington's disease.",
+            "pubdate": "2016 Sep 20",
+            "abstract": "Corticostriatal atrophy is a cardinal manifestation of Huntington's disease (HD). However, the mechanism(s) by which mutant huntingtin (mHTT) protein contributes to the degeneration of the corticostriatal circuit is not well understood. We recreated the corticostriatal circuit in microfluidic chambers, pairing cortical and striatal neurons from the BACHD model of HD and its WT control. There were reduced synaptic connectivity and atrophy of striatal neurons in cultures in which BACHD cortical and striatal neurons were paired. However, these changes were prevented if WT cortical neurons were paired with BACHD striatal neurons; synthesis and release of brain-derived neurotrophic factor (BDNF) from WT cortical axons were responsible. Consistent with these findings, there was a marked reduction in anterograde transport of BDNF in BACHD cortical neurons. Subunits of the cytosolic chaperonin T-complex 1 (TCP-1) ring complex (TRiC or CCT for chaperonin containing TCP-1) have been shown to reduce mHTT levels. Both CCT3 and the apical domain of CCT1 (ApiCCT1) decreased the level of mHTT in BACHD cortical neurons. In cortical axons, they normalized anterograde BDNF transport, restored retrograde BDNF transport, and normalized lysosomal transport. Importantly, treating BACHD cortical neurons with ApiCCT1 prevented BACHD striatal neuronal atrophy by enhancing release of BDNF that subsequently acts through tyrosine receptor kinase B (TrkB) receptor on striatal neurons. Our findings are evidence that TRiC reagent-mediated reductions in mHTT enhanced BDNF delivery to restore the trophic status of BACHD striatal neurons."
+        },
+        {
+            "pmid": "33490650",
+            "title": "Impaired G2/M cell cycle arrest induces apoptosis in pyruvate carboxylase knockdown MDA-MB-231 cells.",
+            "pubdate": "2021 Mar",
+            "abstract": "Previous studies showed that suppression of pyruvate carboxylase (PC) expression in highly invasive breast cancer cell line, MDA-MB-231 inhibits cell growth as a consequence of the impaired cellular biosynthesis. However, the precise cellular mechanism underlying this growth restriction is unknown."
+        },
+        {
+            "pmid": "34132928",
+            "title": "Immunofluorescence studies to dissect the impact of Cockayne syndrome A alterations on the protein interaction and cellular localization.",
+            "pubdate": "2021 Jun 16",
+            "abstract": "Cockayne syndrome (CS), which was discovered by Alfred Cockayne nearly 75 years ago, is a rare autosomal recessive disorder characterized by growth failure, neurological dysfunction, premature aging, and other clinical features including microcephaly, ophthalmologic abnormalities, dental caries, and cutaneous photosensitivity. These alterations are caused by mutations in the CSA or CSB genes, both of which are involved in transcription-coupled nucleotide excision repair (TC-NER), the sub-pathway of NER that rapidly removes UV-induced DNA lesions which block the progression of the transcription machinery in the transcribed strand of active genes. Several studies assumed that CSA and CSB genes can play additional roles outside TC-NER, due to the wide variations in type and severity of the CS phenotype and the lack of a clear relationship between genotype and phenotype. To address this issue, our lab generated isogenic cell lines expressing wild type as well as different versions of mutated CSA proteins, fused at the C-terminus with the Flag and HA epitope tags (CSAFlag-HA). In unpublished data, the identity of the CSA-interacting proteins was determined by mass spectrometry. Among which three subunits (namely, CCT3, CCT8, and TCP1) of the TRiC/CCT complex appeared as novel interactors. TRiC is a chaperonin involved in the folding of newly synthesized or unfolded proteins. The aim of this study is directed to investigate by immunofluorescence analysis the impact of the selected CSA mutations on the subcellular localization of the CSA protein itself as well as on its novel interactors CCT3, CCT8, and TCP1."
+        }
+    ],
+    "pubmed_pmids": [
+        "35022268",
+        "34505628",
+        "31501420",
+        "36918801",
+        "34387610",
+        "31902948",
+        "40860052",
+        "41090353",
+        "37423931",
+        "40400346",
+        "34860577",
+        "39857430",
+        "36292594",
+        "38853921",
+        "40783519",
+        "41153715",
+        "39936033",
+        "27601642",
+        "33490650",
+        "34132928"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically for evidence of a genetic association between CCT3 and mean platelet volume (MPV).\n\n## Step-by-step analysis:\n\n**Searching for direct evidence of CCT3-MPV association:**\n- None of the abstracts mention mean platelet volume or platelet-related phenotypes as a primary outcome.\n- The papers focus on CCT3's role in cancer (hepatocellular carcinoma, head and neck squamous cell carcinoma, multiple myeloma, breast cancer, medulloblastoma, colorectal cancer), neurological disorders (Huntington's disease, Alzheimer's, Parkinson's), and autoimmune disease (multiple sclerosis).\n\n**Checking for indirect relevance:**\n- One paper (PMID: 36292594) mentions CCT3 rs11548200 in a GWAS context related to walking pace and sprinter status in humans, but this is unrelated to platelet volume.\n- Papers discussing CCT3's molecular functions (chaperonin activity, protein folding, interaction with various signaling pathways) do not establish a mechanistic link to platelet biogenesis or volume regulation.\n- The multiple sclerosis paper (PMID: 41090353) discusses CCT complex involvement in T cell function, not platelet biology.\n\n**Assessment of biological plausibility:**\n- While CCT3 is a chaperonin involved in protein folding, there is no literature presented suggesting it plays a role in megakaryocyte development, platelet biogenesis, or platelet size regulation.\n- No pathway analysis, expression data, or functional studies link CCT3 to platelet-related biology.\n\n**Conclusion:**\nThe provided literature contains no evidence\u2014direct, indirect, or mechanistic\u2014supporting a relationship between CCT3 and mean platelet volume. The co-mention of CCT3 in one GWAS paper is incidental and unrelated to platelet phenotypes.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles establish or suggest a relationship between CCT3 and mean platelet volume. While one study (PMID: 36292594) includes CCT3 rs11548200 in a GWAS of walking pace, this is unrelated to platelet biology. The remaining literature focuses on CCT3's roles in cancer, neurological disorders, and immune function, with no mechanistic or biological evidence linking CCT3 to platelet biogenesis, megakaryocyte development, or platelet size regulation. The gene and phenotype are not meaningfully connected in the provided literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles establish or suggest a relationship between CCT3 and mean platelet volume. While one study (PMID: 36292594) includes CCT3 rs11548200 in a GWAS of walking pace, this is unrelated to platelet biology. The remaining literature focuses on CCT3's roles in cancer, neurological disorders, and immune function, with no mechanistic or biological evidence linking CCT3 to platelet biogenesis, megakaryocyte development, or platelet size regulation. The gene and phenotype are not meaningfully connected in the provided literature.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "CCT3",
+        "gene_aliases": [
+            "CCTG",
+            "TRIC5"
+        ],
+        "phenotype": "mean platelet volume",
+        "synonyms": [
+            "MPV",
+            "mean platelet size",
+            "average platelet volume",
+            "platelet volume mean"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles establish or suggest a relationship between CCT3 and mean platelet volume. While one study (PMID: 36292594) includes CCT3 rs11548200 in a GWAS of walking pace, this is unrelated to platelet biology. The remaining literature focuses on CCT3's roles in cancer, neurological disorders, and immune function, with no mechanistic or biological evidence linking CCT3 to platelet biogenesis, megakaryocyte development, or platelet size regulation. The gene and phenotype are not meaningfully connected in the provided literature.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39414775",
+                "title": "Genetic architecture of routinely acquired blood tests in a British South Asian cohort.",
+                "abstract": "",
+                "year": "2024 Oct 16",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "40436827",
+                "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                "abstract": "",
+                "year": "2025 May 28",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "29403010",
+                "title": "Genetic analysis of quantitative traits in the Japanese population links cell types to complex human diseases.",
+                "abstract": "",
+                "year": "2018 Mar",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.013233,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.00124,
+                "total_cost": 0.002192
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.007197,
+                "output_cost": 0.003065,
+                "total_cost": 0.010262
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000499,
+                "output_cost": 0.00028,
+                "total_cost": 0.000779
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000163468",
+            "traits_count": 46,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_CCT3_mean_platelet_volume.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0976125",
+                    "name": "neurodevelopmental disorder with speech or visual impairment and brain hypomyelination",
+                    "score": 0.5938429637287936,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.47156491098195197,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.44494539201547145,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.3294051248520331,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.3207802073339913,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.2979929677062841,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.28325453033278963,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008002",
+                    "name": "physical activity measurement",
+                    "score": 0.2675476646991805,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.26123872856167046,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0020092",
+                    "name": "neuroinflammatory disorder",
+                    "score": 0.24887242635161178,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.24233326190090598,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0005178",
+                    "name": "osteoarthritis",
+                    "score": 0.23715674578595994,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007629",
+                    "name": "hemoglobin A1 measurement",
+                    "score": 0.23200581674301984,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004458",
+                    "name": "C-reactive protein measurement",
+                    "score": 0.22791812461507854,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022178",
+                    "name": "triglycerides in large VLDL measurement",
+                    "score": 0.223799484033144,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021902",
+                    "name": "cholesterol in large VLDL measurement ",
+                    "score": 0.21927483101247838,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000869",
+                    "name": "gait quality",
+                    "score": 0.21625423418332013,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004570",
+                    "name": "bilirubin measurement",
+                    "score": 0.177734605482255,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000275",
+                    "name": "atrial fibrillation",
+                    "score": 0.1766685671904317,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.1699936512054604,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.16239420628084703,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005265",
+                    "name": "blood urea nitrogen amount",
+                    "score": 0.1217672732427621,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007800",
+                    "name": "body fat percentage",
+                    "score": 0.11916812176902183,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045260",
+                    "name": "red blood cell density",
+                    "score": 0.11694808183284537,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.10989017875642286,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000571",
+                    "name": "lung adenocarcinoma",
+                    "score": 0.1073542085866447,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.10406569255353705,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022249",
+                    "name": "cholesteryl esters to total lipids in large LDL percentage ",
+                    "score": 0.10319835504754506,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.10282152573787276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022327",
+                    "name": "triglycerides to phosphoglycerides ratio ",
+                    "score": 0.0996255130801269,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.09723697955823662,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004348",
+                    "name": "hematocrit",
+                    "score": 0.09252112189836756,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.09049147728258128,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022268",
+                    "name": "free cholesterol in medium LDL measurement ",
+                    "score": 0.08708491675953067,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022283",
+                    "name": "free cholesterol to total lipids in medium LDL percentage ",
+                    "score": 0.07789277586544817,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000641",
+                    "name": "papillary thyroid carcinoma",
+                    "score": 0.07765079476896959,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.07740455233640306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0010482",
+                    "name": "body fat mass",
+                    "score": 0.07632800615539834,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.07573574107697953,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000756",
+                    "name": "melanoma",
+                    "score": 0.07571423598014762,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.07208054895340016,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000731",
+                    "name": "uterine fibroid",
+                    "score": 0.07149618807078678,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000726",
+                    "name": "Dementia",
+                    "score": 0.0629463708599463,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022271",
+                    "name": "free cholesterol in small LDL measurement ",
+                    "score": 0.05684234171333411,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002691",
+                    "name": "liver cancer",
+                    "score": 0.054607306828185216,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015372",
+                    "name": "autosomal dominant macrothrombocytopenia",
+                    "score": 0.05067309387581946,
+                    "matched": true
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39414775",
+                    "title": "Genetic architecture of routinely acquired blood tests in a British South Asian cohort.",
+                    "abstract": "",
+                    "year": "2024 Oct 16",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "40436827",
+                    "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                    "abstract": "",
+                    "year": "2025 May 28",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "29403010",
+                    "title": "Genetic analysis of quantitative traits in the Japanese population links cell types to complex human diseases.",
+                    "abstract": "",
+                    "year": "2018 Mar",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "Red cell distribution width\nmean corpuscular hemoglobin concentration\nerythrocyte volume\nmean corpuscular hemoglobin\nhematocrit\nreticulocyte count\nautosomal dominant macrothrombocytopenia",
+                "input_tokens": 499,
+                "output_tokens": 56
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.44494539201547145,
+        "raw_response": "Let me analyze the provided literature systematically for evidence of a genetic association between CCT3 and mean platelet volume (MPV).\n\n## Step-by-step analysis:\n\n**Searching for direct evidence of CCT3-MPV association:**\n- None of the abstracts mention mean platelet volume or platelet-related phenotypes as a primary outcome.\n- The papers focus on CCT3's role in cancer (hepatocellular carcinoma, head and neck squamous cell carcinoma, multiple myeloma, breast cancer, medulloblastoma, colorectal cancer), neurological disorders (Huntington's disease, Alzheimer's, Parkinson's), and autoimmune disease (multiple sclerosis).\n\n**Checking for indirect relevance:**\n- One paper (PMID: 36292594) mentions CCT3 rs11548200 in a GWAS context related to walking pace and sprinter status in humans, but this is unrelated to platelet volume.\n- Papers discussing CCT3's molecular functions (chaperonin activity, protein folding, interaction with various signaling pathways) do not establish a mechanistic link to platelet biogenesis or volume regulation.\n- The multiple sclerosis paper (PMID: 41090353) discusses CCT complex involvement in T cell function, not platelet biology.\n\n**Assessment of biological plausibility:**\n- While CCT3 is a chaperonin involved in protein folding, there is no literature presented suggesting it plays a role in megakaryocyte development, platelet biogenesis, or platelet size regulation.\n- No pathway analysis, expression data, or functional studies link CCT3 to platelet-related biology.\n\n**Conclusion:**\nThe provided literature contains no evidence\u2014direct, indirect, or mechanistic\u2014supporting a relationship between CCT3 and mean platelet volume. The co-mention of CCT3 in one GWAS paper is incidental and unrelated to platelet phenotypes.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles establish or suggest a relationship between CCT3 and mean platelet volume. While one study (PMID: 36292594) includes CCT3 rs11548200 in a GWAS of walking pace, this is unrelated to platelet biology. The remaining literature focuses on CCT3's roles in cancer, neurological disorders, and immune function, with no mechanistic or biological evidence linking CCT3 to platelet biogenesis, megakaryocyte development, or platelet size regulation. The gene and phenotype are not meaningfully connected in the provided literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "35022268",
+            "34505628",
+            "31501420",
+            "36918801",
+            "34387610",
+            "31902948",
+            "40860052",
+            "41090353",
+            "37423931",
+            "40400346",
+            "34860577",
+            "39857430",
+            "36292594",
+            "38853921",
+            "40783519",
+            "41153715",
+            "39936033",
+            "27601642",
+            "33490650",
+            "34132928"
+        ]
+    }
+}

@@ -1,0 +1,701 @@
+{
+    "gene_name": "UBR2",
+    "phenotype": "hip-circumference-mean",
+    "synonyms": [
+        "mean hip circumference",
+        "average hip circumference",
+        "hip girth",
+        "hip girth mean",
+        "HC",
+        "waist-hip circumference",
+        "hip measurement",
+        "hip circumference",
+        "gluteal circumference",
+        "buttock circumference",
+        "hip girth average",
+        "HC mean",
+        "hip circumference average"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "35245436",
+            "title": "Amelioration of hepatic steatosis by dietary essential amino acid-induced ubiquitination.",
+            "pubdate": "2022 Apr 21",
+            "abstract": "Nonalcoholic fatty liver disease (NAFLD) is a global health concern with no approved drugs. High-protein dietary intervention is currently the most effective treatment. However, its underlying mechanism is unknown. Here, using Drosophila oenocytes, the specialized hepatocyte-like cells, we find that dietary essential amino acids ameliorate hepatic steatosis by inducing polyubiquitination of Plin2, a lipid droplet-stabilizing protein. Leucine and isoleucine, two branched-chain essential amino acids, strongly bind to and activate the E3 ubiquitin ligase Ubr1, targeting Plin2 for degradation. We further show that the amino acid-induced Ubr1 activity is necessary to prevent steatosis in mouse livers and cultured human hepatocytes, providing molecular insight into the anti-NAFLD effects of dietary protein/amino acids. Importantly, split-intein-mediated trans-splicing expression of constitutively active UBR2, an Ubr1 family member, significantly ameliorates obesity-induced and high fat diet-induced hepatic steatosis in mice. Together, our results highlight activation of Ubr1 family proteins as a promising strategy in NAFLD treatment."
+        },
+        {
+            "pmid": "36252004",
+            "title": "UBR2 targets myosin heavy chain IIb and IIx for degradation: Molecular mechanism essential for cancer-induced muscle wasting.",
+            "pubdate": "2022 Oct 25",
+            "abstract": "Cancer cachexia is a lethal metabolic syndrome featuring muscle wasting with preferential loss of fast-twitching muscle mass through an undefined mechanism. Here, we show that cancer induces muscle wasting by selectively degrading myosin heavy chain (MHC) subtypes IIb and IIx through E3 ligase UBR2-mediated ubiquitylation. Induction of MHC loss and atrophy in C2C12 myotubes and mouse tibialis anterior (TA) by murine cancer cells required UBR2 up-regulation by cancer. Genetic gain or loss of UBR2 function inversely altered MHC level and muscle mass in TA of tumor-free mice. UBR2 selectively interacted with and ubiquitylated MHC-IIb and MHC-IIx through its substrate recognition and catalytic domain, respectively, in C2C12 myotubes. Elevation of UBR2 in muscle of tumor-bearing or free mice caused loss of MHC-IIb and MHC-IIx but not MHC-I and MHC-IIa or other myofibrillar proteins, including \u03b1-actin, troponin, tropomyosin, and tropomodulin. Muscle-specific knockout of UBR2 spared KPC tumor-bearing mice from losing MHC-IIb and MHC-IIx, fast-twitching muscle mass, cross-sectional area, and contractile force. The rectus abdominis (RA) muscle of patients with cachexia-prone cancers displayed a selective reduction of MHC-IIx in correlation with higher UBR2 levels. These data suggest that UBR2 is a regulator of MHC-IIb/IIx essential for cancer-induced muscle wasting, and that therapeutic interventions can be designed by blocking UBR2 up-regulation by cancer."
+        },
+        {
+            "pmid": "16606826",
+            "title": "Impaired neurogenesis and cardiovascular development in mice lacking the E3 ubiquitin ligases UBR1 and UBR2 of the N-end rule pathway.",
+            "pubdate": "2006 Apr 18",
+            "abstract": "The N-end rule relates the in vivo half-life of a protein to the identity of its N-terminal residue. A subset of degradation signals recognized by the N-end rule pathway comprises the signals, called N-degrons, whose determinants include destabilizing N-terminal residues. Our previous work identified a family of at least four mammalian E3 ubiquitin ligases, including UBR1 and UBR2, that share the UBR box and recognize N-degrons. These E3 enzymes mediate the multifunctional N-end rule pathway, but their individual roles are just beginning to emerge. Mutations of UBR1 in humans are the cause of Johanson-Blizzard syndrome. UBR1 and UBR2 are 46% identical and appear to be indistinguishable in their recognition of N-degrons. UBR1-/- mice are viable but have defects that include pancreatic insufficiency, similarly to UBR1-/- human patients with Johanson-Blizzard syndrome. UBR2-/- mice are inviable in some strain backgrounds and are defective in male meiosis. To examine functional relationships between UBR1 and UBR2, we constructed mouse strains lacking both of these E3s. We report here that UBR1-/-UBR2-/- embryos die at midgestation, with defects in neurogenesis and cardiovascular development. These defects included reduced proliferation as well as precocious migration and differentiation of neural progenitor cells. The expression of regulators such as D-type cyclins and Notch1 was also altered in UBR1-/-UBR2-/- embryos. We conclude that the functions of UBR1 and UBR2 are significantly divergent, in part because of differences in their expression patterns and possibly also because of differences in their recognition of protein substrates that contain degradation signals other than N-degrons."
+        },
+        {
+            "pmid": "26940145",
+            "title": "Association of single nucleotide polymorphisms in UBR2 gene with idiopathic aspermia or oligospermia in Sichuan, China.",
+            "pubdate": "2016 Dec",
+            "abstract": "The associations between three single nucleotide polymorphisms (SNPs; rs3749897, rs16895863 and rs373341) of UBR2 gene and idiopathic aspermia or oligospermia were investigated in this study by a case-control experiment with 149 fertile and 316 infertile men, including 244 patients with idiopathic aspermia and 72 patients with severe oligospermia. The time-of-flight mass spectrometry (Sequenom\u00a0MassARRAY\u00ae \u00a0system) was used in this study. A significant difference between the oligospermia men (oligospermia group) and the fertile men (control group) was observed in this research (odds ratio [OR]: 2.764; 95% CI: 95% confidence interval [CI]: 1.171-6.525; P\u00a0=\u00a00.017), which could indicate that the combined AT-TC-CC genotype in the UBR2 gene (rs16895863, rs373341, rs3749897 respectively) is a possible risk of idiopathic oligospermia for men in Sichuan, China."
+        },
+        {
+            "pmid": "34922125",
+            "title": "Burden of rare coding variants in an Italian cohort of familial multiple sclerosis.",
+            "pubdate": "2022 Jan 15",
+            "abstract": "Multiple Sclerosis (MS) is a chronic inflammatory and neurodegenerative demyelinating disease of the central nervous system. It is a complex and heterogeneous disease caused by a combination of genetic and environmental factors, and it can cluster in families."
+        },
+        {
+            "pmid": "33340455",
+            "title": "UBR7 functions with UBR5 in the Notch signaling pathway and is involved in a neurodevelopmental syndrome with epilepsy, ptosis, and hypothyroidism.",
+            "pubdate": "2021 Jan 7",
+            "abstract": "The ubiquitin-proteasome system facilitates the degradation of unstable or damaged proteins. UBR1-7, which are members of hundreds of E3 ubiquitin ligases, recognize and regulate the half-life of specific proteins on the basis of their N-terminal sequences (\"N-end rule\"). In seven individuals with intellectual disability, epilepsy, ptosis, hypothyroidism, and genital anomalies, we uncovered bi-allelic variants in UBR7. Their phenotype differs significantly from that of Johanson-Blizzard syndrome (JBS), which is caused by bi-allelic variants in UBR1, notably by the presence of epilepsy and the absence of exocrine pancreatic insufficiency and hypoplasia of nasal alae. While the mechanistic etiology of JBS remains uncertain, mutation of both Ubr1 and Ubr2 in the mouse or of the C.\u00a0elegans UBR5 ortholog results in Notch signaling defects. Consistent with a potential role in Notch signaling, C.\u00a0elegans ubr-7 expression partially overlaps with that of ubr-5, including in neurons, as well as the distal tip cell that plays a crucial role in signaling to germline stem cells via the Notch signaling pathway. Analysis of ubr-5 and ubr-7 single mutants and double mutants revealed genetic interactions with the Notch receptor gene glp-1 that influenced development and embryo formation. Collectively, our findings further implicate the UBR protein family and the Notch signaling pathway in a neurodevelopmental syndrome with epilepsy, ptosis, and hypothyroidism that differs from JBS. Further studies exploring a potential role in histone regulation are warranted given clinical overlap with KAT6B disorders and the interaction of UBR7 and UBR5 with histones."
+        },
+        {
+            "pmid": "22616001",
+            "title": "UBR2 of the N-end rule pathway is required for chromosome stability via histone ubiquitylation in spermatocytes and somatic cells.",
+            "pubdate": "2012",
+            "abstract": "The N-end rule pathway is a proteolytic system in which its recognition components (N-recognins) recognize destabilizing N-terminal residues of short-lived proteins as an essential element of specific degrons, called N-degrons. The RING E3 ligases UBR2 and UBR1 are major N-recognins that share size (200 kDa), conserved domains and substrate specificities to N-degrons. Despite the known function of the N-end rule pathway in degradation of cytosolic proteins, the major phenotype of UBR2-deficient male mice is infertility caused by arrest of spermatocytes at meiotic prophase I. UBR2-deficient spermatocytes are impaired in transcriptional silencing of sex chromosome-linked genes and ubiquitylation of histone H2A. In this study we show that the recruitment of UBR2 to meiotic chromosomes spatiotemporally correlates to the induction of chromatin-associated ubiquitylation, which is significantly impaired in UBR2-deficient spermatocytes. UBR2 functions as a scaffold E3 that promotes HR6B/UbcH2-dependent ubiquitylation of H2A and H2B but not H3 and H4, through a mechanism distinct from typical polyubiquitylation. The E3 activity of UBR2 in histone ubiquitylation is allosterically activated by dipeptides bearing destabilizing N-terminal residues. Insufficient monoubiquitylation and polyubiquitylation on UBR2-deficient meiotic chromosomes correlate to defects in double strand break (DSB) repair and other meiotic processes, resulting in pachytene arrest at stage IV and apoptosis. Some of these functions of UBR2 are observed in somatic cells, in which UBR2 is a chromatin-binding protein involved in chromatin-associated ubiquitylation upon DNA damage. UBR2-deficient somatic cells show an array of chromosomal abnormalities, including hyperproliferation, chromosome instability, and hypersensitivity to DNA damage-inducing reagents. UBR2-deficient mice enriched in C57 background die upon birth with defects in lung expansion and neural development. Thus, UBR2, known as the recognition component of a major cellular proteolytic system, is associated with chromatin and controls chromatin dynamics and gene expression in both germ cells and somatic cells."
+        },
+        {
+            "pmid": "32521490",
+            "title": "BPTES inhibits anthrax lethal toxin-induced inflammatory response.",
+            "pubdate": "2020 Aug",
+            "abstract": "Bacillus anthracis is a lethal agent of anthrax disease and the toxins are required in anthrax pathogenesis. The anthrax lethal toxin can trigger NLRP1b inflammasome activation and pyroptosis. Although the underlying mechanism is well understood, the medications targeting the NLRP1b inflammasome are not available in the clinic. Herein, we describe that BPTES, a known Glutaminase (GLS) inhibitor, is an effective NLRP1b inflammasome inhibitor. BPTES could effectively and specifically suppress NLRP1b inflammasome activation in macrophages but have no effects on NLRP3, NLRC4 and AIM2 inflammasome activation. Mechanistically, BPTES alleviated the UBR2 mediated proteasomal degradation pathway of the NLRP1b N terminus, thus blocking the release of the CARD domain for subsequent caspase-1 processing. Furthermore, BPTES could prevent disease progression in mice challenged with the anthrax lethal toxin. Taken together, our studies indicate that BPTES can be a promising pharmacological inhibitor to treat anthrax lethal toxin-related inflammatory diseases."
+        },
+        {
+            "pmid": "20462952",
+            "title": "Ubr1 and Ubr2 function in a quality control pathway for degradation of unfolded cytosolic proteins.",
+            "pubdate": "2010 Jul 1",
+            "abstract": "Quality control systems facilitate polypeptide folding and degradation to maintain protein homeostasis. Molecular chaperones promote folding, whereas the ubiquitin/proteasome system mediates degradation. We show here that Saccharomyces cerevisiae Ubr1 and Ubr2 ubiquitin ligases promote degradation of unfolded or misfolded cytosolic polypeptides. Ubr1 also catalyzes ubiquitinylation of denatured but not native luciferase in a purified system. This activity is based on the direct interaction of denatured luciferase with Ubr1, although Hsp70 stimulates polyubiquitinylation of the denatured substrate. We also report that loss of Ubr1 and Ubr2 function suppressed the growth arrest phenotype resulting from chaperone mutation. This correlates with increased protein kinase maturation and indicates partitioning of foldable conformers toward the proteasome. Our findings, based on the efficiency of this quality control system, suggest that the cell trades growth potential to avert the potential toxicity associated with accumulation of unfolded or misfolded proteins. Ubr1 and Ubr2 therefore represent E3 components of a novel quality control pathway for proteins synthesized on cytosolic ribosomes."
+        },
+        {
+            "pmid": "34385509",
+            "title": "Mapping gene and gene pathways associated with coronary artery disease: a CARDIoGRAM exome and multi-ancestry UK biobank analysis.",
+            "pubdate": "2021 Aug 12",
+            "abstract": "Coronary artery disease (CAD) genome-wide association studies typically focus on single nucleotide variants (SNVs), and many potentially associated SNVs fail to reach the GWAS significance threshold. We performed gene and pathway-based association (GBA) tests on publicly available Coronary ARtery DIsease Genome wide Replication and Meta-analysis consortium Exome (n\u2009=\u2009120,575) and multi ancestry pan UK Biobank study (n\u2009=\u2009442,574) summary data using versatile gene-based association study (VEGAS2) and Multi-marker analysis of genomic annotation (MAGMA) to identify novel genes and pathways associated with CAD. We included only exonic SNVs and excluded regulatory regions. VEGAS2 and MAGMA ranked genes and pathways based on aggregated SNV test statistics. We used Bonferroni corrected gene and pathway significance threshold at 3.0\u2009\u00d7\u200910-6 and 1.0\u2009\u00d7\u200910-5, respectively. We also report the top one percent of ranked genes and pathways. We identified 17 top enriched genes with four genes (PCSK9, FAM177, LPL, ARGEF26), reaching statistical significance (p\u2009\u2264\u20093.0\u2009\u00d7\u200910-6) using both GBA tests in two GWAS studies. In addition, our analyses identified ten genes (DUSP13, KCNJ11, CD300LF/RAB37, SLCO1B1, LRRFIP1, QSER1, UBR2, MOB3C, MST1R, and ABCC8) with previously unreported associations with CAD, although none of the single SNV associations within the genes were genome-wide significant. Among the top 1% non-lipid pathways, we detected pathways regulating coagulation, inflammation, neuronal aging, and wound healing."
+        },
+        {
+            "pmid": "15317757",
+            "title": "RECQL4, mutated in the Rothmund-Thomson and RAPADILINO syndromes, interacts with ubiquitin ligases UBR1 and UBR2 of the N-end rule pathway.",
+            "pubdate": "2004 Oct 15",
+            "abstract": "The Rothmund-Thomson syndrome (growth retardation, skin and bone defects, predisposition to cancer) and the RAPADILINO syndrome are caused by mutations in the RECQL4 gene. The 133 kDa RECQL4 is a putative DNA helicase, a member of the family that includes the BLM and WRN helicases. The latter are mutated, respectively, in the Bloom and Werner syndromes, whose manifestations include predisposition to cancer. Using antibodies to human RECQL4, we found that the bulk of RECQL4 was present in a cytoplasmic extract of HeLa cells, in contrast to the largely nuclear BLM and WRN helicases. However, in untransformed WI-38 fibroblasts, RECQL4 was found to be largely nuclear, and was present at significantly lower total levels than in transformed HeLa cells. RECQL4 from HeLa cells was isolated as a stable complex with UBR1 and UBR2. These 200 kDa proteins are ubiquitin ligases of the N-end rule pathway, whose substrates include proteins with destabilizing N-terminal residues. The functions of this proteolytic pathway include the regulation of peptide import, chromosome stability, meiosis, apoptosis and cardiovascular development. Although the known role of UBR1 and UBR2 is to mediate polyubiquitylation (and subsequent degradation) of their substrates, the UBR1/2-bound RECQL4 was not ubiquitylated in vivo, and was a long-lived protein in HeLa cells. The isolated RECQL4-UBR1/2 complex had a DNA-stimulated ATPase activity, but was inactive in DNA-based assays for helicases and translocases, the assays in which the BLM helicase was active. We discuss ramifications of these results, possible functions of RECQL4, and the involvement of the N-end rule pathway."
+        },
+        {
+            "pmid": "30705122",
+            "title": "p300 Mediates Muscle Wasting in Lewis Lung Carcinoma.",
+            "pubdate": "2019 Apr 1",
+            "abstract": "C/EBP\u03b2 is a key mediator of cancer-induced skeletal muscle wasting. However, the signaling mechanisms that activate C/EBP\u03b2 in the cancer milieu are poorly defined. Here, we report cancer-induced muscle wasting requires the transcriptional cofactor p300, which is critical for the activation of C/EBP\u03b2. Conditioned media from diverse types of tumor cells as well as recombinant HSP70 and HSP90 provoked rapid acetylation of C/EBP\u03b2 in myotubes, particularly at its Lys39 residue. Overexpression of C/EBP\u03b2 with mutated Lys39 impaired Lewis lung carcinoma (LLC)-induced activation of the C/EBP\u03b2-dependent catabolic response, which included upregulation of E3 ligases UBR2 and atrogin1/MAFbx, increased LC3-II, and loss of muscle proteins both in myotubes and mouse muscle. Silencing p300 in myotubes or overexpressing a dominant negative p300 mutant lacking acetyltransferase activity in mouse muscle attenuated LLC tumor-induced muscle catabolism. Administration of pharmacologic p300 inhibitor C646, but not PCAF/GCN5 inhibitor CPTH6, spared LLC tumor-bearing mice from muscle wasting. Furthermore, mice with muscle-specific p300 knockout were resistant to LLC tumor-induced muscle wasting. These data suggest that p300 is a key mediator of LLC tumor-induced muscle wasting whose acetyltransferase activity may be targeted for therapeutic benefit in this disease. SIGNIFICANCE: These findings demonstrate that tumor-induced muscle wasting in mice is abrogated by knockout, mutation of Lys39 or Asp1399, and pharmacologic inhibition of p300.Graphical Abstract: http://cancerres.aacrjournals.org/content/canres/79/7/1331/F1.large.jpg."
+        },
+        {
+            "pmid": "26913136",
+            "title": "The Ubr2 Gene is Expressed in Skeletal Muscle Atrophying as a Result of Hind Limb Suspension, but not Merg1a Expression Alone.",
+            "pubdate": "2014 Sep 23",
+            "abstract": "Skeletal muscle (SKM) atrophy is a potentially debilitating condition induced by muscle disuse, denervation, many disease states, and aging. The ubiquitin proteasome pathway (UPP) contributes greatly to the protein loss suffered in muscle atrophy. The MERG1a K(+) channel is known to induce UPP activity and atrophy in SKM. It has been further demonstrated that the mouse ether-a-gogo-related gene (Merg)1a channel modulates expression of MURF1, an E3 ligase component of the UPP, while it does not affect expression of the UPP E3 ligase Mafbx/ATROGIN1. Because the UBR2 E3 ligase is known to participate in SKM atrophy, we have investigated the effect of Merg1a expression and hind limb suspension on Ubr2 expression. Here, we report that hind limb suspension results in a significant 25.6% decrease in mouse gastrocnemius muscle fiber cross sectional area (CSA) and that electro-transfer of Merg1a alone into gastrocnemius muscles yields a 15.3% decrease in CSA after 7 days. More interestingly, we discovered that hind limb suspension caused a significant 8-fold increase in Merg1a expression and a significant 4.7-fold increase in Ubr2 transcript after 4 days, while electro-transfer of Merg1a into gastrocnemius muscles resulted in a significant 6.2-fold increase in Merg1a transcript after 4 days but had no effect on Ubr2 expression. In summary, the MERG1a K(+) channel, known to induce atrophy and MURF1 E3 ligase expression, does not affect UBR2 E3 ligase transcript levels. Therefore, to date, the MERG1a channel's contribution to UPP activity appears mainly to be through up-regulation of Murf1 gene expression."
+        },
+        {
+            "pmid": "41123701",
+            "title": "TAK-242 inhibits toll-like receptor-4 signaling and attenuates cancer-associated muscle atrophy via the p38-C/EBP\u03b2 pathway.",
+            "pubdate": "2025 Oct 22",
+            "abstract": "Cancer cachexia is a paraneoplastic syndrome characterized by progressive muscle atrophy, which negatively impacts treatment efficacy, quality of life, and survival in individuals with cancer. Despite extensive research, no effective medical intervention has completely reversed cachexia, primarily due to an incomplete understanding of its pathogenesis. Toll-like receptor 4 (TLR4) plays an important role in inflammation and metabolic regulation. In this study, the role of TLR4 in muscle catabolism was investigated, with a focus on its regulation of the p38 mitogen-activated protein kinase (MAPK)-mediated activation of C/enhancer-binding protein beta (C/EBP\u03b2) pathway."
+        },
+        {
+            "pmid": "33095795",
+            "title": "Screening of targeted panel genes in Brazilian patients with primary ovarian insufficiency.",
+            "pubdate": "2020",
+            "abstract": "Primary ovarian insufficiency (POI) is a heterogeneous disorder associated with several genes. The majority of cases are still unsolved. Our aim was to identify the molecular diagnosis of a Brazilian cohort with POI. Genetic analysis was performed using a customized panel of targeted massively parallel sequencing (TMPS) and the candidate variants were confirmed by Sanger sequencing. Additional copy number variation (CNV) analysis of TMPS samples was performed by CONTRA. Fifty women with POI (29 primary amenorrhea and 21 secondary amenorrhea) of unknown molecular diagnosis were included in this study, which was conducted in a tertiary referral center of clinical endocrinology. A genetic defect was obtained in 70% women with POI using the customized TMPS panel. Twenty-four pathogenic variants and two CNVs were found in 48% of POI women. Of these variants, 16 genes were identified as BMP8B, CPEB1, INSL3, MCM9, GDF9, UBR2, ATM, STAG3, BMP15, BMPR2, DAZL, PRDM1, FSHR, EIF4ENIF1, NOBOX, and GATA4. Moreover, a microdeletion and microduplication in the CPEB1 and SYCE1 genes, respectively, were also identified in two distinct patients. The genetic analysis of eleven patients was classified as variants of uncertain clinical significance whereas this group of patients harbored at least two variants in different genes. Thirteen patients had benign or no rare variants, and therefore the genetic etiology remained unclear. In conclusion, next-generation sequencing (NGS) is a highly effective approach to identify the genetic diagnoses of heterogenous disorders, such as POI. A molecular etiology allowed us to improve the disease knowledge, guide decisions about prevention or treatment, and allow familial counseling avoiding future comorbidities."
+        },
+        {
+            "pmid": "32232464",
+            "title": "Tex19.1 inhibits the N-end rule pathway and maintains acetylated SMC3 cohesin and sister chromatid cohesion in oocytes.",
+            "pubdate": "2020 May 4",
+            "abstract": "Age-dependent oocyte aneuploidy, a major cause of Down syndrome, is associated with declining sister chromatid cohesion in postnatal oocytes. Here we show that cohesion in postnatal mouse oocytes is regulated by Tex19.1. We show Tex19.1-/- oocytes have defects maintaining chiasmata, missegregate their chromosomes during meiosis, and transmit aneuploidies to the next generation. Furthermore, we show that mouse Tex19.1 inhibits N-end rule protein degradation mediated by its interacting partner UBR2, and that Ubr2 itself has a previously undescribed role in negatively regulating the acetylated SMC3 subpopulation of cohesin in mitotic somatic cells. Lastly, we show that acetylated SMC3 is associated with meiotic chromosome axes in mouse oocytes, and that this population of cohesin is specifically depleted in the absence of Tex19.1. These findings indicate that Tex19.1 regulates UBR protein activity to maintain acetylated SMC3 and sister chromatid cohesion in postnatal oocytes and prevent aneuploidy from arising in the female germline."
+        },
+        {
+            "pmid": "21573678",
+            "title": "Single nucleotide polymorphism in the UBR2 gene may be a genetic risk factor for Japanese patients with azoospermia by meiotic arrest.",
+            "pubdate": "2011 Aug",
+            "abstract": "To investigate the association between the UBR2 gene and the risk of azoospermia caused by meiotic arrest."
+        },
+        {
+            "pmid": "24121706",
+            "title": "PINK1 is degraded through the N-end rule pathway.",
+            "pubdate": "2013 Nov 1",
+            "abstract": "PINK1, a mitochondrial serine/threonine kinase, is the product of a gene mutated in an autosomal recessive form of Parkinson disease. PINK1 is constitutively degraded by an unknown mechanism and stabilized selectively on damaged mitochondria where it can recruit the E3 ligase PARK2/PARKIN to induce mitophagy. Here, we show that, under steady-state conditions, endogenous PINK1 is constitutively and rapidly degraded by E3 ubiquitin ligases UBR1, UBR2 and UBR4 through the N-end rule pathway. Following precursor import into mitochondria, PINK1 is cleaved in the transmembrane segment by a mitochondrial intramembrane protease PARL generating an N-terminal destabilizing amino acid and then retrotranslocates from mitochondria to the cytosol for N-end recognition and proteasomal degradation. Thus, sequential actions of mitochondrial import, PARL-processing, retrotranslocation and recognition by N-end rule E3 enzymes for the ubiquitin proteosomal degradation defines the rapid PINK1 turnover. PINK1 steady-state elimination by the N-end rule identifies a novel organelle to cytoplasm turnover pathway that yields a mechanism to flag damaged mitochondria for autophagic elimination."
+        },
+        {
+            "pmid": "23825544",
+            "title": "Genome-wide association studies for growth and meat production traits in sheep.",
+            "pubdate": "2013",
+            "abstract": "Growth and meat production traits are significant economic traits in sheep. The aim of the study is to identify candidate genes affecting growth and meat production traits at genome level with high throughput single nucleotide polymorphisms (SNP) genotyping technologies."
+        },
+        {
+            "pmid": "31170158",
+            "title": "Exome sequencing in multiple sclerosis families identifies 12 candidate genes and nominates biological pathways for the genesis of disease.",
+            "pubdate": "2019 Jun",
+            "abstract": "Multiple sclerosis (MS) is an inflammatory disease of the central nervous system characterized by myelin loss and neuronal dysfunction. Although the majority of patients do not present familial aggregation, Mendelian forms have been described. We performed whole-exome sequencing analysis in 132 patients from 34 multi-incident families, which nominated likely pathogenic variants for MS in 12 genes of the innate immune system that regulate the transcription and activation of inflammatory mediators. Rare missense or nonsense variants were identified in genes of the fibrinolysis and complement pathways (PLAU, MASP1, C2), inflammasome assembly (NLRP12), Wnt signaling (UBR2, CTNNA3, NFATC2, RNF213), nuclear receptor complexes (NCOA3), and cation channels and exchangers (KCNG4, SLC24A6, SLC8B1). These genes suggest a disruption of interconnected immunological and pro-inflammatory pathways as the initial event in the pathophysiology of familial MS, and provide the molecular and biological rationale for the chronic inflammation, demyelination and neurodegeneration observed in MS patients."
+        }
+    ],
+    "pubmed_pmids": [
+        "35245436",
+        "36252004",
+        "16606826",
+        "26940145",
+        "34922125",
+        "33340455",
+        "22616001",
+        "32521490",
+        "20462952",
+        "34385509",
+        "15317757",
+        "30705122",
+        "26913136",
+        "41123701",
+        "33095795",
+        "32232464",
+        "21573678",
+        "24121706",
+        "23825544",
+        "31170158"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant studies**\n\nI need to find studies that directly link UBR2 variants/function to hip-circumference-mean (a measure of body fat distribution/obesity phenotype).\n\n**Step 2: Review each article**\n\n1. **PMID 35245436** - UBR2 and hepatic steatosis (NAFLD): Related to obesity/metabolic disease but not hip circumference specifically.\n\n2. **PMID 36252004** - UBR2 and muscle wasting in cancer: About muscle mass loss, not hip circumference.\n\n3. **PMID 16606826** - UBR1/UBR2 knockout mice neurogenesis/cardiovascular: Developmental phenotypes, not body composition.\n\n4. **PMID 26940145** - UBR2 SNPs and male infertility: Reproductive phenotype, not hip circumference.\n\n5. **PMID 34922125** - Multiple sclerosis burden: Not relevant to UBR2 or hip circumference.\n\n6. **PMID 33340455** - UBR7 and neurodevelopmental syndrome: Different UBR family member, not hip circumference.\n\n7. **PMID 22616001** - UBR2 and chromosome stability/histone ubiquitylation: Cellular/meiotic function, not body composition.\n\n8. **PMID 32521490** - BPTES and anthrax toxin: Not relevant to hip circumference.\n\n9. **PMID 20462952** - Ubr1/Ubr2 quality control pathway: Yeast study, not human, not hip circumference.\n\n10. **PMID 34385509** - Gene-based association with coronary artery disease: **This mentions UBR2 as one of ten genes with \"previously unreported associations with CAD\"** - but CAD is not hip circumference.\n\n11. **PMID 15317757** - RECQL4 and UBR1/UBR2 interaction: DNA helicase function, not body composition.\n\n12. **PMID 30705122** - p300 and muscle wasting: About muscle catabolism, not hip circumference.\n\n13. **PMID 26913136** - Ubr2 expression in skeletal muscle atrophy: About muscle fiber cross-sectional area, not hip circumference.\n\n14. **PMID 41123701** - TLR4 and cancer-associated muscle atrophy: Muscle wasting, not hip circumference.\n\n15. **PMID 33095795** - Targeted panel genes in primary ovarian insufficiency: **Mentions UBR2 as one of 16 genes identified in POI patients** - but POI is not hip circumference.\n\n16. **PMID 32232464** - Tex19.1 and N-end rule pathway: Oocyte cohesion, not body composition.\n\n17. **PMID 21573678** - UBR2 SNP and azoospermia: Male infertility, not hip circumference.\n\n18. **PMID 24121706** - PINK1 degradation via N-end rule: Mitochondrial protein degradation, not body composition.\n\n19. **PMID 23825544** - GWAS for growth and meat production in sheep: Animal study, not human hip circumference.\n\n20. **PMID 31170158** - Exome sequencing in MS families: **Mentions UBR2 among candidate genes** but in context of MS pathogenesis, not hip circumference.\n\n**Step 3: Conclusion**\n\nNone of the provided articles establish, demonstrate, or credibly suggest a relationship between UBR2 and hip-circumference-mean. While UBR2 is mentioned in several studies related to metabolic disease (NAFLD, CAD) and body composition (muscle wasting), there is no direct evidence linking UBR2 variants to hip circumference measurements. The mentions are incidental and do not provide a logical mechanistic or genetic basis for hip circumference specifically.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence linking UBR2 variants or function to hip-circumference-mean. While UBR2 is mentioned in studies of metabolic disease (NAFLD, CAD) and muscle wasting, these are distinct phenotypes from hip circumference measurement. UBR2's known roles involve the N-end rule proteolytic pathway, histone ubiquitylation, meiosis, and muscle protein degradation\u2014none of which directly address body fat distribution or hip circumference. The co-mentions of UBR2 in obesity-related contexts (NAFLD, CAD) are too indirect and lack specific genetic or mechanistic evidence for hip circumference.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence linking UBR2 variants or function to hip-circumference-mean. While UBR2 is mentioned in studies of metabolic disease (NAFLD, CAD) and muscle wasting, these are distinct phenotypes from hip circumference measurement. UBR2's known roles involve the N-end rule proteolytic pathway, histone ubiquitylation, meiosis, and muscle protein degradation\u2014none of which directly address body fat distribution or hip circumference. The co-mentions of UBR2 in obesity-related contexts (NAFLD, CAD) are too indirect and lack specific genetic or mechanistic evidence for hip circumference.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "UBR2",
+        "gene_aliases": [
+            "C6ORF133",
+            "BA49A4.1",
+            "DJ392M17.3",
+            "KIAA0349"
+        ],
+        "phenotype": "hip-circumference-mean",
+        "synonyms": [
+            "mean hip circumference",
+            "average hip circumference",
+            "hip girth",
+            "hip girth mean",
+            "HC",
+            "waist-hip circumference",
+            "hip measurement",
+            "hip circumference",
+            "gluteal circumference",
+            "buttock circumference",
+            "hip girth average",
+            "HC mean",
+            "hip circumference average"
+        ],
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence linking UBR2 variants or function to hip-circumference-mean. While UBR2 is mentioned in studies of metabolic disease (NAFLD, CAD) and muscle wasting, these are distinct phenotypes from hip circumference measurement. UBR2's known roles involve the N-end rule proteolytic pathway, histone ubiquitylation, meiosis, and muscle protein degradation\u2014none of which directly address body fat distribution or hip circumference. The co-mentions of UBR2 in obesity-related contexts (NAFLD, CAD) are too indirect and lack specific genetic or mechanistic evidence for hip circumference.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "37280435",
+                "title": "Genetic evidence that high BMI in childhood has a protective effect on intermediate diabetes traits, including measures of insulin sensitivity and secretion, after accounting for BMI in adulthood.",
+                "abstract": "",
+                "year": "2023 Aug",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "39134668",
+                "title": "A Genomics England haplotype reference panel and imputation of UK Biobank.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            }
+        ],
+        "run_price_total": 0.017372,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00096,
+                "output_cost": 0.001795,
+                "total_cost": 0.002755
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.00817,
+                "output_cost": 0.005804999999999999,
+                "total_cost": 0.013975
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000532,
+                "output_cost": 0.00010999999999999999,
+                "total_cost": 0.000642
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000024048",
+            "traits_count": 49,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_UBR2_hip-circumference-mean.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.47601240983011495,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.4346094606662294,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007993",
+                    "name": "lymphocyte percentage of leukocytes",
+                    "score": 0.40753238341108844,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.40288323015555544,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.3797137027199378,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007990",
+                    "name": "neutrophil percentage of leukocytes",
+                    "score": 0.36622919678221355,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.3449408191796398,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007800",
+                    "name": "body fat percentage",
+                    "score": 0.3348720818197772,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.32548868931776265,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010486",
+                    "name": "glucuronate measurement",
+                    "score": 0.30482847821089804,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.3001809233490037,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0010482",
+                    "name": "body fat mass",
+                    "score": 0.2932214312706449,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.28999517737689684,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004458",
+                    "name": "C-reactive protein measurement",
+                    "score": 0.28131383589108094,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.27628048169353336,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803548",
+                    "name": "neutrophil measurement",
+                    "score": 0.2543408676757958,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003352",
+                    "name": "lymphocyte amount",
+                    "score": 0.2543408676757958,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045223",
+                    "name": "myeloid leukocyte count",
+                    "score": 0.2386594132530207,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007997",
+                    "name": "granulocyte percentage of myeloid white cells",
+                    "score": 0.23739839271233634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008052",
+                    "name": "C-C motif chemokine 3-like 1 measurement",
+                    "score": 0.23529974278281546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000941",
+                    "name": "frozen shoulder",
+                    "score": 0.2317682155971502,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.22504742076412668,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042371",
+                    "name": "level of MIT domain-containing protein 1 in blood serum",
+                    "score": 0.2205147563423517,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000032",
+                    "name": "hip circumference",
+                    "score": 0.21381363311695564,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.19276382340705311,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.18411582782946348,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007994",
+                    "name": "neutrophil percentage of granulocytes",
+                    "score": 0.18024032286876682,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007996",
+                    "name": "eosinophil percentage of granulocytes",
+                    "score": 0.18024032286876682,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009390",
+                    "name": "sum of neutrophil and eosinophil counts",
+                    "score": 0.17307634411855022,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009388",
+                    "name": "sum of basophil and neutrophil counts",
+                    "score": 0.17307634411855022,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007987",
+                    "name": "granulocyte count",
+                    "score": 0.17307634411855022,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050110",
+                    "name": "retinal layer thickness",
+                    "score": 0.16732230526564024,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004302",
+                    "name": "anthropometric measurement",
+                    "score": 0.10628119663073636,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.09247382100165655,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001085",
+                    "name": "waist circumference",
+                    "score": 0.09239496367117545,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.09239496367117545,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.08821547387565135,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.0840699909617108,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005537",
+                    "name": "triple-negative breast cancer",
+                    "score": 0.07613345006504857,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.07133721813076024,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000279",
+                    "name": "azoospermia",
+                    "score": 0.06561719984841252,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011120",
+                    "name": "neural tube defects, folate-sensitive",
+                    "score": 0.06159972227957268,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019351",
+                    "name": "isolated spina bifida",
+                    "score": 0.06159972227957268,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008791",
+                    "name": "anencephaly 1",
+                    "score": 0.05810719265280224,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1048",
+                    "name": "Isolated anencephaly/exencephaly",
+                    "score": 0.05810719265280224,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_3176",
+                    "name": "Spina bifida - hypospadias",
+                    "score": 0.056952255606912555,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017857",
+                    "name": "spina bifida-hypospadias syndrome",
+                    "score": 0.056952255606912555,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015607",
+                    "name": "partial chromosome Y deletion",
+                    "score": 0.053720279777694835,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018394",
+                    "name": "male infertility with teratozoospermia due to single gene mutation",
+                    "score": 0.05207380152507449,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "37280435",
+                    "title": "Genetic evidence that high BMI in childhood has a protective effect on intermediate diabetes traits, including measures of insulin sensitivity and secretion, after accounting for BMI in adulthood.",
+                    "abstract": "",
+                    "year": "2023 Aug",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "39134668",
+                    "title": "A Genomics England haplotype reference panel and imputation of UK Biobank.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "hip circumference\nanthropometric measurement\nbody weight\nwaist circumference\nbody mass index",
+                "input_tokens": 532,
+                "output_tokens": 22
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.47601240983011495,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant studies**\n\nI need to find studies that directly link UBR2 variants/function to hip-circumference-mean (a measure of body fat distribution/obesity phenotype).\n\n**Step 2: Review each article**\n\n1. **PMID 35245436** - UBR2 and hepatic steatosis (NAFLD): Related to obesity/metabolic disease but not hip circumference specifically.\n\n2. **PMID 36252004** - UBR2 and muscle wasting in cancer: About muscle mass loss, not hip circumference.\n\n3. **PMID 16606826** - UBR1/UBR2 knockout mice neurogenesis/cardiovascular: Developmental phenotypes, not body composition.\n\n4. **PMID 26940145** - UBR2 SNPs and male infertility: Reproductive phenotype, not hip circumference.\n\n5. **PMID 34922125** - Multiple sclerosis burden: Not relevant to UBR2 or hip circumference.\n\n6. **PMID 33340455** - UBR7 and neurodevelopmental syndrome: Different UBR family member, not hip circumference.\n\n7. **PMID 22616001** - UBR2 and chromosome stability/histone ubiquitylation: Cellular/meiotic function, not body composition.\n\n8. **PMID 32521490** - BPTES and anthrax toxin: Not relevant to hip circumference.\n\n9. **PMID 20462952** - Ubr1/Ubr2 quality control pathway: Yeast study, not human, not hip circumference.\n\n10. **PMID 34385509** - Gene-based association with coronary artery disease: **This mentions UBR2 as one of ten genes with \"previously unreported associations with CAD\"** - but CAD is not hip circumference.\n\n11. **PMID 15317757** - RECQL4 and UBR1/UBR2 interaction: DNA helicase function, not body composition.\n\n12. **PMID 30705122** - p300 and muscle wasting: About muscle catabolism, not hip circumference.\n\n13. **PMID 26913136** - Ubr2 expression in skeletal muscle atrophy: About muscle fiber cross-sectional area, not hip circumference.\n\n14. **PMID 41123701** - TLR4 and cancer-associated muscle atrophy: Muscle wasting, not hip circumference.\n\n15. **PMID 33095795** - Targeted panel genes in primary ovarian insufficiency: **Mentions UBR2 as one of 16 genes identified in POI patients** - but POI is not hip circumference.\n\n16. **PMID 32232464** - Tex19.1 and N-end rule pathway: Oocyte cohesion, not body composition.\n\n17. **PMID 21573678** - UBR2 SNP and azoospermia: Male infertility, not hip circumference.\n\n18. **PMID 24121706** - PINK1 degradation via N-end rule: Mitochondrial protein degradation, not body composition.\n\n19. **PMID 23825544** - GWAS for growth and meat production in sheep: Animal study, not human hip circumference.\n\n20. **PMID 31170158** - Exome sequencing in MS families: **Mentions UBR2 among candidate genes** but in context of MS pathogenesis, not hip circumference.\n\n**Step 3: Conclusion**\n\nNone of the provided articles establish, demonstrate, or credibly suggest a relationship between UBR2 and hip-circumference-mean. While UBR2 is mentioned in several studies related to metabolic disease (NAFLD, CAD) and body composition (muscle wasting), there is no direct evidence linking UBR2 variants to hip circumference measurements. The mentions are incidental and do not provide a logical mechanistic or genetic basis for hip circumference specifically.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence linking UBR2 variants or function to hip-circumference-mean. While UBR2 is mentioned in studies of metabolic disease (NAFLD, CAD) and muscle wasting, these are distinct phenotypes from hip circumference measurement. UBR2's known roles involve the N-end rule proteolytic pathway, histone ubiquitylation, meiosis, and muscle protein degradation\u2014none of which directly address body fat distribution or hip circumference. The co-mentions of UBR2 in obesity-related contexts (NAFLD, CAD) are too indirect and lack specific genetic or mechanistic evidence for hip circumference.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "35245436",
+            "36252004",
+            "16606826",
+            "26940145",
+            "34922125",
+            "33340455",
+            "22616001",
+            "32521490",
+            "20462952",
+            "34385509",
+            "15317757",
+            "30705122",
+            "26913136",
+            "41123701",
+            "33095795",
+            "32232464",
+            "21573678",
+            "24121706",
+            "23825544",
+            "31170158"
+        ]
+    }
+}

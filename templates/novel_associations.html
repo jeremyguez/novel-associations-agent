@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novel Associations LLM Agent</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/settings.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body class="novel-page">
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Novel Associations LLM Agent</h1>
+                <div class="header-controls">
+                    <div class="header-search">
+                        <input type="text" id="header-gene-input" placeholder="Gene name..." />
+                        <input type="text" id="header-phenotype-input" placeholder="Phenotype..." />
+                        <button type="button" id="header-search-btn">Search</button>
+                    </div>
+                    <button type="button" id="toggle-advanced-btn" class="toggle-config-btn">
+                        <span>Advanced Search</span>
+                        <span class="toggle-icon">▼</span>
+                    </button>
+                    <button type="button" id="open-settings-btn" class="toggle-config-btn" title="API key settings">
+                        <span>Settings</span>
+                    </button>
+                </div>
+                <div id="mode-banner" class="mode-banner hidden"></div>
+                <div class="header-tabs" id="header-tabs">
+                    <button id="single-analysis-tab-header" class="header-tab-btn active" data-tab="single-analysis">Single Analysis</button>
+                    <button id="batch-upload-tab-header" class="header-tab-btn" data-tab="batch-upload">Batch Upload</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Settings (API keys) modal -->
+        <div class="settings-modal-overlay hidden" id="settings-modal-overlay">
+            <div class="settings-modal" role="dialog" aria-labelledby="settings-title">
+                <button type="button" class="settings-close-btn" id="settings-close-btn" aria-label="Close">&times;</button>
+                <h2 id="settings-title">API Keys</h2>
+                <p class="settings-intro">
+                    These keys are stored only on your machine, in a local <code>.env</code> file.
+                    They are <strong>not</strong> sent anywhere except to the corresponding service (Anthropic / NCBI).
+                </p>
+                <div class="form-group">
+                    <label for="anthropic-key-input">Anthropic API key <span class="settings-required">(required to run new analyses)</span></label>
+                    <input type="password" id="anthropic-key-input" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+                    <div class="settings-help">Get one at <a href="https://console.anthropic.com/" target="_blank" rel="noopener">console.anthropic.com</a>.</div>
+                </div>
+                <div class="form-group">
+                    <label for="ncbi-key-input">NCBI / PubMed API key <span class="settings-optional">(optional — speeds up PubMed)</span></label>
+                    <input type="password" id="ncbi-key-input" placeholder="optional" autocomplete="off" spellcheck="false">
+                    <div class="settings-help">Get one for free at <a href="https://account.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">account.ncbi.nlm.nih.gov</a>. Without it the agent still works but uses a longer delay between PubMed requests.</div>
+                </div>
+                <div class="settings-actions">
+                    <button type="button" class="btn-secondary" id="settings-cancel-btn">Cancel</button>
+                    <button type="button" class="btn-primary" id="settings-save-btn">Save</button>
+                </div>
+                <p class="settings-browse-hint">
+                    No keys? You can still browse the pre-computed All of Us (AoU) results from the Batch Upload tab.
+                </p>
+            </div>
+        </div>
+
+        <main>
+            <div class="single-column-layout">
+                <div class="content-panel">
+                    <!-- Tab Navigation Removed from here -->
+
+                    <!-- Advanced Search panel (shared across tabs) -->
+                    <div id="advanced-panel" class="advanced-panel hidden">
+                        <h3>Advanced Search</h3>
+                        <div class="form-group">
+                            <label for="model-select-novel">Model</label>
+                            <select id="model-select-novel">
+                                <option value="claude-haiku-4-5" selected>Claude Haiku 4.5</option>
+                                <option value="claude-sonnet-4-5">Claude Sonnet 4.5</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="temperature-novel">Temperature</label>
+                            <input type="number" id="temperature-novel" step="0.1" min="0" max="1" value="0.0">
+                        </div>
+                        <div class="form-group">
+                            <label for="delay-novel">PubMed delay (ms)</label>
+                            <input type="number" id="delay-novel" min="0" step="10" value="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="max-primary-novel">Primary articles (gene + phenotype)</label>
+                            <input type="number" id="max-primary-novel" min="1" max="50" step="1" value="30">
+                        </div>
+                        <div class="form-group">
+                            <label for="max-secondary-novel">Secondary articles (gene + general terms)</label>
+                            <input type="number" id="max-secondary-novel" min="0" max="50" step="1" value="20">
+                        </div>
+                    </div>
+
+                    <!-- Single Analysis Tab Content -->
+                    <div id="single-analysis" class="tab-content active">
+                        <div class="welcome-section">
+                            <h2>Novel Gene-Phenotype Associations</h2>
+                            <p>This agent analyzes scientific literature to assess the novelty of associations between genes and phenotypes.</p>
+                            <p>Enter a gene name and a phenotype in the search bar above to begin.</p>
+                        </div>
+
+                        <div class="results-section hidden" id="results-section">
+                            <div id="loader" class="hidden">
+                                <div class="spinner"></div>
+                                <p>Analysis in progress... This may take a few moments.</p>
+                            </div>
+                            
+                            <div id="results-content" class="hidden">
+                                <div class="novel-grid">
+                                    <div class="novel-card info-card" id="association-card">
+                                        <div class="card-header">
+                                            <h3>Analyzed Association</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <p><strong>Gene:</strong> <span id="result-gene">N/A</span><span id="result-gene-aliases" class="gene-aliases" style="display: none;"></span></p>
+                                            <p><strong>Phenotype:</strong> <span id="result-phenotype">N/A</span></p>
+                                            <p><strong>Articles Found:</strong> <span id="articles-found">0</span></p>
+                                            <p><strong>Run price:</strong> <span id="run-price">N/A</span></p>
+                                        </div>
+                                        <div class="card-subsection" id="synonyms-section" style="display: none;">
+                                            <h4>Phenotype Synonyms Used</h4>
+                                            <p id="synonyms-list">N/A</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="novel-card justification-card" id="justification-card">
+                                        <div class="card-header">
+                                            <h3>Justification</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <p id="result-justification-text">Awaiting analysis...</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="novel-card assessment-card" id="novelty-card">
+                                        <div class="card-header">
+                                            <h3>Novelty Assessment</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="verdict-block">
+                                                <div class="verdict-label">Literature abstracts</div>
+                                                <div class="verdict-container" id="result-verdict">
+                                                    <span class="verdict-badge verdict-option verdict-novel" data-verdict="novel">Not found</span>
+                                                    <span class="verdict-badge verdict-option verdict-hypothesized" data-verdict="hypothesized">Hypothesized</span>
+                                                    <span class="verdict-badge verdict-option verdict-existing" data-verdict="existing">Existing</span>
+                                                    <span class="verdict-badge verdict-option verdict-established" data-verdict="established">Established</span>
+                                                </div>
+                                            </div>
+                                            <div class="verdict-block">
+                                                <div class="verdict-label">Open Targets <span class="verdict-meta-inline" id="ot-max-score">- Max score: N/A</span></div>
+                                                <div class="verdict-container" id="result-verdict-ot">
+                                                    <span class="verdict-badge verdict-option verdict-novel" data-verdict="novel">Not found</span>
+                                                    <span class="verdict-badge verdict-option verdict-hypothesized" data-verdict="hypothesized">Hypothesized</span>
+                                                    <span class="verdict-badge verdict-option verdict-existing" data-verdict="existing">Existing</span>
+                                                    <span class="verdict-badge verdict-option verdict-established" data-verdict="established">Established</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="novel-card expression-card" id="expression-card">
+                                        <div class="card-header">
+                                            <h3>Top 10 Expressed Tissues</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <p id="expression-placeholder">Expression data placeholder.</p>
+                                            <div id="tissue-expression-container" class="tissue-expression-container" style="display: none;">
+                                                <div id="tissue-expression-heatmap" class="tissue-expression-heatmap"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="novel-card articles-card" id="articles-card" style="display: none;">
+                                        <div class="card-header">
+                                            <h3>Supporting Articles</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="articles-block">
+                                                <ul id="articles-combined-list" class="citations-list"></ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="error-message" class="hidden"></div>
+                        </div>
+                    </div>
+
+                    <!-- Batch Upload Tab Content -->
+                    <div id="batch-upload" class="tab-content">
+                        <div id="batch-initial">
+                            <div class="batch-intro">
+                                <h2>Batch Analysis from TSV / CSV</h2>
+                                <p>Upload a TSV or CSV file with two columns: one for gene names and one for phenotypes. The agent will process each row sequentially.</p>
+                            </div>
+                            
+                            <div class="upload-area" id="upload-area">
+                                <p>Drag & drop your TSV or CSV file here or click to select</p>
+                                <input type="file" id="file-input" accept=".tsv,.csv,.txt" style="display: none;">
+                            </div>
+                            
+                            <div class="file-info hidden" id="file-info">
+                                <p><strong>File:</strong> <span id="file-name"></span></p>
+                                <div class="column-headers">
+                                    <span>
+                                        <strong>Gene Column:</strong>
+                                        <div class="column-picker">
+                                            <input type="text" id="gene-column-name" list="gene-columns-list" placeholder="Header or index (1-based)">
+                                            <button type="button" id="gene-column-dropdown" class="column-dropdown-btn" aria-label="Show gene columns">▾</button>
+                                            <ul id="gene-columns-menu" class="column-dropdown-menu hidden"></ul>
+                                            <datalist id="gene-columns-list"></datalist>
+                                        </div>
+                                    </span>
+                                    <span>
+                                        <strong>Phenotype Column:</strong>
+                                        <div class="column-picker">
+                                            <input type="text" id="phenotype-column-name" list="phenotype-columns-list" placeholder="Header or index (1-based)">
+                                            <button type="button" id="phenotype-column-dropdown" class="column-dropdown-btn" aria-label="Show phenotype columns">▾</button>
+                                            <ul id="phenotype-columns-menu" class="column-dropdown-menu hidden"></ul>
+                                            <datalist id="phenotype-columns-list"></datalist>
+                                        </div>
+                                    </span>
+                                    <span>
+                                        <strong>p-value Column:</strong>
+                                        <div class="column-picker">
+                                            <input type="text" id="pvalue-column-name" list="pvalue-columns-list" placeholder="Header or index (1-based)">
+                                            <button type="button" id="pvalue-column-dropdown" class="column-dropdown-btn" aria-label="Show p-value columns">▾</button>
+                                            <ul id="pvalue-columns-menu" class="column-dropdown-menu hidden"></ul>
+                                            <datalist id="pvalue-columns-list"></datalist>
+                                        </div>
+                                    </span>
+                                </div>
+                                <div class="column-error hidden" id="column-error"></div>
+                            </div>
+
+                            <div class="batch-actions">
+                                <button type="button" id="run-aou-btn" class="secondary-btn">Load AoU results (pre-computed)</button>
+                                <button type="button" id="run-batch-btn" class="hidden">Run Batch Analysis</button>
+                            </div>
+                        </div>
+
+                        <div class="batch-results-layout hidden" id="batch-results-layout">
+                            <div class="batch-plot-panel hidden" id="batch-plot-panel">
+                                <h3>Batch Verdict Distribution</h3>
+                                <div class="plot-sections">
+                                    <div class="plot-section">
+                                        <div class="plot-title">Literature</div>
+                                        <canvas id="plot-literature" width="200" height="220"></canvas>
+                                    </div>
+                                    <div class="plot-section">
+                                        <div class="plot-title">Open Targets</div>
+                                        <canvas id="plot-opentargets" width="200" height="220"></canvas>
+                                    </div>
+                                    <div class="plot-section">
+                                        <div class="plot-title">Max of Both</div>
+                                        <canvas id="plot-best" width="200" height="220"></canvas>
+                                    </div>
+                                </div>
+                                <div class="matrix-scatter-row">
+                                    <div class="confusion-wrapper">
+                                        <div class="confusion-matrix-container">
+                                            <div class="confusion-title">Confusion Matrix (Lit vs OT)</div>
+                                            <div id="confusion-matrix"></div>
+                                        </div>
+                                    </div>
+                                    <div class="pvalue-scatter-container">
+                                        <div class="confusion-title" id="pvalue-plot-toggle" style="cursor: pointer;">
+                                            P-value vs Verdict (Max of Both) · <span id="pvalue-plot-mode-label">Scatter</span>
+                                        </div>
+                                        <div id="pvalue-scatter"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="batch-results-card">
+                                <div class="batch-progress hidden" id="batch-progress">
+                                    <h3>Analysis Progress</h3>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="progress-bar" style="width: 0%;"></div>
+                                    </div>
+                                    <p><span id="progress-text">0/0 Processed</span> | <span id="time-estimation">Estimating time...</span></p>
+                                </div>
+
+                                <div class="batch-results hidden" id="batch-results">
+                                    <div class="results-grid" id="results-grid">
+                                        <!-- Result cards will be inserted here by JavaScript -->
+                                    </div>
+                                    <div class="batch-pagination-row">
+                                        <div class="batch-pagination hidden" id="batch-pagination">
+                                            <button type="button" id="batch-prev">Previous</button>
+                                            <div id="batch-page-buttons" class="page-buttons"></div>
+                                            <button type="button" id="batch-next">Next</button>
+                                            <span id="batch-page-info"></span>
+                                        </div>
+                                        <div class="download-right">
+                                            <button type="button" id="download-results-btn" class="hidden">Download Results (TSV)</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="batch-actions results-actions">
+                                    <button type="button" id="download-results-btn" class="hidden">Download Results (TSV)</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/settings_modal.js"></script>
+    <script src="/static/js/novel_associations.js"></script>
+</body>
+</html>

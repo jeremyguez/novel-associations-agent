@@ -1,0 +1,1156 @@
+{
+    "gene_name": "VCAM1",
+    "phenotype": "neutrophil percentage",
+    "synonyms": [
+        "neutrophil count percentage",
+        "absolute neutrophil percentage",
+        "neutrophil proportion",
+        "% neutrophils",
+        "neutrophil differential",
+        "segmented neutrophil percentage",
+        "polymorphonuclear leukocyte percentage",
+        "PMN percentage",
+        "neutrophil fraction",
+        "polymorphonuclear neutrophil percentage"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "36293512",
+            "title": "Inflammation in Pulmonary Hypertension and Edema Induced by Hypobaric Hypoxia Exposure.",
+            "pubdate": "2022 Oct 21",
+            "abstract": "Exposure to high altitudes generates a decrease in the partial pressure of oxygen, triggering a hypobaric hypoxic condition. This condition produces pathophysiologic alterations in an organism. In the lung, one of the principal responses to hypoxia is the development of hypoxic pulmonary vasoconstriction (HPV), which improves gas exchange. However, when HPV is exacerbated, it induces high-altitude pulmonary hypertension (HAPH). Another important illness in hypobaric hypoxia is high-altitude pulmonary edema (HAPE), which occurs under acute exposure. Several studies have shown that inflammatory processes are activated in high-altitude illnesses, highlighting the importance of the crosstalk between hypoxia and inflammation. The aim of this review is to determine the inflammatory pathways involved in hypobaric hypoxia, to investigate the key role of inflammation in lung pathologies, such as HAPH and HAPE, and to summarize different anti-inflammatory treatment approaches for these high-altitude illnesses. In conclusion, both HAPE and HAPH show an increase in inflammatory cell infiltration (macrophages and neutrophils), cytokine levels (IL-6, TNF-\u03b1 and IL-1\u03b2), chemokine levels (MCP-1), and cell adhesion molecule levels (ICAM-1 and VCAM-1), and anti-inflammatory treatments (decreasing all inflammatory components mentioned above) seem to be promising mitigation strategies for treating lung pathologies associated with high-altitude exposure."
+        },
+        {
+            "pmid": "36186136",
+            "title": "P-Glycoprotein Aggravates Blood Brain Barrier Dysfunction in Experimental Ischemic Stroke by Inhibiting Endothelial Autophagy.",
+            "pubdate": "2022 Oct 1",
+            "abstract": "P-glycoprotein (P-gp) is expressed on brain microvessel endothelial cells of blood-brain barrier (BBB) and elevated after cerebral ischemia. In this study, we explored the influence and potential mechanisms of P-gp on BBB function in experimental ischemic stroke in vivo and in vitro. Middle cerebral artery occlusion/reperfusion (MCAO/R) was created in mice. Oxygen-glucose deprivation/reoxygenation (OGD/R) was performed in brain microvascular vessel-derived endothelial cells (bEnd.3) to mimic ischemia/reperfusion injury in vitro. P-gp-specific siRNA and pharmacological inhibitor cyclosporine A were used to inhibit P-gp, whereas pcDNA3.1 was utilized to overexpress P-gp. Twenty-four hours after reperfusion, acute ischemic stroke outcome, BBB integrity and permeability, autophagic proteins and relative signaling pathways were evaluated. P-gp levels were markedly elevated in mouse brain and endothelial cells following MCAO/R and OGD/R, respectively. P-gp siRNA silencing or pharmacologically inhibiting (cyclosporine A) reduced infarct volume and brain edema, attenuated brain pathology, and improved neurological behavior in association with attenuated accumulation of neutrophils and macrophages, reduced expression levels of inflammatory cytokines (TNF-\u03b1 and IL-1\u03b2), matrix metalloproteinases (MMP-2 and MMP-9) and adhesion molecules (ICAM-1 and VCAM-1). P-gp silence also counteracted BBB leakage, restored the expressions of tight junction proteins (Claudin-5, Occludin and ZO-1), activated autophagic proteins (upregulated LC3-II/LC3-I and Beclin 1, and downregulated P62), and diminished Akt/mTOR signal activity in mice following MCAO/R. In the endothelial cell OGD/R assay, P-gp silence downregulated the expressions of inflammatory cytokines and adhesion molecules, inhibited leukocytes adhesion and migration, increased tight junction protein levels, and activated autophagy, all were reversible by forceful P-gp expression. Additionally, treatment with an autophagy inhibitor (3-methyladenine) abolished protections against ischemic stroke and tight junction proteins reduction followed by P-gp silence. In conclusion, increased P-gp expression after ischemic injury resulted in BBB dysfunction and hyperpermeability by suppressing Akt/mTOR-induced endothelial autophagy."
+        },
+        {
+            "pmid": "40239038",
+            "title": "Insights into the Cellular and Molecular Mechanisms behind the Antifibrotic Effects of Nerandomilast.",
+            "pubdate": "2025 Nov",
+            "abstract": "The quest for innovative pharmacologic interventions in idiopathic pulmonary fibrosis (IPF) is a challenging journey. The complexity of the disease demands a comprehensive approach that targets multiple cell types and pathways. This study examined the antifibrotic properties of nerandomilast, a preferential phosphodiesterase 4B inhibitor, focusing on its effects on myofibroblasts (MFs) and endothelial cells. Using cytokine-stimulated human IPF lung fibroblasts and RNA sequencing, we assessed the effects of nerandomilast on MF contractility, MF markers, and differentiation mechanisms. In addition, using human microvascular endothelial cells, we assessed endothelial barrier integrity and monocyte adhesion in a three-dimensional microfluidic chip. Our results show that nerandomilast significantly inhibited MF contractility and marker expression in cytokine-stimulated human IPF lung fibroblast cells. Treatment with nerandomilast significantly activated cAMP-associated pathways and G-protein-coupled receptor signaling events while inhibiting mitogen-activated protein kinase signaling pathways and transforming growth factor \u03b2 signaling. Nerandomilast also significantly reduced microvascular permeability in cytokine-stimulated human lung microvascular endothelial cells. Finally, in an adeno-associated virus-human diphtheria toxin receptor/diphtheria toxin mouse model of acute lung injury, nerandomilast significantly inhibited total protein in lavage, total macrophages, neutrophils, cell count, and VCAM-1 expression. In summary, our results demonstrate that nerandomilast induces the dedifferentiation of human IPF lung MFs and diminishes their contractility in\u00a0vitro by interfering with transforming growth factor \u03b2, mitogen-activated protein kinase phosphatase-1, and G-protein-coupled receptor signaling pathways. It also mitigates vascular dysfunction by strengthening endothelial junctions and inhibiting adhesion protein expression. These findings highlight nerandomilast's potential therapeutic use in IPF by providing insights into its cellular and molecular actions."
+        },
+        {
+            "pmid": "39735539",
+            "title": "Circulating extracellular vesicles and neutrophil extracellular traps contribute to endothelial dysfunction in preeclampsia.",
+            "pubdate": "2024",
+            "abstract": "Preeclampsia (PE) is a pregnancy complication characterized by hypertension, proteinuria, endothelial dysfunction, and complement dysregulation. Placenta-derived extracellular vesicles (EVs), necessary in maternal-fetal communication, might contribute to PE pathogenesis. Moreover, neutrophil extracellular traps (NETs) play a pathogenic role in other complement-mediated pathologies, and their contribution in PE remains unexplored."
+        },
+        {
+            "pmid": "38498701",
+            "title": "Interactions between integrin \u03b19\u03b21 and VCAM-1 promote neutrophil hyperactivation and mediate poststroke DVT.",
+            "pubdate": "2024 May 14",
+            "abstract": "Venous thromboembolic events are significant contributors to morbidity and mortality in patients with stroke. Neutrophils are among the first cells in the blood to respond to stroke and are known to promote deep vein thrombosis (DVT). Integrin \u03b19 is a transmembrane glycoprotein highly expressed on neutrophils and stabilizes neutrophil adhesion to activated endothelium via vascular cell adhesion molecule 1 (VCAM-1). Nevertheless, the causative role of neutrophil integrin \u03b19 in poststroke DVT remains unknown. Here, we found higher neutrophil integrin \u03b19 and plasma VCAM-1 levels in humans and mice with stroke. Using mice with embolic stroke, we observed enhanced DVT severity in a novel model of poststroke DVT. Neutrophil-specific integrin \u03b19-deficient mice (\u03b19fl/flMrp8Cre+/-) exhibited a significant reduction in poststroke DVT severity along with decreased neutrophils and citrullinated histone H3 in thrombi. Unbiased transcriptomics indicated that \u03b19/VCAM-1 interactions induced pathways related to neutrophil inflammation, exocytosis, NF-\u03baB signaling, and chemotaxis. Mechanistic studies revealed that integrin \u03b19/VCAM-1 interactions mediate neutrophil adhesion at the venous shear rate, promote neutrophil hyperactivation, increase phosphorylation of extracellular signal-regulated kinase, and induce endothelial cell apoptosis. Using pharmacogenomic profiling, virtual screening, and in\u00a0vitro assays, we identified macitentan as a potent inhibitor of integrin \u03b19/VCAM-1 interactions and neutrophil adhesion to activated endothelial cells. Macitentan reduced DVT severity in control mice with and without stroke, but not in \u03b19fl/flMrp8Cre+/- mice, suggesting that macitentan improves DVT outcomes by inhibiting neutrophil integrin \u03b19. Collectively, we uncovered a previously unrecognized and critical pathway involving the \u03b19/VCAM-1 axis in neutrophil hyperactivation and DVT."
+        },
+        {
+            "pmid": "32411579",
+            "title": "Mechanisms of eosinophilic inflammation.",
+            "pubdate": "2020 Apr",
+            "abstract": "Eosinophils play roles in the pathogenesis of various diseases. In order to accumulate within sites of inflammation, eosinophils must adhere to, and migrate across the microvasculature. These processes are largely controlled by type 2-immune responses; interleukin (IL)-4 and IL-13 induce the expression of endothelial adhesion molecule vascular cell adhesion molecule-1 (VCAM-1), a representative adhesive ligand for eosinophils, while also stimulating generations of CC chemokines from structural cells, including epithelial cells. VCAM-1 and CC chemokines synergistically induce transmigration of eosinophils to the tissue inflammation site. Another type 2 cytokine, IL-5, prolongs survival, and enhances the effector functions of eosinophils. Recently, accumulating evidence has established that corticosteroid-resistant group 2 innate lymphoid cells are cellular sources for IL-5. Another immunological mechanism that may be contributing to eosinophilic inflammation involves type 1 immune system-associated molecules such as interferons and IP-10. In addition to these immune pathways, lipid mediators, such as cysteinyl leukotrienes, directly provoke the infiltration and activation of eosinophils. Extracellular matrix proteins including periostin also induce the adhesion and activation of eosinophils. Finally, activated neutrophils can also induce eosinophil transmigration. In summary, various mechanisms are involved within eosinophilic inflammation, and effective therapeutic strategies targeting these pathways should be established."
+        },
+        {
+            "pmid": "28034277",
+            "title": "The Two Faces of Interleukin-17A in Atherosclerosis.",
+            "pubdate": "2017",
+            "abstract": "A complex network of different cytokines and chemokines modulates atherosclerosis, a chronic inflammatory disease. Interleukin-17A (IL-17A) is expressed by different leukocyte subsets such as CD4+IL-17+ T cells (Th17), \u03b3\u03b4 T cells, natural killer cells, natural killer T cells, and neutrophils. IL-17A plays an important role in host defense and is involved in the pathology of different autoimmune and inflammatory diseases. Recent studies demonstrate an association of IL-17A with atherosclerosis. IL-17A seems to have primarily pro-inflammatory effects in atherogenesis, although there are partially controversial results in the literature. In the murine system, several studies indicate a pro-atherogenic role of IL-17A mediated by increased migration of leukocytes (especially macrophages) into atherosclerotic lesions, increased expression of pro-inflammatory cytokines and chemokines as well as plaque destabilizing matrix-metalloproteinases using Apoe-/- and LDLr-/- mice. In contrast, three studies show atheroprotective effects of IL-17A mediated by downregulation of aortic VCAM-1 expression on endothelial cells and increased collagen production by vascular smooth muscle cells (VSMCs) in LDLr-/- mice. In humans, expression of IL-17A was associated with increased inflammation and plaque vulnerability in human atherosclerotic lesions. Moreover, IL-17A induced a pro-inflammatory, pro-thrombotic, plaque-destabilizing, and cell-attracting response of the inflammatory milieu of human plaque tissue samples. Notably, a recently published study challenged these findings by showing a worse outcome of patients with acute myocardial infarction with low serum levels of IL-17A. In the following review, we will focus on the recent progress of functional studies of IL-17A in atherosclerosis and will try to collect explanations for the controversial data."
+        },
+        {
+            "pmid": "28238683",
+            "title": "Endothelial Notch1 Activity Facilitates Metastasis.",
+            "pubdate": "2017 Mar 13",
+            "abstract": "Endothelial cells (ECs) provide angiocrine factors orchestrating tumor progression. Here, we show that activated Notch1 receptors (N1ICD) are frequently observed in ECs of human carcinomas and melanoma, and in ECs of the pre-metastatic niche in mice. EC N1ICD expression in melanoma correlated with shorter progression-free survival. Sustained N1ICD activity induced EC senescence, expression of chemokines and the adhesion molecule VCAM1. This promoted neutrophil infiltration, tumor cell (TC) adhesion to the endothelium, intravasation, lung colonization, and postsurgical metastasis. Thus, sustained vascular Notch signaling facilitates metastasis by generating a senescent, pro-inflammatory endothelium. Consequently, treatment with Notch1 or VCAM1-blocking antibodies prevented Notch-driven metastasis, and genetic ablation of EC Notch signaling inhibited peritoneal neutrophil infiltration in an ovarian carcinoma mouse model."
+        },
+        {
+            "pmid": "39054558",
+            "title": "Elevated neutrophil extracellular traps in systemic sclerosis-associated vasculopathy and suppression by a synthetic prostacyclin analog.",
+            "pubdate": "2024 Jul 25",
+            "abstract": "Neutrophils and neutrophil extracellular traps (NETs) contribute to the vascular complications of multiple diseases, but their role in systemic sclerosis (SSc) is understudied. We sought to test the hypothesis that NETs are implicated in SSc vasculopathy and that treatment with prostacyclin analogs may ameliorate SSc vasculopathy not only through vasodilation but also by inhibiting NET release."
+        },
+        {
+            "pmid": "41154703",
+            "title": "Inflammatory Mechanisms in Myocarditis-Recent Therapeutic Strategies.",
+            "pubdate": "2025 Oct 20",
+            "abstract": "Myocarditis is an inflammatory disease of the heart characterized by a complex interplay between innate and adaptive immune responses. The innate immune system provides first-line defense and includes soluble molecules, including macrophages, neutrophils, dendritic cells, and molecular mediators, but lacks immunological memory. In contrast, the adaptive immune system, via T and B lymphocytes, offers high specificity and long-term memory, which can sometimes target myocardial tissue, causing autoimmune injury. Particularly, acute myocarditis is characterized by dysregulated immune signaling, with cytokines (IL-2, IFN-\u03b3, IL-12, IL-4, IL-10) and chemokines (MCP-1, CXCL4, CXCL10) driving disease progression, while adhesion molecules (ICAM-1, VCAM-1, VAP-1) promote leukocyte trafficking and cardiac inflammation. The balance between pro-inflammatory and regulatory responses determines disease outcomes, ranging from resolution with recovery to fulminant myocarditis or progression to dilated cardiomyopathy. Emerging therapeutic approaches targeting cytokines, chemokines, and adhesion molecules, along with established immunosuppressive treatments, underline the potential for modulating immune responses in myocarditis and, thereby, improving patient outcomes."
+        },
+        {
+            "pmid": "40955669",
+            "title": "Double-positive T cells form heterotypic clusters with circulating tumor cells to foster cancer metastasis.",
+            "pubdate": "2025 Sep 16",
+            "abstract": "The immune ecosystem is central to maintaining effective defensive responses. However, it remains largely understudied how immune cells in the peripheral blood interact with circulating tumor cells (CTCs) in metastasis. Here, blood analysis of patients with advanced breast cancer revealed that over 75% of CTC-positive blood specimens contained heterotypic CTC clusters with CD45+ white blood cells (WBCs), which correlates with breast cancer subtypes, racial groups, and decreased survival. CTC-WBC clusters included overrepresented T cells and underrepresented neutrophils. Specifically, a rare subset of CD4 and CD8 double-positive T (DPT) cells was 140-fold enriched in CTC clusters versus their frequency in WBCs. DPT cells shared properties with CD4+ and CD8+ T cells but exhibited unique features of T cell exhaustion and immune suppression. Mechanistically, the integrin heterodimer \u03b14\u03b21, also named very late antigen 4 (VLA-4), in DPT cells and its ligand, VCAM1, in tumor cells are essential mediators of DPT-CTC clusters. Neoadjuvant administration of anti-VLA-4 neutralizing antibodies markedly blocked CTC-DPT clusters, inhibited metastasis, and extended mouse survival. These findings highlight a pivotal role of rare DPT cells in fostering cancer dissemination through CTC clustering. It lays a foundation for developing innovative biomarker-guided therapeutic strategies to prevent and target cancer metastasis."
+        },
+        {
+            "pmid": "33876389",
+            "title": "Novel Pathophysiological Mechanisms of Thrombosis in Myeloproliferative Neoplasms.",
+            "pubdate": "2021 Jun",
+            "abstract": "Thrombosis remains a leading cause of morbidity and mortality in BCR/ABL negative myeloproliferative neoplasms (MPN). Circulating blood cells are both increased in quantity and qualitatively abnormal in MPN, resulting in an increased thrombotic risk. Herein, we review recently elucidated mechanisms of MPN thrombosis and discuss implications of drugs currently under investigation for MPN."
+        },
+        {
+            "pmid": "34192892",
+            "title": "Interleukin-1\u03b1 Is a Central Regulator of Leukocyte-Endothelial Adhesion in Myocardial Infarction and in Chronic Kidney Disease.",
+            "pubdate": "2021 Sep 14",
+            "abstract": "Cardiovascular diseases and chronic kidney disease (CKD) are highly prevalent, aggravate each other, and account for substantial mortality. Both conditions are characterized by activation of the innate immune system. The alarmin interleukin-1\u03b1 (IL-1\u03b1) is expressed in a variety of cell types promoting (sterile) systemic inflammation. The aim of the present study was to examine the role of IL-1\u03b1 in mediating inflammation in the setting of acute myocardial infarction (AMI) and CKD."
+        },
+        {
+            "pmid": "30783936",
+            "title": "Arsenic-induced inflammation in workers.",
+            "pubdate": "2019 Apr",
+            "abstract": "Occupational and environmental exposures to metal and metalloids can result in neurotoxicity and immunotoxicity. Selenium (Se) is essential for the proper functioning of neutrophils, macrophages, natural killer (NK) cells, T-lymphocytes and other immune mechanisms, while zinc (Zn) is a trace element essential for basic cell activities, including cell growth and differentiation. Arsenic (As) may lead to different types of immunosuppressive effects. This study consisted of 62 male workers, who had been exposed to arsenic for different durations and 73 non-exposed male workers (control group) with no history of occupational toxic metal exposure. Whole blood and serum samples were taken from each participant for immunological, toxicological and routine analysis during their annual periodical examination. Arsenic, selenium and zinc levels were determined by the ICP-MS and cytokines, IL-6, IL-10, TNF-\u03b1, sE-selectin and VCAM-1, were measured by ELISA. There were statistically significant differences (p\u2009<\u20090.001) between control and As-exposed group in As (1.37\u2009\u00b1\u20090.42 vs. 4.27\u2009\u00b1\u20091.54\u00a0\u00b5g/L) and Se levels (106.37\u2009\u00b1\u200948.04 vs. 74.70\u2009\u00b1\u200930.45\u00a0\u00b5g/L). The changing levels of As, Zn and Se seems to affect the severity of inflammatory reactions based on IL-6, IL-10 and TNF-\u03b1 levels (r\u2009=\u20090.755, r\u2009=\u20090.679 and r\u2009=\u20090.617, respectively, for all p\u2009<\u20090.01). Selenium was found to have a suppressive effect on cytokines, as evidenced by Pearson correlations and regression analysis. These findings support the need to closely monitor Se levels in individuals exposed to arsenic and benefits for Se supplementation in the case of arsenic exposure, occupationally or environmentally."
+        },
+        {
+            "pmid": "29105783",
+            "title": "Clinical implications of mast cell involvement in allergic conjunctivitis.",
+            "pubdate": "2018 Mar",
+            "abstract": "The conjunctiva is a common site for the allergic inflammatory response due to it being highly vascularized, having constant exposure to environmental pollutants and allergenic pollens and having a unique conjunctival associated lymphoid tissue. The primary morbidity of anterior surface conjunctival disorders that include allergic conjunctivitis and tear film disorders is associated with its high frequency of involvement rather than its severity, although the more chronic forms can involve the cornea and lead to sight-threatening conditions. Ocular allergy is associated with IgE-mediated mast cell activation in conjunctival tissue leading to the release of preformed mediators including histamine and proteases and subsequent de novo formation of lipid-derived mediators and cytokines that trigger a cascade of cellular and molecular events leading to extensive migration and infiltration of inflammatory cells to the ocular surface. The trafficking of neutrophils, eosinophils, and lymphocytes to the ocular surface is due to establishing various chemokine gradients (mainly CCL11, CCL24, CCL5, MCP-3, and MCP-4), cell surface expression of adhesion molecules (such as VCAM-1 the ligand for VLA-4), and leukocyte adhesion to vascular endothelium. The release of preformed mediators underlies the acute ocular surface response while the secondary influx of inflammatory cells leading to the recruitment and activation of eosinophils and the subsequent activation of Th2 and Th1 lymphocytes at the level of the conjunctiva reflects the late-phase reaction."
+        },
+        {
+            "pmid": "35134856",
+            "title": "Rapid neutrophil mobilization by VCAM-1+ endothelial cell-derived extracellular vesicles.",
+            "pubdate": "2023 Mar 17",
+            "abstract": "Acute myocardial infarction rapidly increases blood neutrophils (<2 h). Release from bone marrow, in response to chemokine elevation, has been considered their source, but chemokine levels peak up to 24 h after injury, and after neutrophil elevation. This suggests that additional non-chemokine-dependent processes may be involved. Endothelial cell (EC) activation promotes the rapid (<30 min) release of extracellular vesicles (EVs), which have emerged as an important means of cell-cell signalling and are thus a potential mechanism for communicating with remote tissues."
+        },
+        {
+            "pmid": "38514006",
+            "title": "PTGS2: A potential immune regulator and therapeutic target for chronic spontaneous urticaria.",
+            "pubdate": "2024 May 1",
+            "abstract": "Chronic spontaneous urticaria (CSU) is a common and debilitating skin disease that is difficult to control with existing treatments, and the pathogenesis of CSU has not been fully revealed. The aim of this study was to explore the underlying mechanisms of CSU and identify potential treatments."
+        },
+        {
+            "pmid": "37799272",
+            "title": "Interferon-\u03b2 decreases LPS-induced neutrophil recruitment to cardiac fibroblasts.",
+            "pubdate": "2023",
+            "abstract": "Introduction: Cardiac fibroblasts (CF) are crucial cells in damaged heart tissues, expressing TLR4, IFN-receptor and responding to lipopolysaccharide (LPS) and interferon-\u03b2 (IFN-\u03b2) respectively. While CF interact with immune cells; however, their relationship with neutrophils remains understudied. Additionally, theimpact of LPS and IFN-\u03b2 on CF-neutrophil interaction is poorly understood. Methods: Isolated CF from adult rats were treated with LPS, with or without IFN-\u03b2. This study examined IL-8 secretion, ICAM-1 and VCAM-1 expression, and neutrophil recruitment, as well as their effects on MMPs activity. Results: LPS triggered increased IL-8 expression and secretion, along with elevated ICAM-1 and VCAM-1 expression, all of which were blocked by TAK-242. Pre-treatment with IFN-\u03b2 countered these LPS effects. LPS treated CF showed higher neutrophil recruitment (migration and adhesion) compared to unstimulated CF, an effect prevented by IFN-\u03b2. Ruxolitinib blocked these IFN-\u03b2 anti-inflammatory effects, implicating JAK signaling. Analysis of culture medium zymograms from CF alone, and CF-neutrophils interaction, revealed that MMP2 was mainly originated from CF, while MMP9 could come from neutrophils. LPS and IFN-\u03b2 boosted MMP2 secretion by CF. MMP9 activity in CF was low, and LPS or IFN-\u03b2 had no significant impact. Pre-treating CF with LPS, IFN-\u03b2, or both before co-culture with neutrophils increased MMP2. Neutrophil co-culture increased MMP9 activity, with IFN-\u03b2 pre-treatment reducing MMP9 compared to unstimulated CF. Conclusion: In CF, LPS induces the secretion of IL-8 favoring neutrophils recruitment and these effects were blocked by IFN-. The results highlight that CF-neutrophil interaction appears to influence the extracellular matrix through MMPs activity modulation."
+        },
+        {
+            "pmid": "32457656",
+            "title": "2-Chlorofatty Aldehyde Elicits Endothelial Cell Activation.",
+            "pubdate": "2020",
+            "abstract": "Endothelial activation and dysfunction are hallmarks of inflammation. Neutrophil-vascular endothelium interactions have significant effects on vascular wall physiology and pathology. Myeloperoxidase (MPO)-derived products released from activated neutrophils can mediate the inflammatory response and contribute to endothelial dysfunction. 2-Chlorofatty aldehyde (2-ClFALD) is the direct oxidation product of MPO-derived hypochlorous acid (HOCl) targeting plasmalogen phospholipids. The role of 2-ClFALD in endothelial dysfunction is poorly understood and may be dependent on the vascular bed. This study compared the role of 2-ClFALD in eliciting endothelial dysfunction in human coronary artery endothelial cells (HCAEC), human lung microvascular endothelial cells (HLMVEC), and human kidney endothelial cells (HKEC). Profound increases in selectin surface expression as well as ICAM-1 and VCAM-1 surface expression were observed in HCAEC and HLMVEC. The surface expression of these adherence molecules resulted in robust adherence of neutrophils and platelets to 2-ClFALD treated endothelial cells. In contrast to HCAEC and HLMVEC, 2-ClFALD-treated HKEC had substantially reduced adherence molecule surface expression with no resulting increase in platelet adherence. 2-ClFALD-treated HKEC did have an increase in neutrophil adherence. All three endothelial cell lines treated with 2-ClFALD displayed a time-dependent loss of barrier function. Further studies revealed 2-ClHDyA localizes to ER and Golgi when using a synthetic alkyne analog of 2-ClFALD in HCAEC and HLMVEC. These findings indicate 2-ClFALDs promote endothelial cell dysfunction with disparate degrees of responsiveness depending on the vascular bed of origin."
+        },
+        {
+            "pmid": "40855175",
+            "title": "Identification and validation of oxidative stress signature genes in the trabecular meshwork of glaucoma.",
+            "pubdate": "2025 Aug 25",
+            "abstract": "Oxidative stress (OS) plays an important role in trabecular meshwork (TM) dysfunction in glaucoma, but its molecular mechanism remains unclear. We integrated the GSE27276 dataset and OS-related gene sets from GeneCards to screen 61 differentially expressed OS-related genes (DEOSGs). Functional enrichment analysis revealed that these genes are primarily involved in inflammatory and OS-related signaling pathways, including IL-17, TNF, and NF-\u03baB. A protein-protein interaction (PPI) network constructed via the STRING database identified seven hub genes (CCL3, CXCL1, NFKBIA, VCAM1, LCN2, TNFRSF1A, and HP). Validation using the GSE124114, GSE37474, and GSE65240 datasets showed that the expression of CXCL1 and VCAM1 was downregulated, while NFKBIA was upregulated. Additionally, all three genes exhibited an area under the curve (AUC) greater than 0.7. Immune infiltration analysis demonstrated significant associations between these genes and immune cells, particularly regulatory T cells and neutrophils. Regulatory network analysis suggested that transcription factors (RELA, NFKB1) and microRNAs (hsa-miR-34a-5p) may modulate these core genes. Drug-gene interaction studies identified 35 potential therapeutic agents, including Infliximab and Vitamin B6. This study systematically elucidates the molecular mechanisms of OS in glaucoma, proposing that the identified core genes and their regulatory networks not only serve as novel biomarkers for diagnosis but also provide a theoretical foundation for developing targeted therapeutic strategies."
+        },
+        {
+            "pmid": "36933382",
+            "title": "Novel insight on GRP/GRPR axis in diseases.",
+            "pubdate": "2023 May",
+            "abstract": "The gastrin-releasing peptide receptor (GRPR), a member of the G protein-coupled receptors (GPCRs), binds to ligands such as gastrin-releasing peptide (GRP)\u00a0and plays a variety of biological\u00a0roles. GRP/GRPR signalling is involved in the pathophysiological processes of many diseases, including inflammatory diseases, cardiovascular diseases, neurological diseases, and various cancers. In the immune system, the unique function of GRP/GRPR in neutrophil chemotaxis suggests that GRPR can be directly stimulated through GRP-mediated neutrophils to activate selective signalling pathways, such as PI3K, PKC, and MAPK, and participate in the occurrence and development of inflammation-related diseases. In the cardiovascular system, GRP increases intercellular adhesion molecule 1\u00a0(ICAM-1) and induces vascular cell adhesion molecule-1\u00a0(VCAM-1). GRP activates ERK1/2, MAPK, and AKT, leading to cardiovascular diseases, including myocardial infarction. Central nervous system signal transduction mediated by the GRP/GRPR axis plays a vital role in emotional responses, social interaction, and memory. The GRP/GRPR axis is elevated in various cancers, including lung, cervical, colorectal, renal cell, and head and neck squamous cell carcinomas. GRP is a mitogen in a variety of tumour cell lines. Its precursor, pro-gastrin-releasing peptide (ProGRP), may play an important role as an emerging tumour marker in early tumour diagnosis. GPCRs serve as therapeutic targets for drug development, but their function in each disease remains unclear, and their involvement in disease progression has not been well explored or summarised. This review lays out the above\u00a0mentioned pathophysiological processes based on previous research conclusions. The GRP/GRPR axis may be a potential target for treating multiple diseases, and the study of this signalling axis is particularly important."
+        },
+        {
+            "pmid": "39418732",
+            "title": "Regulating NETs contributes to a novel antiatherogenic effect of MTHSWD via inhibiting endothelial injury and apoptosis.",
+            "pubdate": "2024 Dec 25",
+            "abstract": "Neutrophil extracellular traps (NETs) are implicated in the occurrence and progression of atherosclerosis (AS), which can result in adverse cardiovascular events. We investigated the potential mechanism of action of Modified Taohong Siwu Decoction (MTHSWD) against AS based on its effect on NETs. A model of unstable plaque in AS was established by tandem stenosis (TS) of the right common carotid artery in ApoE-/- mice combined with a western diet (WD). The research found that MTHSWD reduced the weight of mice with AS to varying degrees, and significantly decreased the levels of plasma total cholesterol (TC) and triglycerides (TG). Meanwhile, we found that MTHSWD not only significantly improved cardiac EF, FS, cardiac hypertrophy, and ventricular remodeling, but also ameliorated the silent and depressed hypoactivity state caused by AS in ApoE-/- mice. Additionally, the study revealed that MTHSWD improved the severity of AS, protected the vascular structure, increased plaque stability and vessel patency. It also significantly reduced vascular cell apoptosis, platelet aggregation, and the presence of inflammatory cells such as neutrophils (NEUs), as well as the expression of neutrocyte elastase (NE) and myeloperoxidase (MPO), which are components of NETs. Subsequently, NEUs studies have shown that MTHSWD not only significantly reduces the dsDNA content of NETs, but also lowers the expression of NETs components NE and citH3. NETs treating the human umbilical vein endothelial cells (HUVECs) demonstrated that NETs differentially increased the protein expression of endothelial inflammatory adhesion factors CD62P, VCAM-1 and ICAM-1, while significantly decreasing the viability of HUVECs. Pharmacological treatment discovered that MTHSWD significantly improved HUVECs viability impaired by NETs, and promoted the growth and proliferation of endothelial cells. Furthermore, it significantly reduced early and late apoptosis of HUVECs caused by NETs, decreased the expression of pro-apoptotic proteins BAX and Cleaved-Caspase-3, and increased the expression of anti-apoptotic protein Bcl-2. Thus, study suggests that MTHSWD may improve body weight, lipid levels, cardiac function, vigour, and the severity of AS in ApoE-/- AS mice. The novel effect of MTHSWD against AS may be attributed to the inhibition of endothelial injury and apoptosis through the regulation of NETs. This, in turn, reduces the levels of platelets, inflammatory cells, and components of NETs in AS plaques, achieving a benign cycle that protects endothelial cells and vascular structure and function. This result provides some clues and evidence for studying the mechanism of action and clinical application of MTHSWD and its active ingredients against AS."
+        },
+        {
+            "pmid": "8872513",
+            "title": "Monocytes and lymphocytes as active participants in the pathogenesis of experimental shock.",
+            "pubdate": "1996 Aug",
+            "abstract": "We investigated the role played by monocytes and lymphocytes in the pathogenesis of experimental shock. Splanchnic artery occlusion (SAO) shock was induced in anaesthetized rats by clamping splanchnic arteries for 45 min followed by reperfusion. Sham operated animals were used as controls. SAO shocked rats had a decreased survival time (80 +/- 11 min, while sham shocked rats survived more than 4 h), increased serum (248 +/- 21 U/ml) and macrophage (145 +/- 15 U/ml) levels of TNF-alpha, enhanced myeloperoxidase (MPO) activity in the ileum (3.38 +/- 0.2 U x 10(-3)/g tissue), decreased number of monocytes, lymphocytes and neutrophils and a profound hypotension. In addition we found an increased expression of vascular cell adhesion molecule-1 (VCAM-1) on aortic endothelium and a reduced percentage of VLA-4 positive monocytes and lymphocytes. Inhibition of TNF-alpha synthesis, reversed the increased endothelial expression of VCAM-1, increased the percentage of integrin VLA-4 positive leukocytes and improved monocyte, lymphocyte and neutrophil count. Furthermore a passive immunization with specific antibodies raised against VCAM-1 (2 mg/kg, i.v. 3 h before SAO) increased survival, reduced MPO activity in the ileum (0.034 +/- 0.04 U x 10(-3)/g tissue) and improved mean arterial blood pressure. Our data suggest that monocytes and lymphocytes participate in the pathogenesis of splanchnic ischaemia-reperfusion injury and may amplify the adhesion of neutrophils to peripheral tissues."
+        },
+        {
+            "pmid": "28966255",
+            "title": "Differential Contribution of Adhesion Molecules to Th1 and Th2 Cell-Mediated Lung and Bowel Inflammation.",
+            "pubdate": "2017",
+            "abstract": "CD4+ T cells play a critical role in the development of allergic inflammation in several target organs. Various adhesion molecules are involved in the local recruitment of T cells and other inflammatory cells. We investigated the differential contribution of adhesion molecules to T helper 1 (Th1) and Th2 cell-mediated allergic lung and bowel inflammation by employing their neutralizing antibodies. BALB/c mice transferred with in vitro-differentiated antigen-specific Th1 and Th2 cells were intratracheally or intrarectally challenged with a relevant antigen. Infiltration of infused T cells occurred, along with the accumulation of neutrophils and eosinophils in the lungs of Th1 and Th2 cell-transferred recipients, respectively. Th1-mediated neutrophil and Th2-mediated eosinophil accumulation in the large intestine, which occurred after intrarectal challenge with the antigen, was indicated by the significant elevation of myeloperoxidase (MPO) and eosinophil peroxidase (EPO) activity. Blocking experiments with neutralizing antibodies indicated that intercellular cell adhesion molecule (ICAM)-1; vascular cell adhesion molecule (VCAM)-1; and \u03b1L, \u03b22, and \u03b27 integrins participate in the accumulation of Th2 cells and eosinophils in the lungs. In contrast, the migration of Th1 cells and neutrophils was diminished by blockage of \u03b1L/\u03b22-integrin and ICAM-1, respectively. Mucosal addressin cell adhesion molecule (MadCAM)-1, vascular cell adhesion molecule (VCAM)-1, \u03b14, \u03b21, and \u03b27 contributed to Th1-mediated neutrophilic inflammation in the bowel, though only MadCAM-1, \u03b14, \u03b1L, and \u03b22 were involved in Th2-mediated eosinophilic inflammation. We conclude that distinct sets of adhesion molecules are involved in Th1- and Th2-mediated allergic lung and bowel inflammation."
+        },
+        {
+            "pmid": "36936923",
+            "title": "Endothelial Protein kinase D1 is a major regulator of post-traumatic hyperinflammation.",
+            "pubdate": "2023",
+            "abstract": "Trauma is a major cause of death worldwide. The post-traumatic immune response culminates in the release of pro-inflammatory mediators, translating in the infiltration of neutrophils (PMNs) at injury sites. The extent of this inflammation is determined by multiple factors, such as PMN adhesion to the endothelium, transendothelial migration, endothelial barrier integrity as well as PMN swarming, mass infiltration and activation. This process is initiated by secondary lipid mediators, such as leukotriene B4 (LTB4). We here provide evidence that Protein kinase D1 (PRKD1) in endothelial cells is implicated in all these processes. Endothelial PRKD1 is activated by pro-inflammatory stimuli and amplifies PMN-mediated inflammation by upregulation of cytokine and chemokines as well as adhesion molecules, such as ICAM-1, VCAM-1 and E-selectin. This induces enhanced PMN adhesion and trans-migration. PRKD1 activation also destabilizes endothelial VE-cadherin adhesion complexes and thus the endothelial barrier, fostering PMN infiltration. We even describe a yet unrecognized PRKD1-dependant mechanism to induce biosynthesis of the PMN-swarming mediator LTB4 directed via intercellular communication through small extracellular vesicles (sEVs) and enhanced CXCL8 secretion from activated endothelial cells. These endothelial sEVs transfer the LTB4 biosynthesis enzyme LTA4 hydrolase (LTA4H) to prime PMNs, while initiating biosynthesis also requires additional signals, like CXCL8. We further demonstrate the respective LTA4H-positive sEVs in the serum of polytrauma patients, peaking 12\u00a0h post injury. Therefore, PRKD1 is a key regulator in the coordinated communication of the endothelium with PMNs and a vital signaling node during post-traumatic inflammation."
+        },
+        {
+            "pmid": "40267802",
+            "title": "NETs activate AIM2 to mediate synovial fibroblast pyroptosis and promote acute gouty arthritis development.",
+            "pubdate": "2025 Oct",
+            "abstract": "Acute gouty arthritis is a metabolic disease characterized by hyperuricemia, with acute attacks involving neutrophil-released NETs activating immune responses through their major component, DNA, as danger-associated molecular patterns (DAMPs)."
+        },
+        {
+            "pmid": "34449018",
+            "title": "Neutrophil activation and circulating neutrophil extracellular traps are increased in venous thromboembolism patients for at least one year after the clinical event.",
+            "pubdate": "2022 Jan",
+            "abstract": "Neutrophil activation and neutrophil extracellular traps (NETs) have been associated with the pathogenesis of venous thromboembolism (VTE). Considering VTE-associated chronic sequelae, which suggest that some pathological mechanisms remain after the acute episode, we investigated whether neutrophil activation is increased in patients with a prior VTE at least one year before this investigation. Thirty-seven patients with prior VTE and 37 individuals with no history of VTE were included. Neutrophil activity was evaluated by the expression of the adhesive molecule activation-specific epitopes LFA-1 (CD11a) and MAC-1 (CD11b), chemotaxis, reactive oxygen species (ROS) and by MPO-DNA complexes as markers of NETs. The adhesive molecules sICAM-1 and sVCAM-1, involved in the cross talk between neutrophil and endothelial cells, were also evaluated. Patient neutrophils presented increased CD11a expression before and after TNF-\u03b1 stimulus, whereas increased CD11b expression was observed only after TNF-\u03b1 stimulus, as compared to controls. Neutrophil chemotaxis on both, basal state and after IL-8 stimulus, on circulating levels of sICAM-1 and sVCAM-1, and on MPO-DNA complexes were also increased in VTE patients. ROS release was similar between patients and controls. This is, to our knowledge, the first study to investigate neutrophil inflammatory activity in VTE patients a long period after an acute event (approximately 2\u00a0years). The results showed altered neutrophil activation patterns in these patients. While activated neutrophils can cause endothelial activation and injury, the activated endothelium can induce the release of NETs with consequent endothelial cytotoxicity, creating a vicious cycle of activation between neutrophils and endothelium that can lead to thrombosis. VTE patients (approximately 2\u00a0years after the clinical event) present an altered neutrophil activation state evidenced by increased activity of the LFA-1 and Mac-1 adhesive molecules, as well as increased chemotaxis and circulating levels of NETs remnants. Circulating levels of ICAM-1 and VCAM-1, which are endothelial adhesive molecules, are also increased in VTE patients, suggesting not only an exacerbated endothelial activation and dysfunction, but also an interaction of the neutrophil adhesive molecules with their endothelial ligands, favoring the migration process of neutrophil."
+        },
+        {
+            "pmid": "36134985",
+            "title": "Extracellular Vesicles in Sickle Cell Disease: A Promising Tool.",
+            "pubdate": "2022 Sep 5",
+            "abstract": "Sickle cell disease (SCD) is the most common hemoglobinopathy worldwide. It is characterized by an impairment of shear stress-mediated vasodilation, a pro-coagulant, and a pro-adhesive state orchestrated among others by the depletion of the vasodilator nitric oxide, by the increased phosphatidylserine exposure and tissue factor expression, and by the increased interactions of erythrocytes with endothelial cells that mediate the overexpression of adhesion molecules such as VCAM-1, respectively. Extracellular vesicles (EVs) have been shown to be novel actors involved in SCD pathophysiological processes. Medium-sized EVs, also called microparticles, which exhibit increased plasma levels in this pathology, were shown to induce the activation of endothelial cells, thereby increasing neutrophil adhesion, a key process potentially leading to the main complication associated with SCD, vaso-occlusive crises (VOCs). Small-sized EVs, also named exosomes, which have also been reported to be overrepresented in SCD, were shown to potentiate interactions between erythrocytes and platelets, and to trigger endothelial monolayer disruption, two processes also known to favor the occurrence of VOCs. In this review we provide an overview of the current knowledge about EVs concentration and role in SCD."
+        },
+        {
+            "pmid": "28755848",
+            "title": "The use of Brazilian propolis for discovery and development of novel anti-inflammatory drugs.",
+            "pubdate": "2018 Jun 10",
+            "abstract": "Anti-Inflammatory drugs have been routinely used in the management of acute and chronic inflammatory conditions. Nevertheless, their undesirable side and adverse effects have encouraged the development of more selective, tolerable and efficacious drugs able to modulate the inflammatory process through distinct mechanisms than those of drugs currently available in the market, for instance, inhibition of leukocyte recruitment (chemotaxis, rolling, adhesion and transmigration). Natural products, including Brazilian propolis, have been considered a rich source of anti-inflammatory molecules due to a very complex phytochemical diversity. Brazil has at least thirteen distinct types of propolis and many bioactive compounds have been isolated therefrom, such as apigenin, artepillin C, vestitol, neovestitol, among others. These molecules were proven to play a significant immunomodulatory role through (i) inhibition of inflammatory cytokines (e.g. TNF-\u03b1) and chemokines (CXCL1/KC and CXCL2/MIP2); (ii) inhibition of I\u03baB\u03b1, ERK1/2, JNK and p38MAPK phosphorylation; (iii) inhibition of NF-\u03baB activation; and (iv) inhibition of neutrophil adhesion and transmigration (ICAM-1, VCAM-1 and E-selectin expression). In this review, we shed light on the new advances in the research of compounds isolated from Brazilian propolis from Apis mellifera bees as potentially novel anti-inflammatory drugs. The compilation of data and insights presented herein may open further avenues for the pharmacological management of oral and systemic inflammatory conditions. Further research should focus on clinical and acute/chronic toxicological validation of the most promising compounds described in this review."
+        },
+        {
+            "pmid": "34428610",
+            "title": "S. aureus and E. coli change the force and work of adhesion between P- and E-selectins of endothelial cells and ligands of neutrophil granulocytes.",
+            "pubdate": "2021 Nov",
+            "abstract": "Thanks to the modification of the force spectroscopy method, when a neutrophil is fixed on the tip, and an endotheliocyte culture is grown on the substrate, the exact indicators of the adhesion force and adhesion work between cells have been investigated. The high variability of adhesion contacts in different donors associated with different expression profiles of neutrophils. It was found by flow cytometry that the EA.hy926 cell line actively expresses VCAM-1, as well as P- and E-selectin under the Staphylococcus aureus influence after 60 min of co-incubation. At the same time, the integral indicators of the adhesion force and adhesion work in the \"neutrophil - endothelial cell\" interaction were significantly inhibited by S. aureus in all studied donors. Since the VCAM-1 receptor is not involved in the adhesion bonds between neutrophils and endothelial cells, the suppression of the interaction is associated with the inhibition of P- and E-selectins, but direct receptors removal from the endothelial cells surface of the EA.hy926 cell line does not occur. Escherichia coli causes multidirectional effects in the system of interaction \"neutrophil - endothelial cell\", depending on the expression profile of the donor's neutrophils. However, the cumulative effect of interaction from all donors shows that in general, under the influence of E. coli, there is an increase in adhesion force and a suppression of adhesion work."
+        },
+        {
+            "pmid": "37442359",
+            "title": "ICAM-1 and VCAM-1: Gatekeepers in various inflammatory and cardiovascular disorders.",
+            "pubdate": "2023 Aug 1",
+            "abstract": "Leukocyte migration from the vascular compartment is critical fornormal lymphocyte recirculation in specific tissues and immune response in inflammatory locations. Leukocyte recruitment, migration to inflammatory areas, and targeting in the extravascular space are caused by cellular stimulation and local expression of adhesion molecules. Intercellular adhesion molecule 1 (ICAM-1) and Vascular cell adhesion molecule 1 (VCAM-1) belong to the immunoglobulin superfamily of cell adhesion molecules (CAM) with a crucial role in mediating the strong adherence of leukocytes to endothelial cells in numerous acute as well as chronic diseases. ICAM-1 and VCAM-1 mediate inflammation and promote leukocyte migration during inflammation. ICAM-1 and VCAM-1 have a large role in regulating homeostasis and in pathologic states such as cancer, atherosclerosis, atrial fibrillation, myocardial infarction, stroke, asthma, obesity, kidney diseases, and much more. In inflammatory conditions and infectious disorders, leukocytes move and cling to the endothelium via multiple intracellular adhesive interactions. It is suggested that combining membrane-bound and soluble ICAM-1 and VCAM-1 into a single unit functional system will further our understanding of their immunoregulatory role as well as their pathophysiological effects on disease. This review focuses on the pathophysiological roles of ICAM-1 and VCAM-1 in various inflammatory and other diseases as well as their emerging cardiovascular role during the COVID-19 pandemic."
+        },
+        {
+            "pmid": "40399382",
+            "title": "Multiomic analysis of human kidney disease identifies a tractable inflammatory and pro-fibrotic tubular cell phenotype.",
+            "pubdate": "2025 May 22",
+            "abstract": "Maladaptive proximal tubular (PT) epithelial cells have been implicated in progression of chronic kidney disease (CKD), however the complexity of epithelial cell states within the fibrotic niche remains incompletely understood. Hence, we integrated snRNA and ATAC-seq with high-plex single-cell molecular imaging to generate a spatially-revolved multiomic atlas of human kidney disease. We demonstrate that in injured kidneys, a subset of HAVCR1+VCAM1+ PT cells acquired an inflammatory phenotype, upregulating genes encoding chemokines, pro-fibrotic and senescence-associated proteins and adhesion molecules including ICAM1. Spatial transcriptomic and multiplex-immunofluorescence determined that specifically these VCAM1+ICAM1+ inflammatory PT cells localised to the fibrotic niche. Ligand-receptor analysis highlighted paracrine signaling from inflammatory PT cells mediating leucocyte recruitment and myofibroblast activation. Loss of HNF4\u03b1 and activation of NF-\u03ba\u03b2 and AP-1 transcription factors epigenetically imprinted the inflammatory phenotype. Targeting inflammatory tubular cells by administering an AP-1 inhibitor or senolytic agent ameliorated inflammation and fibrosis in murine models of kidney injury, hence these cells may be a tractable target in CKD."
+        },
+        {
+            "pmid": "38491216",
+            "title": "Endothelial cell-derived extracellular vesicles expressing surface VCAM1 promote sepsis-related acute lung injury by targeting and reprogramming monocytes.",
+            "pubdate": "2024 Mar",
+            "abstract": "Acute lung injury (ALI)/acute respiratory distress syndrome (ARDS) is a common life-threatening syndrome with no effective pharmacotherapy. Sepsis-related ARDS is the main type of ARDS and is more fatal than other types. Extracellular vesicles (EVs) are considered novel mediators in the development of inflammatory diseases. Our previous research suggested that endothelial cell-derived EVs (EC-EVs) play a crucial role in ALI/ARDS development, but the mechanism remains largely unknown. Here, we demonstrated that the number of circulating EC-EVs was increased in sepsis, exacerbating lung injury by targeting monocytes and reprogramming them towards proinflammatory macrophages. Bioinformatics analysis and further mechanistic studies revealed that vascular cell adhesion molecule 1 (VCAM1), overexpressed on EC-EVs during sepsis, activated the NF-\u03baB pathway by interacting with integrin subunit alpha 4 (ITGA4) on the monocyte surface, rather than the tissue resident macrophage surface, thereby regulating monocyte differentiation. This effect could be attenuated by decreasing VCAM1 levels in EC-EVs or blocking ITGA4 on monocytes. Furthermore, the number of VCAM1+ EC-EVs was significantly increased in patients with sepsis-related ARDS. These findings not only shed light on a previously unidentified mechanism underling sepsis-related ALI/ARDS, but also provide potential novel targets and strategies for its precise treatment."
+        },
+        {
+            "pmid": "37735240",
+            "title": "The VCAM1-ApoE pathway directs microglial chemotaxis and alleviates Alzheimer's disease pathology.",
+            "pubdate": "2023 Oct",
+            "abstract": "In Alzheimer's disease (AD), sensome receptor dysfunction impairs microglial danger-associated molecular pattern (DAMP) clearance and exacerbates disease pathology. Although extrinsic signals, including interleukin-33 (IL-33), can restore microglial DAMP clearance, it remains largely unclear how the sensome receptor is regulated and interacts with DAMP during phagocytic clearance. Here, we show that IL-33 induces VCAM1 in microglia, which promotes microglial chemotaxis toward amyloid-beta (A\u03b2) plaque-associated ApoE, and leads to A\u03b2 clearance. We show that IL-33 stimulates a chemotactic state in microglia, characterized by A\u03b2-directed migration. Functional screening identified that VCAM1 directs microglial A\u03b2 chemotaxis by sensing A\u03b2 plaque-associated ApoE. Moreover, we found that disrupting VCAM1-ApoE interaction abolishes microglial A\u03b2 chemotaxis, resulting in decreased microglial clearance of A\u03b2. In patients with AD, higher cerebrospinal fluid levels of soluble VCAM1 were correlated with impaired microglial A\u03b2 chemotaxis. Together, our findings demonstrate that promoting VCAM1-ApoE-dependent microglial functions ameliorates AD pathology."
+        },
+        {
+            "pmid": "34183416",
+            "title": "Single-nuclear transcriptomics reveals diversity of proximal tubule cell states in a dynamic response to acute kidney injury.",
+            "pubdate": "2021 Jul 6",
+            "abstract": "Acute kidney injury (AKI), commonly caused by ischemia, sepsis, or nephrotoxic insult, is associated with increased mortality and a heightened risk of chronic kidney disease (CKD). AKI results in the dysfunction or death of proximal tubule cells (PTCs), triggering a poorly understood autologous cellular repair program. Defective repair associates with a long-term transition to CKD. We performed a mild-to-moderate ischemia-reperfusion injury (IRI) to model injury responses reflective of kidney injury in a variety of clinical settings, including kidney transplant surgery. Single-nucleus RNA sequencing of genetically labeled injured PTCs at 7-d (\"early\") and 28-d (\"late\") time points post-IRI identified specific gene and pathway activity in the injury-repair transition. In particular, we identified Vcam1+/Ccl2+ PTCs at a late injury stage distinguished by marked activation of NF-\u03baB-, TNF-, and AP-1-signaling pathways. This population of PTCs showed features of a senescence-associated secretory phenotype but did not exhibit G2/M cell cycle arrest, distinct from other reports of maladaptive PTCs following kidney injury. Fate-mapping experiments identified spatially and temporally distinct origins for these cells. At the cortico-medullary boundary (CMB), where injury initiates, the majority of Vcam1+/Ccl2+ PTCs arose from early replicating PTCs. In contrast, in cortical regions, only a subset of Vcam1+/Ccl2+ PTCs could be traced to early repairing cells, suggesting late-arising sites of secondary PTC injury. Together, these data indicate even moderate IRI is associated with a lasting injury, which spreads from the CMB to cortical regions. Remaining failed-repair PTCs are likely triggers for chronic disease progression."
+        },
+        {
+            "pmid": "35210567",
+            "title": "VCAM1 confers innate immune tolerance on haematopoietic and leukaemic stem cells.",
+            "pubdate": "2022 Mar",
+            "abstract": "Haematopoietic stem cells (HSCs) home to the bone marrow via, in part, interactions with vascular cell adhesion molecule-1 (VCAM1)1-3. Once in the bone marrow, HSCs are vetted by perivascular phagocytes to ensure their self-integrity. Here we show that VCAM1 is also expressed on healthy HSCs and upregulated on leukaemic stem cells (LSCs), where it serves as a quality-control checkpoint for entry into bone marrow by providing 'don't-eat-me' stamping in the context of major histocompatibility complex class-I (MHC-I) presentation. Although haplotype-mismatched HSCs can engraft, Vcam1 deletion, in the setting of haplotype mismatch, leads to impaired haematopoietic recovery due to HSC clearance by mononuclear phagocytes. Mechanistically, VCAM1 'don't-eat-me' activity is regulated by \u03b22-microglobulin MHC presentation on HSCs and paired Ig-like receptor-B (PIR-B) on phagocytes. VCAM1 is also used by cancer cells to escape immune detection as its expression is upregulated in multiple cancers, including acute myeloid leukaemia (AML), where high expression associates with poor prognosis. In AML, VCAM1 promotes disease progression, whereas VCAM1 inhibition or deletion reduces leukaemia burden and extends survival. These results suggest that VCAM1 engagement regulates a critical immune-checkpoint gate in the bone marrow, and offers an alternative strategy to eliminate cancer cells via modulation of the innate immune tolerance."
+        },
+        {
+            "pmid": "36091042",
+            "title": "Liver sinusoidal endothelial cell expressed vascular cell adhesion molecule 1 promotes liver fibrosis.",
+            "pubdate": "2022",
+            "abstract": "During liver injury, liver sinusoidal endothelial cells (LSECs) dysfunction and capillarization promote liver fibrosis. We have previously reported that the LSEC vascular cell adhesion molecule 1 (VCAM1) plays a key role in liver inflammation in nonalcoholic steatohepatitis (NASH) and we now aim to uncover its role in LSEC capillarization and liver fibrosis."
+        },
+        {
+            "pmid": "40973516",
+            "title": "Integrative spatial multiomics analysis reveals regulatory mechanisms of VCAM1(+) proximal tubule cells in lupus nephritis.",
+            "pubdate": "2025 Dec",
+            "abstract": "Lupus nephritis (LN) is a severe complication of systemic lupus erythematosus (SLE), characterised by kidney inflammation, tubular injury, and interstitial fibrosis. However, the spatial organisation of these heterogeneous cell populations and their regulatory mechanisms in LN remain poorly understood. The objective of this study was to investigate the regulatory mechanisms underlying region-specific kidney lesions and tubular damage in LN."
+        },
+        {
+            "pmid": "27431346",
+            "title": "Genetics in Sj\u00f6gren Syndrome.",
+            "pubdate": "2016 Aug",
+            "abstract": "The genes associated with Sj\u00f6gren syndrome (SS) can be assigned to the NF-kB pathway, the IFN signaling pathway, lymphocyte signaling, and antigen presentation. The frequencies of risk variants show they are common with modest genetic effects. The strongest genetic association outside the human leukocyte antigen region is in IRF5, a gene relevant in the IFN signaling pathway and for B\u00a0cell differentiation. Although no association has been found with the NF-kB gene itself, associations in TNFAIP3 and TNIP1 (both genome-wide significant), VCAM1 and IRAK1BP (both suggestive), point to genetic explanations for dysregulation of the NF-kB pathway in SS."
+        },
+        {
+            "pmid": "39559216",
+            "title": "ICAM1 and VCAM1 are associated with outcome in patients with sepsis: A systematic review and meta-analysis.",
+            "pubdate": "2024 Nov 15",
+            "abstract": "Endothelial cell dysfunction and microcirculatory disturbances play crucial roles in the pathogenesis of sepsis. This systematic review and meta-analysis explored the relationship of the plasma levels of the key endothelial proteins intercellular adhesion molecule 1 (ICAM1) and vascular cell adhesion molecule 1 (VCAM1) with clinical outcomes in patients with sepsis."
+        },
+        {
+            "pmid": "38224314",
+            "title": "Targeted deletion of NR2F2 and VCAM1 in theca cells impacts ovarian follicular development: insights into polycystic ovary syndrome?\u2020.",
+            "pubdate": "2024 Apr 11",
+            "abstract": "Defining features of polycystic ovary syndrome (PCOS) include elevated expression of steroidogenic genes, theca cell androgen biosynthesis, and peripheral levels of androgens. In previous studies, we identified vascular cell adhesion molecule 1 (VCAM1) as a selective androgen target gene in specific NR2F2/SF1 (+/+) theca cells. By deleting NR2F2 and VCAM1 selectively in CYP17A1 theca cells in mice, we documented that NR2F2 and VCAM1 impact distinct and sometimes opposing theca cell functions that alter ovarian follicular development in vivo: including major changes in ovarian morphology, steroidogenesis, gene expression profiles, immunolocalization images (NR5A1, CYP11A1, NOTCH1, CYP17A1, INSL3, VCAM1, NR2F2) as well as granulosa cell functions. We propose that theca cells impact follicle integrity by regulating androgen production and action, as well as granulosa cell differentiation/luteinization in response to androgens and gonadotropins that may underlie PCOS."
+        },
+        {
+            "pmid": "41066972",
+            "title": "A systematic review, meta-analysis, and trial sequential analysis on association of circulating vascular cell adhesion molecule-1 (VCAM-1) levels in obstructive sleep apnea adults: A possible link between cardiovascular disease and obstructive sleep apnea.",
+            "pubdate": "2025 Oct 8",
+            "abstract": "Obstructive sleep apnea (OSA), marked by recurrent upper airway obstruction during sleep, poses significant risks due to its association with cardiovascular diseases. This study systematically analyzed the link between circulating vascular cell adhesion molecule-1 (VCAM-1) levels and OSA, highlighting its role as a biomarker of endothelial dysfunction and its potential connection to cardiovascular disease."
+        },
+        {
+            "pmid": "35256780",
+            "title": "Loss of IRF7 accelerates acute myeloid leukemia progression and induces VCAM1-VLA-4 mediated intracerebral invasion.",
+            "pubdate": "2022 Apr",
+            "abstract": "Interferon regulatory factor 7 (IRF7) is widely studied in inflammatory models. Its effects on malignant progression have been documented mainly from the perspective of the microenvironment. However, its role in leukemia has not been established. Here we used MLL-AF9-induced acute myeloid leukemia (AML) mouse models with IRF7 knockout or overexpression and xenograft mouse models to explore the intrinsic effects of IRF7 in AML. AML-IRF7-/- mice exhibited accelerated disease progression with intracerebral invasion of AML cells. AML-IRF7-/- cells showed increased proliferation and elevated leukemia stem cell (LSC) levels. Overexpression of IRF7 in AML cells decreased cell proliferation and LSC levels. Furthermore, overexpression of transforming growth-interacting factor 1 (TGIF1) rescued the enhanced proliferation and high LSC levels caused by IRF7 deficiency. Moreover, upregulation of vascular cell adhesion molecule 1 (VCAM1), which correlated with high LSC levels, was detected in AML-IRF7-/- cells. In addition, blocking VCAM1-very late antigen 4 (VLA-4) axis delayed disease progression and attenuated intracerebral invasion of AML cells. Therefore, our findings uncover the intrinsic effects of IRF7 in AML and provide a potential strategy to control central nervous system myeloid leukemia."
+        },
+        {
+            "pmid": "40683857",
+            "title": "Prdm16 regulates the postnatal fate of embryonic radial glia via Vcam1-dependent mechanisms.",
+            "pubdate": "2025 Jul 19",
+            "abstract": "The mammalian brain undergoes rapid and extensive neurogenesis during the embryonic stage and limited neurogenesis during the adult stage, which results in ineffective repair of neural circuits in adults. Currently, the molecular mechanisms regulating the postnatal termination of neurogenesis and the disappearance of embryonic radial glia, the neural stem cells (NSCs) responsible for neurogenesis, are largely unknown. Here, we show that genetic deletion of PR domain-containing 16 (Prdm16) from NSCs leads to the retention of radial glia in adulthood and prolonged postnatal neuroblast production. Mechanistically, Prdm16 induces a postnatal reduction in Vascular Cell Adhesion Molecule 1 (Vcam1). The extended presence of radial glia and neurogenesis phenotype is rescued in Prdm16-Vcam1 double knockout mice. These findings demonstrate that the inhibition of Vcam1 by Prdm16 promotes the postnatal cessation of neurogenesis and the disappearance of embryonic radial glia and provide valuable insights for regenerative medicine aimed at treating central nervous system disorders."
+        },
+        {
+            "pmid": "33869226",
+            "title": "Targeting of CAT and VCAM1 as Novel Therapeutic Targets for DMD Cardiomyopathy.",
+            "pubdate": "2021",
+            "abstract": "Duchenne muscular dystrophy (DMD) related cardiomyopathy is the leading cause of early mortality in DMD patients. There is an urgent need to gain a better understanding of the disease molecular pathogenesis and develop effective therapies to prevent the onset of heart failure. In the present study, we used DMD human induced pluripotent stem cells (DMD-hiPSCs) derived cardiomyocytes (CMs) as a platform to explore the active compounds in commonly used Chinese herbal medicine (CHM) herbs. Single CHM herb (DaH, ZK, and CQZ) reduced cell beating rate, decreased cellular ROS accumulation, and improved structure of DMD hiPSC-CMs. Cross-comparison of transcriptomic profiling data and active compound library identified nine active chemicals targeting ROS neutralizing Catalase (CAT) and structural protein vascular cell adhesion molecule 1 (VCAM1). Treatment with Quecetin, Kaempferol, and Vitamin C, targeting CAT, conferred ROS protection and improved contraction; treatment with Hesperidin and Allicin, targeting VCAM1, induced structure enhancement via induction of focal adhesion. Lastly, overexpression of CAT or VCAM1 in DMD hiPSC-CMs reconstituted efficacious effects and conferred increase in cardiomyocyte function. Together, our results provide a new insight in treating DMD cardiomyopathy via targeting of CAT and VCAM1, and serves as an example of translating Bed to Bench back to Bed using a muti-omics approach."
+        },
+        {
+            "pmid": "40677688",
+            "title": "C/EBP\u03b2-VCAM1 axis in Kupffer cells promotes hepatic inflammation in MASLD.",
+            "pubdate": "2025 Aug",
+            "abstract": "Kupffer cells (KCs) can promote hepatic inflammation in metabolic dysfunction-associated steatotic liver disease (MASLD), but the underlying molecular mechanisms are not fully understood. C/EBP\u03b2 in macrophages can mediate metabolic and immune dysregulations. Therefore, we aimed to explore its role in KCs in MASLD pathogenesis."
+        },
+        {
+            "pmid": "34000374",
+            "title": "VCAM-1 as a predictor biomarker in cardiovascular disease.",
+            "pubdate": "2021 Sep 1",
+            "abstract": "The vascular cellular adhesion molecule-1 (VCAM-1) is a protein that canonically participates in the adhesion and transmigration of leukocytes to the interstitium during inflammation. VCAM-1 expression, together with soluble VCAM-1 (sVCAM-1) induced by the shedding of VCAM-1 by metalloproteinases, have been proposed as biomarkers in immunological diseases, cancer, autoimmune myocarditis, and as predictors of mortality and morbidity in patients with chronic heart failure (HF), endothelial injury in patients with coronary artery disease, and arrhythmias. This revision aims to discuss the role of sVCAM-1 as a biomarker to predict the occurrence, development, and preservation of cardiovascular disease."
+        },
+        {
+            "pmid": "39037125",
+            "title": "Sleep and circadian rhythm alterations in myalgic encephalomyelitis/chronic fatigue syndrome and post-COVID fatigue syndrome and its association with cardiovascular risk factors: A prospective cohort study.",
+            "pubdate": "2024 Aug",
+            "abstract": "This study aimed to investigate circadian rhythm manifestations in Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS) patients (including a subpopulation of long-COVID patients) and matched healthy controls while also exploring their association with cardiovascular health variables. Thirty-one ME/CFS patients (75% females), 23 individuals diagnosed with post-COVID ME/CFS (56% females) and 31 matched healthy controls (68% females) were enrolled in this study. Demographic and clinical characteristics were assessed using validated self-reported outcome measures. Actigraphy data, collected over one week, were used to analyze the 24-h profiles of wrist temperature, motor activity, and sleep circadian variables in the study participants. Associations between lipid profile with endothelial dysfunction biomarkers (such as endothelin-1, ICAM-1 and VCAM-1) and with sleep and circadian variables were also studied. No differences were found in these variables between the two group of patients. Patients showed lower activity and worse sleep quality than matched healthy controls, together with a worse lipid profile than controls, that was associated with disturbances in the circadian temperature rhythm. ICAM-1 levels were associated with plasma lipids in healthy controls, but not in patients, who showed higher levels of endothelin-1 and VCAM-1. These findings suggest that lipid profiles in ME/CFS are linked to disrupted circadian rhythms and sleep patterns, likely due to endothelial dysfunction. Furthermore, they highlight the intricate relationship between sleep, circadian rhythms, and cardiovascular health in this condition."
+        },
+        {
+            "pmid": "24282904",
+            "title": "Expression of NFkappaB, ICAM1, and VCAM1 in rheumatic heart disease with atrial fibrillation.",
+            "pubdate": "2013 Oct",
+            "abstract": "To examine the expression of nuclear factor kappaB (NFkappaB), intercellular adhesion molecule 1 (ICAM1), and vascular cell adhesion molecule 1 (VCAM1) levels in rheumatic heart disease patients who suffer from atrial fibrillation and those who do not."
+        },
+        {
+            "pmid": "39510044",
+            "title": "Association of Urinary Epidermal Growth Factor, Fatty Acid-Binding Protein 3, and Vascular Cell Adhesion Molecule 1 Levels with the Progression of Early Diabetic Kidney Disease.",
+            "pubdate": "2024",
+            "abstract": "Diabetic kidney disease (DKD) is a common cause of chronic kidney disease with around 25-40% of patients with diabetes being affected. The course of DKD is variable, and estimated glomerular filtration rate (eGFR) and albuminuria, the currently used clinical markers, are not able to accurately predict the individual disease trajectory, in particular in early stages of the disease. The aim of this study was to assess the association of urine levels of selected protein biomarkers with the progression of DKD at an early stage of disease."
+        }
+    ],
+    "pubmed_pmids": [
+        "36293512",
+        "36186136",
+        "40239038",
+        "39735539",
+        "38498701",
+        "32411579",
+        "28034277",
+        "28238683",
+        "39054558",
+        "41154703",
+        "40955669",
+        "33876389",
+        "34192892",
+        "30783936",
+        "29105783",
+        "35134856",
+        "38514006",
+        "37799272",
+        "32457656",
+        "40855175",
+        "36933382",
+        "39418732",
+        "8872513",
+        "28966255",
+        "36936923",
+        "40267802",
+        "34449018",
+        "36134985",
+        "28755848",
+        "34428610",
+        "37442359",
+        "40399382",
+        "38491216",
+        "37735240",
+        "34183416",
+        "35210567",
+        "36091042",
+        "40973516",
+        "27431346",
+        "39559216",
+        "38224314",
+        "41066972",
+        "35256780",
+        "40683857",
+        "33869226",
+        "40677688",
+        "34000374",
+        "39037125",
+        "24282904",
+        "39510044"
+    ],
+    "llm_raw_response": "Let me analyze the relationship between VCAM1 and neutrophil percentage systematically.\n\n## Step-by-step analysis:\n\n**1. Direct genetic association studies in humans:**\n- I found NO studies reporting genetic variants in VCAM1 associated with neutrophil percentage in humans.\n- The only genetics paper (27431346 on Sj\u00f6gren Syndrome) mentions VCAM1 as a suggestive genetic association but does NOT measure neutrophil percentage.\n\n**2. Expression/functional studies linking VCAM1 to neutrophil biology:**\nMultiple papers demonstrate that VCAM1 expression is associated with neutrophil recruitment, adhesion, and infiltration:\n- VCAM1 mediates neutrophil adhesion to endothelial cells (38498701, 35134856, 32457656)\n- VCAM1 expression increases during inflammatory conditions with elevated neutrophils (36293512, 36186136, 40239038)\n- VCAM1 is upregulated in response to inflammatory stimuli that recruit neutrophils (28034277, 28238683, 41154703)\n\n**3. Mechanistic evidence:**\n- VCAM1 serves as a ligand for integrin \u03b19 and VLA-4 on neutrophils, promoting adhesion and hyperactivation (38498701)\n- VCAM1 expression correlates with neutrophil infiltration in multiple disease models (36293512, 40239038)\n- Blocking VCAM1 reduces neutrophil recruitment (28238683, 38498701)\n\n**4. Classification assessment:**\n- **Established**: Requires human genetic variant studies showing VCAM1 variants CAUSE changes in neutrophil percentage. NOT PRESENT.\n- **Existing**: Requires at least one credible human study showing VCAM1 variation associates with neutrophil percentage. NOT PRESENT.\n- **Hypothesized**: Supported by expression data, functional studies, and mechanistic evidence showing VCAM1 biology directly influences neutrophil recruitment and activation. PRESENT in multiple studies.\n- **Novel**: Would apply if no biological relevance. NOT APPLICABLE.\n\nThe evidence is mechanistic and functional but lacks human genetic association studies directly measuring neutrophil percentage.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>Multiple studies demonstrate that VCAM1 expression mediates neutrophil adhesion, recruitment, and infiltration through integrin-ligand interactions, and VCAM1 levels correlate with neutrophil accumulation in inflammatory conditions. However, no human genetic studies directly associate VCAM1 variants with neutrophil percentage measurements. The relationship is supported by robust mechanistic and functional evidence showing VCAM1's critical role in neutrophil-endothelial interactions and inflammatory cell recruitment, but lacks direct genetic association data in humans required for \"Existing\" or \"Established\" categories.</justification>\n  <pmids>\n    <pmid>38498701</pmid>\n    <pmid>35134856</pmid>\n    <pmid>36293512</pmid>\n    <pmid>36186136</pmid>\n    <pmid>40239038</pmid>\n    <pmid>28238683</pmid>\n    <pmid>41154703</pmid>\n    <pmid>32457656</pmid>\n    <pmid>28034277</pmid>\n    <pmid>37799272</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Hypothesized",
+        "justification": "Multiple studies demonstrate that VCAM1 expression mediates neutrophil adhesion, recruitment, and infiltration through integrin-ligand interactions, and VCAM1 levels correlate with neutrophil accumulation in inflammatory conditions. However, no human genetic studies directly associate VCAM1 variants with neutrophil percentage measurements. The relationship is supported by robust mechanistic and functional evidence showing VCAM1's critical role in neutrophil-endothelial interactions and inflammatory cell recruitment, but lacks direct genetic association data in humans required for \"Existing\" or \"Established\" categories.",
+        "pmids": [
+            "38498701",
+            "35134856",
+            "36293512",
+            "36186136",
+            "40239038",
+            "28238683",
+            "41154703",
+            "32457656",
+            "28034277",
+            "37799272"
+        ]
+    },
+    "api_response": {
+        "gene_name": "VCAM1",
+        "gene_aliases": [
+            "CD106"
+        ],
+        "phenotype": "neutrophil percentage",
+        "synonyms": [
+            "neutrophil count percentage",
+            "absolute neutrophil percentage",
+            "neutrophil proportion",
+            "% neutrophils",
+            "neutrophil differential",
+            "segmented neutrophil percentage",
+            "polymorphonuclear leukocyte percentage",
+            "PMN percentage",
+            "neutrophil fraction",
+            "polymorphonuclear neutrophil percentage"
+        ],
+        "verdict": "Hypothesized",
+        "justification": "Multiple studies demonstrate that VCAM1 expression mediates neutrophil adhesion, recruitment, and infiltration through integrin-ligand interactions, and VCAM1 levels correlate with neutrophil accumulation in inflammatory conditions. However, no human genetic studies directly associate VCAM1 variants with neutrophil percentage measurements. The relationship is supported by robust mechanistic and functional evidence showing VCAM1's critical role in neutrophil-endothelial interactions and inflammatory cell recruitment, but lacks direct genetic association data in humans required for \"Existing\" or \"Established\" categories.",
+        "articles_found": 50,
+        "cited_articles": [
+            {
+                "pmid": "38498701",
+                "title": "Interactions between integrin \u03b19\u03b21 and VCAM-1 promote neutrophil hyperactivation and mediate poststroke DVT.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38498701/"
+            },
+            {
+                "pmid": "35134856",
+                "title": "Rapid neutrophil mobilization by VCAM-1+ endothelial cell-derived extracellular vesicles.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35134856/"
+            },
+            {
+                "pmid": "36293512",
+                "title": "Inflammation in Pulmonary Hypertension and Edema Induced by Hypobaric Hypoxia Exposure.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36293512/"
+            },
+            {
+                "pmid": "36186136",
+                "title": "P-Glycoprotein Aggravates Blood Brain Barrier Dysfunction in Experimental Ischemic Stroke by Inhibiting Endothelial Autophagy.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36186136/"
+            },
+            {
+                "pmid": "40239038",
+                "title": "Insights into the Cellular and Molecular Mechanisms behind the Antifibrotic Effects of Nerandomilast.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40239038/"
+            },
+            {
+                "pmid": "28238683",
+                "title": "Endothelial Notch1 Activity Facilitates Metastasis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28238683/"
+            },
+            {
+                "pmid": "41154703",
+                "title": "Inflammatory Mechanisms in Myocarditis-Recent Therapeutic Strategies.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/41154703/"
+            },
+            {
+                "pmid": "32457656",
+                "title": "2-Chlorofatty Aldehyde Elicits Endothelial Cell Activation.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/32457656/"
+            },
+            {
+                "pmid": "28034277",
+                "title": "The Two Faces of Interleukin-17A in Atherosclerosis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28034277/"
+            },
+            {
+                "pmid": "37799272",
+                "title": "Interferon-\u03b2 decreases LPS-induced neutrophil recruitment to cardiac fibroblasts.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37799272/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "27863252",
+                "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                "abstract": "",
+                "year": "2016 Nov 17",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.027087,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.002555,
+                "total_cost": 0.003507
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.018612,
+                "output_cost": 0.004055,
+                "total_cost": 0.022667
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000783,
+                "output_cost": 0.00013,
+                "total_cost": 0.000913
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000162692",
+            "traits_count": 83,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_VCAM1_neutrophil_percentage.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.5556529140168206,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007993",
+                    "name": "lymphocyte percentage of leukocytes",
+                    "score": 0.5033996350646248,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007990",
+                    "name": "neutrophil percentage of leukocytes",
+                    "score": 0.5032580386885122,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.44796121674963507,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.3837463607243092,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004190",
+                    "name": "open-angle glaucoma",
+                    "score": 0.37262447135728854,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.37197810818173843,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005041",
+                    "name": "glaucoma",
+                    "score": 0.3595173335600543,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.34795931529115043,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.337219652606996,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.3368121261557238,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.32296794458045347,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006864",
+                    "name": "breastfeeding duration",
+                    "score": 0.28473673967561397,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007874",
+                    "name": "gut microbiome measurement",
+                    "score": 0.28473673967561397,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010967",
+                    "name": "urinary microalbumin measurement",
+                    "score": 0.26977572208559686,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.2696356246782752,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044852",
+                    "name": "level of UPF0235 protein C15orf40 in blood serum",
+                    "score": 0.2695204317599587,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000384",
+                    "name": "Crohn's disease",
+                    "score": 0.2684146047078305,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045223",
+                    "name": "myeloid leukocyte count",
+                    "score": 0.25813317032741184,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0008446",
+                    "name": "platelet-to-lymphocyte ratio",
+                    "score": 0.1865035600735369,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008447",
+                    "name": "neutrophil-to-lymphocyte ratio",
+                    "score": 0.16934289107474695,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0600088",
+                    "name": "lymphocyte:monocyte ratio",
+                    "score": 0.16934289107474695,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021933",
+                    "name": "B-cell lymphoma 6 protein measurement",
+                    "score": 0.12545264870129444,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.11652993804763807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0043510",
+                    "name": "brain injury",
+                    "score": 0.11269897799812709,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.1018618289871533,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010934",
+                    "name": "aspartate aminotransferase to alanine aminotransferase ratio",
+                    "score": 0.10169013971963589,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001370",
+                    "name": "Rheumatoid arthritis",
+                    "score": 0.10108136638883247,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001297",
+                    "name": "Stroke",
+                    "score": 0.10024014768767013,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001066",
+                    "name": "experimental autoimmune encephalomyelitis",
+                    "score": 0.10007057939285263,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000275",
+                    "name": "atrial fibrillation",
+                    "score": 0.09639688707103135,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000220",
+                    "name": "acute lymphoblastic leukemia",
+                    "score": 0.09456577280488143,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000637",
+                    "name": "osteosarcoma",
+                    "score": 0.09317073329394003,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007763",
+                    "name": "nonpapillary renal cell carcinoma",
+                    "score": 0.09194612121422502,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008903",
+                    "name": "lung cancer",
+                    "score": 0.09170561088538427,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010589",
+                    "name": "Aarskog-Scott syndrome, X-linked",
+                    "score": 0.09160732279492734,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.09017654270262414,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000319",
+                    "name": "cardiovascular disease",
+                    "score": 0.08731444683866285,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003884",
+                    "name": "chronic kidney disease",
+                    "score": 0.08546232910977135,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000519",
+                    "name": "glioblastoma multiforme",
+                    "score": 0.08530568199982114,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001249",
+                    "name": "non-alcoholic steatohepatitis",
+                    "score": 0.0849003821243684,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005180",
+                    "name": "Parkinson disease",
+                    "score": 0.08462900548672429,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.08452675461507993,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000400",
+                    "name": "diabetes mellitus",
+                    "score": 0.08435147081615103,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004244",
+                    "name": "interstitial lung disease",
+                    "score": 0.08433801299510855,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000641",
+                    "name": "papillary thyroid carcinoma",
+                    "score": 0.08371785038107458,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000341",
+                    "name": "chronic obstructive pulmonary disease",
+                    "score": 0.08327072694329792,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004265",
+                    "name": "peripheral arterial disease",
+                    "score": 0.08249976163524661,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003095",
+                    "name": "non-alcoholic fatty liver disease",
+                    "score": 0.08173905815122415,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0100806",
+                    "name": "Sepsis",
+                    "score": 0.07953972728807404,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015459",
+                    "name": "nasopharyngeal carcinoma",
+                    "score": 0.07853141701637688,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000195",
+                    "name": "metabolic syndrome",
+                    "score": 0.07810269831986294,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002974",
+                    "name": "cervical cancer",
+                    "score": 0.0780695226274993,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000401",
+                    "name": "diabetic nephropathy",
+                    "score": 0.07761527195761928,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100319",
+                    "name": "COVID-19\u2013associated multisystem inflammatory syndrome in adults",
+                    "score": 0.07757209581507714,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008583",
+                    "name": "acute myocardial infarction",
+                    "score": 0.07669873452826184,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009189",
+                    "name": "hyperthyroidism",
+                    "score": 0.07650137477185796,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005301",
+                    "name": "multiple sclerosis",
+                    "score": 0.07569252693830178,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001034",
+                    "name": "mastitis",
+                    "score": 0.07317681122757096,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000822",
+                    "name": "Hypertension",
+                    "score": 0.0700464113449865,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002108",
+                    "name": "thyroid cancer",
+                    "score": 0.06850203671009246,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.06822910488382686,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000222",
+                    "name": "acute myeloid leukemia",
+                    "score": 0.0665942264639407,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100096",
+                    "name": "COVID-19",
+                    "score": 0.06530808310874087,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004710",
+                    "name": "pelvic organ prolapse",
+                    "score": 0.06504605442450752,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000712",
+                    "name": "stroke",
+                    "score": 0.06477314090354293,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001211",
+                    "name": "thromboangiitis obliterans",
+                    "score": 0.0640221844055615,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002492",
+                    "name": "acute kidney injury",
+                    "score": 0.0629871401470279,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001919",
+                    "name": "Acute kidney injury",
+                    "score": 0.06297288520570733,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.06222620364638652,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000398",
+                    "name": "dermatomyositis",
+                    "score": 0.06212604673317111,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005543",
+                    "name": "glioma",
+                    "score": 0.06148127191828991,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005537",
+                    "name": "triple-negative breast cancer",
+                    "score": 0.06110506441270242,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000660",
+                    "name": "polycystic ovary syndrome",
+                    "score": 0.05988988658303196,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008170",
+                    "name": "ovarian cancer",
+                    "score": 0.05864051541889639,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.05813422396053911,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.057508468398210014,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002725",
+                    "name": "Systemic lupus erythematosus",
+                    "score": 0.05719050434676541,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000906",
+                    "name": "dry eye syndrome",
+                    "score": 0.05385434256534543,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001645",
+                    "name": "coronary artery disease",
+                    "score": 0.050954864853267945,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002486",
+                    "name": "lobular neoplasia",
+                    "score": 0.05082624113607053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021915",
+                    "name": "signal transducer and activator of transcription 1-alpha/beta measurement",
+                    "score": 0.05064976912597325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008517",
+                    "name": "oral lichen planus",
+                    "score": 0.0506241056889587,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "27863252",
+                    "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                    "abstract": "",
+                    "year": "2016 Nov 17",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "neutrophil percentage of leukocytes\nneutrophil count\nmyeloid leukocyte count",
+                "input_tokens": 783,
+                "output_tokens": 26
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.5032580386885122,
+        "raw_response": "Let me analyze the relationship between VCAM1 and neutrophil percentage systematically.\n\n## Step-by-step analysis:\n\n**1. Direct genetic association studies in humans:**\n- I found NO studies reporting genetic variants in VCAM1 associated with neutrophil percentage in humans.\n- The only genetics paper (27431346 on Sj\u00f6gren Syndrome) mentions VCAM1 as a suggestive genetic association but does NOT measure neutrophil percentage.\n\n**2. Expression/functional studies linking VCAM1 to neutrophil biology:**\nMultiple papers demonstrate that VCAM1 expression is associated with neutrophil recruitment, adhesion, and infiltration:\n- VCAM1 mediates neutrophil adhesion to endothelial cells (38498701, 35134856, 32457656)\n- VCAM1 expression increases during inflammatory conditions with elevated neutrophils (36293512, 36186136, 40239038)\n- VCAM1 is upregulated in response to inflammatory stimuli that recruit neutrophils (28034277, 28238683, 41154703)\n\n**3. Mechanistic evidence:**\n- VCAM1 serves as a ligand for integrin \u03b19 and VLA-4 on neutrophils, promoting adhesion and hyperactivation (38498701)\n- VCAM1 expression correlates with neutrophil infiltration in multiple disease models (36293512, 40239038)\n- Blocking VCAM1 reduces neutrophil recruitment (28238683, 38498701)\n\n**4. Classification assessment:**\n- **Established**: Requires human genetic variant studies showing VCAM1 variants CAUSE changes in neutrophil percentage. NOT PRESENT.\n- **Existing**: Requires at least one credible human study showing VCAM1 variation associates with neutrophil percentage. NOT PRESENT.\n- **Hypothesized**: Supported by expression data, functional studies, and mechanistic evidence showing VCAM1 biology directly influences neutrophil recruitment and activation. PRESENT in multiple studies.\n- **Novel**: Would apply if no biological relevance. NOT APPLICABLE.\n\nThe evidence is mechanistic and functional but lacks human genetic association studies directly measuring neutrophil percentage.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>Multiple studies demonstrate that VCAM1 expression mediates neutrophil adhesion, recruitment, and infiltration through integrin-ligand interactions, and VCAM1 levels correlate with neutrophil accumulation in inflammatory conditions. However, no human genetic studies directly associate VCAM1 variants with neutrophil percentage measurements. The relationship is supported by robust mechanistic and functional evidence showing VCAM1's critical role in neutrophil-endothelial interactions and inflammatory cell recruitment, but lacks direct genetic association data in humans required for \"Existing\" or \"Established\" categories.</justification>\n  <pmids>\n    <pmid>38498701</pmid>\n    <pmid>35134856</pmid>\n    <pmid>36293512</pmid>\n    <pmid>36186136</pmid>\n    <pmid>40239038</pmid>\n    <pmid>28238683</pmid>\n    <pmid>41154703</pmid>\n    <pmid>32457656</pmid>\n    <pmid>28034277</pmid>\n    <pmid>37799272</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "36293512",
+            "36186136",
+            "40239038",
+            "39735539",
+            "38498701",
+            "32411579",
+            "28034277",
+            "28238683",
+            "39054558",
+            "41154703",
+            "40955669",
+            "33876389",
+            "34192892",
+            "30783936",
+            "29105783",
+            "35134856",
+            "38514006",
+            "37799272",
+            "32457656",
+            "40855175",
+            "36933382",
+            "39418732",
+            "8872513",
+            "28966255",
+            "36936923",
+            "40267802",
+            "34449018",
+            "36134985",
+            "28755848",
+            "34428610",
+            "37442359",
+            "40399382",
+            "38491216",
+            "37735240",
+            "34183416",
+            "35210567",
+            "36091042",
+            "40973516",
+            "27431346",
+            "39559216",
+            "38224314",
+            "41066972",
+            "35256780",
+            "40683857",
+            "33869226",
+            "40677688",
+            "34000374",
+            "39037125",
+            "24282904",
+            "39510044"
+        ]
+    }
+}

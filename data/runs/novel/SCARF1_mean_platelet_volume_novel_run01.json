@@ -1,0 +1,432 @@
+{
+    "gene_name": "SCARF1",
+    "phenotype": "mean platelet volume",
+    "synonyms": [
+        "MPV",
+        "average platelet volume",
+        "mean platelet size",
+        "platelet mean volume",
+        "platelet volume mean",
+        "platelet volume index"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "29725698",
+            "title": "SCARF1: a multifaceted, yet largely understudied, scavenger receptor.",
+            "pubdate": "2018 Aug",
+            "abstract": "As is a prerequisite of belonging to the scavenger receptor super family, SCARF1 (scavenger receptor class F, member 1) is known to play a key role in the binding and endocytosis of a wide range of endogenous and exogenous ligands."
+        },
+        {
+            "pmid": "35082161",
+            "title": "SCARF1-Induced Efferocytosis Plays an Immunomodulatory Role in Humans, and Autoantibodies Targeting SCARF1 Are Produced in Patients with Systemic Lupus Erythematosus.",
+            "pubdate": "2022 Feb 15",
+            "abstract": "Deficiency in the clearance of cellular debris is a major pathogenic factor in the emergence of autoimmune diseases. We previously demonstrated that mice deficient for scavenger receptor class F member 1 (SCARF1) develop a lupus-like autoimmune disease with symptoms similar to human systemic lupus erythematosus (SLE), including a pronounced accumulation of apoptotic cells (ACs). Therefore, we hypothesized that SCARF1 will be important for clearance of ACs and maintenance of self-tolerance in humans, and that dysregulation of this process could contribute to SLE. In this article, we show that SCARF1 is highly expressed on phagocytic cells, where it functions as an efferocytosis receptor. In healthy individuals, we discovered that engagement of SCARF1 by ACs on BDCA1+ dendritic cells initiates an IL-10 anti-inflammatory response mediated by the phosphorylation of STAT1 and STAT3. Unexpectedly, there was no significant difference in SCARF1 expression in samples of patients with SLE compared with healthy donor samples. However, we detected anti-SCARF1 autoantibodies in 26% of patients with SLE, which was associated with dsDNA Ab positivity. Furthermore, our data show a direct correlation of the levels of anti-SCARF1 in the serum and defects in the removal of ACs. Depletion of Ig restores efferocytosis in SLE serum, suggesting that defects in the removal of ACs are partially mediated by SCARF1 pathogenic autoantibodies. Our data demonstrate that human SCARF1 is an AC receptor in dendritic cells and plays a role in maintaining tolerance and homeostasis."
+        },
+        {
+            "pmid": "40997304",
+            "title": "Interplay of procoagulatory and neutrophil-derived anticoagulatory proteins in C1q-NET-driven blood coagulation.",
+            "pubdate": "2025 Dec 11",
+            "abstract": "Neutrophils interact with the external milieu in both tissue and blood microenvironments and are emerging as important regulators of blood coagulation. In this study, we explored whether complement induces neutrophil extracellular trap (NET) formation and related blood coagulation using human donor-derived neutrophils. Complement C1q induces NETosis in lipopolysaccharide (LPS) O127-primed neutrophils, whereas LPS alone does not induce NETosis. Bulk RNA sequencing revealed a unique LPS-driven altered neutrophil state, and complement sensitivity for NETosis was found to be transcriptionally dependent. Using an arrayed CRISPR knockout screen in the neutrophil-like differentiated HL60 cells, we identified that SCARF1 and complement receptor 3 are required for C1q-NETosis. Given NETs contain procoagulatory components such as DNA and histones, we investigated whether C1q-related NETs influenced blood coagulation. LPS+C1q-NETs were associated with reduced coagulation activity compared with LPS treatment alone. We further found that LPS upregulated tissue factor expression and coagulation-related activity in neutrophils. Furthermore, neutrophils secrete anticoagulant proteins, including protein C and tissue factor pathway inhibitors, during C1q-mediated NET formation that functionally regulate NET-related coagulation. C1q-NETs also activate the coagulation factors XII and XI, facilitating both intrinsic coagulation and kallikrein-dependent bradykinin production. This study elucidates how NETs regulate both procoagulatory and anticoagulatory components that may influence the pathophysiology of disease."
+        },
+        {
+            "pmid": "23892722",
+            "title": "The scavenger receptor SCARF1 mediates the clearance of apoptotic cells and prevents autoimmunity.",
+            "pubdate": "2013 Sep",
+            "abstract": "The clearance of apoptotic cells is critical for the control of tissue homeostasis; however, the full range of receptors on phagocytes responsible for the recognition of apoptotic cells remains to be identified. Here we found that dendritic cells (DCs), macrophages and endothelial cells used the scavenger receptor SCARF1 to recognize and engulf apoptotic cells via the complement component C1q. Loss of SCARF1 impaired the uptake of apoptotic cells. Consequently, in SCARF1-deficient mice, dying cells accumulated in tissues, which led to a lupus-like disease, with the spontaneous generation of autoantibodies to DNA-containing antigens, activation of cells of the immune system, dermatitis and nephritis. The discovery of such interactions of SCARF1 with C1q and apoptotic cells provides insight into the molecular mechanisms involved in the maintenance of tolerance and prevention of autoimmune disease."
+        },
+        {
+            "pmid": "34354939",
+            "title": "Prognostic Value and Potential Immunoregulatory Role of SCARF1 in Hepatocellular Carcinoma.",
+            "pubdate": "2020",
+            "abstract": "Scavenger receptor class F member 1 (SCARF1) is thought to play an important role in the selective recruitment of CD4+ T cells to liver sinusoidal endothelial cells during chronic liver disease. However, the contribution of SCARF1 to hepatocellular carcinoma (HCC) is currently unknown. We utilized publically-available RNA-sequencing data from The Cancer Genome Atlas (TGCA) to explore SCARF1 expression in HCC and correlated it with a number of clinicopathological features. Flow adhesion assays were used to determine the role of SCARF1 in CD4+ T cell subset recruitment. SCARF1 expression was downregulated in HCC tumor tissues, compared to non-tumoral tissues, and loss of SCARF1 expression was associated with poorly differentiated/aggressive tumors. Additionally, higher SCARF1 expression in HCC tumor tissues was highly prognostic of better overall, disease-free and progression-free survival. SCARF1 within HCC was largely associated with tumor endothelial cells and adhesion studies suggested that it played a role in the specific recruitment of proinflammatory CD4+ T cells (CD4+CD25-) to HCC tumor tissues. Endothelial SCARF1 expression in tumor biopsies may provide critical prognostic information. Additionally, SCARF1 may also be a novel endothelial target that could help re-programme the microenvironment of HCC by promoting effector T cell tumor infiltration."
+        },
+        {
+            "pmid": "30919880",
+            "title": "Blood Transcriptomic Stratification of Short-term Risk in Contacts of Tuberculosis.",
+            "pubdate": "2020 Feb 14",
+            "abstract": "The highest risk of tuberculosis arises in the first few months after exposure. We reasoned that this risk reflects incipient disease among tuberculosis contacts. Blood transcriptional biomarkers of tuberculosis may predate clinical diagnosis, suggesting they offer improved sensitivity to detect subclinical incipient disease. Therefore, we sought to test the hypothesis that refined blood transcriptional biomarkers of active tuberculosis will improve stratification of short-term disease risk in tuberculosis contacts."
+        },
+        {
+            "pmid": "39098700",
+            "title": "Comprehensive analysis of single-nucleotide variants and alternative polyadenylation between inbred and outbred pigs.",
+            "pubdate": "2024 Oct",
+            "abstract": "Inbreeding can lead to the accumulation of homozygous single nucleotide polymorphisms (SNPs) in the genome, which can significantly affect gene expression and phenotype. In this study, we examined the impact of homozygous SNPs resulting from inbreeding on alternative polyadenylation (APA) site selection and the underlying genetic mechanisms using inbred Luchuan pigs. Genome resequencing revealed that inbreeding results in a high accumulation of homozygous SNPs within the pig genome. 3' mRNA-seq on leg muscle, submandibular lymph node, and liver tissues was performed to identify differences in APA events between inbred and outbred Luchuan pigs. We revealed different tissue-specific APA usage caused by inbreeding, which were associated with different biological processes. Furthermore, we explored the role of polyadenylation signal (PAS) SNPs in APA regulation under inbreeding and identified key genes such as PUM1, SCARF1, RIPOR2, C1D, and LRRK2 that are involved in biological processes regulation. This study provides resources and sheds light on the impact of genomic homozygosity on APA regulation, offering insights into genetic characteristics and biological processes associated with inbreeding."
+        },
+        {
+            "pmid": "35449099",
+            "title": "Identifying causal genes for stroke via integrating the proteome and transcriptome from brain and blood.",
+            "pubdate": "2022 Apr 21",
+            "abstract": "Genome-wide association studies (GWAS) have revealed numerous loci associated with stroke. However, the underlying mechanisms at these loci in the pathogenesis of stroke and effective stroke drug targets are elusive. Therefore, we aimed to identify causal genes in the pathogenesis of stroke and its subtypes."
+        },
+        {
+            "pmid": "27640124",
+            "title": "Non-linear interactions between candidate genes of myocardial infarction revealed in mRNA expression profiles.",
+            "pubdate": "2016 Sep 17",
+            "abstract": "Alterations in gene expression are key events in disease etiology and risk. Poor reproducibility in detecting differentially expressed genes across studies suggests individual genes may not be sufficiently informative for complex diseases, such as myocardial infarction (MI). Rather, dysregulation of the 'molecular network' may be critical for pathogenic processes. Such a dynamic network can be built from pairwise non-linear interactions."
+        },
+        {
+            "pmid": "32517725",
+            "title": "A blood RNA transcript signature for TB exposure in household contacts.",
+            "pubdate": "2020 Jun 9",
+            "abstract": "Current tools for diagnosing latent TB infection (LTBI) detect immunological memory of past exposure but are unable to determine whether exposure is recent. We sought to identify a whole-blood transcriptome signature of recent TB exposure."
+        },
+        {
+            "pmid": "41366581",
+            "title": "Investigation of Transcriptome and Kinome in Non Metastatic and Metastatic Renal Clear Cancer Stem Cells and Their Relationship with Gut Microbiota.",
+            "pubdate": "2025 Dec 9",
+            "abstract": "Evidence for the microbiome's role in human health and disease has been piling up ever since the human microbiome project. The composition of one's microbiome can have a major effect on one's risk of developing cancer and the nature of how cancer develops. Several estimates suggest the percentage of cancer cases that can be attributed to microorganisms at around 15%. In addition, researchers are still trying to figure out how the microbiota, and the gut microbiota in particular, affects how a patient responds to chemotherapy, immunotherapy, and radiotherapy. In this light, we conducted an in-depth bioinformatics analysis of the gut microbiota- RCCstem cells axis, utilizing python-based programme and enrichment databases to analyses data from many sources, including clinical data, transcription factors, kinases and gene expression profile of RCCstem cells. Five genes, including SLC16A6, CPNE5, AFAP1L1, SCARF1, and NOTCH4, were shown to be shared by the hub gut microbiota and extracellular proteins. Patients with RCCstem cells had a disproportionately high number of certain types of bacteria. In patients expression profile have high CPNE5, AFAP1L1, SCARF1, and NOTCH4 expression. RCCsurvival rates are reduced by roughly 50% due to all of the genes involved. Also, the Actinobacteria and Gammaproteobacteria possible role in renal cancer development via relation to cancer stem cells. The gut microbiota and its components were considered for their possible relevance in the development of RCC."
+        },
+        {
+            "pmid": "41383381",
+            "title": "Cerebrospinal fluid proteomic profiling reveals potential biomarkers and altered pathways in myotonic dystrophy type 1.",
+            "pubdate": "2025",
+            "abstract": "Myotonic dystrophy (DM), the most common adult-onset muscular dystrophy, affects not only motor function and muscle integrity but also leads to debilitating cardiopulmonary, gastrointestinal, and multisystem complications. Central nervous system (CNS) involvement is increasingly recognized, manifesting as impairments in working memory, executive function, sleep regulation, and mood and behavior. These interrelated, multisystemic features contribute to multifaceted symptoms that significantly reduce quality of life for patients and their families. To identify potential biomarkers of CNS disease activity in DM1, we performed the first exploratory cerebrospinal fluid (CSF) proteomic profiling study."
+        },
+        {
+            "pmid": "24478002",
+            "title": "Sclerocornea in a patient with van den Ende-Gupta syndrome homozygous for a SCARF2 microdeletion.",
+            "pubdate": "2014 May",
+            "abstract": "Van den Ende-Gupta Syndrome (VDEGS) is an autosomal recessive disorder characterized by blepharophimosis, distinctive nose, hypoplastic maxilla, and skeletal abnormalities. Using homozygosity mapping in four VDEGS patients from three consanguineous families, Anastacio et al. [Anastacio et al. (2010); Am J Hum Genet 87:553-559] identified homozygous mutations in SCARF2, located at 22q11.2. Bedeschi et al. [2010] described a VDEGS patient with sclerocornea and cataracts with compound heterozygosity for the common 22q11.2 microdeletion and a hemizygous SCARF2 mutation. Because sclerocornea had been described in DiGeorge-velo-cardio-facial syndrome but not in VDEGS, they suggested that the ocular abnormalities were caused by the 22q11.2 microdeletion. We report on a 23-year-old male who presented with bilateral sclerocornea and the VDGEGS phenotype who was subsequently found to be homozygous for a 17 bp deletion in exon 4 of SCARF2. The occurrence of bilateral sclerocornea in our patient together with that of Bedeschi et al., suggests that the full VDEGS phenotype may include sclerocornea resulting from homozygosity or compound heterozygosity for loss of function variants in SCARF2."
+        },
+        {
+            "pmid": "29242513",
+            "title": "SCARF-1 promotes adhesion of CD4(+) T cells to human hepatic sinusoidal endothelium under conditions of shear stress.",
+            "pubdate": "2017 Dec 14",
+            "abstract": "Liver-resident cells are constantly exposed to gut-derived antigens via portal blood and, as a consequence, they express a unique repertoire of scavenger receptors. Whilst there is increasing evidence that the gut contributes to chronic inflammatory liver disease, the role of scavenger receptors in regulating liver inflammation remains limited. Here, we describe for the first time the expression of scavenger receptor class F, member 1 (SCARF-1) on hepatic sinusoidal endothelial cells (HSEC). We report that SCARF-1 shows a highly localised expression pattern and co-localised with endothelial markers on sinusoidal endothelium. Analysis of chronically inflamed liver tissue demonstrated accumulation of SCARF-1 at sites of CD4+ T cell aggregation. We then studied the regulation and functional role of SCARF-1 in HSEC and showed that SCARF-1 expression by HSEC is regulated by proinflammatory cytokines and bacterial lipopolysaccharide (LPS). Furthermore, SCARF-1 expression by HSEC, induced by proinflammatory and gut-derived factors acts as a novel adhesion molecule, present in adhesive cup structures, that specifically supports CD4+ T cells under conditions of physiological shear stress. In conclusion, we show that SCARF-1 contributes to lymphocyte subset adhesion to primary human HSEC and could play an important role in regulating the inflammatory response during chronic liver disease."
+        },
+        {
+            "pmid": "12154095",
+            "title": "SREC-II, a new member of the scavenger receptor type F family, trans-interacts with SREC-I through its extracellular domain.",
+            "pubdate": "2002 Oct 18",
+            "abstract": "The scavenger receptor expressed by endothelial cells (SREC) with an extremely large cytoplasmic domain, was originally identified in a human endothelial cell line. In this study, we have cloned a second isoform named SREC-II and shown that there is a heterophilic interaction between SREC-I and -II at their extracellular domains. The cDNA for murine SREC-II encodes an 834-amino acid protein with 35% homology to SREC-I. Similar to SREC-I, SREC-II contains multiple epidermal growth factor-like repeats in its extracellular domain. However, in contrast to SREC-I, SREC-II had little activity to internalize modified low density lipoproteins (LDL). A Northern blot analysis revealed a tissue expression pattern of SREC-II similar to that of SREC-I with predominant expression in human heart, lung, ovary, and placenta. Mouse fibroblast L cells with no tendency to associate showed noticeable aggregation when SREC-I was overexpressed in these cells, whereas overexpression of SREC-II caused only slight aggregation. Remarkably, intense aggregation was observed when SREC-I-expressing cells were mixed with those expressing SREC-II. Deletion of almost all of the cytoplasmic receptor domain had no effect on the receptor expression and cell aggregation, indicating that solely the extracellular domain is involved in cell aggregation. The association of SREC-I and -II was effectively suppressed by the presence of scavenger receptor ligands such as acetylated LDL and oxidized LDL. These findings suggest that SREC-I and -II show weak cell-cell interaction by their extracellular domains (termed homophilic trans-interaction) but display strong heterophilic trans-interaction through the extracellular epidermal growth factor-like repeat domains."
+        },
+        {
+            "pmid": "31533245",
+            "title": "Roles of Extracellular HSPs as Biomarkers in Immune Surveillance and Immune Evasion.",
+            "pubdate": "2019 Sep 17",
+            "abstract": "Extracellular heat shock proteins (ex-HSPs) have been found in exosomes, oncosomes, membrane surfaces, as well as free HSP in cancer and various pathological conditions, also known as alarmins. Such ex-HSPs include HSP90 (\u03b1, \u03b2, Gp96, Trap1), HSP70, and large and small HSPs. Production of HSPs is coordinately induced by heat shock factor 1 (HSF1) and hypoxia-inducible factor 1 (HIF-1), while matrix metalloproteinase 3 (MMP-3) and heterochromatin protein 1 are novel inducers of HSPs. Oncosomes released by tumor cells are a major aspect of the resistance-associated secretory phenotype (RASP) by which immune evasion can be established. The concepts of RASP are: (i) releases of ex-HSP and HSP-rich oncosomes are essential in RASP, by which molecular co-transfer of HSPs with oncogenic factors to recipient cells can promote cancer progression and resistance against stresses such as hypoxia, radiation, drugs, and immune systems; (ii) RASP of tumor cells can eject anticancer drugs, targeted therapeutics, and immune checkpoint inhibitors with oncosomes; (iii) cytotoxic lipids can be also released from tumor cells as RASP. ex-HSP and membrane-surface HSP (mHSP) play immunostimulatory roles recognized by CD91+ scavenger receptor expressed by endothelial cells-1 (SREC-1)+ Toll-like receptors (TLRs)+ antigen-presenting cells, leading to antigen cross-presentation and T cell cross-priming, as well as by CD94+ natural killer cells, leading to tumor cytolysis. On the other hand, ex-HSP/CD91 signaling in cancer cells promotes cancer progression. HSPs in body fluids are potential biomarkers detectable by liquid biopsies in cancers and tissue-damaged diseases. HSP-based vaccines, inhibitors, and RNAi therapeutics are also reviewed."
+        },
+        {
+            "pmid": "9395444",
+            "title": "Expression cloning of a novel scavenger receptor from human endothelial cells.",
+            "pubdate": "1997 Dec 12",
+            "abstract": "Scavenger receptors mediate the endocytosis of chemically modified lipoproteins, such as acetylated low density lipoprotein (Ac-LDL) and oxidized LDL (Ox-LDL), and have been implicated in the pathogenesis of atherosclerosis. The evidence that endothelial cells possess scavenger receptor activity is substantial, and this property is widely used in the isolation of endothelial cells from vascular tissues. In the current study, we have isolated, by expression cloning, the cDNA encoding a novel type of scavenger receptor expressed by endothelial cells (SREC), which mediates the binding and degradation of Ac-LDL. The primary structure of the molecule has no significant homology to other types of scavenger receptors, including the recently cloned endothelial cell Ox-LDL receptor, a member of the C-type lectin family. The cDNA encodes a protein of 830 amino acids with a calculated molecular mass of 85, 735 Da (mature peptide). Chinese hamster ovary cells stably expressing SREC bound 125I-labeled Ac-LDL with high affinity (Kd = 3.0 microg/ml, approximately 1.7 nM) and degraded them via an endocytic pathway. Association of DiII-Ac-LDL were effectively inhibited by Ox-LDL, malondialdehyde-modified LDL, dextran sulfate, and polyinosinic acid, but not by natural LDL and heparin. The cloned receptor has several characteristic domain structures, including an N-terminal extracellular domain with five epidermal growth factor-like cysteine pattern signatures and an unusually long C-terminal cytoplasmic domain (391 amino acids) composed of a Ser/Pro-rich region followed by a Gly-rich region."
+        },
+        {
+            "pmid": "36307160",
+            "title": "Framework to assess the quality of mHealth apps: a mixed-method international case study protocol.",
+            "pubdate": "2022 Oct 28",
+            "abstract": "Healthcare professionals (HCPs) often recommend their patients to use a specific mHealth app as part of health promotion, disease prevention and patient self-management. There has been a significant growth in the number of HCPs downloading and using mobile health (mHealth) apps. Most mHealth apps that are available in app stores employ a 'star rating' system. This is based on user feedback on an app, but is highly subjective. Thus, the identification of quality mHealth apps which are deemed fit for purpose can be a difficult task for HCPs. Currently, there is no unified, validated standard guidelines for assessment of mHealth apps for patient safety, which can be used by HCPs. The Modified Enlight Suite (MES) is a quality assessment framework designed to provide a means for HCPs to evaluate mHealth apps before they are recommended to patients. MES was adapted from the original Enlight Suite for international use through a Delphi method, followed by preliminary validation process among a population predominantly consisting of medical students. This study aims to evaluate the applicability and validity of the MES, by HCPs, in low, middle and high income country settings."
+        },
+        {
+            "pmid": "37398563",
+            "title": "Exploring scavenger receptor class F member 2 and the importance of scavenger receptor family in prediagnostic diseases.",
+            "pubdate": "2023 Jul",
+            "abstract": "Scavenger Receptor Class F Member 2 (SCARF2), also known as the Type F Scavenger Receptor Family gene, encodes for Scavenger Receptor Expressed by Endothelial Cells 2 (SREC-II). This protein is a crucial component of the scavenger receptor family and is vital in protecting mammals from infectious diseases. Although research on SCARF2 is limited, mutations in this protein have been shown to cause skeletal abnormalities in both SCARF2-deficient mice and individuals with Van den Ende-Gupta syndrome (VDEGS), which is also associated with SCARF2 mutations. In contrast, other scavenger receptors have demonstrated versatile responses and have been found to aid in pathogen elimination, lipid transportation, intracellular cargo transportation, and work in tandem with various coreceptors. This review will concentrate on recent progress in comprehending SCARF2 and the functions played by members of the Scavenger Receptor Family in pre-diagnostic diseases."
+        }
+    ],
+    "pubmed_pmids": [
+        "29725698",
+        "35082161",
+        "40997304",
+        "23892722",
+        "34354939",
+        "30919880",
+        "39098700",
+        "35449099",
+        "27640124",
+        "32517725",
+        "41366581",
+        "41383381",
+        "24478002",
+        "29242513",
+        "12154095",
+        "31533245",
+        "9395444",
+        "36307160",
+        "37398563"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nI need to find papers that discuss both SCARF1 (or its aliases: KIAA0149, SREC1, SREC) AND mean platelet volume (MPV).\n\nReviewing the abstracts:\n- Papers about SCARF1 function (efferocytosis, apoptotic cell clearance, immune regulation, adhesion): PMIDs 29725698, 35082161, 23892722, 34354939, 29242513\n- Papers mentioning SCARF1 in other contexts (TB, renal cancer, myotonic dystrophy, pig genetics): PMIDs 30919880, 39098700, 35449099, 27640124, 32517725, 41366581, 41383381\n- Papers about SCARF2 (different gene, not SCARF1): PMIDs 24478002, 37398563\n- Papers about SREC-I/II interactions and scavenger receptors: PMIDs 12154095, 9395444\n- Papers about HSPs and SREC-1: PMID 31533245\n- Unrelated paper about mHealth apps: PMID 36307160\n- Paper about C1q-NET and SCARF1: PMID 40997304\n\n**Step 2: Search for mean platelet volume association**\n\nScanning all abstracts carefully: **None of the papers mention mean platelet volume, platelet volume, or any platelet-related phenotypes.**\n\nThe papers discuss:\n- SCARF1's role in efferocytosis and immune tolerance\n- SCARF1 in apoptotic cell clearance\n- SCARF1 in CD4+ T cell adhesion\n- SCARF1 in various diseases (SLE, HCC, TB exposure, renal cancer)\n- SCARF1 in NET formation and coagulation\n\nWhile some papers mention coagulation (PMID 40997304), this relates to NET-driven coagulation, not platelet volume.\n\n**Step 3: Determine category**\n\nThere is **no evidence** in any of these papers linking SCARF1 to mean platelet volume. The papers do not discuss:\n- Genetic variants in SCARF1 associated with MPV\n- SCARF1 expression correlated with platelet size\n- Functional studies showing SCARF1 affects megakaryopoiesis or platelet production\n- Any mechanistic pathway connecting SCARF1 to platelet volume\n\nThe gene and phenotype are not meaningfully connected in the provided literature.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided papers establish, report, or suggest any relationship between SCARF1 and mean platelet volume. While the literature comprehensively documents SCARF1's roles in efferocytosis, immune regulation, cell adhesion, and various disease contexts, there is no mention of platelet volume, platelet size, or megakaryopoiesis in any abstract. The gene and phenotype are not co-mentioned in a relevant context, and no biological mechanism linking SCARF1 to platelet production or volume is discussed.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided papers establish, report, or suggest any relationship between SCARF1 and mean platelet volume. While the literature comprehensively documents SCARF1's roles in efferocytosis, immune regulation, cell adhesion, and various disease contexts, there is no mention of platelet volume, platelet size, or megakaryopoiesis in any abstract. The gene and phenotype are not co-mentioned in a relevant context, and no biological mechanism linking SCARF1 to platelet production or volume is discussed.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "SCARF1",
+        "gene_aliases": [
+            "KIAA0149",
+            "SREC1",
+            "SREC"
+        ],
+        "phenotype": "mean platelet volume",
+        "synonyms": [
+            "MPV",
+            "average platelet volume",
+            "mean platelet size",
+            "platelet mean volume",
+            "platelet volume mean",
+            "platelet volume index"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided papers establish, report, or suggest any relationship between SCARF1 and mean platelet volume. While the literature comprehensively documents SCARF1's roles in efferocytosis, immune regulation, cell adhesion, and various disease contexts, there is no mention of platelet volume, platelet size, or megakaryopoiesis in any abstract. The gene and phenotype are not co-mentioned in a relevant context, and no biological mechanism linking SCARF1 to platelet production or volume is discussed.",
+        "articles_found": 19,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.013063000000000002,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.0012950000000000001,
+                "total_cost": 0.0022470000000000003
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.00669,
+                "output_cost": 0.00382,
+                "total_cost": 0.01051
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000251,
+                "output_cost": 5.4999999999999995e-05,
+                "total_cost": 0.00030599999999999996
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000074660",
+            "traits_count": 15,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_SCARF1_mean_platelet_volume.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.5597577276347392,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002272",
+                    "name": "reticulocyte amount",
+                    "score": 0.47564223680471984,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008276",
+                    "name": "scavenger receptor class F member 1 measurement",
+                    "score": 0.43967967802973895,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.4384532552073874,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.4379745389134981,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.33398637013531124,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003870",
+                    "name": "brain aneurysm",
+                    "score": 0.3150996154724366,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003867",
+                    "name": "rhabdomyolysis",
+                    "score": 0.18145541362008583,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.08364053102805766,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.07895107324199309,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005140",
+                    "name": "autoimmune disease",
+                    "score": 0.06728509237747232,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0033551",
+                    "name": "immunodeficiency 72 with autoinflammation",
+                    "score": 0.055706976818766595,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007915",
+                    "name": "systemic lupus erythematosus",
+                    "score": 0.05276306795406145,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002725",
+                    "name": "Systemic lupus erythematosus",
+                    "score": 0.05248974831315665,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_277",
+                    "name": "Severe combined immunodeficiency due to adenosine deaminase deficiency",
+                    "score": 0.050745161947482985,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "platelet volume\nplatelet crit",
+                "input_tokens": 251,
+                "output_tokens": 11
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.4384532552073874,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nI need to find papers that discuss both SCARF1 (or its aliases: KIAA0149, SREC1, SREC) AND mean platelet volume (MPV).\n\nReviewing the abstracts:\n- Papers about SCARF1 function (efferocytosis, apoptotic cell clearance, immune regulation, adhesion): PMIDs 29725698, 35082161, 23892722, 34354939, 29242513\n- Papers mentioning SCARF1 in other contexts (TB, renal cancer, myotonic dystrophy, pig genetics): PMIDs 30919880, 39098700, 35449099, 27640124, 32517725, 41366581, 41383381\n- Papers about SCARF2 (different gene, not SCARF1): PMIDs 24478002, 37398563\n- Papers about SREC-I/II interactions and scavenger receptors: PMIDs 12154095, 9395444\n- Papers about HSPs and SREC-1: PMID 31533245\n- Unrelated paper about mHealth apps: PMID 36307160\n- Paper about C1q-NET and SCARF1: PMID 40997304\n\n**Step 2: Search for mean platelet volume association**\n\nScanning all abstracts carefully: **None of the papers mention mean platelet volume, platelet volume, or any platelet-related phenotypes.**\n\nThe papers discuss:\n- SCARF1's role in efferocytosis and immune tolerance\n- SCARF1 in apoptotic cell clearance\n- SCARF1 in CD4+ T cell adhesion\n- SCARF1 in various diseases (SLE, HCC, TB exposure, renal cancer)\n- SCARF1 in NET formation and coagulation\n\nWhile some papers mention coagulation (PMID 40997304), this relates to NET-driven coagulation, not platelet volume.\n\n**Step 3: Determine category**\n\nThere is **no evidence** in any of these papers linking SCARF1 to mean platelet volume. The papers do not discuss:\n- Genetic variants in SCARF1 associated with MPV\n- SCARF1 expression correlated with platelet size\n- Functional studies showing SCARF1 affects megakaryopoiesis or platelet production\n- Any mechanistic pathway connecting SCARF1 to platelet volume\n\nThe gene and phenotype are not meaningfully connected in the provided literature.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided papers establish, report, or suggest any relationship between SCARF1 and mean platelet volume. While the literature comprehensively documents SCARF1's roles in efferocytosis, immune regulation, cell adhesion, and various disease contexts, there is no mention of platelet volume, platelet size, or megakaryopoiesis in any abstract. The gene and phenotype are not co-mentioned in a relevant context, and no biological mechanism linking SCARF1 to platelet production or volume is discussed.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "29725698",
+            "35082161",
+            "40997304",
+            "23892722",
+            "34354939",
+            "30919880",
+            "39098700",
+            "35449099",
+            "27640124",
+            "32517725",
+            "41366581",
+            "41383381",
+            "24478002",
+            "29242513",
+            "12154095",
+            "31533245",
+            "9395444",
+            "36307160",
+            "37398563"
+        ]
+    }
+}

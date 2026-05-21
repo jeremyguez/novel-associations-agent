@@ -1,0 +1,454 @@
+{
+    "gene_name": "AMD1",
+    "phenotype": "height",
+    "synonyms": [
+        "Stature",
+        "Body height",
+        "Standing height",
+        "Linear growth",
+        "Tallness",
+        "Vertical measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "27064210",
+            "title": "Silencing S-Adenosyl-L-Methionine Decarboxylase (SAMDC) in Nicotiana tabacum Points at a Polyamine-Dependent Trade-Off between Growth and Tolerance Responses.",
+            "pubdate": "2016",
+            "abstract": "Polyamines (PAs) are nitrogenous molecules that are indispensable for cell viability and with an agreed-on role in the modulation of stress responses. Tobacco plants with downregulated SAMDC (AS-SAMDC) exhibit reduced PAs synthesis but normal levels of PA catabolism. We used AS-SAMDC to increase our understanding on the role of PAs in stress responses. Surprisingly, at control conditions AS-SAMDC plants showed increased biomass and altered developmental characteristics, such as increased height and leaf number. On the contrary, during salt stress AS-SAMDC plants showed reduced vigor when compared to the WT. During salt stress, the AS-SAMDC plants although showing compensatory readjustments of the antioxidant machinery and of photosynthetic apparatus, they failed to sustain their vigor. AS-SAMDC sensitivity was accompanied by inability to effectively control H2O2 levels and concentrations of monovalent and divalent cations. In accordance with these findings, we suggest that PAs may regulate the trade-off between growth and tolerance responses."
+        },
+        {
+            "pmid": "35819059",
+            "title": "Improvement of cold tolerance in maize (Zea mays L.) using Agrobacterium-mediated transformation of ZmSAMDC gene.",
+            "pubdate": "2022 Dec 31",
+            "abstract": "Maize (Zea mays L.) is a food crop sensitive to low temperatures. As one of the abiotic stress hazards, low temperatures seriously affect the yield of maize. However, the genetic basis of low-temperature adaptation in maize is still poorly understood. In this study, maize S-adenosylmethionine decarboxylase (SAMDC) was localized to the nucleus. We used Agrobacterium-mediated transformation technology to introduce the SAMDC gene into an excellent maize inbred line variety GSH9901 and produced a cold-tolerant transgenic maize line. After three years of single-field experiments, the contents of polyamines (PAs), proline (Pro), malondialdehyde (MDA), antioxidant enzymes and ascorbate peroxidases (APXs) in the leaves of the transgenic maize plants overexpressing the SAMDC gene significantly increased, and the expression of elevated CBF and cold-responsive genes effectively increased. The agronomic traits of the maize overexpressing the SAMDC gene changed, and the yield traits significantly improved. However, no significant changes were found in plant height, ear length, and shaft thickness. Therefore, SAMDC enzymes can effectively improve the cold tolerance of maize."
+        },
+        {
+            "pmid": "32879344",
+            "title": "Ectopic expression of GhSAMDC(1) improved plant vegetative growth and early flowering through conversion of spermidine to spermine in tobacco.",
+            "pubdate": "2020 Sep 2",
+            "abstract": "Polyamines play essential roles in plant development and various stress responses. In this study, one of the cotton S-adenosylmethionine decarboxylase (SAMDC) genes, GhSAMDC1, was constructed in the pGWB17 vector and overexpressed in tobacco. Leaf area and plant height increased 25.9-36.6% and 15.0-27.0%, respectively, compared to the wild type, and flowering time was advanced by 5\u00a0days in transgenic tobacco lines. Polyamine and gene expression analyses demonstrated that a decrease in spermidine and an increase in total polyamines and spermine might be regulated by NtSPDS4 and NtSPMS in transgenic plants. Furthermore, exogenous spermidine, spermine and spermidine synthesis inhibitor dicyclohexylamine were used for complementary tests, which resulted in small leaves and dwarf plants, big leaves and early flowering, and big leaves and dwarf plants, respectively. These results indicate that spermidine and spermine are mainly involved in the vegetative growth and early flowering stages, respectively. Expression analysis of flowering-related genes suggested that NtSOC1, NtAP1, NtNFL1 and NtFT4 were upregulated in transgenic plants. In conclusion, ectopic GhSAMDC1 is involved in the conversion of spermidine to spermine, resulting in rapid vegetative growth and early flowering in tobacco, which could be applied to genetically improve plants."
+        },
+        {
+            "pmid": "29465802",
+            "title": "Cholesterol accumulation by suppression of SMT1 leads to dwarfism and improved drought tolerance in herbaceous plants.",
+            "pubdate": "2018 Jun",
+            "abstract": "Dwarfism and drought tolerance are 2 valuable traits in breeding of many crops. In this study, we report the novel physiological roles of cholesterol in regulation of plant growth and drought tolerance. Compared with the wild type, sterol-C24-methyltransferase 1 (SMT1) gene transcript was greatly reduced in a bermudagrass mutant with dwarfism and enhanced drought tolerance, accompanied with cholesterol accumulation, elevated transcript levels of a small group of genes including SAMDC, and increased concentrations of putrescine (Put), spermidine (Spd), and spermine (Spm). Knock-down of OsSMT1 expression by RNA interference resulted in similar phenotypic changes in transgenic rice. Moreover, exogenously applied cholesterol also led to elevated transcripts of a similar set of genes, higher levels of Put, Spd, and Spm, improved drought tolerance, and reduced plant height in both bermudagrass and rice. We revealed that it is Spm, but not Spd, that is responsible for the height reduction in bermudagrass and rice. In conclusion, we suggest that cholesterol induces expression of SAMDC and leads to dwarfism and elevated drought tolerance in plants as a result of the promoted Spd and Spm synthesis."
+        },
+        {
+            "pmid": "39883080",
+            "title": "Transcriptomic analysis reveals potential roles of polyamine and proline metabolism in waterlogged peach roots inoculated with Funneliformis mosseae and Serendipita indica.",
+            "pubdate": "2025 Feb 3",
+            "abstract": "Root-associated endophytic fungi can create symbiotic relationships with trees to enhance stress tolerance, but the underlying mechanisms, especially with regard to waterlogging tolerance, remain unclear. This study aimed to elucidate the effects of Funneliformis mosseae and Serendipita indica on the growth, root cross-section structure, and root transcriptional responses of peach under waterlogging stress, with a focus on polyamine and proline metabolism. Genes and transcription factors associated with secondary cell wall biosynthesis were selected, and their expression profiles were analyzed. Funneliformis mosseae significantly increased the height, stem diameter and leaf number of peach seedlings subjected to 2 weeks of waterlogging stress, whereas S. indica only significantly improved stem diameter. Both fungal species substantially increased root diameter, stele diameter, the number of late metaxylem inside the stele and late metaxylem diameter, thus improving aeration within inoculated roots under waterlogging stress. Transcriptomic analysis of waterlogged roots identified 5425 and 5646 differentially expressed genes following inoculation with F. mosseae and S. indica, respectively. The arginine and proline metabolism and arginine biosynthesis pathways were enriched following fungal inoculations. Both fungi reduced the conversion of glutamate and ornithine for proline synthesis. However, S. indica promoted peptide-to-proline conversion by up-regulating the expression of PIPs. Although both fungi promoted the expression of genes involved in arginine and ornithine synthesis pathway, only F. mosseae led to increased levels of arginine and ornithine. Additionally, F. mosseae promoted the accumulation of putrescine and maintained polyamine homeostasis by down-regulating PAO2 and SAMDC. Moreover, F. mosseae facilitated the metabolism of cadaverine. In conclusion, both F. mosseae and S. indica formed symbiotic relationships with peach plants, with F. mosseae primarily improving polyamine accumulation and S. indica predominantly facilitating proline accumulation for enhanced waterlogging resistance."
+        },
+        {
+            "pmid": "6523552",
+            "title": "Rat uterine polyamine biosynthetic decarboxylase activities following multiple injections of estradiol-17 beta and/or estriol.",
+            "pubdate": "1984 Apr",
+            "abstract": "A single injection of 0.5 micrograms estradiol-17 beta (E2) plus 0.5 micrograms estriol (E3) stimulated a different pattern in 22-24 day-old rat uterine ornithine decarboxylase (ODC) and S-adenosyl methionine decarboxylase (SAMDC) activities than was induced by either a single injection of 0.5 micrograms E2 or multiple injections of 0.5 micrograms E3. Differences included alterations in enzyme activity peak timing as well as activity duration. Every 3 hour injections of 0.05 micrograms E2 induced maximum uterine ODC activity at 4, 24, 32, and 40 hours, intermediate activity at 48, 64, and 72 hours as well as a small peak by 56 hours. When 0.05 micrograms E2 plus 0.05 micrograms E3 were injected simultaneously every 3 hours, the ODC activity pattern was similar except that activity fell to intermediate levels by 40 hours. It is suggested that E3 alterations of E2 induced uterine enzyme activities (when monitored at frequent intervals) could be physiological alterations in uterine growth responses due to E2-E3 hormone interactions. However, there appeared to be no differences between E2 or E2 plus E3 induction of DNA synthesis and luminal epithelial cell height and cross-sectional area or ODC and SAMDC activities when measured at 24, 48, or 72 hours."
+        },
+        {
+            "pmid": "38965534",
+            "title": "Polyamine and EIF5A hypusination downstream of c-Myc confers targeted therapy resistance in BRAF mutant melanoma.",
+            "pubdate": "2024 Jul 4",
+            "abstract": "BRAF inhibitors are widely employed in the treatment of melanoma with the BRAF V600E mutation. However, the development of resistance compromises their therapeutic efficacy. Diverse genomic and transcriptomic alterations are found in BRAF inhibitor resistant melanoma, posing a pressing need for convergent, druggable target that reverse therapy resistant tumor with different resistance mechanisms."
+        },
+        {
+            "pmid": "38654332",
+            "title": "AMD1 promotes breast cancer aggressiveness via a spermidine-eIF5A hypusination-TCF4 axis.",
+            "pubdate": "2024 Apr 23",
+            "abstract": "Basal-like breast cancer (BLBC) is the most aggressive subtype of breast cancer due to its aggressive characteristics and lack of effective therapeutics. However, the mechanism underlying its aggressiveness remains largely unclear. S-adenosylmethionine decarboxylase proenzyme (AMD1) overexpression occurs specifically in BLBC. Here, we explored the potential molecular mechanisms and functions of AMD1 promoting the aggressiveness of BLBC."
+        },
+        {
+            "pmid": "34373716",
+            "title": "Weighted gene co-expression network analysis of the association between upregulated AMD1, EN1 and VGLL1 and the progression and poor prognosis of breast cancer.",
+            "pubdate": "2021 Sep",
+            "abstract": "Breast cancer is the most prevalent malignancy among females, but the molecular mechanisms involved in its pathogenesis and progression have remained to be fully elucidated. The aim of the present study was to identify novel potential therapeutic targets for breast cancer. The dataset GSE76275 was downloaded from the Gene Expression Omnibus database and weighted gene co-expression network analysis (WGCNA) was performed to identify hub genes. Furthermore, the dataset GSE25055, containing gene expression data and clinical information, was downloaded to validate the expression and survival association of these hub genes. In addition, the datasets GSE25065 and GSE42568 were used to validate the association between hub gene expression levels and clinical features. Immunohistochemistry (IHC), reverse transcription-quantitative PCR, as well as proliferation, migration, invasion and apoptosis assays, were used to verify gene expression and function. A total of 4,052 genes were selected for WGCNA and 18 modules were established; the red module was identified as the key module, as it had a strong positive correlation with the tumor grade. Survival analyses of hub genes [S-adenosylmethionine decarboxylase proenzyme (AMD1), homeobox protein engrailed-1 (EN1) and vestigial-like protein (VGLL1)] indicated that higher levels of gene expression were associated with poor prognosis of patients with breast cancer. This association was based on survival analysis of GSE25055 using the Kaplan-Meier plotter tool. Expression validation revealed that the upregulation of hub genes was associated with advanced tumor grade and malignant molecular subtype (basal-like). IHC results from the Human Protein Atlas also demonstrated that protein expression levels of the hub genes were higher in tumor tissues compared with those in adjacent normal tissues. Furthermore, the expression levels of AMD1, EN1 and VGLL1 were strongly correlated with each other. These results demonstrated that AMD1 is highly expressed in breast cancer tissues and cells and AMD1 knockdown decreased the proliferation and metastatic potential, while increasing apoptosis of breast cancer cells. These results suggested that AMD1, EN1 and VGLL1 are likely to contribute to breast cancer progression and unfavorable prognosis."
+        },
+        {
+            "pmid": "40515967",
+            "title": "SAM486A-induced inhibition of AMD1: metabolic and epigenetic implications in non-small cell lung cancer cells.",
+            "pubdate": "2025 Jun 14",
+            "abstract": "Polyamines (putrescine, spermidine, and spermine) are essential molecules for DNA stability and tumor cell proliferation, including in non-small cell lung cancer (NSCLC). AMD1 (S-adenosylmethionine decarboxylase), a critical enzyme in polyamine metabolism, decarboxylates S-adenosylmethionine, a central methyl group donor. SAM486A, an AMD1 inhibitor, has demonstrated therapeutic potential in hematologic and solid tumors."
+        },
+        {
+            "pmid": "39711733",
+            "title": "Androgen receptor drives polyamine synthesis creating a vulnerability for prostate cancer.",
+            "pubdate": "2024 Dec 13",
+            "abstract": "Supraphysiological androgen (SPA) treatment can paradoxically restrict growth of castration-resistant prostate cancer with high androgen receptor (AR) activity, which is the basis for use of Bipolar Androgen Therapy (BAT) for patients with this disease. While androgens are widely appreciated to enhance anabolic metabolism, how SPA-mediated metabolic changes alter prostate cancer progression and therapy response is unknown. Here, we report that SPA markedly increased intracellular and secreted polyamines in prostate cancer models. This occurred through AR binding at enhancer sites upstream of the ODC1 promoter to increase abundance of ornithine decarboxylase (ODC), a rate-limiting enzyme of polyamine synthesis, and de novo synthesis of polyamines from arginine. SPA-stimulated polyamines enhance prostate cancer fitness, as dCas9-KRAB-mediated inhibition of AR regulation of ODC1 or direct ODC inhibition by difluoromethylornithine (DFMO) increased efficacy of SPA. Mechanistically, this occurred in part due to increased activity of S-adenosylmethionine decarboxylase 1 (AMD1), which was stimulated both by AR and by loss of negative feedback by polyamines, leading to depletion of its substrate S-adenosylmethionine and global protein methylation. These data provided the rationale for a clinical trial testing the safety and efficacy of BAT in combination with DFMO for patients with metastatic castration-resistant prostate cancer. Pharmacodynamic studies of this drug combination in the first five patients on trial indicated that the drug combination resulted in effective polyamine depletion in plasma. Thus, the AR potently stimulates polyamine synthesis, which constitutes a vulnerability in prostate cancer treated with SPA that can be targeted therapeutically."
+        },
+        {
+            "pmid": "30650190",
+            "title": "Genetic variants in RUNX3, AMD1 and MSRA in the methionine metabolic pathway and survival in nonsmall cell lung cancer patients.",
+            "pubdate": "2019 Aug 1",
+            "abstract": "Abnormal methionine dependence in cancer cells has led to methionine restriction as a potential therapeutic strategy. We hypothesized that genetic variants involved in methionine-metabolic genes are associated with survival in nonsmall cell lung cancer (NSCLC) patients. Therefore, we investigated associations of 16,378 common single-nucleotide polymorphisms (SNPs) in 97 methionine-metabolic pathway genes with overall survival (OS) in NSCLC patients using genotyping data from two published genome-wide association study (GWAS) datasets. In the single-locus analysis, 1,005 SNPs were significantly associated with NSCLC OS (p\u2009<\u20090.05 and false-positive report probability <\u20090.2) in the discovery dataset. Three SNPs (RUNX3 rs7553295\u2009G\u2009>\u2009T, AMD1 rs1279590\u2009G\u2009>\u2009A and MSRA rs73534533\u2009C\u2009>\u2009A) were replicated in the validation dataset, and their meta-analysis showed an adjusted hazards ratio [HR] of 0.82 [95% confidence interval (CI) =0.75-0.89] and pmeta \u2009=\u20092.86 \u00d7 10-6 , 0.81 (0.73-0.91) and pmeta \u2009=\u20094.63 \u00d7 10-4 , and 0.77 (0.68-0.89) and pmeta \u2009=\u20092.07 \u00d7 10-4 , respectively). A genetic score of protective genotypes of these three SNPs revealed an increased OS in a dose-response manner (ptrend \u2009<\u20090.0001). Further expression quantitative trait loci (eQTL) analysis showed significant associations between these genotypes and mRNA expression levels. Moreover, differential expression analysis further supported a tumor-suppressive effect of MSRA, with lower mRNA levels in both lung squamous carcinoma and adenocarcinoma (p\u2009<\u20090.0001 and\u2009<\u20090.0001, respectively) than in adjacent normal tissues. Additionally, low mutation rates of these three genes indicated the critical roles of these functional SNPs in cancer progression. Taken together, these genetic variants of methionine-metabolic pathway genes may be promising predictors of survival in NSCLC patients."
+        },
+        {
+            "pmid": "36305648",
+            "title": "Blood cell DNA methylation biomarkers in preclinical malignant pleural mesothelioma: The EPIC prospective cohort.",
+            "pubdate": "2023 Feb 15",
+            "abstract": "Malignant pleural mesothelioma (MPM) is a rare and aggressive cancer mainly caused by asbestos exposure. Specific and sensitive noninvasive biomarkers may facilitate and enhance screening programs for the early detection of cancer. We investigated DNA methylation (DNAm) profiles in MPM prediagnostic blood samples in a case-control study nested in the European Prospective Investigation into Cancer and nutrition (EPIC) cohort, aiming to characterise DNAm biomarkers associated with MPM. From the EPIC cohort, we included samples from 135 participants who developed MPM during 20\u2009years of follow-up and from 135 matched, cancer-free, controls. For the discovery phase we selected EPIC participants who developed MPM within 5\u2009years from enrolment (n\u00a0=\u00a036) with matched controls. We identified nine differentially methylated CpGs, selected by 10-fold cross-validation and correlation analyses: cg25755428 (MRI1), cg20389709 (KLF11), cg23870316, cg13862711 (LHX6), cg06417478 (HOOK2), cg00667948, cg01879420 (AMD1), cg25317025 (RPL17) and cg06205333 (RAP1A). Receiver operating characteristic (ROC) analysis showed that the model including baseline characteristics (age, sex and PC1wbc) along with the nine MPM-related CpGs has a better predictive value for MPM occurrence than the baseline model alone, maintaining some performance also at more than 5\u2009years before diagnosis (area under the curve [AUC]\u2009<\u20095\u2009years\u00a0=\u00a00.89; AUC 5-10\u2009years\u00a0=\u00a00.80; AUC >10\u2009years\u00a0=\u00a00.75; baseline AUC range\u00a0=\u00a00.63-0.67). DNAm changes as noninvasive biomarkers in prediagnostic blood samples of MPM cases were investigated for the first time. Their application can improve the identification of asbestos-exposed individuals at higher MPM risk to possibly adopt more intensive monitoring for early disease identification."
+        },
+        {
+            "pmid": "30262717",
+            "title": "Genetics of obesity and its measures in India.",
+            "pubdate": "2018 Sep",
+            "abstract": "Obesity is one of the largest global health problems associated with increased morbidity and mortality mediated by its association with several other metabolic disorders. The interaction between the genes and environment plays an important role in the manifestation of obesity. Despite a high heritability (40-70%) of obesity, the search for genetic variants associated with obesity susceptibility has been a challenging task. To date, limited studies have been conducted in India, restricted to the validation of few genetic variants identified by genomewide association studies. In this critical review, we sought to examine the current knowledge of genetic basis of obesity and its measures in the Indian population. A comprehensive literature search was performed using 'PubMed', 'Medline' and 'IndMed' databases to search for citations published until 31st May 2017, using the key terms as 'Genetics' AND 'obesity' AND 'India'. We identified 48 potential studies which fulfilled the eligibility criteria. The findings indicated that FTO, MC4R, TNF-\u03b1, PPAR-\u03b3 , UCP1, UCP2, LPL, LEPR, AMD1, IL6, APOE, ADIPOQ, DOK5, INSIG2, PBEF1, IL6R, Myostatin, CXCR4, HHEX, IRX3, POMC, NGN3, FOXA2, MTR, TCN and CHDH are some of the important genes studied among the Indian population. Importantly, the role of sexual dimorphism in the genetic regulation of obesity and body fat distribution was also reported in a few studies. Further, seven biological pathways have been identified that contribute to obesity pathogenesis in India. In conclusion, further exploration of pathway-based research on genetics of obesity can be useful for better understanding the pathophysiology of obesity in India."
+        },
+        {
+            "pmid": "29566247",
+            "title": "Increased polyamines as protective disease modifiers in congenital muscular dystrophy.",
+            "pubdate": "2018 Jun 1",
+            "abstract": "Most Mendelian disorders, including neuromuscular disorders, display extensive clinical heterogeneity that cannot be solely explained by primary genetic mutations. This phenotypic variability is largely attributed to the presence of disease modifiers, which can exacerbate or lessen the severity and progression of the disease. LAMA2-deficient congenital muscular dystrophy (LAMA2-CMD) is a fatal degenerative muscle disease resulting from mutations in the LAMA2 gene encoding Laminin-\u03b12. Progressive muscle weakness is predominantly observed in the lower limbs in LAMA2-CMD patients, whereas upper limbs muscles are significantly less affected. However, very little is known about the molecular mechanism underlying differential pathophysiology between specific muscle groups. Here, we demonstrate that the triceps muscles of the dy2j/dy2j mouse model of LAMA2-CMD demonstrate very mild myopathic findings compared with the tibialis anterior (TA) muscles that undergo severe atrophy and fibrosis, suggesting a protective mechanism in the upper limbs of these mice. Comparative gene expression analysis reveals that S-Adenosylmethionine decarboxylase (Amd1) and Spermine oxidase (Smox), two components of polyamine pathway metabolism, are downregulated in the TA but not in the triceps of dy2j/dy2j mice. As a consequence, the level of polyamine metabolites is significantly lower in the TA than triceps. Normalization of either Amd1 or Smox expression in dy2j/dy2j TA ameliorates muscle fibrosis, reduces overactive profibrotic TGF-\u03b2 pathway and leads to improved locomotion. In summary, we demonstrate that a deregulated polyamine metabolism is a characteristic feature of severely affected lower limb muscles in LAMA2-CMD. Targeted modulation of this pathway represents a novel therapeutic avenue for this devastating disease."
+        },
+        {
+            "pmid": "33203990",
+            "title": "AMD1 is required for the maintenance of leukemic stem cells and promotes chronic myeloid leukemic growth.",
+            "pubdate": "2021 Jan",
+            "abstract": "Polyamines are critical elements in mammals, but it remains unknown whether adenosyl methionine decarboxylase (AMD1), a rate-limiting enzyme in polyamine synthesis, is required for myeloid leukemia. Here, we found that leukemic stem cells (LSCs) were highly differentiated, and leukemia progression was severely impaired in the absence of AMD1 in vivo. AMD1 was highly upregulated as chronic myeloid leukemia (CML) progressed from the chronic phase to the blast crisis phase, and was associated with the poor prognosis of CML patients. In addition, the pharmacological inhibition of AMD1 by AO476 treatment resulted in a robust reduction of the progression of leukemic cells both in vitro and in vivo. Mechanistically, AMD1 depletion induced loss of mitochondrial membrane potential and accumulation of reactive oxygen species (ROS), resulting in the differentiation of LSCs via oxidative stress and aberrant activation of unfolded protein response (UPR) pathway, which was partially rescued by the addition of polyamine. These results indicate that AMD1 is an essential element in the progression of myeloid leukemia and could be an attractive target for the treatment of the disease."
+        },
+        {
+            "pmid": "40694900",
+            "title": "A gain-of-function PIK3CD variant, R512W, impairs T cell function through polyamine-dependent metabolic dysregulation.",
+            "pubdate": "2025 Sep 8",
+            "abstract": "We previously reported a patient harboring a novel heterozygous phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit delta (PIK3CD) missense variant (p.R512W) who presented with autoimmune features including Kawasaki disease, immune thrombocytopenic purpura, and systemic lupus erythematosus, without the classical signs of immunodeficiency typically associated with activated PI3K\u03b4 syndrome (APDS). To elucidate the molecular mechanisms underlying this phenotype, we conducted functional and structural analyses of the R512W variant. Overexpression of mutant human p110\u03b4 (R512W) in a murine T cell line resulted in increased PIP3 accumulation and AKT phosphorylation, consistent with a gain-of-function effect. However, T cells expressing R512W exhibited paradoxical dysfunction, including reduced IL-2 production, impaired proliferation, increased PD-1 expression, and apoptosis, which are hallmarks of a T cell exhaustion-like state. A transcriptomic analysis revealed downregulation of polyamine biosynthesis genes, such as Odc1, Amd1, and Smox, along with reduced intracellular polyamine levels. Supplementation of the culture medium with spermidine partially rescued the proliferative defects, suggesting reversible metabolic insufficiency. Structural modeling indicated that R512W may alter the conformation of the helical domain of p110\u03b4, potentially contributing to its hyperactivation. Unlike canonical APDS-associated mutations, the R512W variant appears to uncouple PI3K hyperactivation from effective T cell responses, resulting in immune dysregulation through both signaling and metabolic pathways. This autoimmune-dominant phenotype underscores mutation-specific clinical heterogeneity within the PIK3CD-associated disease spectrum. These findings reveal a novel link between aberrant PI3K signaling and polyamine metabolism, and suggest that targeting metabolic pathways may hold therapeutic potential in select cases of PI3K-driven autoimmunity."
+        },
+        {
+            "pmid": "24652003",
+            "title": "Adenosylmethionine decarboxylase 1 (AMD1)-mediated mRNA processing and cell adhesion activated & inhibited transition mechanisms by different comparisons between chimpanzee and human left hemisphere.",
+            "pubdate": "2014 Sep",
+            "abstract": "To understand adenosylmethionine decarboxylase 1 (AMD1)-mediated mRNA processing and cell adhesion activated & inhibited transition mechanisms between chimpanzee and human left hemisphere, AMD1-activated different complete (all no positive correlation, Pearson correlation coefficient < 0.25) and uncomplete (partly no positive correlation except AMD1, Pearson < 0.25) networks were identified in higher human compared with lower chimpanzee left hemisphere from the corresponding AMD1-stimulated (Pearson \u2265 0.25) or inhibited (Pearson \u2264 -0.25) overlapping molecules of Pearson and GRNInfer, respectively. This result was verified by the corresponding scatter matrix. As visualized by GO, KEGG, GenMAPP, BioCarta, and disease database integration, we proposed mainly that AMD1-stimulated different complete network was involved in AMD1 activation with cytoplasm ubiquitin specific peptidase (tRNA-guanine transglycosylase) to nucleus paired box-induced mRNA processing, whereas the corresponding inhibited network participated in AMD1 repression with cytoplasm protocadherin gamma and adaptor-related protein complex 3-induced cell adhesion in lower chimpanzee left hemisphere. However, AMD1-stimulated network contained AMD1 activation with plakophilin and phosphodiesterase to SH3 binding glutamic acid-rich protein to dynein and zinc finger-induced cell adhesion, whereas the corresponding inhibited different complete network included AMD1 repression with mitochondrial denine nucleotide translocator, brain protein, and ADH dehydrogenase to ribonucleoprotein-induced mRNA processing in higher human left hemisphere. Our AMD1 different networks were verified by AMD1-activated or -inhibited complete and uncomplete networks within and between chimpanzee left hemisphere or (and) human left hemisphere."
+        },
+        {
+            "pmid": "40564068",
+            "title": "Decoding Cuproptosis-Sphingolipid-Immune Crosstalk in Atopic Dermatitis: A Multi-Omics Network Analysis.",
+            "pubdate": "2025 May 31",
+            "abstract": "Background: This study pioneers the exploration of the role of cuproptosis (a novel form of regulated cell death) in the pathogenesis of atopic dermatitis (AD). Methods: We integrated two datasets (GSE157194 and GSE193309) from the GEO database and employed weighted gene co-expression network analysis (WGCNA) to identify disease-related modules. Through multi-dimensional approaches, including differential gene expression analysis, functional enrichment analysis, GeneMANIA network construction, GSEA/GSVA pathway enrichment analysis, and immune infiltration analysis, we systematically elucidated the regulatory mechanisms of cuproptosis-related genes (CRGs) in AD. Results: The findings reveal novel mechanisms underlying AD pathogenesis. We identified 14 co-expression modules and 1173 differentially expressed genes, among which SPTLC2, AMD1, and IGSF3 were identified as key hub genes (AUC > 0.75). In-depth mechanistic analysis uncovered critical pathophysiological features of AD, including significant enrichment in chemokine signaling pathways (p < 0.001) and copper-dependent metabolic reprogramming. Notably, immune infiltration analysis demonstrated abnormal activity in 20 out of 21 immune cell types, particularly Th2 cells and macrophages, which showed strong correlations with CRG expression patterns. These findings establish an innovative \"metabolic checkpoint\" model for AD progression, highlighting dysregulation of the sphingolipid-immune axis as a key pathogenic mechanism. Conclusions: This study provides novel evidence, suggesting a potential link between AD and copper metabolism dysregulation, and identifies several promising targets that may aid in diagnosis and treatment. Our findings contribute to the growing understanding of AD pathogenesis and hint at possible new therapeutic directions, including copper chelation or sphingolipid-modulating approaches for difficult-to-treat AD cases. The identified CRG signatures may serve as potential biomarkers and therapeutic targets for personalized management strategies of this complex skin disorder."
+        },
+        {
+            "pmid": "22496743",
+            "title": "Genetic variant of AMD1 is associated with obesity in urban Indian children.",
+            "pubdate": "2012",
+            "abstract": "Hyperhomocysteinemia is regarded as a risk factor for cardiovascular diseases, diabetes and obesity. Manifestation of these chronic metabolic disorders starts in early life marked by increase in body mass index (BMI). We hypothesized that perturbations in homocysteine metabolism in early life could be a link between childhood obesity and adult metabolic disorders. Thus here we investigated association of common variants from homocysteine metabolism pathway genes with obesity in 3,168 urban Indian children."
+        },
+        {
+            "pmid": "32780163",
+            "title": "Genetic investigation of purine nucleotide imbalance in Saccharomyces cerevisiae.",
+            "pubdate": "2020 Dec",
+            "abstract": "Because metabolism is a complex balanced process involving multiple enzymes, understanding how organisms compensate for transient or permanent metabolic imbalance is a challenging task that can be more easily achieved in simpler unicellular organisms. The metabolic balance results not only from the combination of individual enzymatic properties, regulation of enzyme abundance, but also from the architecture of the metabolic network offering multiple interconversion alternatives. Although metabolic networks are generally highly resilient to perturbations, metabolic imbalance resulting from enzymatic defect and specific environmental conditions can be designed experimentally and studied. Starting with a double amd1 aah1 mutant that severely and conditionally affects yeast growth, we carefully characterized the metabolic shuffle associated with this defect. We established that the GTP decrease resulting in an adenylic/guanylic nucleotide imbalance was responsible for the growth defect. Identification of several gene dosage suppressors revealed that TAT1, encoding an amino acid transporter, is a robust suppressor of the amd1 aah1 growth defect. We show that TAT1 suppression occurs through replenishment of the GTP pool in a process requiring the histidine biosynthesis pathway. Importantly, we establish that a tat1 mutant exhibits synthetic sickness when combined with an amd1 mutant and that both components of this synthetic phenotype can be suppressed by specific gene dosage suppressors. Together our data point to a strong phenotypic connection between amino acid uptake and GTP synthesis, a connection that could open perspectives for future treatment of related human defects, previously reported as etiologically highly conserved."
+        },
+        {
+            "pmid": "26558825",
+            "title": "Common variants in LEPR, IL6, AMD1, and NAMPT do not associate with risk of juvenile and childhood obesity in Danes: a case-control study.",
+            "pubdate": "2015 Nov 11",
+            "abstract": "Childhood obesity is a highly heritable disorder, for which the underlying genetic architecture is largely unknown. Four common variants involved in inflammatory-adipokine triggering (IL6 rs2069845, LEPR rs1137100, NAMPT rs3801266, and AMD1 rs2796749) have recently been associated with obesity and related traits in Indian children. The current study aimed to examine the effect of these variants on risk of childhood/juvenile onset obesity and on obesity-related quantitative traits in two Danish cohorts."
+        },
+        {
+            "pmid": "25079701",
+            "title": "Gene polymorphisms in the ornithine decarboxylase-polyamine pathway modify gastric cancer risk by interaction with isoflavone concentrations.",
+            "pubdate": "2015 Jul",
+            "abstract": "The study aimed to examine the association between genes encoding molecules in the ornithine decarboxylase (ODC)-polyamine pathway (ODC1, AMD1, NQO1, NOS2A, and OAZ2) and gastric cancer risk and whether the gene-phytoestrogen interaction modifies gastric cancer risk."
+        },
+        {
+            "pmid": "20215859",
+            "title": "Assessing prostate cancer growth with mRNA of spermine metabolic enzymes.",
+            "pubdate": "2010 May 1",
+            "abstract": "Statistical data from prostate cancer (PCa) clinics indicates that a large patient population discovered by annual prostate specific antigen (PSA) screening may have a latent form of the disease. However, current medical tests cannot differentiate slow from fast growing PCa, resulting in many unnecessary radical treatments and morbidities. It is thus necessary to find new screening tests that enable us to differentiate between fast- and slow-growing tumors. Inspired by the reported functions of spermine in carcinogenesis, we analyzed spermine and mRNA expression levels of rate-limiting enzymes in the spermine metabolic pathway for nine cases of PCa with accurately defined PSA velocity (Vpsa). Using MR spectroscopy, histopathology, laser-capture microdissection and real-time PCR techniques, we analyzed relationships between changes in spermine levels, mRNA expression levels of spermine anabolic and catabolic enzymes and human prostate cancer growth rates represented by serum Vpsa. The expression levels of spermine anabolic enzymes: ornithine decarboxylase (ODC1) and S-adenosylmethionine decarboxylase (AMD1) in benign epithelia surrounding cancer glands was logarithmically reduced with the increase of Vpsa (ODC1, p < 0.016; AMD1, p < 0.048), and antizyme (OAZ1) expression in cancer cells was increased with the increase of Vpsa (p < 0.001). Finally, we observed an inverse correlation between ODC1 and OAZ1 (p < 0.019) measured in cancer cells. These correlations may function to evaluate the aggressiveness of human prostate cancer, and assist patients and clinicians to select appropriate treatment strategies based on biological activities of individual tumors."
+        },
+        {
+            "pmid": "35065761",
+            "title": "Extracellular vesicles-derived microRNAs expression as biomarkers for neurological radiation injury: Risk assessment for space exploration.",
+            "pubdate": "2022 Feb",
+            "abstract": "Space missions pose threats to the health of the astronauts due to long-term exposure to galactic cosmic rays and solar particle events comprised predominantly of medium to high energy protons, energetic helium ions, and energetic high atomic number particles (HZEs). While the tissue-specific effects of radiation have been studied extensively, the changes in exosomal miRNA expression levels in response to acute radiation exposure have not been assessed. Extracellular vesicles (EVs) originate from the host cells and contain nucleic acid and proteins that can modify the physiology of the receiving cells via the transfer of genomic, proteomic, and lipids cargo. Detection and analysis of miRNA cargo of circulating EVs is an emerging method for non-invasive diagnosis and monitoring of neurological disorders. This study characterizes the EV-derived miRNA expression profiles of human astrocytes to identify those that are altered after treatment with 3\u00a0Gy proton radiation as biomarkers of neurological radiation injury. The relationship between radiation and miRNA extracellular vesicles expression levels was investigated in human astrocytes after treatment with 3\u00a0Gy proton radiation at Willis-Knighton Cancer Center. Microarray analysis was performed using miRNA from the EVs enriched fraction in the cell culture medium collected from sham-control and radiation-treated cells. The exosomal levels of 13 miRNAs were significantly (FDR p\u00a0<\u00a00.05) down-regulated after exposure to high-energy radiation. The computational analysis identified hsa-miR-762, hsa-let-7c-5p, and has-let-7b-5p regulate the highest number of genes being associated with cognitive, mental, and motor delay. These miRNAs target the same subset of genes (Amd1, CCNF, COX6B, PLXND1) that are associated with epileptic encephalopathy; frontotemporal dementia; mitochondrial complex iv deficiency, and a rare neurological condition (Moebius syndrome) respectively. GO enrichment analysis of the biological processes identified overrepresentation in mRNA polyadenylation and regulation of glutamine and long fatty acids transport. Gene expression analysis confirmed the upregulation of the glutamine synthetase after irradiation. Significant fold enrichment of GO l-glutamine transmembrane transporter activity was identified in the molecular function category as well indicating exosome-mediated regulation of this important pathway after proton radiation exposure."
+        },
+        {
+            "pmid": "24470481",
+            "title": "Impact of S-adenosylmethionine decarboxylase 1 on pulmonary vascular remodeling.",
+            "pubdate": "2014 Apr 8",
+            "abstract": "Pulmonary hypertension (PH) is a life-threatening disease characterized by vascular remodeling and increased pulmonary vascular resistance. Chronic alveolar hypoxia in animals is often used to decipher pathways being regulated in PH. Here, we aimed to investigate whether chronic hypoxia-induced PH in mice can be reversed by reoxygenation and whether possible regression can be used to identify pathways activated during the reversal and development of PH by genome-wide screening."
+        }
+    ],
+    "pubmed_pmids": [
+        "27064210",
+        "35819059",
+        "32879344",
+        "29465802",
+        "39883080",
+        "6523552",
+        "38965534",
+        "38654332",
+        "34373716",
+        "40515967",
+        "39711733",
+        "30650190",
+        "36305648",
+        "30262717",
+        "29566247",
+        "33203990",
+        "40694900",
+        "24652003",
+        "40564068",
+        "22496743",
+        "32780163",
+        "26558825",
+        "25079701",
+        "20215859",
+        "35065761",
+        "24470481"
+    ],
+    "llm_raw_response": "Let me analyze the relationship between AMD1 and Height systematically.\n\n## Step-by-step analysis:\n\n**1. Direct evidence for AMD1 and Height in humans:**\n- I found NO human genetic studies associating AMD1 variants with Height as a primary outcome.\n- The obesity-related studies (PMIDs: 22496743, 26558825, 30262717) mention AMD1 in the context of obesity genetics in human populations, but obesity is distinct from height, and these studies do not report height associations.\n\n**2. Plant and animal model evidence:**\n- PMID 27064210: Tobacco plants with downregulated SAMDC (AMD1 alias) showed \"increased height and leaf number\" at control conditions.\n- PMID 32879344: Tobacco overexpressing GhSAMDC1 showed \"plant height increased 15.0-27.0%\" compared to wild type.\n- PMID 35819059: Maize overexpressing SAMDC gene showed \"no significant changes in plant height.\"\n- These are plant studies, not human studies.\n\n**3. Mechanistic/biological relevance:**\n- AMD1 encodes S-adenosylmethionine decarboxylase, a key enzyme in polyamine synthesis.\n- Polyamines are essential for cell growth and proliferation.\n- The plant studies demonstrate that AMD1 activity can influence growth/height phenotypes through polyamine metabolism.\n- However, this is mechanistic evidence in non-human organisms.\n\n**4. Classification decision:**\n- **Not \"Established\"**: No human genetic studies demonstrate that AMD1 variants cause height variation.\n- **Not \"Existing\"**: While AMD1 is studied in human obesity genetics, there is no credible human study reporting AMD1 association with height.\n- **Hypothesized**: The plant biology clearly shows AMD1 regulates growth and height through polyamine metabolism. This provides a biological basis for a possible relationship, even though direct human genetic evidence is absent.\n- **Not \"Novel\"**: The gene-phenotype relationship has biological plausibility through the polyamine pathway's role in cell growth.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While no human genetic studies directly associate AMD1 variants with height, multiple plant studies demonstrate that AMD1 (SAMDC) activity regulates plant height through polyamine metabolism. AMD1 encodes a rate-limiting enzyme in polyamine synthesis, and polyamines are essential for cell growth and proliferation. The consistent observation that AMD1 modulation affects growth phenotypes in tobacco and other plants provides biological plausibility for a role in height regulation, but direct human genetic evidence is lacking. Therefore, the relationship remains hypothesized based on functional biology rather than established through human genetic studies.</justification>\n  <pmids>\n    <pmid>27064210</pmid>\n    <pmid>32879344</pmid>\n    <pmid>35819059</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Hypothesized",
+        "justification": "While no human genetic studies directly associate AMD1 variants with height, multiple plant studies demonstrate that AMD1 (SAMDC) activity regulates plant height through polyamine metabolism. AMD1 encodes a rate-limiting enzyme in polyamine synthesis, and polyamines are essential for cell growth and proliferation. The consistent observation that AMD1 modulation affects growth phenotypes in tobacco and other plants provides biological plausibility for a role in height regulation, but direct human genetic evidence is lacking. Therefore, the relationship remains hypothesized based on functional biology rather than established through human genetic studies.",
+        "pmids": [
+            "27064210",
+            "32879344",
+            "35819059"
+        ]
+    },
+    "api_response": {
+        "gene_name": "AMD1",
+        "gene_aliases": [
+            "SAMDC"
+        ],
+        "phenotype": "height",
+        "synonyms": [
+            "Stature",
+            "Body height",
+            "Standing height",
+            "Linear growth",
+            "Tallness",
+            "Vertical measurement"
+        ],
+        "verdict": "Hypothesized",
+        "justification": "While no human genetic studies directly associate AMD1 variants with height, multiple plant studies demonstrate that AMD1 (SAMDC) activity regulates plant height through polyamine metabolism. AMD1 encodes a rate-limiting enzyme in polyamine synthesis, and polyamines are essential for cell growth and proliferation. The consistent observation that AMD1 modulation affects growth phenotypes in tobacco and other plants provides biological plausibility for a role in height regulation, but direct human genetic evidence is lacking. Therefore, the relationship remains hypothesized based on functional biology rather than established through human genetic studies.",
+        "articles_found": 26,
+        "cited_articles": [
+            {
+                "pmid": "27064210",
+                "title": "Silencing S-Adenosyl-L-Methionine Decarboxylase (SAMDC) in Nicotiana tabacum Points at a Polyamine-Dependent Trade-Off between Growth and Tolerance Responses.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27064210/"
+            },
+            {
+                "pmid": "32879344",
+                "title": "Ectopic expression of GhSAMDC(1) improved plant vegetative growth and early flowering through conversion of spermidine to spermine in tobacco.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/32879344/"
+            },
+            {
+                "pmid": "35819059",
+                "title": "Improvement of cold tolerance in maize (Zea mays L.) using Agrobacterium-mediated transformation of ZmSAMDC gene.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35819059/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "30595370",
+                "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                "abstract": "",
+                "year": "2019 Jan 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36224396",
+                "title": "A saturated map of common genetic variants associated with human height.",
+                "abstract": "",
+                "year": "2022 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36653562",
+                "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                "abstract": "",
+                "year": "2023 Jan",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.016565,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.0015400000000000001,
+                "total_cost": 0.00248
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.010442,
+                "output_cost": 0.0034400000000000003,
+                "total_cost": 0.013882
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000178,
+                "output_cost": 2.5e-05,
+                "total_cost": 0.000203
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000123505",
+            "traits_count": 11,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_AMD1_Height.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0005058",
+                    "name": "tyrosine measurement",
+                    "score": 0.3159594568035735,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000110",
+                    "name": "bone tissue density",
+                    "score": 0.300267683169929,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.29404513514228653,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.2700137143934416,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004725",
+                    "name": "metabolite measurement",
+                    "score": 0.26117077054082255,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003898",
+                    "name": "ankylosing spondylitis",
+                    "score": 0.2574961450761561,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050135",
+                    "name": "growth differentiation factor 15  level",
+                    "score": 0.2543677426604604,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.09451292696949448,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.09332426576186481,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.08141298581884172,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.05297488219386625,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "30595370",
+                    "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                    "abstract": "",
+                    "year": "2019 Jan 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36224396",
+                    "title": "A saturated map of common genetic variants associated with human height.",
+                    "abstract": "",
+                    "year": "2022 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36653562",
+                    "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                    "abstract": "",
+                    "year": "2023 Jan",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body height",
+                "input_tokens": 178,
+                "output_tokens": 5
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.29404513514228653,
+        "raw_response": "Let me analyze the relationship between AMD1 and Height systematically.\n\n## Step-by-step analysis:\n\n**1. Direct evidence for AMD1 and Height in humans:**\n- I found NO human genetic studies associating AMD1 variants with Height as a primary outcome.\n- The obesity-related studies (PMIDs: 22496743, 26558825, 30262717) mention AMD1 in the context of obesity genetics in human populations, but obesity is distinct from height, and these studies do not report height associations.\n\n**2. Plant and animal model evidence:**\n- PMID 27064210: Tobacco plants with downregulated SAMDC (AMD1 alias) showed \"increased height and leaf number\" at control conditions.\n- PMID 32879344: Tobacco overexpressing GhSAMDC1 showed \"plant height increased 15.0-27.0%\" compared to wild type.\n- PMID 35819059: Maize overexpressing SAMDC gene showed \"no significant changes in plant height.\"\n- These are plant studies, not human studies.\n\n**3. Mechanistic/biological relevance:**\n- AMD1 encodes S-adenosylmethionine decarboxylase, a key enzyme in polyamine synthesis.\n- Polyamines are essential for cell growth and proliferation.\n- The plant studies demonstrate that AMD1 activity can influence growth/height phenotypes through polyamine metabolism.\n- However, this is mechanistic evidence in non-human organisms.\n\n**4. Classification decision:**\n- **Not \"Established\"**: No human genetic studies demonstrate that AMD1 variants cause height variation.\n- **Not \"Existing\"**: While AMD1 is studied in human obesity genetics, there is no credible human study reporting AMD1 association with height.\n- **Hypothesized**: The plant biology clearly shows AMD1 regulates growth and height through polyamine metabolism. This provides a biological basis for a possible relationship, even though direct human genetic evidence is absent.\n- **Not \"Novel\"**: The gene-phenotype relationship has biological plausibility through the polyamine pathway's role in cell growth.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While no human genetic studies directly associate AMD1 variants with height, multiple plant studies demonstrate that AMD1 (SAMDC) activity regulates plant height through polyamine metabolism. AMD1 encodes a rate-limiting enzyme in polyamine synthesis, and polyamines are essential for cell growth and proliferation. The consistent observation that AMD1 modulation affects growth phenotypes in tobacco and other plants provides biological plausibility for a role in height regulation, but direct human genetic evidence is lacking. Therefore, the relationship remains hypothesized based on functional biology rather than established through human genetic studies.</justification>\n  <pmids>\n    <pmid>27064210</pmid>\n    <pmid>32879344</pmid>\n    <pmid>35819059</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "27064210",
+            "35819059",
+            "32879344",
+            "29465802",
+            "39883080",
+            "6523552",
+            "38965534",
+            "38654332",
+            "34373716",
+            "40515967",
+            "39711733",
+            "30650190",
+            "36305648",
+            "30262717",
+            "29566247",
+            "33203990",
+            "40694900",
+            "24652003",
+            "40564068",
+            "22496743",
+            "32780163",
+            "26558825",
+            "25079701",
+            "20215859",
+            "35065761",
+            "24470481"
+        ]
+    }
+}

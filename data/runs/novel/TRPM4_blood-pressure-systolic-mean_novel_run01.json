@@ -1,0 +1,554 @@
+{
+    "gene_name": "TRPM4",
+    "phenotype": "blood-pressure-systolic-mean",
+    "synonyms": [
+        "mean systolic blood pressure",
+        "average systolic BP",
+        "systolic BP mean",
+        "mean SBP",
+        "average systolic blood pressure",
+        "systolic pressure mean"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "39915626",
+            "title": "Persistent activation of TRPM4 triggers necrotic cell death characterized by sodium overload.",
+            "pubdate": "2025 Aug",
+            "abstract": "Sodium influx and overload are frequently observed in human tissue injuries. Whether sodium overload imposes a causative effect on necrotic cell death and the mechanism involved are unclear. Here we identify necrocide 1 (NC1) as a compound that induces necrotic cell death through sodium overload, termed NECSO for necrosis by sodium overload. NC1 targets the transient receptor potential cation channel subfamily M member 4 (TRPM4), a nonselective monovalent cation channel, to promote Na+ influx and necrosis. TRPM4-deficient cells are resistant to NC1-induced NECSO. NC1 specifically activates human TRPM4, not mouse TRPM4, because of differences in a transmembrane region, as revealed by domain swapping and molecular docking. Gain-of-function mutations in human TRPM4 linked to cardiac arrhythmias show increased vulnerability to NECSO triggered by NC1 or 2-deoxy-D-glucose. Chemical screening identified NECSO inhibitors that block necrosis induced by NC1 or energy depletion. These findings provide insights into regulated Na+ influx-mediated necrosis and its implications for disease."
+        },
+        {
+            "pmid": "37853091",
+            "title": "TRPM channels in health and disease.",
+            "pubdate": "2024 Mar",
+            "abstract": "Different cell channels and transporters tightly regulate cytoplasmic levels and the intraorganelle distribution of cations. Perturbations in these processes lead to human diseases that are frequently associated with kidney impairment. The family of melastatin-related transient receptor potential (TRPM) channels, which has eight members in mammals (TRPM1-TRPM8), includes ion channels that are highly permeable to divalent cations, such as Ca2+, Mg2+ and Zn2+ (TRPM1, TRPM3, TRPM6 and TRPM7), non-selective cation channels (TRPM2 and TRPM8) and monovalent cation-selective channels (TRPM4 and TRPM5). Three family members contain an enzymatic protein moiety: TRPM6 and TRPM7 are fused to \u03b1-kinase domains, whereas TRPM2 is linked to an ADP-ribose-binding NUDT9 homology domain. TRPM channels also function as crucial cellular sensors involved in many physiological processes, including mineral homeostasis, blood pressure, cardiac rhythm and immunity, as well as photoreception, taste reception and thermoreception. TRPM channels are abundantly expressed in the kidney. Mutations in TRPM genes cause several inherited human diseases, and preclinical studies in animal models of human disease have highlighted TRPM channels as promising new therapeutic targets. Here, we provide an overview of this rapidly evolving research area and delineate the emerging role of TRPM channels in kidney pathophysiology."
+        },
+        {
+            "pmid": "20301690",
+            "title": "Brugada Syndrome.",
+            "pubdate": "1993",
+            "abstract": ""
+        },
+        {
+            "pmid": "36061592",
+            "title": "Cerebral edema after ischemic stroke: Pathophysiology and underlying mechanisms.",
+            "pubdate": "2022",
+            "abstract": "Ischemic stroke is associated with increasing morbidity and has become the main cause of death and disability worldwide. Cerebral edema is a serious complication arising from ischemic stroke. It causes an increase in intracranial pressure, rapid deterioration of neurological symptoms, and formation of cerebral hernia, and is an important risk factor for adverse outcomes after stroke. To date, the detailed mechanism of cerebral edema after stroke remains unclear. This limits advances in prevention and treatment strategies as well as drug development. This review discusses the classification and pathological characteristics of cerebral edema, the possible relationship of the development of cerebral edema after ischemic stroke with aquaporin 4, the SUR1-TRPM4 channel, matrix metalloproteinase 9, microRNA, cerebral venous reflux, inflammatory reactions, and cerebral ischemia/reperfusion injury. It also summarizes research on new therapeutic drugs for post-stroke cerebral edema. Thus, this review provides a reference for further studies and for clinical treatment of cerebral edema after ischemic stroke."
+        },
+        {
+            "pmid": "34386320",
+            "title": "Recent advances in nanomedicines for the treatment of ischemic stroke.",
+            "pubdate": "2021 Jul",
+            "abstract": "Ischemic stroke is a cerebrovascular disease normally caused by interrupted blood supply to the brain. Ischemia would initiate the cascade reaction consisted of multiple biochemical events in the damaged areas of the brain, where the ischemic cascade eventually leads to cell death and brain infarction. Extensive researches focusing on different stages of the cascade reaction have been conducted with the aim of curing ischemic stroke. However, traditional treatment methods based on antithrombotic therapy and neuroprotective therapy are greatly limited for their poor safety and treatment efficacy. Nanomedicine provides new possibilities for treating stroke as they could improve the pharmacokinetic behavior of drugs in\u00a0vivo, achieve effective drug accumulation at the target site, enhance the therapeutic effect and meanwhile reduce the side effect. In this review, we comprehensively describe the pathophysiology of stroke, traditional treatment strategies and emerging nanomedicines, summarize the barriers and methods for transporting nanomedicine to the lesions, and illustrate the latest progress of nanomedicine in treating ischemic stroke, with a view to providing a new feasible path for the treatment of cerebral ischemia."
+        },
+        {
+            "pmid": "37631001",
+            "title": "The Disruption of NMDAR/TRPM4 Death Signaling with TwinF Interface Inhibitors: A New Pharmacological Principle for Neuroprotection.",
+            "pubdate": "2023 Jul 31",
+            "abstract": "With the discovery that the acquisition of toxic features by extrasynaptic NMDA receptors (NMDARs) involves their physical interaction with the non-selective cation channel, TRPM4, it has become possible to develop a new pharmacological principle for neuroprotection, namely the disruption of the NMDAR/TRPM4 death signaling complex. This can be accomplished through the expression of the TwinF domain, a 57-amino-acid-long stretch of TRPM4 that mediates its interaction with NMDARs, but also using small molecule TwinF interface (TI) inhibitors, also known as NMDAR/TRPM4 interaction interface inhibitors. Both TwinF and small molecule TI inhibitors detoxify extrasynaptic NMDARs without interfering with synaptic NMDARs, which serve important physiological functions in the brain. As the toxic signaling of extrasynaptic NMDARs contributes to a wide range of neurodegenerative conditions, TI inhibitors may offer therapeutic options for currently untreatable human neurodegenerative diseases including Amyotrophic Lateral Sclerosis, Alzheimer's disease, and Huntington's disease."
+        },
+        {
+            "pmid": "26272755",
+            "title": "TRPM4 in cardiac electrical activity.",
+            "pubdate": "2015 Oct 1",
+            "abstract": "TRPM4 forms a non-selective cation channel activated by internal Ca(2+). Its functional expression was demonstrated in cardiomyocytes of several mammalian species including humans, but the channel is also present in many other tissues. The recent characterization of the TRPM4 inhibitor 9-phenanthrol, and the availability of transgenic mice have helped to clarify the role of TRPM4 in cardiac electrical activity, including diastolic depolarization from the sino-atrial node cells in mouse, rat, and rabbit, as well as action potential duration in mouse cardiomyocytes. In rat and mouse, pharmacological inhibition of TRPM4 prevents cardiac ischaemia-reperfusion injuries and decreases the occurrence of arrhythmias. Several studies have identified TRPM4 mutations in patients with inherited cardiac diseases including conduction blocks and Brugada syndrome. This review identifies TRPM4 as a significant actor in cardiac electrophysiology."
+        },
+        {
+            "pmid": "35056097",
+            "title": "Pharmacological Modulation and (Patho)Physiological Roles of TRPM4 Channel-Part 2: TRPM4 in Health and Disease.",
+            "pubdate": "2021 Dec 28",
+            "abstract": "Transient receptor potential melastatin 4 (TRPM4) is a unique member of the TRPM protein family and, similarly to TRPM5, is Ca2+ sensitive and permeable for monovalent but not divalent cations. It is widely expressed in many organs and is involved in several functions; it regulates membrane potential and Ca2+ homeostasis in both excitable and non-excitable cells. This part of the review discusses the currently available knowledge about the physiological and pathophysiological roles of TRPM4 in various tissues. These include the physiological functions of TRPM4 in the cells of the Langerhans islets of the pancreas, in various immune functions, in the regulation of vascular tone, in respiratory and other neuronal activities, in chemosensation, and in renal and cardiac physiology. TRPM4 contributes to pathological conditions such as overactive bladder, endothelial dysfunction, various types of malignant diseases and central nervous system conditions including stroke and injuries as well as in cardiac conditions such as arrhythmias, hypertrophy, and ischemia-reperfusion injuries. TRPM4 claims more and more attention and is likely to be the topic of research in the future."
+        },
+        {
+            "pmid": "38069800",
+            "title": "Targeting Ion Channel TRPM4.",
+            "pubdate": "2022 Dec 21",
+            "abstract": "The transient receptor potential melastatin 4 (TRPM4) ion channel is ubiquitously expressed. Dysregulation and/or functional mutations of TRPM4 lead to several diseases. Within our studies, we screened for TRPM4 inhibitors and identified small molecules that block TRPM4 in the low \u00b5M range. Furthermore, we investigated the pathophysiology of TRPM4 in cardiac conditions, immune diseases and cancer using these novel inhibitors, molecular biology techniques and functional assays."
+        },
+        {
+            "pmid": "24721656",
+            "title": "TRPM4 channels in the cardiovascular system.",
+            "pubdate": "2014 Apr",
+            "abstract": "The non-selective Transient Receptor Potential Melastatin 4 (TRPM4) cation channel is abundantly expressed in cardiac cells, being involved in several aspects of cardiac rhythmicity, including cardiac conduction, pace making and action-potential repolarization. Dominantly inherited mutations in the TRPM4 gene are associated with the cardiac bundle-branch disorder progressive familial heart block type I (PFHBI) and isolated cardiac conduction disease (ICCD) giving rise to atrio-ventricular conduction block (AVB), right bundle branch block, bradycardia, and the Brugada syndrome. The mutant phenotypes closely resemble those associated with mutations in the SCN5A gene, encoding the voltage-gated Na(+) channel NaV1.5. These observations and the unexpected partnership with sulfonylurea-receptors (SURs) makes the TRPM4 channel a promising novel target for treatment of cardiac disorders."
+        },
+        {
+            "pmid": "29914130",
+            "title": "Role of the TRPM4 Channel in Cardiovascular Physiology and Pathophysiology.",
+            "pubdate": "2018 Jun 15",
+            "abstract": "The transient receptor potential cation channel subfamily M member 4 (TRPM4) channel influences calcium homeostasis during many physiological activities such as insulin secretion, immune response, respiratory reaction, and cerebral vasoconstriction. This calcium-activated, monovalent, selective cation channel also plays a key role in cardiovascular pathophysiology; for example, a mutation in the TRPM4 channel leads to cardiac conduction disease. Recently, it has been suggested that the TRPM4 channel is also involved in the development of cardiac ischemia-reperfusion injury, which causes myocardial infarction. In the present review, we discuss the physiological function of the TRPM4 channel, and assess its role in cardiovascular pathophysiology."
+        },
+        {
+            "pmid": "33381229",
+            "title": "Inherited Cardiac Arrhythmia Syndromes: Focus on Molecular Mechanisms Underlying TRPM4 Channelopathies.",
+            "pubdate": "2020",
+            "abstract": "The Transient Receptor Potential Melastatin 4 (TRPM4) is a transmembrane N-glycosylated ion channel that belongs to the large family of TRP proteins. It has an equal permeability to Na+ and K+ and is activated via an increase of the intracellular calcium concentration and membrane depolarization. Due to its wide distribution, TRPM4 dysfunction has been linked with several pathophysiological processes, including inherited cardiac arrhythmias. Many pathogenic variants of the TRPM4 gene have been identified in patients with different forms of cardiac disorders such as conduction defects, Brugada syndrome, and congenital long QT syndrome. At the cellular level, these variants induce either gain- or loss-of-function of TRPM4 channels for similar clinical phenotypes. However, the molecular mechanisms associating these functional alterations to the clinical phenotypes remain poorly understood. The main objective of this article is to review the major cardiac TRPM4 channelopathies and recent advances regarding their genetic background and the underlying molecular mechanisms."
+        },
+        {
+            "pmid": "35822895",
+            "title": "TRPM4 inhibition by meclofenamate suppresses Ca2+-dependent triggered arrhythmias.",
+            "pubdate": "2022 Oct 21",
+            "abstract": "Cardiac arrhythmias are a major factor in the occurrence of morbidity and sudden death in patients with cardiovascular disease. Disturbances of Ca2+ homeostasis in the heart contribute to the initiation and maintenance of cardiac arrhythmias. Extrasystolic increases in intracellular Ca2+ lead to delayed afterdepolarizations and triggered activity, which can result in heart rhythm abnormalities. It is being suggested that the Ca2+-activated nonselective cation channel TRPM4 is involved in the aetiology of triggered activity, but the exact contribution and in vivo significance are still unclear."
+        },
+        {
+            "pmid": "25426816",
+            "title": "Inherited progressive cardiac conduction disorders.",
+            "pubdate": "2015 Jan",
+            "abstract": "Progressive cardiac conduction disorder (PCCD) is an inherited cardiac disease that may present as a primary electrical disease or be associated with structural heart disease. In this brief review, we present recent clinical, genetic, and molecular findings relating to PCCD."
+        },
+        {
+            "pmid": "39726787",
+            "title": "Brg1 and RUNX1 synergy in regulating TRPM4 channel in mouse cardiomyocytes.",
+            "pubdate": "2024",
+            "abstract": "Transient Receptor Potential Melastatin 4 (TRPM4), a non-selective cation channel, plays a critical role in cardiac conduction abnormalities. Brg1, an ATP-dependent chromatin remodeler, is essential for regulating gene expression in both heart development and disease. Our previous studies demonstrated Brg1 impacted on cardiac sodium/potassium channels and electrophysiological stability, its influence on TRPM4 expression and function remained unexplored."
+        },
+        {
+            "pmid": "22750058",
+            "title": "TRPM4 channels in the cardiovascular system: physiology, pathophysiology, and pharmacology.",
+            "pubdate": "2012 Oct 1",
+            "abstract": "The transient receptor potential channel (TRP) family comprises at least 28 genes in the human genome. These channels are widely expressed in many different tissues, including those of the cardiovascular system. The transient receptor potential channel melastatin 4 (TRPM4) is a Ca(2+)-activated non-specific cationic channel, which is impermeable to Ca(2+). TRPM4 is expressed in many cells of the cardiovascular system, such as cardiac cells of the conduction pathway and arterial and venous smooth muscle cells. This review article summarizes the recently described roles of TRPM4 in normal physiology and in various disease states. Genetic variants in the human gene TRPM4 have been linked to several cardiac conduction disorders. TRPM4 has also been proposed to play a crucial role in secondary hemorrhage following spinal cord injuries. Spontaneously hypertensive rats with cardiac hypertrophy were shown to over-express the cardiac TRPM4 channel. Recent studies suggest that TRPM4 plays an important role in cardiovascular physiology and disease, even if most of the molecular and cellular mechanisms have yet to be elucidated. We conclude this review article with a brief overview of the compounds that have been shown to either inhibit or activate TRPM4 under experimental conditions. Based on recent findings, the TRPM4 channel can be proposed as a future target for the pharmacological treatment of cardiovascular disorders, such as hypertension and cardiac arrhythmias."
+        },
+        {
+            "pmid": "40858778",
+            "title": "The NMDAR/TRPM4 death complex is a major promoter of disease progression in the 5xFAD mouse model of Alzheimer's disease.",
+            "pubdate": "2025 Aug 26",
+            "abstract": "Alzheimer's disease (AD) is the most prevalent neurodegenerative disorder, characterized by cognitive decline and neuronal degeneration. The formation of amyloid \u03b2 plaques and neurofibrillary tangles are key morphological features of AD pathology. However, the specific molecules responsible for the cell destruction triggered by amyloid \u03b2 and tau proteinopathies in AD has not yet been identified. Here we use the 5xFAD mouse model of AD to investigate the role of a recently discovered death signaling complex which consists of the extrasynaptic N-methyl-D-aspartate receptor (NMDAR) and the transient receptor potential cation channel subfamily M member 4 (TRPM4). The NMDAR/TRPM4 death complex is responsible for toxic signaling of glutamate, which has been implicated in AD pathogenesis. We detected an increase in NMDAR/TRPM4 death complex formation in the brains of 5xFAD mice. This increase was blocked by the oral application of FP802, a small molecule TwinF interface inhibitor that can disrupt and thereby detoxify the NMDAR/TRPM4 death complex. FP802 treatment prevented the cognitive decline of 5xFAD mice assessed using a series of memory tasks. It also preserved the structural complexity of dendrites, prevented the loss of synapses, reduced amyloid \u03b2 plaque formation, and protected against pathological alterations of mitochondria. These results identify the NMDAR/TRPM4 death complex as a major promoter of AD disease progression, amplifying potentially self-perpetuating pathological processes initiated by amyloid \u03b2. TwinF interface inhibitors offer a novel therapeutic avenue, serving as an alternative or complementary treatment to antibody-mediated clearing of amyloid \u03b2 from AD brains."
+        },
+        {
+            "pmid": "40194969",
+            "title": "Contribution of the TRPM4 Channel to Osteogenic Differentiation of Human Aortic Valve Interstitial Cells.",
+            "pubdate": "2025 Apr 15",
+            "abstract": "Aortic stenosis due to deleterious remodeling of the aortic valve is a health concern since it can be corrected only by valve replacement due to the poor knowledge of cellular mechanisms involved. Fibroblastic valvular interstitial cells (VICs) play a central role in valve leaflet stiffness by trans-differentiation into osteoblast-like cells leading to calcification. The TRPM4 (transient receptor potential melastatin 4) cation channel was shown to participate in cardiac fibroblast remodeling. It is also involved in radiation-induced aortic valve remodeling in\u00a0vivo in mice. We hypothesized that TRPM4 might participate in human VIC transition to osteoblastic phenotype."
+        },
+        {
+            "pmid": "35474489",
+            "title": "Variants in genes encoding the SUR1-TRPM4 non-selective cation channel and sudden infant death syndrome (SIDS): potentially increased risk for cerebral edema.",
+            "pubdate": "2022 Jul",
+            "abstract": "Increasing evidence suggests that brain edema might play an important role in the pathogenesis of sudden infant death syndrome (SIDS) and that variants of genes for cerebral water channels might be associated with SIDS. The role of the sulfonylurea receptor 1 (SUR1)-transient receptor potential melastatin 4 (TRPM4) non-selective cation channel in cerebral edema was demonstrated by extensive studies. Therefore, we hypothesized that variants at genes of the SUR1-TRPM4 channel complex might be linked to SIDS. Twenty-four polymorphisms in candidate genes involved in the SUR1-TRPM4 non-selective cation channel were investigated in 185 SIDS cases and 339 controls. One (rs11667393 in TRPM4) of these analyzed SNPs reached nominal significance regarding an association with SIDS in the overall analysis (additive model: p\u2009=\u20090.015, OR\u2009=\u20091.438, 95% CI\u2009=\u20091.074-1.925; dominant model: p\u2009=\u20090.036; OR\u2009=\u20091.468, 95% CI\u2009=\u20091.024-2.106). In the stratified analysis, further 8 variants in ABCC8 (encoding SUR1) or TRPM4 showed pronounced associations. However, none of the results remained significant after correction for multiple testing. This preliminary study has provided the first evidence for a genetic role of the SUR1-TRPM4 complex in the etiology of SIDS, and we suggest that our initial results should be evaluated by further studies."
+        },
+        {
+            "pmid": "36341417",
+            "title": "Gain-of-function of TRPM4 predisposes mice to psoriasiform dermatitis.",
+            "pubdate": "2022",
+            "abstract": "Transient receptor potential melastatin 4 (TRPM4) is a Ca2+-activated, monovalent cation channel that is expressed in a wide range of cells. We previously reported two gain-of-function (GoF) mutations of TRPM4 as the cause of progressive symmetric erythrokeratodermia (PSEK), which shares similar clinical and histopathological features with psoriasis. Using CRISPR/Cas9 technology, we generated TRPM4I1029M mice that have the equivalent mutation to one of the two genetic mutations found in human PSEK (equivalent to human TRPM4I1033M). Using this mutant mice, we examined the effects of TRPM4 GoF at the cellular and phenotypic levels to elucidate the pathological mechanisms underlying PSEK. In the absence of experimental stimulation, TRPM4I1029M mice did not show a phenotype. When treated with imiquimod (IMQ), however, TRPM4I1029M mice were predisposed to more severe psoriasiform dermatitis (PsD) than wild-type (WT), which was characterized by greater accumulation of CCR6-expressing \u03b3\u03b4 T cells and higher mRNA levels of Il17a. In TRPM4I1029M mice, dendritic cells showed enhanced migration and keratinocytes exhibited increased proliferation. Moreover, a TRPM4 inhibitor, glibenclamide, ameliorated PsD in WT and TRPM4I1029M mice. Our results indicate elevated TRPM4 activities boosted susceptibility to cutaneous stimuli, likely through elevation of membrane potential and alteration of downstream cellular signaling, resulting in enhanced inflammation. Our results further suggest a possible therapeutic application of TRPM4 inhibitors in psoriasis."
+        }
+    ],
+    "pubmed_pmids": [
+        "39915626",
+        "37853091",
+        "20301690",
+        "36061592",
+        "34386320",
+        "37631001",
+        "26272755",
+        "35056097",
+        "38069800",
+        "24721656",
+        "29914130",
+        "33381229",
+        "35822895",
+        "25426816",
+        "39726787",
+        "22750058",
+        "40858778",
+        "40194969",
+        "35474489",
+        "36341417"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Search for direct evidence of TRPM4 variants causing blood-pressure-systolic-mean**\n\nReviewing all abstracts, I find:\n- No studies directly measuring or reporting associations between TRPM4 variants and systolic blood pressure in humans\n- No clinical studies linking TRPM4 mutations to hypertension or blood pressure phenotypes\n\n**Step 2: Search for indirect evidence (precursors, mechanisms, risk factors)**\n\nThe literature mentions:\n- TRPM4 in \"regulation of vascular tone\" (PMID: 35056097)\n- TRPM4 in \"cardiovascular physiology and pathophysiology\" (PMID: 22750058)\n- TRPM4 involvement in \"cardiac conduction, pace making and action-potential repolarization\" (PMID: 24721656)\n- One mention: \"Spontaneously hypertensive rats with cardiac hypertrophy were shown to over-express the cardiac TRPM4 channel\" (PMID: 22750058) - **This is animal model data, not human genetic evidence**\n\n**Step 3: Assess the strength of evidence**\n\n- The spontaneously hypertensive rat study shows TRPM4 overexpression correlates with hypertension, but this is:\n  - In an animal model (not human)\n  - Observational (not a genetic variant study)\n  - Not directly measuring systolic blood pressure as a primary outcome\n  \n- Multiple papers discuss TRPM4's role in vascular tone regulation and cardiovascular physiology, suggesting biological plausibility\n- No human genetic studies link TRPM4 variants to blood pressure measurements\n\n**Step 4: Determine category**\n\n- **Not \"Established\"**: No human genetic studies with direct evidence\n- **Not \"Existing\"**: No human studies reporting TRPM4 variants associated with blood pressure\n- **Hypothesized**: The biology is relevant (vascular tone regulation, cardiovascular physiology), and animal models show TRPM4 involvement in hypertension, providing a biological basis for a possible relationship\n- **Not \"Novel\"**: There is a logical biological connection through vascular tone regulation\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While no human genetic studies directly link TRPM4 variants to systolic blood pressure, the literature establishes that TRPM4 is involved in vascular tone regulation and cardiovascular physiology. Animal studies show that spontaneously hypertensive rats overexpress cardiac TRPM4, suggesting a biological connection to hypertension. However, this evidence is limited to animal models and functional studies without direct human genetic association data for blood pressure phenotypes. The biological plausibility through TRPM4's role in vascular function supports a hypothesized relationship.</justification>\n  <pmids>\n    <pmid>22750058</pmid>\n    <pmid>35056097</pmid>\n    <pmid>24721656</pmid>\n    <pmid>29914130</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Hypothesized",
+        "justification": "While no human genetic studies directly link TRPM4 variants to systolic blood pressure, the literature establishes that TRPM4 is involved in vascular tone regulation and cardiovascular physiology. Animal studies show that spontaneously hypertensive rats overexpress cardiac TRPM4, suggesting a biological connection to hypertension. However, this evidence is limited to animal models and functional studies without direct human genetic association data for blood pressure phenotypes. The biological plausibility through TRPM4's role in vascular function supports a hypothesized relationship.",
+        "pmids": [
+            "22750058",
+            "35056097",
+            "24721656",
+            "29914130"
+        ]
+    },
+    "api_response": {
+        "gene_name": "TRPM4",
+        "gene_aliases": [
+            "FLJ20041"
+        ],
+        "phenotype": "blood-pressure-systolic-mean",
+        "synonyms": [
+            "mean systolic blood pressure",
+            "average systolic BP",
+            "systolic BP mean",
+            "mean SBP",
+            "average systolic blood pressure",
+            "systolic pressure mean"
+        ],
+        "verdict": "Hypothesized",
+        "justification": "While no human genetic studies directly link TRPM4 variants to systolic blood pressure, the literature establishes that TRPM4 is involved in vascular tone regulation and cardiovascular physiology. Animal studies show that spontaneously hypertensive rats overexpress cardiac TRPM4, suggesting a biological connection to hypertension. However, this evidence is limited to animal models and functional studies without direct human genetic association data for blood pressure phenotypes. The biological plausibility through TRPM4's role in vascular function supports a hypothesized relationship.",
+        "articles_found": 20,
+        "cited_articles": [
+            {
+                "pmid": "22750058",
+                "title": "TRPM4 channels in the cardiovascular system: physiology, pathophysiology, and pharmacology.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/22750058/"
+            },
+            {
+                "pmid": "35056097",
+                "title": "Pharmacological Modulation and (Patho)Physiological Roles of TRPM4 Channel-Part 2: TRPM4 in Health and Disease.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35056097/"
+            },
+            {
+                "pmid": "24721656",
+                "title": "TRPM4 channels in the cardiovascular system.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/24721656/"
+            },
+            {
+                "pmid": "29914130",
+                "title": "Role of the TRPM4 Channel in Cardiovascular Physiology and Pathophysiology.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29914130/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.012953,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000968,
+                "output_cost": 0.0017599999999999998,
+                "total_cost": 0.002728
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006139,
+                "output_cost": 0.00358,
+                "total_cost": 0.009719
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000476,
+                "output_cost": 3e-05,
+                "total_cost": 0.000506
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000130529",
+            "traits_count": 44,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_TRPM4_blood-pressure-systolic-mean.txt",
+            "traits": [
+                {
+                    "disease_id": "Orphanet_871",
+                    "name": "Familial progressive cardiac conduction defect",
+                    "score": 0.7868180621357534,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017851",
+                    "name": "erythrokeratodermia variabilis",
+                    "score": 0.6502504227041329,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001626",
+                    "name": "Abnormality of the cardiovascular system",
+                    "score": 0.34494808832574314,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001087",
+                    "name": "heart rate",
+                    "score": 0.31161391877788375,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015263",
+                    "name": "Brugada syndrome",
+                    "score": 0.1814017026954017,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001657",
+                    "name": "Prolonged QT interval",
+                    "score": 0.176325459205647,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000538",
+                    "name": "hypertrophic cardiomyopathy",
+                    "score": 0.16241802680543693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000318",
+                    "name": "cardiomyopathy",
+                    "score": 0.15042346620586586,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019490",
+                    "name": "progressive familial heart block",
+                    "score": 0.1486532304398467,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007240",
+                    "name": "progressive familial heart block, type 1A",
+                    "score": 0.14820152172856543,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004278",
+                    "name": "sudden cardiac arrest",
+                    "score": 0.1478319418738807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.1478319418738807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016587",
+                    "name": "arrhythmogenic right ventricular cardiomyopathy",
+                    "score": 0.12011345277252808,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009492",
+                    "name": "cardiac arrest",
+                    "score": 0.1189123182448028,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011484",
+                    "name": "catecholaminergic polymorphic ventricular tachycardia 1",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000407",
+                    "name": "dilated cardiomyopathy",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005137",
+                    "name": "conduction system disorder",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001663",
+                    "name": "Ventricular fibrillation",
+                    "score": 0.11238502470571723,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005763",
+                    "name": "pulse pressure measurement",
+                    "score": 0.11231756603247997,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004287",
+                    "name": "ventricular fibrillation",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002380",
+                    "name": "myoepithelial tumor",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001450",
+                    "name": "Wolff-Parkinson-White Syndrome",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000453",
+                    "name": "short QT syndrome",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001066",
+                    "name": "experimental autoimmune encephalomyelitis",
+                    "score": 0.09970792534718087,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.09945545002311766,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.09884900493087524,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001297",
+                    "name": "Stroke",
+                    "score": 0.09393430157012073,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008315",
+                    "name": "prostate cancer",
+                    "score": 0.09203627944949512,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.08415285952250406,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050078",
+                    "name": "blood metabolite level",
+                    "score": 0.07557214021474803,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004533",
+                    "name": "alkaline phosphatase measurement",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018899",
+                    "name": "posterior cortical atrophy",
+                    "score": 0.0721344121848178,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.07083558662909058,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042126",
+                    "name": "level of kallikrein-10 in blood serum",
+                    "score": 0.06666537102713499,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004329",
+                    "name": "alcohol drinking",
+                    "score": 0.0645491477213713,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009595",
+                    "name": "guilt measurement",
+                    "score": 0.0645491477213713,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.06443653162272228,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.06427206978941372,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002279",
+                    "name": "iron metabolism disease",
+                    "score": 0.06196010091491759,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.059539284311535115,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003095",
+                    "name": "non-alcoholic fatty liver disease",
+                    "score": 0.05673050769410173,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009268",
+                    "name": "family history of Alzheimer\u2019s disease",
+                    "score": 0.056310593636581266,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004274",
+                    "name": "gout",
+                    "score": 0.056310593636581266,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041267",
+                    "name": "level of beta-defensin 104 in blood serum",
+                    "score": 0.054988906122317875,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "pulse pressure measurement",
+                "input_tokens": 476,
+                "output_tokens": 6
+            }
+        },
+        "open_targets_verdict": "Hypothesized",
+        "open_targets_max_score": 0.11231756603247997,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Search for direct evidence of TRPM4 variants causing blood-pressure-systolic-mean**\n\nReviewing all abstracts, I find:\n- No studies directly measuring or reporting associations between TRPM4 variants and systolic blood pressure in humans\n- No clinical studies linking TRPM4 mutations to hypertension or blood pressure phenotypes\n\n**Step 2: Search for indirect evidence (precursors, mechanisms, risk factors)**\n\nThe literature mentions:\n- TRPM4 in \"regulation of vascular tone\" (PMID: 35056097)\n- TRPM4 in \"cardiovascular physiology and pathophysiology\" (PMID: 22750058)\n- TRPM4 involvement in \"cardiac conduction, pace making and action-potential repolarization\" (PMID: 24721656)\n- One mention: \"Spontaneously hypertensive rats with cardiac hypertrophy were shown to over-express the cardiac TRPM4 channel\" (PMID: 22750058) - **This is animal model data, not human genetic evidence**\n\n**Step 3: Assess the strength of evidence**\n\n- The spontaneously hypertensive rat study shows TRPM4 overexpression correlates with hypertension, but this is:\n  - In an animal model (not human)\n  - Observational (not a genetic variant study)\n  - Not directly measuring systolic blood pressure as a primary outcome\n  \n- Multiple papers discuss TRPM4's role in vascular tone regulation and cardiovascular physiology, suggesting biological plausibility\n- No human genetic studies link TRPM4 variants to blood pressure measurements\n\n**Step 4: Determine category**\n\n- **Not \"Established\"**: No human genetic studies with direct evidence\n- **Not \"Existing\"**: No human studies reporting TRPM4 variants associated with blood pressure\n- **Hypothesized**: The biology is relevant (vascular tone regulation, cardiovascular physiology), and animal models show TRPM4 involvement in hypertension, providing a biological basis for a possible relationship\n- **Not \"Novel\"**: There is a logical biological connection through vascular tone regulation\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While no human genetic studies directly link TRPM4 variants to systolic blood pressure, the literature establishes that TRPM4 is involved in vascular tone regulation and cardiovascular physiology. Animal studies show that spontaneously hypertensive rats overexpress cardiac TRPM4, suggesting a biological connection to hypertension. However, this evidence is limited to animal models and functional studies without direct human genetic association data for blood pressure phenotypes. The biological plausibility through TRPM4's role in vascular function supports a hypothesized relationship.</justification>\n  <pmids>\n    <pmid>22750058</pmid>\n    <pmid>35056097</pmid>\n    <pmid>24721656</pmid>\n    <pmid>29914130</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "39915626",
+            "37853091",
+            "20301690",
+            "36061592",
+            "34386320",
+            "37631001",
+            "26272755",
+            "35056097",
+            "38069800",
+            "24721656",
+            "29914130",
+            "33381229",
+            "35822895",
+            "25426816",
+            "39726787",
+            "22750058",
+            "40858778",
+            "40194969",
+            "35474489",
+            "36341417"
+        ]
+    }
+}

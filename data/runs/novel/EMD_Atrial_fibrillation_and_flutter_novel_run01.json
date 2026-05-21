@@ -1,0 +1,937 @@
+{
+    "gene_name": "EMD",
+    "phenotype": "Atrial fibrillation and flutter",
+    "synonyms": [
+        "AF",
+        "AFib",
+        "Atrial fibrillation/flutter",
+        "Auricular fibrillation",
+        "Atrial flutter",
+        "Supraventricular arrhythmia",
+        "Atrial arrhythmia"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "36813137",
+            "title": "Sinus node dysfunction and atrial fibrillation-Relationships, clinical phenotypes, new mechanisms, and treatment approaches.",
+            "pubdate": "2023 Apr",
+            "abstract": "Although the anatomical basis of the pathogenesis of sinus node dysfunction (SND) and atrial fibrillation (AF) is located primarily in the left and right atria, increasing evidence suggests a strong correlation between SND and AF, in terms of both clinical presentation and formation mechanisms. However, the exact mechanisms underlying this association are unclear. The relationship between SND and AF may not be causal, but is likely to involve common factors and mechanisms, including ion channel remodeling, gap junction abnormalities, structural remodeling, genetic mutations, neuromodulation abnormalities, the effects of adenosine on cardiomyocytes, oxidative stress, and viral infections. Ion channel remodeling manifests primarily as alterations in the \"funny\" current (If) and Ca2+ clock associated with cardiomyocyte autoregulation, and gap junction abnormalities are manifested primarily as decreased expression of connexins (Cxs) mediating electrical impulse propagation in cardiomyocytes. Structural remodeling refers primarily to fibrosis and cardiac amyloidosis (CA). Some genetic mutations can also cause arrhythmias, such as SCN5A, HCN4, EMD, and PITX2. The intrinsic cardiac autonomic nervous system (ICANS), a regulator of the heart's physiological functions, triggers arrhythmias.In addition, we discuss arrhythmias caused by viral infections, notably Coronavirus Disease 2019 (COVID-19). Similarly to upstream treatments for atrial cardiomyopathy such as alleviating CA, ganglionated plexus (GP) ablation acts on the common mechanisms between SND and AF, thus achieving a dual therapeutic effect."
+        },
+        {
+            "pmid": "39438332",
+            "title": "Increased inter-atrial and intra-atrial conduction times in pediatric patients with non-alcoholic fatty liver disease.",
+            "pubdate": "2024 Dec",
+            "abstract": "The global incidence of pediatric non-alcoholic fatty liver disease (NAFLD) is rising, and it is linked to various potentially dangerous complications such as cardiovascular complications, particularly atrial fibrillation (AF). Atrial electromechanical conduction delay (EMD) has been reported as an early predictor for AF development. This study aimed to explore the link between NAFLD and the increased risk of AF development. This cross-sectional study was performed on 100 newly diagnosed NAFLD children (aged 14-18 years) as the patient group and 100 healthy individuals as a control group. Transthoracic echocardiography and simultaneous electrocardiography (ECG) recording were employed to estimate atrial electromechanical properties. EMD values were calculated for the inter-atrial, left intra-atrial, and right intra-atrial. Our results showed that pediatric patients with NAFLD exhibited significantly prolonged EMD values in the left and right intra-atrial as well as in inter-atrial regions compared to the control group (P\u2009=\u20090.03, P\u2009<\u20090.001, P\u2009<\u20090.01, respectively). Conclusion: Children with NAFLD show atrial electromechanical alterations that may presage AF in adulthood."
+        },
+        {
+            "pmid": "33881560",
+            "title": "Supraventricular arrhythmia in mitral valve prolapse : Predictive value of P-wave dispersion and atrial conduction time.",
+            "pubdate": "2022 Feb",
+            "abstract": "The incidence of supraventricular arrhythmia (SVA) is high in patients with mitral valve prolapse (MVP). The purpose of our study was to determine the role of parameters showing atrial conduction heterogeneity such as P\u2011wave dispersion (PWD) and atrial electromechanical delay (AEMD) in predicting the development of SVA in MVP patients."
+        },
+        {
+            "pmid": "26412487",
+            "title": "Atrial Electromechanical Properties in Coeliac Disease.",
+            "pubdate": "2016 Feb",
+            "abstract": "Coeliac disease (CD) is an autoimmune and inflammatory disorder of the small intestine. There is reasonable evidence linking inflammation to the initiation and continuation of atrial fibrillation (AF) in inflammatory conditions. Atrial electro-mechanic delay (EMD) was suggested as an early marker of AF in previous studies. The objectives of this study were to evaluate atrial electromechanical properties measured by tissue Doppler imaging and simultaneous electrocardiography (ECG) tracing in patients with CD."
+        },
+        {
+            "pmid": "36440248",
+            "title": "Evaluation of Atrial Electromechanical Delay and Left Atrial Phasic Function in Individuals with Electrocardiographic Early Repolarization Pattern.",
+            "pubdate": "2022 Nov",
+            "abstract": "Atrial electromechanical delay (EMD) and left atrial (LA) phasic function have been demonstrated to be predictors for the development of atrial fibrillation (AF). In the present study, we aimed to evaluate atrial EMD and LA phasic function in individuals with electrocardiographic early repolarization pattern (ERP)."
+        },
+        {
+            "pmid": "31549494",
+            "title": "Comparison of atrial fibrillation predictors in patients with acute coronary syndrome using ticagrelor or clopidogrel.",
+            "pubdate": "2019 Oct 24",
+            "abstract": "Ticagrelor is a drug widely used in patients with acute coronary syndromes (ACS) that specifically increases the plasma level of adenosine, which is likely to cause atrial fibrillation (AF). Therefore, in this study we aimed to investigate the electrocardiographic and echocardiographic predictors of AF development after P2Y12 receptor antagonists in ACS patients."
+        },
+        {
+            "pmid": "38347261",
+            "title": "Risk of atrial fibrillation development in adolescent patients with inflammatory bowel disease.",
+            "pubdate": "2024 Apr",
+            "abstract": "There is increasing evidence linking chronic inflammation to the initiation and continuation of atrial fibrillation (AF). Inflammatory bowel diseases (IBD), namely (Crohn's disease (CD) and ulcerative colitis (UC), are chronic systemic inflammatory disorders with both intestinal and extra-intestinal manifestations. Atrial electromechanical delay (EMD) has been known as an early marker of AF. The objective of this study was to evaluate the atrial electromechanical properties in children and adolescents with IBD during remission. One hundred IBD patients aged 12-17 years (50 with CD and 50 with UC) in remission state and 100 healthy controls were recruited for the study. Atrial electromechanical properties were measured using transthoracic echocardiography, tissue Doppler imaging, and simultaneous surface ECG recording. Interatrial EMD, left intra-atrial, and right intra-atrial EMD were calculated. IBD patients in remission state have significantly prolonged left and right intra-atrial EMD and interatrial EMD compared to healthy controls (P\u2009=\u20090.03, P\u2009=\u20090.02, and P\u2009=\u20090.01 respectively). No statistical difference was observed between CD and UC in terms of inter- and intra-atrial EMDs.\u00a0 Conclusion:\u00a0Atrial EMD is increased in pediatric patients with IBD indicating the increased risk of AF development. Measurement of atrial EMD parameters might be used to predict the risk of the development of AF in pediatric patients with IBD. What is Known: \u2022 There is increasing evidence linking chronic inflammation to the initiation and continuation of atrial fibrillation (AF). \u2022 Inflammatory bowel diseases are chronic systemic inflammatory disorders with both intestinal and extra-intestinal manifestations. \u2022 Atrial electromechanical delay (EMD) has been reported as an early marker of AF. What is New: \u2022 Atrial EMD is increased in pediatric patients with IBD indicating the increased risk of AF development. \u2022 Measurement of atrial EMD parameters might be used to predict the risk of the development of AF in pediatric patients with IBD."
+        },
+        {
+            "pmid": "32571347",
+            "title": "Usefulness of tissue Doppler-derived atrial electromechanical delay for identifying patients with paroxysmal atrial fibrillation.",
+            "pubdate": "2020 Jun 22",
+            "abstract": "Tissue Doppler imaging (TDI)-derived atrial electromechanical delay (AEMD) has been reported to be useful for detecting paroxysmal atrial fibrillation (PAF). However, its usefulness remains unknown when analyzed along with patients seemingly at high-risk for AF as controls. From this standpoint, we investigated whether AEMD would be of use for identifying patients with PAF."
+        },
+        {
+            "pmid": "35453731",
+            "title": "Clinical Profile, Arrhythmias, and Adverse Cardiac Outcomes in Emery-Dreifuss Muscular Dystrophies: A Systematic Review of the Literature.",
+            "pubdate": "2022 Mar 30",
+            "abstract": "Cardiolaminopathies are a heterogeneous group of disorders which are due to mutations in the genes encoding for nuclear lamins or their binding proteins. The whole spectrum of cardiac manifestations encompasses atrial arrhythmias, conduction disturbances, progressive systolic dysfunction, and malignant ventricular arrhythmias. Despite the prognostic significance of cardiac involvement in this setting, the current recommendations lack strong evidence. The aim of our work was to systematically review the current data on the main cardiovascular outcomes in cardiolaminopathies. We searched PubMed/Embase for studies focusing on cardiovascular outcomes in LMNA mutation carriers (atrial arrhythmias, ventricular arrhythmias, sudden cardiac death, conduction disturbances, thromboembolic events, systolic dysfunction, heart transplantation, and all-cause and cardiovascular mortality). In total, 11 studies were included (1070 patients, mean age between 26-45 years, with follow-up periods ranging from 2.5 years up to 45 \u00b1 12). When available, data on the EMD-mutated population were separately reported (40 patients). The incidence rates (IR) were individually assessed for the outcomes of interest. The IR for atrial fibrillation/atrial flutter/atrial tachycardia ranged between 6.1 and 13.9 events/100 pts-year. The IR of atrial standstill ranged between 0 and 2 events/100 pts-year. The IR for malignant ventricular arrhythmias reached 10.2 events/100 pts-year and 15.6 events/100 pts-year for appropriate implantable cardioverter-defibrillator (ICD) interventions. The IR for advanced conduction disturbances ranged between 3.2 and 7.7 events/100 pts-year. The IR of thromboembolic events reached up to 8.9 events/100 pts-year. Our results strengthen the need for periodic cardiological evaluation focusing on the early recognition of atrial arrhythmias, and possibly for the choice of preventive strategies for thromboembolic events. The frequent need for cardiac pacing due to advanced conduction disturbances should be counterbalanced with the high risk of malignant ventricular arrhythmias that would justify ICD over pacemaker implantation."
+        },
+        {
+            "pmid": "34010441",
+            "title": "Atrial electromechanical delay is impaired in patients with primary hyperparathyroidism.",
+            "pubdate": "2021",
+            "abstract": "Primary hyperparathyroidism (PHPT) is an endocrine disease that poses a risk for cardiac arrhythmias. Atrial electromechanical delay (EMD) has been known as an early marker of atrial fibrillation (AF). This study aimed to evaluate the atrial EMD in PHPT."
+        },
+        {
+            "pmid": "31151287",
+            "title": "Evaluation of Atrial Electromechanical Delay in Children with Obesity.",
+            "pubdate": "2019 May 30",
+            "abstract": "Background and Objective: Childhood obesity is one of the worldwide health problems with an increasing prevalence and accompanied by severe morbidity and mortality. It is a serious predisposing risk factor especially for the development of cardiovascular diseases and arrhythmias. Electromechanical delay (EMD) is known to be a predictor for the development of atrial fibrillation (AF). Our study aims to investigate whether EMD, which is a predictor of AF, prolongs in obese children or not."
+        },
+        {
+            "pmid": "27454460",
+            "title": "Root coverage procedures improve patient aesthetics. A systematic review and Bayesian network meta-analysis.",
+            "pubdate": "2016 Nov",
+            "abstract": "The aim of this study was to perform a systematic review (SR) of randomized controlled trials (RCTs) to explore if periodontal plastic surgery procedures for the treatment of single and multiple gingival recessions (Rec) may improve aesthetics at patient and professional levels."
+        },
+        {
+            "pmid": "25733172",
+            "title": "Atrial conduction abnormalities in patients with psoriasis vulgaris.",
+            "pubdate": "2015",
+            "abstract": "Psoriasis vulgaris is one of the most common chronic inflammatory skin disorders. Patients with psoriasis are at risk of developing atrial fibrillation (AF). The electromechanical delay (EMD) is the time interval from the onset of the P wave on surface electrocardiography (ECG) to the beginning of the A wave. Prolonged atrial EMD is an independent risk factor for the development of AF."
+        },
+        {
+            "pmid": "25470534",
+            "title": "The Relationships between Atrial Electromechanical Delay and CHA2DS2-VASc Score in Patients Diagnosed with Paroxysmal AF.",
+            "pubdate": "2015 Sep",
+            "abstract": "This study aims to evaluate the relationship between atrial electromechanical delay (AEMD) times and CHA2DS2-VASc scores in patients diagnosed with paroxysmal atrial fibrillation (PAF)."
+        },
+        {
+            "pmid": "27158773",
+            "title": "Atrial Electromechanical Properties in Inflammatory Bowel Disease.",
+            "pubdate": "2016 Sep",
+            "abstract": "There is much evidence linking inflammation to the initiation and continuation of atrial fibrillation (AF). Inflammatory bowel diseases (IBD), including ulcerative colitis (UC) and Crohn's disease (CD), are chronic systemic inflammatory disorders. Atrial electromechanical delay (EMD) has been known as an early marker of AF. The objectives of this study were to evaluate the atrial electromechanical properties in patients with IBD."
+        },
+        {
+            "pmid": "32315296",
+            "title": "Correlation between increased atrial expression of genes related to fatty acid metabolism and autophagy in patients with chronic atrial fibrillation.",
+            "pubdate": "2020",
+            "abstract": "Atrial metabolic disturbance contributes to the onset and development of atrial fibrillation (AF). Autophagy plays a role in maintaining the cellular energy balance. We examined whether atrial gene expressions related to fatty acid metabolism and autophagy are altered in chronic AF and whether they are related to each other. Right atrial tissue was obtained during heart surgery from 51 patients with sinus rhythm (SR, n = 38) or chronic AF (n = 13). Preoperative fasting serum free-fatty-acid levels were significantly higher in the AF patients. The atrial gene expression of fatty acid binding protein 3 (FABP3), which is involved in the cells' fatty acid uptake and intracellular fatty acid transport, was significantly increased in AF patients compared to SR patients; in the SR patients it was positively correlated with the right atrial diameter and intra-atrial electromechanical delay (EMD), parameters of structural and electrical atrial remodeling that were evaluated by an echocardiography. In contrast, the two groups' atrial contents of diacylglycerol (DAG), a toxic fatty acid metabolite, were comparable. Importantly, the atrial gene expression of microtubule-associated protein light chain 3 (LC3) was significantly increased in AF patients, and autophagy-related genes including LC3 were positively correlated with the atrial expression of FABP3. In conclusion, in chronic AF patients, the atrial expression of FABP3 was upregulated in association with autophagy-related genes without altered atrial DAG content. Our findings may support the hypothesis that dysregulated cardiac fatty acid metabolism contributes to the progression of AF and induction of autophagy has a cardioprotective effect against cardiac lipotoxicity in chronic AF."
+        },
+        {
+            "pmid": "25138738",
+            "title": "Atrial electromechanical delay is impaired in patients with psoriasis.",
+            "pubdate": "2015",
+            "abstract": "In this study, we aimed to investigate atrial electromechanical delay (EMD) in patients with psoriasis."
+        },
+        {
+            "pmid": "35126172",
+            "title": "Similarity Score for the Identification of Active Sites in Patients With Atrial Fibrillation.",
+            "pubdate": "2021",
+            "abstract": "Atrial fibrillation (AF) is the most common cardiac arrhythmia and precursor to other cardiac diseases. Catheter ablation is associated with limited success rates in patients with persistent AF. Currently, existing mapping systems fail to identify critical target sites for ablation. Recently, we proposed and validated several individual techniques, such as dominant frequency (DF), multiscale frequency (MSF), kurtosis (Kt), and multiscale entropy (MSE), to identify active sites of arrhythmias using simulated intracardiac electrograms (iEGMs). However, the individual performances of these techniques to identify arrhythmogenic substrates are not reliable."
+        },
+        {
+            "pmid": "29315324",
+            "title": "A novel biomarker for prediction of atrial fibrillation susceptibility in patients with celiac disease.",
+            "pubdate": "2018",
+            "abstract": "Celiac disease (CD), a serious autoimmune disorder that occurs in people who are genetically predisposed, is induced by dietary gluten intake and affects primarily the small intestine. Many studies have identified an increased risk of cardiovascular problems in patients with CD. Moreover, these patients are susceptible to certain liver diseases, as well as fibrosis."
+        },
+        {
+            "pmid": "26164686",
+            "title": "Assessment of atrial electromechanical delay and P-wave dispersion in patients with type 2 diabetes mellitus.",
+            "pubdate": "2016 Apr",
+            "abstract": "Diabetes mellitus is an independent and strong risk factor for development of atrial fibrillation (AF). Electrophysiologic and electromechanical abnormalities are associated with a higher risk of AF. In this study we aimed to determine the correlation of atrial conduction abnormalities between the surface electrocardiographic and tissue Doppler echocardiographic measurements in type 2 diabetes mellitus (T2DM) patients."
+        },
+        {
+            "pmid": "30123488",
+            "title": "Assessment of Atrial Conduction Times in Patients with Newly Diagnosed Parkinson's Disease.",
+            "pubdate": "2018",
+            "abstract": "An increased risk of ischemic stroke has been reported in patients with Parkinson's disease (PD). Atrial fibrillation (AF) is strongly associated with ischemic stroke. Prolonged atrial electromechanical delay (EMD) is an independent predictor for the development of AF."
+        },
+        {
+            "pmid": "23011387",
+            "title": "Atrial conduction time and atrial mechanical function in patients with impaired fasting glucose.",
+            "pubdate": "2012 Dec",
+            "abstract": "Prolonging atrial conduction time, as measured by tissue Doppler imaging (TDI), is an independent predictor of new onset or recurrent atrial fibrillation (AF). We investigated atrial conduction time and cardiac mechanical function in patients with impaired fasting glucose (IFG) using echocardiography."
+        },
+        {
+            "pmid": "25022660",
+            "title": "Atrial conduction times and left atrium mechanical functions in patients with active acromegaly.",
+            "pubdate": "2015 Mar",
+            "abstract": "The aim of this study was to evaluate atrial electromechanical delay (EMD), P wave dispersion (Pwd), and left atrial (LA) mechanical functions in patients with active acromegaly. Twenty-three patients with active acromegaly and 27 age- and sex-matched controls were included in this study. All atrial electromechanical interval parameters (PA lateral, PA septum, PA tricuspid, interatrial EMD, intra-LA EMD, and intra-right atrial EMD) were measured from mitral lateral annulus, mitral septal annulus, and right ventricular tricuspid annulus by tissue Doppler imaging. LA volumes were measured by the disk method in the apical four-chamber view and were indexed to the body surface area. Mechanical function parameters of LA were calculated. Pwd was performed by 12-lead electrocardiograms. Atrial electromechanical intervals (PA lateral, PA septum, PA tricuspid, interatrial EMD, intra-LA EMD, and intra-right atrial EMD) and Pwd were similar between patients with acromegaly and control subjects (all p\u00a0>\u00a00.05). LA volumes (maximum, minimum, and presystolic) and LA mechanical functions were not significantly different between the groups (all p\u00a0>\u00a00.05). Additionally, serum levels of growth hormone and insulin-like growth factor-1 were not correlated with atrial electromechanical parameters and LA mechanical functions. Atrial electrical conduction times were not prolonged and LA mechanical functions were not impaired in patients with active acromegaly compared with controls. And the prevalence of supraventricular arrhythmia risk may not increase in this population."
+        },
+        {
+            "pmid": "24671901",
+            "title": "Relationships between P wave dispersion, atrial electromechanical delay, left atrial remodeling, and NT-proBNP levels, in patients with hypertrophic cardiomyopathy.",
+            "pubdate": "2015",
+            "abstract": "We evaluated the associations among the well-known atrial fibrillation (AF) predictors including P-wave dispersion (PWD), intra- and inter-atrial electromechanical dyssynchrony (EMD), left atrial (LA) phasic functions, and plasma N-terminal prohormone of B-type natriuretic peptide (NT-proBNP) levels, in patients with hypertrophic cardiomyopathy (HCM)."
+        },
+        {
+            "pmid": "28576589",
+            "title": "Early changes in atrial conduction times in hypertensive patients with elevated pulse pressure.",
+            "pubdate": "2017 Jun",
+            "abstract": "Pulse pressure (PP) is the difference between systolic and diastolic blood pressure, and is an independent predictor of atrial fibrillation (AF). In this study we investigated the relationship between PP and atrial conduction times."
+        },
+        {
+            "pmid": "34112075",
+            "title": "Early cardiac electrical and structural changes in patients with non-obese non-alcoholic fatty liver disease.",
+            "pubdate": "2021 May 31",
+            "abstract": "Background \u00a0 \u00a0Obese non-alcoholic fatty liver disease (NAFLD) was found to increase the risk of developing atrial fibrillation (AF) regardless of the metabolic syndrome subgroups that may accompany it. In this study, the effect of NAFLD on the structural and electrical functions of the heart was investigated using tissue Doppler echocardiography (TDE) in non-obese NAFLD patients without any known risk factors for AF.Material and methods \u00a0 \u00a0The study included 43 female patients (31.3\u00b13.8 years), who had stage 2-3 hepatosteatosis detected by liver ultrasonography and diagnosed as non-obese NAFLD (patient group), and 31 healthy women (control group, 32.5\u00b13.6 years). In addition to standard echocardiographic parameters, inter- and intra-atrial electromechanical delay (EMD) were evaluated by TDE.Results \u00a0 \u00a0Interatrial EMD (PA lateral - PA tricuspid) and intraatrial EMD (PA septum - PA tricuspid) were significantly longer in patient group (16.1\u00b13.4 vs. 12.5\u00b12.3 ms, p&lt;0.001, and 8.4\u00b11.6 vs. 6.6\u00b11.6 ms, p&lt;0.001, respectively). At the subclinical level. atrial size, left ventricular diastolic function, and left ventricular wall thickness measurements were greater in the patient group.Conclusion \u00a0 \u00a0Inter-atrial and intra-atrial EMD were detected in young women with non-obese NAFLD. In addition, at the subclinical level, structural and functional impairment was detected However, large-volume prospective studies are required to cobfirm these findings regarding the development of AF in non-obese NAFLD patients."
+        },
+        {
+            "pmid": "19749477",
+            "title": "Atrial function during different multisite atrial pacing modalities in patients with bradycardia--tachycardia syndrome.",
+            "pubdate": "2009 Nov",
+            "abstract": "Multisite atrial pacing (MAP) was introduced to improve atrial electrical synchrony and prevent recurrence of atrial fibrillation (AF)."
+        },
+        {
+            "pmid": "38829634",
+            "title": "The Impact of Sodium-Glucose Cotransporter-2 Inhibitors on Atrial Electromechanical Conduction Time.",
+            "pubdate": "2024 Jun",
+            "abstract": "This study aims to explore the impact of sodium-glucose cotransporter-2 (SGLT-2) inhibitors, a newer class of oral antidiabetic drugs, on atrial electromechanical delay (EMD) in patients with type 2 diabetes mellitus (DM). This is particularly relevant given the significantly higher incidence of atrial fibrillation (AF) in diabetic patients compared to the general population. Atrial electromechanical delay is recognized as an important factor influencing the development of atrial fibrillation."
+        },
+        {
+            "pmid": "23742676",
+            "title": "Evaluation of atrial electromechanical delay and diastolic functions in patients with hyperthyroidism.",
+            "pubdate": "2013 Nov",
+            "abstract": "Hyperthyroidism is a well-known cause of atrial fibrillation (AF) which is associated with increased morbidity and mortality. Atrial electromechanical delay (EMD) is a significant predictor of AF. The aim of this study was to assess the atrial EMD and diastolic functions in subclinical and overt hyperthyroidism by using tissue Doppler imaging (TDI)."
+        },
+        {
+            "pmid": "37639473",
+            "title": "Emery-Dreifuss muscular dystrophy Type 1 is associated with a high risk of malignant ventricular arrhythmias and end-stage heart failure.",
+            "pubdate": "2023 Dec 21",
+            "abstract": "Emery-Dreifuss muscular dystrophy (EDMD) is caused by variants in EMD (EDMD1) and LMNA (EDMD2). Cardiac conduction defects and atrial arrhythmia are common to both, but LMNA variants also cause end-stage heart failure (ESHF) and malignant ventricular arrhythmia (MVA). This study aimed to better characterize the cardiac complications of EMD variants."
+        },
+        {
+            "pmid": "35314675",
+            "title": "Extramedullary disease in multiple myeloma: a systematic literature review.",
+            "pubdate": "2022 Mar 21",
+            "abstract": "Extramedullary involvement (or extramedullary disease, EMD) represents an aggressive form of multiple myeloma (MM), characterized by the ability of a clone and/or subclone to thrive and grow independent of the bone marrow microenvironment. Several different definitions of EMD have been used in the published literature. We advocate that true EMD is restricted to soft-tissue plasmacytomas that arise due to hematogenous spread and have no contact with bony structures. Typical sites of EMD vary according to the phase of MM. At diagnosis, EMD is typically found in skin and soft tissues; at relapse, typical sites involved include liver, kidneys, lymph nodes, central nervous system (CNS), breast, pleura, and pericardium. The reported incidence of EMD varies considerably, and differences in diagnostic approach between studies are likely to contribute to this variability. In patients with newly diagnosed MM, the reported incidence ranges from 0.5% to 4.8%, while in relapsed/refractory MM the reported incidence is 3.4 to 14%. Available data demonstrate that the prognosis is poor, and considerably worse than for MM without soft-tissue plasmacytomas. Among patients with plasmacytomas, those with EMD have poorer outcomes than those with paraskeletal involvement. CNS involvement is rare, but prognosis is even more dismal than for EMD in other locations, particularly if there is leptomeningeal involvement. Available data on treatment outcomes for EMD are derived almost entirely from retrospective studies. Some agents and combinations have shown a degree of efficacy but, as would be expected, this is less than in MM patients with no extramedullary involvement. The paucity of prospective studies makes it difficult to justify strong recommendations for any treatment approach. Prospective data from patients with clearly defined EMD are important for the optimal evaluation of treatment outcomes."
+        },
+        {
+            "pmid": "34588423",
+            "title": "Extramedullary disease in multiple myeloma.",
+            "pubdate": "2021 Sep 29",
+            "abstract": "When clonal plasma cells grow at anatomic sites distant from the bone marrow or grows contiguous from osseous lesions that break through the cortical bone, it is referred to as extramedullary multiple myeloma (EMD). EMD remains challenging from a therapeutic and biological perspective. The pathogenetic mechanisms are not completely understood and it is generally associated with high-risk cytogenetics which portends poor outcomes. There is a rising incidence of EMD in the era of novel agents, likely a reflection of longer OS, with no standard treatment approach. Patients benefit from aggressive chemotherapy-based approaches, but the OS and prognosis remains poor. RT has been used for palliative care. There is a need for large prospective trials for development of treatment approaches for treatment of EMD."
+        },
+        {
+            "pmid": "37634495",
+            "title": "Esophageal Motility Disorders: Diagnosis and Treatment Strategies.",
+            "pubdate": "2024",
+            "abstract": "Esophageal motility disorders (EMDs) are caused by the impaired relaxation of the upper/lower esophageal sphincter and/or defective esophageal peristaltic contractions, resulting in dysphagia and noncardiac chest pain. High-resolution manometry (HRM) is essential for the diagnosis of primary EMD; however, the recognition of EMD and HRM by general practitioners in Japan is limited. This review summarizes the diagnosis of and treatment strategies for EMD."
+        },
+        {
+            "pmid": "33724461",
+            "title": "Expert review on soft-tissue plasmacytomas in multiple myeloma: definition, disease assessment and treatment considerations.",
+            "pubdate": "2021 Aug",
+            "abstract": "In this review, two types of soft-tissue involvement in multiple myeloma are defined: (i) extramedullary (EMD) with haematogenous spread involving only soft tissues and (ii) paraskeletal (PS) with tumour masses arising from skeletal lesions. The incidence of EMD and PS plasmacytomas at diagnosis ranges from 1\u00b77% to 4\u00b75% and 7% to 34\u00b74% respectively. EMD disease is often associated with high-risk cytogenetics, resistance to therapy and worse prognosis than in PS involvement. In patients with PS involvement a proteasome inhibitor-based regimen may be the best option followed by autologous stem cell transplantation (ASCT) in transplant eligible patients. In patients with EMD disease who are not eligible for ASCT, a proteasome inhibitor-based regimen such as lenalidomide-bortezomib-dexamethasone (RVD) may be the best option, while for those eligible for high-dose therapy a myeloma/lymphoma-like regimen such as bortezomib, thalidomide and dexamethasone (VTD)-RVD/cisplatin, doxorubicin, cyclophosphamide and etoposide (PACE) followed by SCT should be considered. In both EMD and PS disease at relapse many strategies have been tried, but this remains a high-unmet need population."
+        },
+        {
+            "pmid": "39217567",
+            "title": "Effect of Semaglutide on Cardiac Structure and Function in Patients With Obesity-Related\u00a0Heart\u00a0Failure.",
+            "pubdate": "2024 Oct 22",
+            "abstract": "Obesity is associated with adverse cardiac remodeling and is a key driver for the development and progression of heart failure (HF). Once-weekly semaglutide (2.4\u00a0mg) has been shown to improve HF-related symptoms and physical limitations, body weight, and exercise function in patients with obesity-related heart failure with preserved ejection fraction (HFpEF), but the effects of semaglutide on cardiac structure and function in this population remain unknown."
+        },
+        {
+            "pmid": "39046810",
+            "title": "How I diagnose and treat myeloid/lymphoid neoplasms with tyrosine kinase gene fusions.",
+            "pubdate": "2025 Apr 17",
+            "abstract": "The fifth edition of the World Health Organization (WHO) classification and the International Consensus Classification (ICC) both include a category \"myeloid/lymphoid neoplasms (MLN) with eosinophilia (eo) and tyrosine kinase (TK) gene fusions\" (WHO, MLN-TK; ICC, M/LN-eo-TK). This rare group comprises phenotypically and prognostically heterogeneous disorders, which present a significant diagnostic challenge. The rapid and reliable identification of patients with MLN-TK may be delayed due to genetic complexity and significant phenotypic differences, including the chronic phase and primary/secondary blast phase (BP) of myeloid, lymphoid, or mixed phenotype in the bone marrow (BP-BM) and/or at extramedullary sites (extramedullary disease [EMD]). As a result, the entire armamentarium of conventional molecular genetic and cytogenetic techniques complemented by modern sequencing technologies, such as RNA sequencing or whole-genome sequencing, are often required to identify an underlying TK fusion. TK inhibitors (TKIs) with variable efficacy are available for all fusion genes, but a long-term favorable clinical course under TKI monotherapy is currently only observed in MLN-PDGFRA/PDGFRB fusion genes on imatinib. Because primary/secondary BP-BM/EMD occurs more frequently in MLN-FGFR1/JAK2/FLT3/ETV6::ABL1, a sequential combination of selective TKIs with or without prior intensive chemotherapy, rarely local radiotherapy, and/or subsequent allogeneic hematopoietic cell transplantation should be considered."
+        },
+        {
+            "pmid": "33250842",
+            "title": "Clinical and Genomic Evaluation of 207 Genetic Myopathies in the Indian Subcontinent.",
+            "pubdate": "2020",
+            "abstract": "Objective: Inherited myopathies comprise more than 200 different individually rare disease-subtypes, but when combined together they have a high prevalence of 1 in 6,000 individuals across the world. Our goal was to determine for the first time the clinical- and gene-variant spectrum of genetic myopathies in a substantial cohort study of the Indian subcontinent. Methods: In this cohort study, we performed the first large clinical exome sequencing (ES) study with phenotype correlation on 207 clinically well-characterized inherited myopathy-suspected patients from the Indian subcontinent with diverse ethnicities. Results: Clinical-correlation driven definitive molecular diagnosis was established in 49% (101 cases; 95% CI, 42-56%) of patients with the major contributing pathogenicity in either of three genes, GNE (28%; GNE-myopathy), DYSF (25%; Dysferlinopathy), and CAPN3 (19%; Calpainopathy). We identified 65 variant alleles comprising 37 unique variants in these three major genes. Seventy-eight percent of the DYSF patients were homozygous for the detected pathogenic variant, suggesting the need for carrier-testing for autosomal-recessive disorders like Dysferlinopathy that are common in India. We describe the observed clinical spectrum of myopathies including uncommon and rare subtypes in India: Sarcoglycanopathies (SGCA/B/D/G), Collagenopathy (COL6A1/2/3), Anoctaminopathy (ANO5), telethoninopathy (TCAP), Pompe-disease (GAA), Myoadenylate-deaminase-deficiency-myopathy (AMPD1), myotilinopathy (MYOT), laminopathy (LMNA), HSP40-proteinopathy (DNAJB6), Emery-Dreifuss-muscular-dystrophy (EMD), Filaminopathy (FLNC), TRIM32-proteinopathy (TRIM32), POMT1-proteinopathy (POMT1), and Merosin-deficiency-congenital-muscular-dystrophy-type-1 (LAMA2). Thirteen patients harbored pathogenic variants in >1 gene and had unusual clinical features suggesting a possible role of synergistic-heterozygosity/digenic-contribution to disease presentation and progression. Conclusions: Application of clinically correlated ES to myopathy diagnosis has improved our understanding of the clinical and genetic spectrum of different subtypes and their overlaps in Indian patients. This, in turn, will enhance the global gene-variant-disease databases by including data from developing countries/continents for more efficient clinically driven molecular diagnostics."
+        },
+        {
+            "pmid": "39172759",
+            "title": "Spatial transcriptomics reveals profound subclonal heterogeneity and T-cell dysfunction in extramedullary myeloma.",
+            "pubdate": "2024 Nov 14",
+            "abstract": "Extramedullary disease (EMD) is a high-risk feature of multiple myeloma (MM) and remains a poor prognostic factor, even in the era of novel immunotherapies. Here, we applied spatial transcriptomics (RNA tomography for spatially resolved transcriptomics [tomo-seq] [n\u00a0=\u00a02] and 10x Visium [n\u00a0=\u00a012]) and single-cell RNA sequencing (n\u00a0=\u00a03) to a set of 14 EMD biopsies to dissect the 3-dimensional architecture of tumor cells and their microenvironment. Overall, infiltrating immune and stromal cells showed both intrapatient and interpatient variations, with no uniform distribution over the lesion. We observed substantial heterogeneity at the copy number level within plasma cells, including the emergence of new subclones in circumscribed areas of the tumor, which is consistent with genomic instability. We further identified the spatial expression differences between GPRC5D and TNFRSF17, 2 important antigens for bispecific antibody therapy. EMD masses were infiltrated by various immune cells, including T cells. Notably, exhausted TIM3+/PD-1+ T cells diffusely colocalized with MM cells, whereas functional and activated CD8+ T cells showed a focal infiltration pattern along with M1 macrophages in tumor-free regions. This segregation of fit and exhausted T cells was resolved in the case of response to T-cell-engaging bispecific antibodies. MM and microenvironment cells were embedded in a complex network that influenced immune activation and angiogenesis, and oxidative phosphorylation represented the major metabolic program within EMD lesions. In summary, spatial transcriptomics has revealed a multicellular ecosystem in EMD with checkpoint inhibition and dual targeting as potential new therapeutic avenues."
+        },
+        {
+            "pmid": "38151105",
+            "title": "Safety and Efficacy of Teclistamab in Patients with Relapsed/Refractory Multiple Myeloma: A Real-World Experience.",
+            "pubdate": "2024 Mar",
+            "abstract": "Teclistamab is a B cell maturation antigen (BCMA)-directed bispecific antibody approved for relapsed/refractory multiple myeloma (RRMM) on the basis of the phase I/II MajesTEC-1 trial. Here we report clinical outcomes with standard-of-care teclistamab in a real-world RRMM population. A total of 106 patients from 5 academic centers who received teclistamab from August 2022 to August 2023 were included in this retrospective analysis, 83% of whom would have been considered ineligible for the MajesTEC-1 trial. All patients were triple-class exposed, 64% were penta-class refractory, and 53% had received prior BCMA-directed therapy. Cytokine release syndrome was observed in 64% of patients, and only 1 event was grade \u22653, whereas immune effector cell-associated neurotoxicity syndrome was observed in 14% of patients (3 events were grade 3 or 4). One-third (31%) of patients experienced at least 1 infection, with nearly half of these infections graded as severe (grade \u22653). The overall response rate (ORR) was 66%, and the complete or better response rate was 29%. The ORR was 47% for patients with extramedullary disease (EMD), 59% for patients with prior BCMA-directed therapy exposure, and 68% for patients with penta-refractory disease. At a median follow-up of 3.8 months, the median progression-free survival (PFS) was 5.4 months (95% CI, 3.4 months to not reached), while median overall survival was not reached. Patients with Eastern Cooperative Oncology Group Performance Status \u22652, EMD, and age \u226470 years had inferior PFS on multivariable analysis. Our study demonstrates reasonable safety and good efficacy of teclistamab in patients with RRMM treated in a real-world setting."
+        },
+        {
+            "pmid": "19737264",
+            "title": "Periodontal regeneration.",
+            "pubdate": "2009 Sep",
+            "abstract": "The ultimate goal of periodontal therapy is the regeneration of the tissues destroyed as a result of periodontal disease. Currently, two clinical techniques, based on the principles of \"guided tissue regeneration\" (GTR) or utilization of the biologically active agent \"enamel matrix derivative\" (EMD), can be used for the regeneration of intrabony and Class II mandibular furcation periodontal defects. In cases where additional support and space-making requirements are necessary, both of these procedures can be combined with a bone replacement graft. There is no evidence that the combined use of GTR and EMD results in superior clinical results compared to the use of each material in isolation. Great variability in clinical outcomes has been reported in relation to the use of both EMD and GTR, and these procedures can be generally considered to be unpredictable. Careful case selection and treatment planning, including consideration of patient, tooth, site and surgical factors, is required in order to optimize the outcomes of treatment. There are limited data available for the clinical effectiveness of other biologically active molecules, such as growth factors and platelet concentrates, and although promising results have been reported, further clinical trials are required in order to confirm their effectiveness. Current active areas of research are centred on tissue engineering and gene therapy strategies which may result in more predictable regenerative outcomes in the future."
+        },
+        {
+            "pmid": "23210572",
+            "title": "Extramedullary multiple myeloma.",
+            "pubdate": "2013 Jun",
+            "abstract": "Abstract Extramedullary disease (EMD), defined as a clonal plasmacytic infiltrate at anatomic sites distant from the bone marrow or adjacent soft tissue in a patient with underlying multiple myeloma, is present in a significant percentage of patients with multiple myeloma at some point during the course of their disease. The exact prevalence of EMD, however, has not been reproducibly described, with some series citing EMD in 6% of patients with myeloma, and others up to 20%. EMD is therefore an uncommon, but by no means rare, manifestation of multiple myeloma. Further observational series have suggested that EMD is a highly aggressive disease entity, with clinical behavior distinct from marrow-restricted myeloma. This article summarizes the current research on EMD and examines the opportunity for further research into the pathogenic, immunologic, cytogenetic, clinical, therapeutic and prognostic features of this hitherto poorly understood disease entity."
+        },
+        {
+            "pmid": "37511018",
+            "title": "Genetic Abnormalities in Extramedullary Multiple Myeloma.",
+            "pubdate": "2023 Jul 9",
+            "abstract": "Extramedullary multiple myeloma (or extramedullary disease, EMD) is an aggressive form of multiple myeloma (MM) that occurs when malignant plasma cells become independent of the bone marrow microenvironment. This may occur alongside MM diagnosis or in later stages of relapse and confers an extremely poor prognosis. In the era of novel agents and anti-myeloma therapies, the incidence of EMD is increasing, making this a more prevalent and challenging cohort of patients. Therefore, understanding the underlying mechanisms of bone marrow escape and EMD driver events is increasingly urgent. The role of genomics in MM has been studied extensively; however, much less is known about the genetic background of EMD. Recently there has been an increased focus on driver events for the establishment of distant EMD sites. Generally, high-risk cytogenetic abnormalities and gene signatures are associated with EMD, alongside mutations in RAS signalling pathways. More recently, changes in epigenetic regulation have also been documented, specifically the hypermethylation of DNA promoter regions. Therefore, the focus of this review is to summarize and discuss what is currently known about the genetic background of EMD in MM."
+        },
+        {
+            "pmid": "25349134",
+            "title": "Extramedullary Waldenstr\u00f6m macroglobulinemia.",
+            "pubdate": "2015 Feb",
+            "abstract": "Disease assessment in Waldenstrom Macroglobulinemia (WM) is dependent on the percent involvement of B-cell neoplasm in the bone marrow and IgM paraprotein in the serum. A subset of patients also demonstrates extramedullary involvement, which is infrequently examined. The role of extramedullary involvement in the diagnosis and prognosis of WM is poorly understood. The purpose of this study is to report the characteristics of WM patients with extramedullary disease (EMD). Nine hundred and eight-five patients with WM were evaluated at one academic center and the presence of EMD was assessed in these patients. Forty-three (4.4%) patients were identified to have EMD. Nine (21%) patients presented with involvement at WM diagnosis, while 34 (79%) developed EMD post-therapy for WM. Most frequent EMD sites involved were pulmonary (30%), soft tissue (21%), cerebrospinal fluid (23%), renal (8%), and bone (9%). The median overall survival at 10 years was 79% (95% CI: 57-90%). This is the first study to describe the clinical characteristics, response and overall survival in patients with extramedullary WM. Further studies to define the molecular characteristics of this entity and mechanisms of its development are warranted."
+        },
+        {
+            "pmid": "39715752",
+            "title": "Integration of clinical outcomes and molecular features in extramedullary disease in multiple myeloma.",
+            "pubdate": "2024 Dec 23",
+            "abstract": "Multiple myeloma (MM) remains incurable despite novel therapeutics. A major contributor to the development of relapsed/refractory and resistant MM is extraosseous extramedullary disease (EMD), whose molecular biology is still not fully understood. We analyzed 528 MM patients who presented to our institution between 2014 and 2021 and who had undergone molecular testing. We defined EMD as organ plasmacytoma distinct from bones and evaluated patients for the development of EMD with the goal of defining their molecular characteristics. Here, we show that RAS/BRAF mutations are likely essential for the development of EMD. Our results also indicate that the underlying reason for the negative outcomes in patients with poor prognostic factors such as duplication 1q and deletion 17p is largely due to the development of EMD. However, the presence of TP53 mutation remains a poor prognostic factor regardless of EMD development. Furthermore, mutation sites of TP53 were different between EMD versus non-EMD patients, with gain-of-function mutations enriched in patients with EMD. Our data highlights distinct molecular abnormalities in patients with EMD and provides potential mechanistic insights for novel therapeutic targets for the future."
+        },
+        {
+            "pmid": "35068387",
+            "title": "Pomalidomide-based therapy for extramedullary multiple myeloma.",
+            "pubdate": "2022 Dec",
+            "abstract": "Extramedullary disease (EMD) is characterized by plasma cells outside of bone marrow in multiple myeloma (MM) patients, which results in an adverse prognosis. EMD treatment is yet challenging even in the era of novel drugs. Only limited data are available on pomalidomide-based therapy for EMD patients. The purpose of the current study was to assess the efficacy of pomalidomide-based therapy in EMD."
+        },
+        {
+            "pmid": "38845015",
+            "title": "Impact of extramedullary multiple myeloma on outcomes with idecabtagene vicleucel.",
+            "pubdate": "2024 Jun 6",
+            "abstract": "Idecabtagene vicleucel (Ide-cel) has demonstrated excellent efficacy and durable responses in patients with relapsed/refractory multiple myeloma (RRMM). However, the outcomes with ide-cel in patients with extramedullary disease (EMD) remain incompletely characterized. We included patients with RRMM treated with ide-cel between May 2021 and April 2023 across 11 US academic institutions. Visceral or soft tissue lesions non-contiguous from bone was classified as EMD. Time-to-event analyses were performed from date of ide-cel infusion. Among 351 patients, 84 (24%) had EMD prior to infusion. The median follow-up from ide-cel infusion was 18.2 months (95% CI: 17-19.3). The day 90 overall response rates (ORR) were 52% vs. 82% for the EMD and non-EMD cohorts, respectively (p\u2009<\u20090.001). The median progression-free survival (PFS) was 5.3 months (95% CI: 4.1-6.9) for the EMD cohort vs. 11.1 months (95% CI: 9.2-12.6; p\u2009<\u20090.0001) for the non-EMD cohort. In a multivariable analysis, EMD was an independent predictor of inferior PFS [hazard ratio 1.5 (1.1-2.2), p\u2009=\u20090.02]. The median overall survival was 14.8 months [95% CI: 9-Not reached (NR)] vs. 26.9 months (26.3 vs. NR, p\u2009=\u20090.006) for the EMD and non-EMD cohorts, respectively. Extramedullary disease represents an independent predictor of inferior day 90 ORR and PFS among patients treated with ide-cel."
+        },
+        {
+            "pmid": "40032738",
+            "title": "Extramedullary disease in multiple myeloma at diagnosis and over the course of the disease.",
+            "pubdate": "2025 Jul",
+            "abstract": "Extramedullary disease (EMD) is an aggressive manifestation of multiple myeloma (MM) and is categorized into two distinct types: extramedullary-bone-related (EM-B) and extramedullary-extraosseous (EM-E). We aimed to investigate differences in the characteristics of disease and outcomes between these two types. This single-center, retrospective study included 132 patients with EMD who were diagnosed with MM between January 2010 and January 2020. Patients were divided into EM-B (n\u2009=\u200993) and EM-E (n\u2009=\u200939), and clinicopathological features and survival outcomes were analyzed. EMD was observed in 98 (74.2%) patients at initial diagnosis and in 34 (25.8%) during a relapse. EM-E was significantly associated with\u2009\u2265\u20092 involved sites, high bone marrow plasma cell percentage, high LDH and beta-2 microglobulin levels, anemia, and high-risk fluorescence in situ hybridization abnormalities compared to EM-B. Patients with EM-E had significantly shorter progression-free survival and overall survival than those with EM-B. Anemia, hypercalcemia, high LDH, EMD at relapse,\u2009\u2265\u20092 involved sites, and not receiving autologous stem cell transplantation were independent poor risk factors for survival. In conclusion, EMD is a heterogeneous entity, and this study demonstrated that patients with EM-E presented with different clinicopathological characteristics and had worse survival compared to those with EM-B."
+        },
+        {
+            "pmid": "35563469",
+            "title": "Enamel Matrix Derivative Decreases Pyroptosis-Related Genes in Macrophages.",
+            "pubdate": "2022 May 3",
+            "abstract": "Background: Pyroptosis is a caspase-dependent catabolic process relevant to periodontal disorders for which inflammation is central to the pathophysiology of the disease. Although enamel matrix derivative (EMD) has been applied to support periodontal regeneration, its capacity to modulate the expression of pyroptosis-related genes remains unknown. Considering EMD has anti-inflammatory properties and pyroptosis is linked to the activation of the inflammasome in chronic periodontitis, the question arises whether EMD could reduce pyroptosis signalling. Methods: To answer this question, primary macrophages obtained from murine bone marrow and RAW 264.7 macrophages were primed with EMD before being challenged by lipopolysaccharide (LPS). Cells were then analysed for pyroptosis-signalling components by gene expression analyses, interleukin-1\u03b2 (IL-1\u03b2) immunoassay, and the detection of caspase-1 (CAS1). The release of mitochondrial reactive oxygen species (ROS) was also detected. Results: We report here that EMD, like the inflammasome (NLRP3) and CAS1 specific inhibitors-MCC950 and Ac-YVAD-cmk, respectively-lowered the LPS-induced expression of NLRP3 in primary macrophages (EMD: p = 0.0232; MCC950: p = 0.0426; Ac-YVAD-cmk: p = 0.0317). EMD further reduced the LPS-induced expression of NLRP3 in RAW 264.7 cells (p = 0.0043). There was also a reduction in CAS1 and IL-1\u03b2 in RAW 264.7 macrophages on the transcriptional level (p = 0.0598; p = 0.0283; respectively), in IL-1\u03b2 protein release (p = 0.0313), and CAS1 activity. Consistently, EMD, like MCC950 and Ac-YVAD-cmk, diminished the ROS release in activated RAW 264.7 cells. In ST2 murine mesenchymal cells, EMD could not be tested because LPS, saliva, and IL-1\u03b2 + TNF-\u03b1 failed to provoke pyroptosis signalling. Conclusion: These findings suggest that EMD is capable of dampening the expression of pyroptosis-related genes in macrophages."
+        },
+        {
+            "pmid": "39695462",
+            "title": "The impact of high-risk cytogenetic abnormalities in extramedullary multiple myeloma in the era of novel agents: insights from a multicenter study.",
+            "pubdate": "2024 Dec 18",
+            "abstract": "This study aimed to examine the impact of high-risk cytogenetic abnormalities (HRA) on the survival outcomes of multiple myeloma patients with extramedullary disease (EMD) in the era of novel agents, utilizing the largest dataset of extramedullary multiple myeloma patients in China."
+        }
+    ],
+    "pubmed_pmids": [
+        "36813137",
+        "39438332",
+        "33881560",
+        "26412487",
+        "36440248",
+        "31549494",
+        "38347261",
+        "32571347",
+        "35453731",
+        "34010441",
+        "31151287",
+        "27454460",
+        "25733172",
+        "25470534",
+        "27158773",
+        "32315296",
+        "25138738",
+        "35126172",
+        "29315324",
+        "26164686",
+        "30123488",
+        "23011387",
+        "25022660",
+        "24671901",
+        "28576589",
+        "34112075",
+        "19749477",
+        "38829634",
+        "23742676",
+        "37639473",
+        "35314675",
+        "34588423",
+        "37634495",
+        "33724461",
+        "39217567",
+        "39046810",
+        "33250842",
+        "39172759",
+        "38151105",
+        "19737264",
+        "23210572",
+        "37511018",
+        "25349134",
+        "39715752",
+        "35068387",
+        "38845015",
+        "40032738",
+        "35563469",
+        "39695462"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n## Step 1: Identify relevant papers\n\nFrom the list, I need to find papers that discuss both EMD (the gene) and atrial fibrillation/flutter:\n\n1. **PMID: 36813137** - \"Sinus node dysfunction and atrial fibrillation\" - Explicitly mentions EMD as a genetic mutation causing arrhythmias including AF\n2. **PMID: 35453731** - \"Clinical Profile, Arrhythmias, and Adverse Cardiac Outcomes in Emery-Dreifuss Muscular Dystrophies\" - Discusses EMD gene mutations and cardiac arrhythmias including atrial fibrillation/flutter\n3. **PMID: 37639473** - \"Emery-Dreifuss muscular dystrophy Type 1 is associated with a high risk of malignant ventricular arrhythmias\" - Discusses EMD variants and cardiac conduction defects and atrial arrhythmia\n\n## Step 2: Dismiss papers with homonym acronyms\n\nMany papers use \"EMD\" to mean \"Electromechanical Delay\" (a cardiac measurement), not the EMD gene. These should be dismissed as they are not about the gene itself.\n\nPapers discussing EMD as \"Electromechanical Delay\": PMIDs 39438332, 33881560, 26412487, 36440248, 34010441, 31151287, 25733172, 25470534, 27158773, 32571347, 32315296, 25138738, 26164686, 30123488, 23011387, 25022660, 24671901, 28576589, 34112075, 19749477, 38829634, 23742676\n\n## Step 3: Evaluate remaining relevant papers\n\n**PMID 36813137**: States \"Some genetic mutations can also cause arrhythmias, such as SCN5A, HCN4, EMD, and PITX2\" - This is a direct statement that EMD mutations cause arrhythmias including AF.\n\n**PMID 35453731**: Systematic review of cardiolaminopathies including EMD mutations. Reports incidence rates for atrial fibrillation/atrial flutter/atrial tachycardia in EMD-mutated population (40 patients). Provides clinical evidence of the association.\n\n**PMID 37639473**: States \"Emery-Dreifuss muscular dystrophy (EDMD) is caused by variants in EMD (EDMD1)\" and \"Cardiac conduction defects and atrial arrhythmia are common to both\" - Direct evidence of EMD variants causing atrial arrhythmias.\n\n## Step 4: Classify\n\nAll three papers are human studies reporting that EMD gene variants are associated with or cause atrial fibrillation and flutter. The evidence is credible and comes from clinical studies. However, the evidence is primarily from a limited number of studies focused on a specific muscular dystrophy phenotype rather than widespread population-based genetic association studies.\n\nThis fits the **\"Existing\"** category: At least one credible study reports that variation in EMD contributes to or is associated with atrial fibrillation and flutter, with evidence from human studies but limited in scope.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple credible human studies demonstrate that pathogenic variants in the EMD gene (encoding emerin) are associated with atrial fibrillation and atrial flutter, primarily in the context of Emery-Dreifuss muscular dystrophy. A systematic review of cardiolaminopathies reports incidence rates of atrial arrhythmias in EMD-mutated patients, and clinical studies confirm that EMD variants cause cardiac conduction defects and atrial arrhythmias. However, the evidence is limited to a specific genetic disorder (EDMD1) rather than broader population-based genetic associations, and the number of affected individuals studied is relatively small.</justification>\n  <pmids>\n    <pmid>36813137</pmid>\n    <pmid>35453731</pmid>\n    <pmid>37639473</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "Multiple credible human studies demonstrate that pathogenic variants in the EMD gene (encoding emerin) are associated with atrial fibrillation and atrial flutter, primarily in the context of Emery-Dreifuss muscular dystrophy. A systematic review of cardiolaminopathies reports incidence rates of atrial arrhythmias in EMD-mutated patients, and clinical studies confirm that EMD variants cause cardiac conduction defects and atrial arrhythmias. However, the evidence is limited to a specific genetic disorder (EDMD1) rather than broader population-based genetic associations, and the number of affected individuals studied is relatively small.",
+        "pmids": [
+            "36813137",
+            "35453731",
+            "37639473"
+        ]
+    },
+    "api_response": {
+        "gene_name": "EMD",
+        "gene_aliases": [
+            "STA",
+            "LEMD5"
+        ],
+        "phenotype": "Atrial fibrillation and flutter",
+        "synonyms": [
+            "AF",
+            "AFib",
+            "Atrial fibrillation/flutter",
+            "Auricular fibrillation",
+            "Atrial flutter",
+            "Supraventricular arrhythmia",
+            "Atrial arrhythmia"
+        ],
+        "verdict": "Existing",
+        "justification": "Multiple credible human studies demonstrate that pathogenic variants in the EMD gene (encoding emerin) are associated with atrial fibrillation and atrial flutter, primarily in the context of Emery-Dreifuss muscular dystrophy. A systematic review of cardiolaminopathies reports incidence rates of atrial arrhythmias in EMD-mutated patients, and clinical studies confirm that EMD variants cause cardiac conduction defects and atrial arrhythmias. However, the evidence is limited to a specific genetic disorder (EDMD1) rather than broader population-based genetic associations, and the number of affected individuals studied is relatively small.",
+        "articles_found": 49,
+        "cited_articles": [
+            {
+                "pmid": "36813137",
+                "title": "Sinus node dysfunction and atrial fibrillation-Relationships, clinical phenotypes, new mechanisms, and treatment approaches.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36813137/"
+            },
+            {
+                "pmid": "35453731",
+                "title": "Clinical Profile, Arrhythmias, and Adverse Cardiac Outcomes in Emery-Dreifuss Muscular Dystrophies: A Systematic Review of the Literature.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35453731/"
+            },
+            {
+                "pmid": "37639473",
+                "title": "Emery-Dreifuss muscular dystrophy Type 1 is associated with a high risk of malignant ventricular arrhythmias and end-stage heart failure.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37639473/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "29349559",
+                "title": "A mutant HCN4 channel in a family with bradycardia, left bundle branch block, and left ventricular noncompaction.",
+                "abstract": "",
+                "year": "2018 Jul",
+                "source": "genomics_england"
+            },
+            {
+                "pmid": "36552829",
+                "title": "Genotype-Phenotype Correlations in Human Diseases Caused by Mutations of LINC Complex-Associated Genes: A Systematic Review and Meta-Summary.",
+                "abstract": "",
+                "year": "2022 Dec 15",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "33567613",
+                "title": "Genetic Modifiers of Hereditary Neuromuscular Disorders and Cardiomyopathy.",
+                "abstract": "",
+                "year": "2021 Feb 8",
+                "source": "europepmc"
+            }
+        ],
+        "run_price_total": 0.023176,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000972,
+                "output_cost": 0.00222,
+                "total_cost": 0.0031920000000000004
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.013702,
+                "output_cost": 0.005,
+                "total_cost": 0.018702
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000862,
+                "output_cost": 0.00041999999999999996,
+                "total_cost": 0.001282
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000102119",
+            "traits_count": 65,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_EMD_Atrial_fibrillation_and_flutter.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0010680",
+                    "name": "X-linked Emery-Dreifuss muscular dystrophy",
+                    "score": 0.8054994035450642,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016830",
+                    "name": "Emery-Dreifuss muscular dystrophy",
+                    "score": 0.6663052344273245,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001626",
+                    "name": "Abnormality of the cardiovascular system",
+                    "score": 0.5144898831425151,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001902",
+                    "name": "neuromuscular disease",
+                    "score": 0.456148802591056,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000992",
+                    "name": "heart conduction disease",
+                    "score": 0.3705961992850847,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004145",
+                    "name": "myopathy",
+                    "score": 0.3536622100384306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.34336359251009163,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001508",
+                    "name": "Failure to thrive",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001371",
+                    "name": "Flexion contracture",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0003198",
+                    "name": "Myopathy",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010401",
+                    "name": "X-linked myopathy with postural muscle atrophy",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018993",
+                    "name": "Charcot-Marie-Tooth disease type 2",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016333",
+                    "name": "familial dilated cardiomyopathy",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000318",
+                    "name": "cardiomyopathy",
+                    "score": 0.18831069242644727,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000538",
+                    "name": "hypertrophic cardiomyopathy",
+                    "score": 0.13600221070197674,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000407",
+                    "name": "dilated cardiomyopathy",
+                    "score": 0.13281140812356232,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024573",
+                    "name": "familial hypertrophic cardiomyopathy",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000673",
+                    "name": "prostate adenocarcinoma",
+                    "score": 0.07483992057365212,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018901",
+                    "name": "left ventricular noncompaction",
+                    "score": 0.07442715667608957,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001644",
+                    "name": "Dilated cardiomyopathy",
+                    "score": 0.06928850922524889,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020798",
+                    "name": "hypoparathyroidism, familial isolated, 2",
+                    "score": 0.0656096637029017,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_871",
+                    "name": "Familial progressive cardiac conduction defect",
+                    "score": 0.06233316992696577,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.062241642561196985,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005090",
+                    "name": "schizophrenia",
+                    "score": 0.06129112310091095,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_3057",
+                    "name": "Monoamine oxidase A deficiency",
+                    "score": 0.06129112310091095,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0033312",
+                    "name": "schizophrenia 19",
+                    "score": 0.06129112310091095,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.06121156650597953,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_602",
+                    "name": "Distal myopathy, Nonaka type",
+                    "score": 0.06096734856277157,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_101016",
+                    "name": "Romano-Ward syndrome",
+                    "score": 0.059819840485166025,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0014163",
+                    "name": "left ventricular noncompaction 10",
+                    "score": 0.059816704802860485,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012808",
+                    "name": "dilated cardiomyopathy 1AA",
+                    "score": 0.05917548375498252,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015263",
+                    "name": "Brugada syndrome",
+                    "score": 0.05852835969553668,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0010870",
+                    "name": "tibial muscular dystrophy",
+                    "score": 0.057364183153279874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014877",
+                    "name": "myopathy, distal, 5",
+                    "score": 0.057084175082820834,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_99739",
+                    "name": "Rare familial disorder with hypertrophic cardiomyopathy",
+                    "score": 0.05674254162481455,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008026",
+                    "name": "autosomal dominant childhood-onset proximal spinal muscular atrophy without contractures",
+                    "score": 0.05669354970863325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1344",
+                    "name": "Atrial stand still",
+                    "score": 0.05637604160225222,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0013339",
+                    "name": "dilated cardiomyopathy 1GG",
+                    "score": 0.05578766842037276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.05549471984616988,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014795",
+                    "name": "exercise intolerance, riboflavin-responsive",
+                    "score": 0.055326104246299856,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008749",
+                    "name": "pseudohypoparathyroidism type 2",
+                    "score": 0.0552429487789958,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008102",
+                    "name": "sick sinus syndrome 2, autosomal dominant",
+                    "score": 0.05523104009478929,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0011603",
+                    "name": "GNE myopathy",
+                    "score": 0.054450148660161735,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013291",
+                    "name": "glycogen storage disease XV",
+                    "score": 0.053773868856624114,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_263297",
+                    "name": "Glycogen storage disease due to glycogenin deficiency",
+                    "score": 0.053773868856624114,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018949",
+                    "name": "distal myopathy",
+                    "score": 0.053568290062455746,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_300751",
+                    "name": "Familial dilated cardiomyopathy with conduction defect due to LMNA mutation",
+                    "score": 0.05345587618998915,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014550",
+                    "name": "long QT syndrome 15",
+                    "score": 0.053434060712455676,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016108",
+                    "name": "autosomal dominant distal myopathy",
+                    "score": 0.05343200749104077,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032853",
+                    "name": "myopathy, distal, 6, adult-onset, autosomal dominant",
+                    "score": 0.05343200749104077,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007240",
+                    "name": "progressive familial heart block, type 1A",
+                    "score": 0.0528776377090137,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004138",
+                    "name": "bundle branch block",
+                    "score": 0.0528776377090137,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0024771",
+                    "name": "myopathy, distal, 7, adult-onset, X-linked",
+                    "score": 0.052665129292569994,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018054",
+                    "name": "familial atrial fibrillation",
+                    "score": 0.052601319277437275,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0012652",
+                    "name": "autosomal recessive limb-girdle muscular dystrophy type 2L",
+                    "score": 0.052489578861594784,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013371",
+                    "name": "dilated cardiomyopathy 1U",
+                    "score": 0.051611826706718614,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009326",
+                    "name": "congenital heart block",
+                    "score": 0.05157753790908952,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859255",
+                    "name": "peripheral motor neuropathy, childhood-onset, biotin-responsive",
+                    "score": 0.051445515772110484,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_247",
+                    "name": "Arrhythmogenic right ventricular dysplasia",
+                    "score": 0.05130076366235898,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0015281",
+                    "name": "atrial standstill",
+                    "score": 0.051289676266718424,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007216",
+                    "name": "congenital diaphragmatic hernia",
+                    "score": 0.05083940481042758,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012431",
+                    "name": "diaphragmatic hernia 3",
+                    "score": 0.05083940481042758,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001333",
+                    "name": "Glycogen Storage Disease Type 2b",
+                    "score": 0.05053101095390735,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1479",
+                    "name": "Atrial septal defect - atrioventricular conduction defects",
+                    "score": 0.05046972229467213,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014836",
+                    "name": "Charcot-Marie-Tooth disease axonal type 2CC",
+                    "score": 0.05029981822258791,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "29349559",
+                    "title": "A mutant HCN4 channel in a family with bradycardia, left bundle branch block, and left ventricular noncompaction.",
+                    "abstract": "",
+                    "year": "2018 Jul",
+                    "source": "genomics_england"
+                },
+                {
+                    "pmid": "36552829",
+                    "title": "Genotype-Phenotype Correlations in Human Diseases Caused by Mutations of LINC Complex-Associated Genes: A Systematic Review and Meta-Summary.",
+                    "abstract": "",
+                    "year": "2022 Dec 15",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "33567613",
+                    "title": "Genetic Modifiers of Hereditary Neuromuscular Disorders and Cardiomyopathy.",
+                    "abstract": "",
+                    "year": "2021 Feb 8",
+                    "source": "europepmc"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "familial atrial fibrillation\nheart conduction disease\nFamilial progressive cardiac conduction defect\nsick sinus syndrome 2, autosomal dominant\nbundle branch block\nprogressive familial heart block, type 1A\nArrhythmogenic right ventricular dysplasia\nRomano-Ward syndrome\nBrugada syndrome\nAtrial stand still",
+                "input_tokens": 862,
+                "output_tokens": 84
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.3705961992850847,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n## Step 1: Identify relevant papers\n\nFrom the list, I need to find papers that discuss both EMD (the gene) and atrial fibrillation/flutter:\n\n1. **PMID: 36813137** - \"Sinus node dysfunction and atrial fibrillation\" - Explicitly mentions EMD as a genetic mutation causing arrhythmias including AF\n2. **PMID: 35453731** - \"Clinical Profile, Arrhythmias, and Adverse Cardiac Outcomes in Emery-Dreifuss Muscular Dystrophies\" - Discusses EMD gene mutations and cardiac arrhythmias including atrial fibrillation/flutter\n3. **PMID: 37639473** - \"Emery-Dreifuss muscular dystrophy Type 1 is associated with a high risk of malignant ventricular arrhythmias\" - Discusses EMD variants and cardiac conduction defects and atrial arrhythmia\n\n## Step 2: Dismiss papers with homonym acronyms\n\nMany papers use \"EMD\" to mean \"Electromechanical Delay\" (a cardiac measurement), not the EMD gene. These should be dismissed as they are not about the gene itself.\n\nPapers discussing EMD as \"Electromechanical Delay\": PMIDs 39438332, 33881560, 26412487, 36440248, 34010441, 31151287, 25733172, 25470534, 27158773, 32571347, 32315296, 25138738, 26164686, 30123488, 23011387, 25022660, 24671901, 28576589, 34112075, 19749477, 38829634, 23742676\n\n## Step 3: Evaluate remaining relevant papers\n\n**PMID 36813137**: States \"Some genetic mutations can also cause arrhythmias, such as SCN5A, HCN4, EMD, and PITX2\" - This is a direct statement that EMD mutations cause arrhythmias including AF.\n\n**PMID 35453731**: Systematic review of cardiolaminopathies including EMD mutations. Reports incidence rates for atrial fibrillation/atrial flutter/atrial tachycardia in EMD-mutated population (40 patients). Provides clinical evidence of the association.\n\n**PMID 37639473**: States \"Emery-Dreifuss muscular dystrophy (EDMD) is caused by variants in EMD (EDMD1)\" and \"Cardiac conduction defects and atrial arrhythmia are common to both\" - Direct evidence of EMD variants causing atrial arrhythmias.\n\n## Step 4: Classify\n\nAll three papers are human studies reporting that EMD gene variants are associated with or cause atrial fibrillation and flutter. The evidence is credible and comes from clinical studies. However, the evidence is primarily from a limited number of studies focused on a specific muscular dystrophy phenotype rather than widespread population-based genetic association studies.\n\nThis fits the **\"Existing\"** category: At least one credible study reports that variation in EMD contributes to or is associated with atrial fibrillation and flutter, with evidence from human studies but limited in scope.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple credible human studies demonstrate that pathogenic variants in the EMD gene (encoding emerin) are associated with atrial fibrillation and atrial flutter, primarily in the context of Emery-Dreifuss muscular dystrophy. A systematic review of cardiolaminopathies reports incidence rates of atrial arrhythmias in EMD-mutated patients, and clinical studies confirm that EMD variants cause cardiac conduction defects and atrial arrhythmias. However, the evidence is limited to a specific genetic disorder (EDMD1) rather than broader population-based genetic associations, and the number of affected individuals studied is relatively small.</justification>\n  <pmids>\n    <pmid>36813137</pmid>\n    <pmid>35453731</pmid>\n    <pmid>37639473</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "36813137",
+            "39438332",
+            "33881560",
+            "26412487",
+            "36440248",
+            "31549494",
+            "38347261",
+            "32571347",
+            "35453731",
+            "34010441",
+            "31151287",
+            "27454460",
+            "25733172",
+            "25470534",
+            "27158773",
+            "32315296",
+            "25138738",
+            "35126172",
+            "29315324",
+            "26164686",
+            "30123488",
+            "23011387",
+            "25022660",
+            "24671901",
+            "28576589",
+            "34112075",
+            "19749477",
+            "38829634",
+            "23742676",
+            "37639473",
+            "35314675",
+            "34588423",
+            "37634495",
+            "33724461",
+            "39217567",
+            "39046810",
+            "33250842",
+            "39172759",
+            "38151105",
+            "19737264",
+            "23210572",
+            "37511018",
+            "25349134",
+            "39715752",
+            "35068387",
+            "38845015",
+            "40032738",
+            "35563469",
+            "39695462"
+        ]
+    }
+}

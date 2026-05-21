@@ -1,0 +1,820 @@
+{
+    "gene_name": "DOCK5",
+    "phenotype": "mean platelet volume",
+    "synonyms": [
+        "MPV",
+        "mean platelet size",
+        "average platelet volume",
+        "platelet volume mean"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "38161229",
+            "title": "Dock5 Deficiency Promotes Proteinuric Kidney Diseases via Modulating Podocyte Lipid Metabolism.",
+            "pubdate": "2024 Mar",
+            "abstract": "Podocytes are particularly sensitive to lipid accumulation, which has recently emerged as a crucial pathological process in the progression of proteinuric kidney diseases like diabetic kidney disease and focal segmental glomerulosclerosis. However, the underlying mechanism remains unclear. Here, podocytes predominantly expressed protein dedicator of cytokinesis 5 (Dock5) is screened to be critically related to podocyte lipid lipotoxicity. Its expression is reduced in both proteinuric kidney disease patients and mouse models. Podocyte-specific deficiency of Dock5 exacerbated podocyte injury and glomeruli pathology in proteinuric kidney disease, which is mainly through modulating fatty acid uptake by the liver X receptor \u03b1 \u00a0(LXR\u03b1)/scavenger receptor class B (CD36) signaling pathway. Specifically, Dock5 deficiency enhanced CD36-mediated fatty acid uptake of podocytes via upregulating LXR\u03b1 in an m6 A-dependent way. Moreover, the rescue of Dock5 expression ameliorated podocyte injury and proteinuric kidney disease. Thus, the findings suggest that Dock5 deficiency is a critical contributor to podocyte lipotoxicity and may serve as a promising therapeutic target in proteinuric kidney diseases."
+        },
+        {
+            "pmid": "38763341",
+            "title": "Discrete placental gene expression signatures accompany diabetic disease classifications during pregnancy.",
+            "pubdate": "2025 Mar",
+            "abstract": "Gestational diabetes mellitus affects up to 10% of pregnancies and is classified into subtypes gestational diabetes subtype A1 (GDMA1) (managed by lifestyle modifications) and gestational diabetes subtype A2 (GDMA2) (requiring medication). However, whether these subtypes are distinct clinical entities or more reflective of an extended spectrum of normal pregnancy endocrine physiology remains unclear."
+        },
+        {
+            "pmid": "40038788",
+            "title": "Structural variants linked to Alzheimer's disease and other common age-related clinical and neuropathologic traits.",
+            "pubdate": "2025 Mar 4",
+            "abstract": "Alzheimer's disease (AD) is a complex neurodegenerative disorder with substantial genetic influence. While genome-wide association studies (GWAS) have identified numerous risk loci for late-onset AD (LOAD), the functional mechanisms underlying most of these associations remain unresolved. Large genomic rearrangements, known as structural variants (SVs), represent a promising avenue for elucidating such mechanisms within some of these loci."
+        },
+        {
+            "pmid": "38666924",
+            "title": "Autism Spectrum Disorder- and/or Intellectual Disability-Associated Semaphorin-5A Exploits the Mechanism by Which Dock5 Signalosome Molecules Control Cell Shape.",
+            "pubdate": "2024 Apr 2",
+            "abstract": "Autism spectrum disorder (ASD) is a neurodevelopmental disorder that includes autism, Asperger's syndrome, and pervasive developmental disorder. Individuals with ASD may exhibit difficulties in social interactions, communication challenges, repetitive behaviors, and restricted interests. While genetic mutations in individuals with ASD can either activate or inactivate the activities of the gene product, impacting neuronal morphogenesis and causing symptoms, the underlying mechanism remains to be fully established. Herein, for the first time, we report that genetically conserved Rac1 guanine-nucleotide exchange factor (GEF) Dock5 signalosome molecules control process elongation in the N1E-115 cell line, a model line capable of achieving neuronal morphological changes. The increased elongation phenotypes observed in ASD and intellectual disability (ID)-associated Semaphorin-5A (Sema5A) Arg676-to-Cys [p.R676C] were also mediated by Dock5 signalosome molecules. Indeed, knockdown of Dock5 using clustered regularly interspaced short palindromic repeat (CRISPR)/CasRx-based guide(g)RNA specifically recovered the mutated Sema5A-induced increase in process elongation in cells. Knockdown of Elmo2, an adaptor molecule of Dock5, also exhibited similar recovery. Comparable results were obtained when transfecting the interaction region of Dock5 with Elmo2. The activation of c-Jun N-terminal kinase (JNK), one of the primary signal transduction molecules underlying process elongation, was ameliorated by either their knockdown or transfection. These results suggest that the Dock5 signalosome comprises abnormal signaling involved in the process elongation induced by ASD- and ID-associated Sema5A. These molecules could be added to the list of potential therapeutic target molecules for abnormal neuronal morphogenesis in ASD at the molecular and cellular levels."
+        },
+        {
+            "pmid": "19004829",
+            "title": "DOCK5 and DOCK1 regulate Caco-2 intestinal epithelial cell spreading and migration on collagen IV.",
+            "pubdate": "2009 Jan 2",
+            "abstract": "We observed previously that combined small interfering RNAs (siRNAs) targeting CrkII and CrkL, known activators of guanine nucleotide exchange factor DOCK1, strongly inhibit Caco-2 intestinal epithelial cell spreading and migration on collagen IV. DOCK1 siRNA reduced its expression >95% in Caco-2 cells but inhibited spreading much less than combined CrkII/CrkL siRNAs, suggesting that CrkII/CrkL interact with additional DOCK proteins. siRNA targeting DOCK5, a closely related DOCK1 family member, inhibited Caco-2 spreading similarly to DOCK1 siRNA, and the combined siRNAs synergistically inhibited spreading. Similar results were observed in human umbilical vein endothelial cells, and reverse transcriptase PCR demonstrated DOCK5 siRNA reduction of DOCK5 expression in both cell types. Combined DOCK1/DOCK5 siRNAs also inhibited Caco-2 migration and lamellipodial extension. Expression of DOCK5 cDNA, with silent mutations in the siRNA target region allowing expression simultaneously with DOCK5 siRNA, required CrkII/CrkL to restore cell spreading and DOCK5 coimmunoprecipitated with CrkII and CrkL. DOCK5 association with CrkII and CrkL was greatly reduced by mutations in their NH2-terminal SH3 domains. Expression of the DOCK5 COOH-terminal region (Met1738-Gln1870), containing potential Src homology 3 domain-binding proline-rich sites but lacking other functional regions, inhibited Caco-2 spreading and coimmunoprecipitated with CrkL. Coimmunoprecipitation of full-length DOCK5 with CrkL was strongly reduced by deletion of DOCK5 COOH-terminal amino acids 1832-1870. Green fluorescent protein-tagged DOCK5 localized to the membrane of Caco-2 cells spreading on collagen IV. In these studies, we describe human DOCK5 cloning and expression, our results indicating that, along with DOCK1, DOCK5 is an important mediator of CrkII/CrkL regulation of Caco-2 spreading and migration on collagen IV."
+        },
+        {
+            "pmid": "40065401",
+            "title": "Development and validation of potential molecular subtypes and signatures of thyroid eye disease based on angiogenesis-related gene analysis.",
+            "pubdate": "2025 Mar 10",
+            "abstract": "Thyroid eye disease (TED) is an autoimmune inflammatory disorder of the orbit, associated with a range of potential clinical sequelae. Tumor cells in TED overexpress pro-angiogenic factors, driving the formation of heterogeneous and immature neovascularization. This dysregulated angiogenesis often leads to a hypoxic microenvironment due to insufficient perfusion. Despite its importance, the role of angiogenesis-related genes (ARGs) in TED pathophysiology remains poorly understood."
+        },
+        {
+            "pmid": "28615046",
+            "title": "The association of insertions/deletions (INDELs) and variable number tandem repeats (VNTRs) with obesity and its related traits and complications.",
+            "pubdate": "2017 Jun 14",
+            "abstract": "Despite the fact that insertions/deletions (INDELs) are the second most common type of genetic variations and variable number tandem repeats (VNTRs) represent a large portion of the human genome, they have received far less attention than single nucleotide polymorphisms (SNPs) and larger forms of structural variation like copy number variations (CNVs), especially in genome-wide association studies (GWAS) of complex diseases like polygenic obesity. This is exemplified by the vast amount of review papers on the role of SNPs and CNVs in obesity, its related traits (like anthropometric measurements, biochemical variables, and eating behavior), and its related complications (like hypertension, hypertriglyceridemia, hypercholesterolemia, and insulin resistance-collectively known as metabolic syndrome). Hence, this paper reviews the types of INDELs and VNTRs that have been studied for association with obesity and its related traits and complications. These INDELs and VNTRs could be found in the obesity loci or genes from the earliest GWAS and candidate gene association studies, like FTO, genes in the leptin-proopiomelanocortin pathway, and UCP2/3. Given the important role of the brain serotonergic and dopaminergic reward system in obesity susceptibility, the association of INDELs and VNTRs in these neurotransmitters' metabolism and transport genes with obesity is also reviewed. Next, the role of INS VNTR in obesity and its related traits is questionable, since recent large-scale studies failed to replicate the earlier positive associations. As obesity results in chronic low-grade inflammation of the adipose tissue, the proinflammatory cytokine gene IL1RA and anti-inflammatory cytokine gene IL4 have VNTRs that are implicated in obesity. A systemic proinflammatory state in combination with activation of the renin-angiotensin system and decreased nitric oxide bioavailability as found in obesity leads to endothelial dysfunction. This explains why VNTR and INDEL in eNOS and ACE, respectively, could be predisposing factors of obesity. Finally, two novel genes, DOCK5 and PER3, which are involved in the regulation of the Akt/MAPK pathway and circadian rhythm, respectively, have VNTRs and INDEL that might be associated with obesity."
+        },
+        {
+            "pmid": "32920599",
+            "title": "Positional cloning and comprehensive mutation analysis of a Japanese family with lithium-responsive bipolar disorder identifies a novel DOCK5 mutation.",
+            "pubdate": "2021 Mar",
+            "abstract": "Bipolar disorder (BD) is a severe psychiatric disorder characterized by the recurrence of depressive and manic episodes. Its heritability is high, and many linkage and association studies have been performed. Although various linkage regions and candidate genes have been reported, few have shown sufficient reproducibility, and none have identified the pathogenic genes based on the results of the linkage analysis. To find functional variants that are expected to be rare and have strong genetic effects, we recruited ten healthy individuals, two individuals with unknown status, and six patients with BD or recurrent major depressive disorder (MDD) from a Japanese family consisting of 21 members. We performed a genome-wide linkage analysis using a 100K single-nucleotide polymorphism (SNP) array and microsatellite markers to narrow linkage regions within this family. Subsequently, we performed whole-exome sequencing for two patients with BD to identify genetic mutations in the narrowed linkage regions. Then, we performed co-segregation analysis for DNA variants obtained from the results of the exome sequencing. Finally, we identified a rare heterozygous mutation in exon 31 of DOCK5 (c.3170A>G, p.E1057G). Convergent functional genomics analysis revealed that DOCK5 was listed as one of the biomarkers for mood state and suicidality. Although DOCK5 is still a functionally unknown gene, our findings highlight the possibility of a pathological relationship between BD and DOCK5."
+        },
+        {
+            "pmid": "25022758",
+            "title": "Dock-family exchange factors in cell migration and disease.",
+            "pubdate": "2014 Oct",
+            "abstract": "Dock family proteins are evolutionary conserved exchange factors for the Rho GTPases Rac and Cdc42. There are 11 Dock proteins in mammals, named Dock1 (or Dock180) to Dock11 that play different cellular functions. In particular, Dock proteins regulate actin cytoskeleton, cell adhesion and migration. Not surprisingly, members of the Dock family have been involved in various pathologies, including cancer and defects in the central nervous and immune systems. This review proposes an update of the recent findings regarding the function of Dock proteins, focusing on their role in the control of cell migration and invasion and the consequences in human diseases."
+        },
+        {
+            "pmid": "32542827",
+            "title": "The regulation of DOCK family proteins on T and B cells.",
+            "pubdate": "2021 Feb",
+            "abstract": "The dedicator of cytokinesis (DOCK) family proteins consist of 11 members, each of which contains 2 domains, DOCK homology region (DHR)-1 and DHR-2, and as guanine nucleotide exchange factors, they mediate activation of small GTPases. Both DOCK2 and DOCK8 deficiencies in humans can cause severe combined immunodeficiency, but they have different characteristics. DOCK8 defect mainly causes high IgE, allergic disease, refractory skin virus infection, and increased incidence of malignant tumor, whereas DOCK2 defect mainly causes early-onset, invasive infection with less atopy and increased IgE. However, the underlying molecular mechanisms causing the disease remain unclear. This paper discusses the role of DOCK family proteins in regulating B and T cells, including development, survival, migration, activation, immune tolerance, and immune functions. Moreover, related signal pathways or molecule mechanisms are also described in this review. A greater understanding of DOCK family proteins and their regulation of lymphocyte functions may facilitate the development of new therapeutics for immunodeficient patients and improve their prognosis."
+        },
+        {
+            "pmid": "29872253",
+            "title": "Upregulation of multiple signaling pathways by Dock5 deletion in epithelial cells.",
+            "pubdate": "2017",
+            "abstract": "Rupture of lens cataract (RLC) is a hereditary mouse model that shows spontaneous rupture of the lens at the posterior pole at 45-100 days of age. The responsible gene for this phenotype was identified as Dock5, a guanine nucleotide exchange factor for small GTPase Rac1. This study was performed to elucidate the pathway initiating this phenotype."
+        },
+        {
+            "pmid": "22595969",
+            "title": "Novel association approach for variable number tandem repeats (VNTRs) identifies DOCK5 as a susceptibility gene for severe obesity.",
+            "pubdate": "2012 Aug 15",
+            "abstract": "Variable number tandem repeats (VNTRs) constitute a relatively under-examined class of genomic variants in the context of complex disease because of their sequence complexity and the challenges in assaying them. Recent large-scale genome-wide copy number variant mapping and association efforts have highlighted the need for improved methodology for association studies using these complex polymorphisms. Here we describe the in-depth investigation of a complex region on chromosome 8p21.2 encompassing the dedicator of cytokinesis 5 (DOCK5) gene. The region includes two VNTRs of complex sequence composition which flank a common 3975 bp deletion, all three of which were genotyped by polymerase chain reaction and fragment analysis in a total of 2744 subjects. We have developed a novel VNTR association method named VNTRtest, suitable for association analysis of multi-allelic loci with binary and quantitative outcomes, and have used this approach to show significant association of the DOCK5 VNTRs with childhood and adult severe obesity (P(empirical)= 8.9 \u00d7 10(-8) and P= 3.1 \u00d7 10(-3), respectively) which we estimate explains ~0.8% of the phenotypic variance. We also identified an independent association between the 3975 base pair (bp) deletion and obesity, explaining a further 0.46% of the variance (P(combined)= 1.6 \u00d7 10(-3)). Evidence for association between DOCK5 transcript levels and the 3975 bp deletion (P= 0.027) and both VNTRs (P(empirical)= 0.015) was also identified in adipose tissue from a Swedish family sample, providing support for a functional effect of the DOCK5 deletion and VNTRs. These findings highlight the potential role of DOCK5 in human obesity and illustrate a novel approach for analysis of the contribution of VNTRs to disease susceptibility through association studies."
+        },
+        {
+            "pmid": "16472145",
+            "title": "Potential disease targets for drugs that disrupt protein-- protein interactions of Grb2 and Crk family adaptors.",
+            "pubdate": "2006",
+            "abstract": "This review summarises some of the knowledge we have about Crk and Grb2 family adaptor protein signalling in health and disease and outlines the current status and the challenges still remaining in the development of efficient and selective inhibitors of their protein - protein interactions. It also highlights briefly some recent successes and problems of inhibitors for proteins that functionally interact with Crk and Grb2 family adaptors, as well as opportunities, which may arise from combination therapies. Grb2 and Crk family adaptors regulate signalling pathways linked to human diseases. They are mainly composed of Src homology 2 (SH2) and Src homology 3 (SH3) domains, which serve as docking sites for signalling proteins, including various receptors, cytoplasmic kinases and GTPase regulators. Considerable insight into the biological functions and mechanisms of action of small SH2/SH3 domain adaptors has been gained in the last years from experimental approaches as diverse as targeted gene disruption and structural studies at the atomic level. This has already indicated several strategies to utilise SH2 and SH3 domain interaction inhibitors in human disease therapy. Additional molecular targets for Crk and Grb2 domain interaction blockers are expected to surface as further protein-protein interactions are discovered. Examples include newly found DOCK family proteins (DOCK3, DOCK4, and DOCK5) which are known or suspected effectors of Crk proteins and the interaction of Grb2 with the cell cycle regulator p27Kip1."
+        },
+        {
+            "pmid": "38098441",
+            "title": "Genome-wide association studies for loin muscle area, loin muscle depth and backfat thickness in DLY pigs.",
+            "pubdate": "2024 Feb",
+            "abstract": "This study aimed at identifying genes associated with loin muscle area (LMA), loin muscle depth (LMD) and backfat thickness (BFT). We performed single-trait and multi-trait genome-wide association studies (GWASs) after genotyping 685 Duroc \u00d7 (Landrace\u2009\u00d7\u2009Yorkshire) (DLY) pigs using the Geneseek Porcine 50K SNP chip. In the single-trait GWASs, we identified two, eight and two significant SNPs associated with LMA, LMD and BFT, respectively, and searched genes within the 1\u2009Mb region near the significant SNPs with relevant functions as candidate genes. Consequently, we identified one (DOCK5), three (PID1, PITX2, ELOVL6) and three (CCR1, PARP14, CASR) promising candidate genes for LMA, LMD and BFT, respectively. Moreover, the multi-trait GWAS identified four significant SNPs associated with the three traits. In conclusion, the GWAS analysis of LMA, LMD and BFT in a DLY pig population identified several associated SNPs and candidate genes, further deepening our understanding of the genetic basis of these traits, and they may be useful for marker-assisted selection to improve the three traits in DLY pigs."
+        },
+        {
+            "pmid": "21829596",
+            "title": "Copy number variation in familial Parkinson disease.",
+            "pubdate": "2011",
+            "abstract": "Copy number variants (CNVs) are known to cause Mendelian forms of Parkinson disease (PD), most notably in SNCA and PARK2. PARK2 has a recessive mode of inheritance; however, recent evidence demonstrates that a single CNV in PARK2 (but not a single missense mutation) may increase risk for PD. We recently performed a genome-wide association study for PD that excluded individuals known to have either a LRRK2 mutation or two PARK2 mutations. Data from the Illumina370Duo arrays were re-clustered using only white individuals with high quality intensity data, and CNV calls were made using two algorithms, PennCNV and QuantiSNP. After quality assessment, the final sample included 816 cases and 856 controls. Results varied between the two CNV calling algorithms for many regions, including the PARK2 locus (genome-wide p = 0.04 for PennCNV and p = 0.13 for QuantiSNP). However, there was consistent evidence with both algorithms for two novel genes, USP32 and DOCK5 (empirical, genome-wide p-values<0.001). PARK2 CNVs tended to be larger, and all instances that were molecularly tested were validated. In contrast, the CNVs in both novel loci were smaller and failed to replicate using real-time PCR, MLPA, and gel electrophoresis. The DOCK5 variation is more akin to a VNTR than a typical CNV and the association is likely caused by artifact due to DNA source. DNA for all the cases was derived from whole blood, while the DNA for all controls was derived from lymphoblast cell lines. The USP32 locus contains many SNPs with low minor allele frequency leading to a loss of heterozygosity that may have been spuriously interpreted by the CNV calling algorithms as support for a deletion. Thus, only the CNVs within the PARK2 locus could be molecularly validated and associated with PD susceptibility."
+        },
+        {
+            "pmid": "34560606",
+            "title": "Association between polygenetic risk scores related to sarcopenia risk and their interactions with regular exercise in a large cohort of Korean adults.",
+            "pubdate": "2021 Oct",
+            "abstract": "Sarcopenia elevates metabolic disorders in the elderly, and genetic and environmental factors influence the risk of sarcopenia. The purpose of the study was to examine the hypothesis that polygenetic variants for sarcopenic risk had interactions with metabolic disorders and lifestyles associated with sarcopenia risk in adults >50 years in a large urban hospital cohort."
+        },
+        {
+            "pmid": "38110883",
+            "title": "Exploring quantitative traits-associated copy number deletions through reanalysis of UK10K consortium whole genome sequencing cohorts.",
+            "pubdate": "2023 Dec 18",
+            "abstract": "We performed comprehensive association analyses of common high-confidence gnomAD-reported copy number deletions (CNDs) with 60 quantitative traits from UK10K consortium WGS data."
+        },
+        {
+            "pmid": "20465837",
+            "title": "Expression analysis of genes associated with human osteosarcoma tumors shows correlation of RUNX2 overexpression with poor response to chemotherapy.",
+            "pubdate": "2010 May 13",
+            "abstract": "Human osteosarcoma is the most common pediatric bone tumor. There is limited understanding of the molecular mechanisms underlying osteosarcoma oncogenesis, and a lack of good diagnostic as well as prognostic clinical markers for this disease. Recent discoveries have highlighted a potential role of a number of genes including: RECQL4, DOCK5, SPP1, RUNX2, RB1, CDKN1A, P53, IBSP, LSAMP, MYC, TNFRSF1B, BMP2, HISTH2BE, FOS, CCNB1, and CDC5L."
+        },
+        {
+            "pmid": "22837180",
+            "title": "Recurrent mutations of MYD88 and TBL1XR1 in primary central nervous system lymphomas.",
+            "pubdate": "2012 Oct 1",
+            "abstract": "Our objective was to identify the genetic changes involved in primary central nervous system lymphoma (PCNSL) oncogenesis and evaluate their clinical relevance."
+        },
+        {
+            "pmid": "26289382",
+            "title": "Over-expression of EPS15 is a favorable prognostic factor in breast cancer.",
+            "pubdate": "2015 Nov",
+            "abstract": "As a crucial player in terminating growth factor signaling, EPS15 plays important roles in many malignancies including breast cancer. To explore the potential association of EPS15 with the clinical outcome of breast cancer, we conducted gene expression survival analysis using six independent datasets, checked its expression quantitative loci and their associated genes, and explored the networking of these genes with EPS15. Our results show that over-expression of EPS15 is significantly associated with a favorable clinical outcome of breast cancer, especially in tumors harbouring a positive estrogen receptor status. 21 unique SNPs were found to be associated with EPS15 expression. Among the neighboring genes of these SNPs, five (MTUS1, DOCK5, MSRA, SLIT3 and SKAP1) are genetically connected with EPS15 and its physical partners. These genes including EPS15 also show significant concurrent expressions, and four exhibit distinct relevance regarding patient survival. High expressions of EPS15 and MSRA show a distinct combinatorial favorable survival, suggesting the clinical relevance of their co-activation. In summary, over-expression of EPS15 is a potential favorable prognostic marker in breast cancer, which can be used clinically alone or together with other genes such as MSRA to avail therapeutic decision-making."
+        }
+    ],
+    "pubmed_pmids": [
+        "38161229",
+        "38763341",
+        "40038788",
+        "38666924",
+        "19004829",
+        "40065401",
+        "28615046",
+        "32920599",
+        "25022758",
+        "32542827",
+        "29872253",
+        "22595969",
+        "16472145",
+        "38098441",
+        "21829596",
+        "34560606",
+        "38110883",
+        "20465837",
+        "22837180",
+        "26289382"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically for evidence linking DOCK5 to mean platelet volume (MPV).\n\n## Step-by-step analysis:\n\n**Searching for direct MPV associations:**\n- None of the abstracts mention mean platelet volume or platelet-related phenotypes\n- No studies report genetic variants in DOCK5 associated with MPV measurements\n- No clinical studies measuring platelet volume in DOCK5-deficient or DOCK5-mutant individuals\n\n**Searching for indirect/mechanistic links:**\n- DOCK5 is a guanine nucleotide exchange factor (GEF) for Rac1/Cdc42\n- Studies show DOCK5 roles in: cell migration, cytoskeleton regulation, kidney disease, neuronal morphogenesis, obesity, bipolar disorder\n- No studies connect DOCK5 function to megakaryocyte development, platelet biogenesis, or platelet size regulation\n- Platelet volume is determined by megakaryocyte ploidy and maturation, processes not discussed in any DOCK5 literature provided\n\n**Checking for homonym acronyms to dismiss:**\n- All DOCK5 references appear to be the gene (dedicator of cytokinesis 5), not homonyms\n- No papers need dismissal on this basis\n\n**Evaluating biological plausibility:**\n- DOCK5's known functions (cell migration, actin dynamics, GTPase signaling) are not established mechanisms in platelet size determination\n- Megakaryocyte-specific DOCK5 function is not discussed in any provided literature\n- No pathway connection to thrombopoietin signaling, c-Mpl, or other platelet volume regulators\n\n## Conclusion:\n\nThere is **no evidence** in the provided literature that DOCK5 variants or biological activity influence mean platelet volume. The gene and phenotype are not meaningfully connected through any of the studies provided.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles report any association between DOCK5 variants and mean platelet volume, nor do they discuss DOCK5's role in megakaryocyte development or platelet biogenesis. While DOCK5 is well-characterized as a regulator of cell migration and actin cytoskeleton dynamics, these functions have no established connection to platelet size determination. The literature focuses on DOCK5's roles in kidney disease, neuronal morphogenesis, obesity, and immune function\u2014none of which directly implicate platelet volume regulation. There is no biological or genetic evidence linking DOCK5 to MPV.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles report any association between DOCK5 variants and mean platelet volume, nor do they discuss DOCK5's role in megakaryocyte development or platelet biogenesis. While DOCK5 is well-characterized as a regulator of cell migration and actin cytoskeleton dynamics, these functions have no established connection to platelet size determination. The literature focuses on DOCK5's roles in kidney disease, neuronal morphogenesis, obesity, and immune function\u2014none of which directly implicate platelet volume regulation. There is no biological or genetic evidence linking DOCK5 to MPV.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "DOCK5",
+        "gene_aliases": [
+            "FLJ21034"
+        ],
+        "phenotype": "mean platelet volume",
+        "synonyms": [
+            "MPV",
+            "mean platelet size",
+            "average platelet volume",
+            "platelet volume mean"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles report any association between DOCK5 variants and mean platelet volume, nor do they discuss DOCK5's role in megakaryocyte development or platelet biogenesis. While DOCK5 is well-characterized as a regulator of cell migration and actin cytoskeleton dynamics, these functions have no established connection to platelet size determination. The literature focuses on DOCK5's roles in kidney disease, neuronal morphogenesis, obesity, and immune function\u2014none of which directly implicate platelet volume regulation. There is no biological or genetic evidence linking DOCK5 to MPV.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38351177",
+                "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                "abstract": "",
+                "year": "2024 Feb 13",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.012667,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.00124,
+                "total_cost": 0.002192
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006633,
+                "output_cost": 0.0030150000000000003,
+                "total_cost": 0.009648
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000777,
+                "output_cost": 5e-05,
+                "total_cost": 0.000827
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000147459",
+            "traits_count": 77,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_DOCK5_mean_platelet_volume.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0007984",
+                    "name": "platelet component distribution width",
+                    "score": 0.6007433281314399,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.4967747356724015,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.49125809312073243,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009270",
+                    "name": "heel bone mineral density",
+                    "score": 0.451299916709743,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001645",
+                    "name": "coronary artery disease",
+                    "score": 0.40377669762012414,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004514",
+                    "name": "bone quantitative ultrasound measurement",
+                    "score": 0.39814675731320454,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004532",
+                    "name": "serum gamma-glutamyl transferase measurement",
+                    "score": 0.38190826376156495,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.33926309284174194,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000110",
+                    "name": "bone tissue density",
+                    "score": 0.32702780205738713,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021661",
+                    "name": "coronary atherosclerosis",
+                    "score": 0.3205644425923228,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042040",
+                    "name": "level of inositol hexakisphosphate kinase 1 in blood serum",
+                    "score": 0.3192984545852107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005041",
+                    "name": "glaucoma",
+                    "score": 0.31872462960526876,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.30699301591019923,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.30630753174462516,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020260",
+                    "name": "ciliary neurotrophic factor measurement",
+                    "score": 0.30100573192911273,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009749",
+                    "name": "age at first sexual intercourse measurement",
+                    "score": 0.30019042860335615,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.29122849344453533,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.27041395778582533,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.26368602678999725,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024239",
+                    "name": "congenital anomaly of cardiovascular system",
+                    "score": 0.26368602678999725,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044445",
+                    "name": "level of transmembrane protein 185A in blood serum",
+                    "score": 0.25208581414699704,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.24751990845320657,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004531",
+                    "name": "urate measurement",
+                    "score": 0.24663222715901664,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007777",
+                    "name": "base metabolic rate measurement",
+                    "score": 0.23142664001863628,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005763",
+                    "name": "pulse pressure measurement",
+                    "score": 0.2262951459586294,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004517",
+                    "name": "arterial stiffness measurement",
+                    "score": 0.21977133258623513,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000729",
+                    "name": "ulcerative colitis",
+                    "score": 0.19935244618434889,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004627",
+                    "name": "duodenitis",
+                    "score": 0.19552022757190304,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005674",
+                    "name": "white matter microstructure measurement",
+                    "score": 0.1908979560035137,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050200",
+                    "name": "prostate specific antigen amount",
+                    "score": 0.18761539140631858,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000731",
+                    "name": "uterine fibroid",
+                    "score": 0.18398862324016352,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004736",
+                    "name": "aspartate aminotransferase measurement",
+                    "score": 0.18221581047102542,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001754",
+                    "name": "Abruptio Placentae",
+                    "score": 0.1777848854891469,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.17614380902099028,
+                    "matched": false
+                },
+                {
+                    "disease_id": "GO_0060279",
+                    "name": "positive regulation of ovulation",
+                    "score": 0.17317876644740124,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004991",
+                    "name": "Myasthenia gravis",
+                    "score": 0.1699169473557864,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009805",
+                    "name": "whole body water mass",
+                    "score": 0.16935179547860546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.16749292286807776,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004641",
+                    "name": "white matter integrity",
+                    "score": 0.1626046302552759,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.14867827058878127,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004346",
+                    "name": "neuroimaging measurement",
+                    "score": 0.14006288716257914,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005423",
+                    "name": "adolescent idiopathic scoliosis",
+                    "score": 0.13182463134606154,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011060",
+                    "name": "early-onset non-syndromic cataract",
+                    "score": 0.11374047523390589,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008315",
+                    "name": "prostate cancer",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1331",
+                    "name": "Familial prostate cancer",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_98994",
+                    "name": "Total congenital cataract",
+                    "score": 0.09966802313858168,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_98992",
+                    "name": "Partial congenital cataract",
+                    "score": 0.09703550072156025,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1377",
+                    "name": "Cataract-microcornea syndrome",
+                    "score": 0.09608329465173643,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020376",
+                    "name": "early-onset nuclear cataract",
+                    "score": 0.09308561602461748,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020379",
+                    "name": "early-onset zonular cataract",
+                    "score": 0.08924080493358302,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010952",
+                    "name": "hereditary hyperferritinemia with congenital cataracts",
+                    "score": 0.08200237815744163,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011430",
+                    "name": "pulverulent cataract",
+                    "score": 0.08196172437342633,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015998",
+                    "name": "isolated ectopia lentis",
+                    "score": 0.07991055617992622,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_98993",
+                    "name": "Posterior polar cataract",
+                    "score": 0.07930848185154503,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.07873671692627597,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_98985",
+                    "name": "Cataract with Y-shaped suture opacities",
+                    "score": 0.07498610993839407,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012260",
+                    "name": "cataract 35",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013859",
+                    "name": "cataract 38",
+                    "score": 0.07291810532929167,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007289",
+                    "name": "cataract 13 with adult I phenotype",
+                    "score": 0.07291810532929167,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_98988",
+                    "name": "Anterior polar cataract",
+                    "score": 0.0704503385107053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000668",
+                    "name": "preeclampsia",
+                    "score": 0.06857317001535403,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020143",
+                    "name": "amp kinase (alpha2beta2gamma1) measurement",
+                    "score": 0.0678622440634395,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005129",
+                    "name": "cataract",
+                    "score": 0.061470369330433025,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0010482",
+                    "name": "body fat mass",
+                    "score": 0.061380215932086625,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0009917",
+                    "name": "Persistent pupillary membrane",
+                    "score": 0.057358793447065716,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007788",
+                    "name": "BMI-adjusted waist-hip ratio",
+                    "score": 0.05613166716942055,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004343",
+                    "name": "waist-hip ratio",
+                    "score": 0.055537524789798745,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_88632",
+                    "name": "Familial ocular anterior segment mesenchymal dysgenesis",
+                    "score": 0.053648211706031325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1376",
+                    "name": "Congenital cataract - ichthyosis",
+                    "score": 0.05269469568094478,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008924",
+                    "name": "congenital cataract-ichthyosis syndrome",
+                    "score": 0.05269469568094478,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012701",
+                    "name": "cataract 12 multiple types",
+                    "score": 0.05266512929257001,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007328",
+                    "name": "influenza",
+                    "score": 0.05248033936522765,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.052358348991367945,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014673",
+                    "name": "cataract 44",
+                    "score": 0.05170422167038978,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007346",
+                    "name": "cochleosaccular degeneration-cataract syndrome",
+                    "score": 0.05157856451979698,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_3233",
+                    "name": "Cochleosaccular degeneration - cataract",
+                    "score": 0.05157856451979698,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020364",
+                    "name": "posterior polymorphous corneal dystrophy",
+                    "score": 0.051467690563391566,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38351177",
+                    "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                    "abstract": "",
+                    "year": "2024 Feb 13",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "platelet volume\nplatelet count",
+                "input_tokens": 777,
+                "output_tokens": 10
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.4967747356724015,
+        "raw_response": "Let me analyze the provided literature systematically for evidence linking DOCK5 to mean platelet volume (MPV).\n\n## Step-by-step analysis:\n\n**Searching for direct MPV associations:**\n- None of the abstracts mention mean platelet volume or platelet-related phenotypes\n- No studies report genetic variants in DOCK5 associated with MPV measurements\n- No clinical studies measuring platelet volume in DOCK5-deficient or DOCK5-mutant individuals\n\n**Searching for indirect/mechanistic links:**\n- DOCK5 is a guanine nucleotide exchange factor (GEF) for Rac1/Cdc42\n- Studies show DOCK5 roles in: cell migration, cytoskeleton regulation, kidney disease, neuronal morphogenesis, obesity, bipolar disorder\n- No studies connect DOCK5 function to megakaryocyte development, platelet biogenesis, or platelet size regulation\n- Platelet volume is determined by megakaryocyte ploidy and maturation, processes not discussed in any DOCK5 literature provided\n\n**Checking for homonym acronyms to dismiss:**\n- All DOCK5 references appear to be the gene (dedicator of cytokinesis 5), not homonyms\n- No papers need dismissal on this basis\n\n**Evaluating biological plausibility:**\n- DOCK5's known functions (cell migration, actin dynamics, GTPase signaling) are not established mechanisms in platelet size determination\n- Megakaryocyte-specific DOCK5 function is not discussed in any provided literature\n- No pathway connection to thrombopoietin signaling, c-Mpl, or other platelet volume regulators\n\n## Conclusion:\n\nThere is **no evidence** in the provided literature that DOCK5 variants or biological activity influence mean platelet volume. The gene and phenotype are not meaningfully connected through any of the studies provided.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles report any association between DOCK5 variants and mean platelet volume, nor do they discuss DOCK5's role in megakaryocyte development or platelet biogenesis. While DOCK5 is well-characterized as a regulator of cell migration and actin cytoskeleton dynamics, these functions have no established connection to platelet size determination. The literature focuses on DOCK5's roles in kidney disease, neuronal morphogenesis, obesity, and immune function\u2014none of which directly implicate platelet volume regulation. There is no biological or genetic evidence linking DOCK5 to MPV.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "38161229",
+            "38763341",
+            "40038788",
+            "38666924",
+            "19004829",
+            "40065401",
+            "28615046",
+            "32920599",
+            "25022758",
+            "32542827",
+            "29872253",
+            "22595969",
+            "16472145",
+            "38098441",
+            "21829596",
+            "34560606",
+            "38110883",
+            "20465837",
+            "22837180",
+            "26289382"
+        ]
+    }
+}

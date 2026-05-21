@@ -1,0 +1,446 @@
+{
+    "gene_name": "RASAL3",
+    "phenotype": "Eosinophils/100 leukocytes in Blood by Automated count",
+    "synonyms": [
+        "Automated eosinophil count",
+        "Eosinophil percentage in blood",
+        "Blood eosinophil differential count",
+        "Eosinophils as percentage of white blood cells",
+        "Automated differential eosinophil count",
+        "Eosinophil relative count",
+        "Eosinophil proportion in leukocytes"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "30047926",
+            "title": "Stromal epigenetic alterations drive metabolic and neuroendocrine prostate cancer reprogramming.",
+            "pubdate": "2018 Oct 1",
+            "abstract": "Prostate cancer is an androgen-dependent disease subject to interactions between the tumor epithelium and its microenvironment. Here, we found that epigenetic changes in prostatic cancer-associated fibroblasts (CAF) initiated a cascade of stromal-epithelial interactions. This facilitated lethal prostate cancer growth and development of resistance to androgen signaling deprivation therapy (ADT). We identified a Ras inhibitor, RASAL3, as epigenetically silenced in human prostatic CAF, leading to oncogenic Ras activity driving macropinocytosis-mediated glutamine synthesis. Interestingly, ADT further promoted RASAL3 epigenetic silencing and glutamine secretion by prostatic fibroblasts. In an orthotopic xenograft model, subsequent inhibition of macropinocytosis and glutamine transport resulted in antitumor effects. Stromal glutamine served as a source of energy through anaplerosis and as a mediator of neuroendocrine differentiation for prostate adenocarcinoma. Antagonizing the uptake of glutamine restored sensitivity to ADT in a castration-resistant xenograft model. In validating these findings, we found that prostate cancer patients on ADT with therapeutic resistance had elevated blood glutamine levels compared with those with therapeutically responsive disease (odds ratio = 7.451, P = 0.02). Identification of epigenetic regulation of Ras activity in prostatic CAF revealed RASAL3 as a sensor for metabolic and neuroendocrine reprogramming in prostate cancer patients failing ADT."
+        },
+        {
+            "pmid": "34777356",
+            "title": "RASAL3 Is a Putative RasGAP Modulating Inflammatory Response by Neutrophils.",
+            "pubdate": "2021",
+            "abstract": "As first responder cells in host defense, neutrophils must be carefully regulated to prevent collateral tissue injury. However, the intracellular events that titrate the neutrophil's response to inflammatory stimuli remain poorly understood. As a molecular switch, Ras activity is tightly regulated by Ras GTPase activating proteins (RasGAP) to maintain cellular active-inactive states. Here, we show that RASAL3, a RasGAP, is highly expressed in neutrophils and that its expression is upregulated by exogenous stimuli in neutrophils. RASAL3 deficiency triggers augmented neutrophil responses and enhanced immune activation in acute inflammatory conditions. Consequently, mice lacking RASAL3 (RASAL3-KO) demonstrate accelerated mortality in a septic shock model via induction of severe organ damage and hyperinflammatory response. The excessive neutrophilic hyperinflammation and increased mortality were recapitulated in a mouse model of sickle cell disease, which we found to have low neutrophil RASAL3 expression upon LPS activation. Thus, RASAL3 functions as a RasGAP that negatively regulates the cellular activity of neutrophils to modulate the inflammatory response. These results demonstrate that RASAL3 could serve as a therapeutic target to regulate excessive inflammation in sepsis and many inflammatory disease states."
+        },
+        {
+            "pmid": "31627186",
+            "title": "Epigenetic changes in fibroblasts drive cancer metabolism and differentiation.",
+            "pubdate": "2019 Dec",
+            "abstract": "Genomic changes that drive cancer initiation and progression contribute to the co-evolution of the adjacent stroma. The nature of the stromal reprogramming involves differential DNA methylation patterns and levels that change in response to the tumor and systemic therapeutic intervention. Epigenetic reprogramming in carcinoma-associated fibroblasts are robust biomarkers for cancer progression and have a transcriptional impact that support cancer epithelial progression in a paracrine manner. For prostate cancer, promoter hypermethylation and silencing of the RasGAP, RASAL3 that resulted in the activation of Ras signaling in carcinoma-associated fibroblasts. Stromal Ras activity initiated a process of macropinocytosis that provided prostate cancer epithelia with abundant glutamine for metabolic conversion to fuel its proliferation and a signal to transdifferentiate into a neuroendocrine phenotype. This epigenetic oncogenic metabolic/signaling axis seemed to be further potentiated by androgen receptor signaling antagonists and contributed to therapeutic resistance. Intervention of stromal signaling may complement conventional therapies targeting the cancer cell."
+        },
+        {
+            "pmid": "28619727",
+            "title": "RNA-seq implicates deregulation of the immune system in the pathogenesis of diverticulitis.",
+            "pubdate": "2017 Sep 1",
+            "abstract": "Individuals with diverticula or outpouchings of the colonic mucosa and submucosa through the colonic wall have diverticulosis, which is usually asymptomatic. In 10-25% of individuals, the diverticula become inflamed, resulting in diverticulitis. Very little is known about the pathophysiology or gene regulatory pathways involved in the development of diverticulitis. To identify these pathways, we deep sequenced RNAs isolated from full-thickness sections of sigmoid colon from diverticulitis patients and control individuals. Specifically for diverticulitis cases, we analyzed tissue adjacent to areas affected by chronic disease. Since the tissue was collected during elective sigmoid resection, the disease was in a quiescent state. A comparison of differentially expressed genes found that gene ontology (GO) pathways associated with the immune response were upregulated in diverticulitis patients compared with nondiverticulosis controls. Next, weighted gene coexpression network analysis was performed to identify the interaction among coexpressed genes. This analysis revealed RASAL3, SASH3, PTPRC, and INPP5D as hub genes within the brown module eigengene, which highly correlated (r = 0.67, P = 0.0004) with diverticulitis. Additionally, we identified elevated expression of downstream interacting genes. In summary, transcripts associated with the immune response were upregulated in adjacent tissue from the sigmoid colons of chronic, recurrent diverticulitis patients. Further elucidating the genetic or epigenetic mechanisms associated with these alterations can help identify those at risk for chronic disease and may assist in clinical decision management.NEW & NOTEWORTHY By using an unbiased approach to analyze transcripts expressed in unaffected colonic tissues adjacent to those affected by chronic diverticulitis, our study implicates that a defect in the immune response may be involved in the development of the disease. This finding expands on the current data that suggest the pathophysiology of diverticulitis is mediated by dietary, age, and obesity-related factors. Further characterizing the immunologic differences in diverticulitis may better inform clinical decision-making."
+        },
+        {
+            "pmid": "32514133",
+            "title": "Digenic inheritance of subclinical variants in Noonan Syndrome patients: an alternative pathogenic model?",
+            "pubdate": "2020 Oct",
+            "abstract": "Noonan syndrome (NS) is an autosomal-dominant disorder with variable expressivity and locus heterogeneity. Despite several RAS pathway genes were implicated in NS, 20-30% of patients remain without molecular diagnosis, suggesting the involvement of further genes or multiple mechanisms. Eight patients out of 60, negative for conventional NS mutation analysis, with heterogeneous NS phenotype were investigated by means of target resequencing of 26 RAS/MAPK pathway genes. A trio was further characterized by means of whole-exome sequencing. Protein modeling and in silico prediction of protein stability allowed to identify possible pathogenic RAS pathway variants in four NS patients. A new c.355T>C variant in LZTR1 was found in patient 43. Two patients co-inherited variants in LRP1 and LZTR1 (patient 53), or LRP1 and SOS1 genes (patient 67). The forth patient (56) carried a compound heterozygote of RASAL3 gene variants and also an A2ML1 variant. While these subclinical variants are singularly present in healthy parents, they co-segregate in patients, suggesting their addictive effect and supporting a digenic inheritance, as alternative model to a more common monogenic transmission. The ERK1/2 and SAPK/JNK activation state, assessed on immortalized lymphocytes from patients 53 and 67 showed highest phosphorylation levels compared to their asymptomatic parents. These findings together with the lack of their co-occurrence in the 1000Genomes database strengthen the hypothesis of digenic inheritance in a subset of NS patients. This study suggests caution in the exclusion of subclinical variants that might play a pathogenic role providing new insights for alternative hereditary mechanisms."
+        },
+        {
+            "pmid": "33292275",
+            "title": "Assessing immune infiltration and the tumor microenvironment for the diagnosis and prognosis of sarcoma.",
+            "pubdate": "2020 Dec 2",
+            "abstract": "Sarcomas, cancers originating from mesenchymal cells, are comprehensive tumors with poor prognoses, yet their tumorigenic mechanisms are largely unknown. In this study, we characterize infiltrating immune cells and analyze immune scores to identify the molecular mechanism of immunologic response to sarcomas."
+        },
+        {
+            "pmid": "26503545",
+            "title": "Identification of potential mutations and genomic alterations in the epithelial and spindle cell components of biphasic synovial sarcomas using a human exome SNP chip.",
+            "pubdate": "2015 Oct 27",
+            "abstract": "Synovial sarcoma (SS) is one of the most aggressive soft-tissue sarcomas and is noted for late local recurrence and metastasis. It is of uncertain histological origin and exhibits a biphasic histopathological form involving both the mesenchyme and epithelium. Thus, its diagnosis and therapy remain a huge challenge for clinicians and pathologists. This study aimed to determine whether differential morphological-associated genomic changes could aid in ascertaining the histogenesis of SS and to determine whether these sarcomas showed some specific mutated genes between epithelial and spindle cells that would promote tumor invasion and metastasis."
+        }
+    ],
+    "pubmed_pmids": [
+        "30047926",
+        "34777356",
+        "31627186",
+        "28619727",
+        "32514133",
+        "33292275",
+        "26503545"
+    ],
+    "llm_raw_response": "Let me analyze the provided articles systematically.\n\n**Step 1: Review each article for relevance to RASAL3 and Eosinophils/100 leukocytes in Blood**\n\n1. **PMID 30047926** - Prostate cancer, RASAL3 epigenetically silenced in fibroblasts. No mention of eosinophils or blood cell counts.\n\n2. **PMID 34777356** - RASAL3 as RasGAP modulating inflammatory response by neutrophils. Focuses on neutrophil regulation, not eosinophils. No measurement of eosinophil counts.\n\n3. **PMID 31627186** - Epigenetic changes in fibroblasts, RASAL3 in prostate cancer context. No mention of eosinophils or blood cell counts.\n\n4. **PMID 28619727** - RNA-seq in diverticulitis, RASAL3 identified as hub gene in immune response pathway. Discusses immune deregulation but does not measure eosinophil counts specifically.\n\n5. **PMID 32514133** - Noonan Syndrome, RASAL3 variants in digenic inheritance model. No mention of eosinophils or automated blood counts.\n\n6. **PMID 33292275** - Sarcoma immune infiltration. Title only, no RASAL3 mention in abstract.\n\n7. **PMID 26503545** - Synovial sarcoma genomic alterations. No RASAL3 or eosinophil mention.\n\n**Step 2: Assess evidence quality**\n\nNone of the articles:\n- Directly measure eosinophil counts (automated or manual)\n- Report genetic variants in RASAL3 associated with eosinophil levels\n- Provide human genetic association data linking RASAL3 to eosinophil phenotypes\n\n**Step 3: Consider biological plausibility**\n\nPMID 34777356 shows RASAL3 regulates neutrophil inflammatory responses. While this demonstrates RASAL3's role in immune cell regulation, neutrophils and eosinophils are distinct cell types with different regulatory mechanisms. This provides weak biological plausibility but no direct evidence.\n\n**Step 4: Determine category**\n\n- **Established**: No human genetic studies showing RASAL3 variants cause eosinophil count changes. \u2717\n- **Existing**: No credible study reports RASAL3 variation associated with eosinophil counts. \u2717\n- **Hypothesized**: RASAL3's role in immune cell regulation (neutrophils) suggests possible relevance to other immune cells, but evidence is indirect and limited. \u2713\n- **Novel**: There is some biological relevance through immune regulation pathways. \u2717\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While RASAL3 is demonstrated to regulate inflammatory responses in neutrophils through RasGAP activity, no studies directly measure or associate RASAL3 variants with eosinophil counts in blood. The biological plausibility exists through RASAL3's role in immune cell regulation and inflammatory pathways, but this is indirect evidence without specific measurement of the eosinophil phenotype. No human genetic association studies link RASAL3 to automated eosinophil counts.</justification>\n  <pmids>\n    <pmid>34777356</pmid>\n    <pmid>28619727</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Hypothesized",
+        "justification": "While RASAL3 is demonstrated to regulate inflammatory responses in neutrophils through RasGAP activity, no studies directly measure or associate RASAL3 variants with eosinophil counts in blood. The biological plausibility exists through RASAL3's role in immune cell regulation and inflammatory pathways, but this is indirect evidence without specific measurement of the eosinophil phenotype. No human genetic association studies link RASAL3 to automated eosinophil counts.",
+        "pmids": [
+            "34777356",
+            "28619727"
+        ]
+    },
+    "api_response": {
+        "gene_name": "RASAL3",
+        "gene_aliases": [
+            "FLJ21438"
+        ],
+        "phenotype": "Eosinophils/100 leukocytes in Blood by Automated count",
+        "synonyms": [
+            "Automated eosinophil count",
+            "Eosinophil percentage in blood",
+            "Blood eosinophil differential count",
+            "Eosinophils as percentage of white blood cells",
+            "Automated differential eosinophil count",
+            "Eosinophil relative count",
+            "Eosinophil proportion in leukocytes"
+        ],
+        "verdict": "Hypothesized",
+        "justification": "While RASAL3 is demonstrated to regulate inflammatory responses in neutrophils through RasGAP activity, no studies directly measure or associate RASAL3 variants with eosinophil counts in blood. The biological plausibility exists through RASAL3's role in immune cell regulation and inflammatory pathways, but this is indirect evidence without specific measurement of the eosinophil phenotype. No human genetic association studies link RASAL3 to automated eosinophil counts.",
+        "articles_found": 7,
+        "cited_articles": [
+            {
+                "pmid": "34777356",
+                "title": "RASAL3 Is a Putative RasGAP Modulating Inflammatory Response by Neutrophils.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34777356/"
+            },
+            {
+                "pmid": "28619727",
+                "title": "RNA-seq implicates deregulation of the immune system in the pathogenesis of diverticulitis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28619727/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "34662886",
+                "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                "abstract": "",
+                "year": "2021 Nov",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34662886",
+                "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                "abstract": "",
+                "year": "2021 Nov",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34662886",
+                "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                "abstract": "",
+                "year": "2021 Nov",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.011207000000000002,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.001012,
+                "output_cost": 0.002415,
+                "total_cost": 0.0034270000000000004
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.003032,
+                "output_cost": 0.00414,
+                "total_cost": 0.0071719999999999996
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000438,
+                "output_cost": 0.00017,
+                "total_cost": 0.000608
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000105122",
+            "traits_count": 24,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_RASAL3_Eosinophils_100_leukocytes_in_Blood_by_Automated_count.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.5867675367861943,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007990",
+                    "name": "neutrophil percentage of leukocytes",
+                    "score": 0.5276406400272404,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007993",
+                    "name": "lymphocyte percentage of leukocytes",
+                    "score": 0.5081836444196351,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.44809212766266293,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_2043196",
+                    "name": "level of Rap guanine nucleotide exchange factor 1 in blood serum",
+                    "score": 0.2945944620219276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.2910657985641364,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.2903414723789473,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0800871",
+                    "name": "X-24307 measurement",
+                    "score": 0.2869701830733012,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803539",
+                    "name": "basophil measurement",
+                    "score": 0.23514023314022803,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_2041441",
+                    "name": "level of protein argonaute-1 in blood serum",
+                    "score": 0.20828989856398225,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044397",
+                    "name": "level of microtubule-associated tumor suppressor candidate 2 in blood serum",
+                    "score": 0.13243665316896175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042862",
+                    "name": "level of N-acetylmuramoyl-L-alanine amidase in blood serum",
+                    "score": 0.11201720503583872,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021067",
+                    "name": "mediastinal germ cell tumor",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003025",
+                    "name": "acute megakaryoblastic leukaemia",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005763",
+                    "name": "pulse pressure measurement",
+                    "score": 0.1033626559271526,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040446",
+                    "name": "level of V(D)J recombination-activating protein 1 in blood serum",
+                    "score": 0.08314323156587285,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045337",
+                    "name": "macrophage scavenger receptor types I and II level",
+                    "score": 0.08037769847485644,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040936",
+                    "name": "level of cyclin-Y-like protein 1 in blood serum",
+                    "score": 0.08032301794694499,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000571",
+                    "name": "lung adenocarcinoma",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803193",
+                    "name": "trem-like transcript 1 protein measurement",
+                    "score": 0.06882230332606283,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042205",
+                    "name": "level of protein lin-7 homolog A in blood serum",
+                    "score": 0.06691727995101407,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0801951",
+                    "name": "protein LDOC1 measurement",
+                    "score": 0.06292890005472591,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042739",
+                    "name": "level of protein kinase C and casein kinase substrate in neurons protein 1 in blood serum",
+                    "score": 0.06126744774970742,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003872",
+                    "name": "colitis",
+                    "score": 0.053958658783966454,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "34662886",
+                    "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2021 Nov",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34662886",
+                    "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2021 Nov",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34662886",
+                    "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2021 Nov",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "eosinophil count\nneutrophil percentage of leukocytes\nlymphocyte percentage of leukocytes\nbasophil measurement",
+                "input_tokens": 438,
+                "output_tokens": 34
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.5276406400272404,
+        "raw_response": "Let me analyze the provided articles systematically.\n\n**Step 1: Review each article for relevance to RASAL3 and Eosinophils/100 leukocytes in Blood**\n\n1. **PMID 30047926** - Prostate cancer, RASAL3 epigenetically silenced in fibroblasts. No mention of eosinophils or blood cell counts.\n\n2. **PMID 34777356** - RASAL3 as RasGAP modulating inflammatory response by neutrophils. Focuses on neutrophil regulation, not eosinophils. No measurement of eosinophil counts.\n\n3. **PMID 31627186** - Epigenetic changes in fibroblasts, RASAL3 in prostate cancer context. No mention of eosinophils or blood cell counts.\n\n4. **PMID 28619727** - RNA-seq in diverticulitis, RASAL3 identified as hub gene in immune response pathway. Discusses immune deregulation but does not measure eosinophil counts specifically.\n\n5. **PMID 32514133** - Noonan Syndrome, RASAL3 variants in digenic inheritance model. No mention of eosinophils or automated blood counts.\n\n6. **PMID 33292275** - Sarcoma immune infiltration. Title only, no RASAL3 mention in abstract.\n\n7. **PMID 26503545** - Synovial sarcoma genomic alterations. No RASAL3 or eosinophil mention.\n\n**Step 2: Assess evidence quality**\n\nNone of the articles:\n- Directly measure eosinophil counts (automated or manual)\n- Report genetic variants in RASAL3 associated with eosinophil levels\n- Provide human genetic association data linking RASAL3 to eosinophil phenotypes\n\n**Step 3: Consider biological plausibility**\n\nPMID 34777356 shows RASAL3 regulates neutrophil inflammatory responses. While this demonstrates RASAL3's role in immune cell regulation, neutrophils and eosinophils are distinct cell types with different regulatory mechanisms. This provides weak biological plausibility but no direct evidence.\n\n**Step 4: Determine category**\n\n- **Established**: No human genetic studies showing RASAL3 variants cause eosinophil count changes. \u2717\n- **Existing**: No credible study reports RASAL3 variation associated with eosinophil counts. \u2717\n- **Hypothesized**: RASAL3's role in immune cell regulation (neutrophils) suggests possible relevance to other immune cells, but evidence is indirect and limited. \u2713\n- **Novel**: There is some biological relevance through immune regulation pathways. \u2717\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While RASAL3 is demonstrated to regulate inflammatory responses in neutrophils through RasGAP activity, no studies directly measure or associate RASAL3 variants with eosinophil counts in blood. The biological plausibility exists through RASAL3's role in immune cell regulation and inflammatory pathways, but this is indirect evidence without specific measurement of the eosinophil phenotype. No human genetic association studies link RASAL3 to automated eosinophil counts.</justification>\n  <pmids>\n    <pmid>34777356</pmid>\n    <pmid>28619727</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "30047926",
+            "34777356",
+            "31627186",
+            "28619727",
+            "32514133",
+            "33292275",
+            "26503545"
+        ]
+    }
+}

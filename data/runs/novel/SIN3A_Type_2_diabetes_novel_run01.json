@@ -1,0 +1,663 @@
+{
+    "gene_name": "SIN3A",
+    "phenotype": "Type 2 diabetes",
+    "synonyms": [
+        "T2DM",
+        "Type 2 diabetes mellitus",
+        "Non-insulin-dependent diabetes mellitus",
+        "NIDDM",
+        "Adult-onset diabetes",
+        "Insulin-resistant diabetes"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "34921686",
+            "title": "Human and mouse muscle transcriptomic analyses identify insulin receptor mRNA downregulation in hyperinsulinemia-associated insulin resistance.",
+            "pubdate": "2022 Jan",
+            "abstract": "Hyperinsulinemia is commonly viewed as a compensatory response to insulin resistance, yet studies have demonstrated that chronically elevated insulin may also drive insulin resistance. The molecular mechanisms underpinning this potentially cyclic process remain poorly defined, especially on a transcriptome-wide level. Transcriptomic meta-analysis in >450\u00a0human samples demonstrated that fasting insulin reliably and negatively correlated with INSR mRNA in skeletal muscle. To establish causality and study the direct effects of prolonged exposure to excess insulin in muscle cells, we incubated C2C12\u00a0myotubes with elevated insulin for 16\u00a0h, followed by 6\u00a0h of serum starvation, and established that acute AKT and ERK signaling were attenuated in this model of in vitro hyperinsulinemia. Global RNA-sequencing of cells both before and after nutrient withdrawal highlighted genes in the insulin receptor (INSR) signaling, FOXO signaling, and glucose metabolism pathways indicative of 'hyperinsulinemia' and 'starvation' programs. Consistently, we observed that hyperinsulinemia led to a substantial reduction in Insr gene expression, and subsequently a reduced surface INSR and total INSR protein, both in vitro and in vivo. Bioinformatic modeling combined with RNAi identified SIN3A as a negative regulator of Insr mRNA (and JUND, MAX, and MXI as positive regulators of Irs2\u00a0mRNA). Together, our analysis identifies mechanisms which may explain the cyclic processes underlying hyperinsulinemia-induced insulin resistance in muscle, a process directly relevant to the etiology and disease progression of type 2 diabetes."
+        },
+        {
+            "pmid": "36790478",
+            "title": "Skeletal muscle and intermuscular adipose tissue gene expression profiling identifies new biomarkers with prognostic significance for insulin resistance progression and intervention response.",
+            "pubdate": "2023 May",
+            "abstract": "Although insulin resistance often leads to type 2 diabetes mellitus, its early stages are often unrecognised, thus reducing the probability of successful prevention and intervention. Moreover, treatment efficacy is affected by the genetics of the individual. We used gene expression profiles from a cross-sectional study to identify potential candidate genes for the prediction of diabetes risk and intervention response."
+        },
+        {
+            "pmid": "18464933",
+            "title": "Development of type 2 diabetes following intrauterine growth retardation in rats is associated with progressive epigenetic silencing of Pdx1.",
+            "pubdate": "2008 Jun",
+            "abstract": "Intrauterine growth retardation (IUGR) has been linked to the onset of diseases in adulthood, including type 2 diabetes, and has been proposed to result from altered gene regulation patterns due to epigenetic modifications of developmental genes. To determine whether epigenetic modifications may play a role in the development of adult diabetes following IUGR, we used a rodent model of IUGR that expresses lower levels of Pdx1, a pancreatic and duodenal homeobox 1 transcription factor critical for beta cell function and development, which develops diabetes in adulthood. We found that expression of Pdx1 was permanently reduced in IUGR beta cells and underwent epigenetic modifications throughout development. The fetal IUGR state was characterized by loss of USF-1 binding at the proximal promoter of Pdx1, recruitment of the histone deacetylase 1 (HDAC1) and the corepressor Sin3A, and deacetylation of histones H3 and H4. Following birth, histone 3 lysine 4 (H3K4) was demethylated and histone 3 lysine 9 (H3K9) was methylated. During the neonatal period, these epigenetic changes and the reduction in Pdx1 expression could be reversed by HDAC inhibition. After the onset of diabetes in adulthood, the CpG island in the proximal promoter was methylated, resulting in permanent silencing of the Pdx1 locus. These results provide insight into the development of type 2 diabetes following IUGR and we believe they are the first to describe the ontogeny of chromatin remodeling in vivo from the fetus to the onset of disease in adulthood."
+        },
+        {
+            "pmid": "32991815",
+            "title": "Senescence of Alveolar Type 2 Cells Drives Progressive Pulmonary Fibrosis.",
+            "pubdate": "2021 Mar 15",
+            "abstract": "Rationale: Idiopathic pulmonary fibrosis (IPF) is an insidious and fatal interstitial lung disease associated with declining pulmonary function. Accelerated aging, loss of epithelial progenitor cell function and/or numbers, and cellular senescence are implicated in the pathogenies of IPF.Objectives: We sought to investigate the role of alveolar type 2 (AT2) cellular senescence in initiation and/or progression of pulmonary fibrosis and therapeutic potential of targeting senescence-related pathways and senescent cells.Methods: Epithelial cells of 9 control donor proximal and distal lung tissues and 11 IPF fibrotic lung tissues were profiled by single-cell RNA sequencing to assesses the contribution of epithelial cells to the senescent cell fraction for IPF. A novel mouse model of conditional AT2 cell senescence was generated to study the role of cellular senescence in pulmonary fibrosis.Measurements and Main Results: We show that AT2 cells isolated from IPF lung tissue exhibit characteristic transcriptomic features of cellular senescence. We used conditional loss of Sin3a in adult mouse AT2 cells to initiate a program of p53-dependent cellular senescence, AT2 cell depletion, and spontaneous, progressive pulmonary fibrosis. We establish that senescence rather than loss of AT2 cells promotes progressive fibrosis and show that either genetic or pharmacologic interventions targeting p53 activation or senescence block fibrogenesis.Conclusions: Senescence of AT2 cells is sufficient to drive progressive pulmonary fibrosis. Early attenuation of senescence-related pathways and elimination of senescent cells are promising therapeutic approaches to prevent pulmonary fibrosis."
+        },
+        {
+            "pmid": "10508514",
+            "title": "Rett syndrome is caused by mutations in X-linked MECP2, encoding methyl-CpG-binding protein 2.",
+            "pubdate": "1999 Oct",
+            "abstract": "Rett syndrome (RTT, MIM 312750) is a progressive neurodevelopmental disorder and one of the most common causes of mental retardation in females, with an incidence of 1 in 10,000-15,000 (ref. 2). Patients with classic RTT appear to develop normally until 6-18 months of age, then gradually lose speech and purposeful hand use, and develop microcephaly, seizures, autism, ataxia, intermittent hyperventilation and stereotypic hand movements. After initial regression, the condition stabilizes and patients usually survive into adulthood. As RTT occurs almost exclusively in females, it has been proposed that RTT is caused by an X-linked dominant mutation with lethality in hemizygous males. Previous exclusion mapping studies using RTT families mapped the locus to Xq28 (refs 6,9,10,11). Using a systematic gene screening approach, we have identified mutations in the gene (MECP2 ) encoding X-linked methyl-CpG-binding protein 2 (MeCP2) as the cause of some cases of RTT. MeCP2 selectively binds CpG dinucleotides in the mammalian genome and mediates transcriptional repression through interaction with histone deacetylase and the corepressor SIN3A (refs 12,13). In 5 of 21 sporadic patients, we found 3 de novo missense mutations in the region encoding the highly conserved methyl-binding domain (MBD) as well as a de novo frameshift and a de novo nonsense mutation, both of which disrupt the transcription repression domain (TRD). In two affected half-sisters of a RTT family, we found segregation of an additional missense mutation not detected in their obligate carrier mother. This suggests that the mother is a germline mosaic for this mutation. Our study reports the first disease-causing mutations in RTT and points to abnormal epigenetic regulation as the mechanism underlying the pathogenesis of RTT."
+        },
+        {
+            "pmid": "37642942",
+            "title": "A novel molecular class that recruits HDAC/MECP2 complexes to PU.1 motifs reduces neuroinflammation.",
+            "pubdate": "2023 Nov 6",
+            "abstract": "Pervasive neuroinflammation occurs in many neurodegenerative diseases, including Alzheimer's disease (AD). SPI1/PU.1 is a transcription factor located at a genome-wide significant AD-risk locus and its reduced expression is associated with delayed onset of AD. We analyzed single-cell transcriptomic datasets from microglia of human AD patients and found an enrichment of PU.1-binding motifs in the differentially expressed genes. In hippocampal tissues from transgenic mice with neurodegeneration, we found vastly increased genomic PU.1 binding. We then screened for PU.1 inhibitors using a PU.1 reporter cell line and discovered A11, a molecule with anti-inflammatory efficacy and nanomolar potency. A11 regulated genes putatively by recruiting a repressive complex containing MECP2, HDAC1, SIN3A, and DNMT3A to PU.1 motifs, thus representing a novel mechanism and class of molecules. In mouse models of AD, A11 ameliorated neuroinflammation, loss of neuronal integrity, AD pathology, and improved cognitive performance. This study uncovers a novel class of anti-inflammatory molecules with therapeutic potential for neurodegenerative disorders."
+        },
+        {
+            "pmid": "24440532",
+            "title": "Transcriptional co-repressors and memory storage.",
+            "pubdate": "2014 May",
+            "abstract": "Epigenetic modifications are a central mechanism for regulating chromatin structure and gene expression in the brain. A wide array of histone- and DNA-modifying enzymes have been identified as critical regulators of neuronal function, memory formation, and as causative agents in neurodevelopmental and neuropsychiatric disorders. Chromatin modifying enzymes are frequently incorporated into large multi-protein co-activator and co-repressor complexes, where the activity of multiple enzymes is both spatially and temporally coordinated. In this review, we discuss negative regulation of gene expression by co-repressor complexes, and the role of co-repressors and their binding partners in neuronal function, memory, and disease."
+        },
+        {
+            "pmid": "36399132",
+            "title": "DNA methylation episignature for Witteveen-Kolk syndrome due to SIN3A haploinsufficiency.",
+            "pubdate": "2023 Jan",
+            "abstract": "Witteveen-Kolk syndrome (WITKOS) is a rare, autosomal dominant neurodevelopmental disorder caused by heterozygous loss-of-function alterations in the SIN3A gene. WITKOS has variable expressivity that commonly overlaps with other neurodevelopmental disorders. In this study, we characterized a distinct DNA methylation epigenetic signature (episignature) distinguishing WITKOS from unaffected individuals as well as individuals with other neurodevelopmental disorders with episignatures and described 9 previously unpublished individuals with SIN3A haploinsufficiency."
+        },
+        {
+            "pmid": "22216833",
+            "title": "Chromosome 15q24 microdeletion syndrome.",
+            "pubdate": "2012 Jan 4",
+            "abstract": "Chromosome 15q24 microdeletion syndrome is a recently described rare microdeletion syndrome that has been reported in 19 individuals. It is characterized by growth retardation, intellectual disability, and distinct facial features including long face with high anterior hairline, hypertelorism, epicanthal folds, downslanting palpebral fissures, sparse and broad medial eyebrows, broad and/or depressed nasal bridge, small mouth, long smooth philtrum, and full lower lip. Other common findings include skeletal and digital abnormalities, genital abnormalities in males, hypotonia, behavior problems, recurrent infections, and eye problems. Other less frequent findings include hearing loss, growth hormone deficiency, hernias, and obesity. Congenital malformations, while rare, can be severe and include structural brain anomalies, cardiovascular malformations, congenital diaphragmatic hernia, intestinal atresia, imperforate anus, and myelomeningocele. Karyotypes are typically normal, and the deletions were detected in these individuals by array comparative genomic hybridization (aCGH). The deletions range in size from 1.7-6.1 Mb and usually result from nonallelic homologous recombination (NAHR) between paralogous low-copy repeats (LCRs). The majority of 15q24 deletions have breakpoints that localize to one of five LCR clusters labeled LCR15q24A, -B, -C, -D, and -E. The smallest region of overlap (SRO) spans a 1.2 Mb region between LCR15q24B to LCR15q24C. There are several candidate genes within the SRO, including CYP11A1, SEMA7A, CPLX3, ARID3B, STRA6, SIN3A and CSK, that may predispose to many of the clinical features observed in individuals with 15q24 deletion syndrome. The deletion occurred as a de novo event in all of the individuals when parents were available for testing. Parental aCGH and/or FISH studies are recommended to provide accurate genetic counseling and guidance regarding prognosis, recurrence risk, and reproductive options. Management involves a multi-disciplinary approach to care with the primary care physician and clinical geneticist playing a crucial role in providing appropriate screening, surveillance, and care for individuals with this syndrome. At the time of diagnosis, individuals should receive baseline echocardiograms, audiologic, ophthalmologic, and developmental assessments. Growth and feeding should be closely monitored. Other specialists that may be involved in the care of individuals with 15q24 deletion syndrome include immunology, endocrine, orthopedics, neurology, and urology. Chromosome 15q24 microdeletion syndrome should be differentiated from other genetic syndromes, particularly velo-cardio-facial syndrome (22q11.2 deletion syndrome), Prader-Willi syndrome, and Noonan syndrome. These conditions share some phenotypic similarity to 15q24 deletion syndrome yet have characteristic features specific to each of them that allows the clinician to distinguish between them. Molecular genetic testing and/or aCGH will be able to diagnose these conditions in the majority of individuals. DISEASE NAME AND SYNONYMS: Chromosome 15q24 deletion syndrome. 15q24 deletion syndrome. 15q24 microdeletion syndrome."
+        },
+        {
+            "pmid": "29784889",
+            "title": "SINHCAF/FAM60A and SIN3A specifically repress HIF-2\u03b1 expression.",
+            "pubdate": "2018 Jun 29",
+            "abstract": "The SIN3A-HDAC (histone deacetylase) complex is a master transcriptional repressor, required for development but often deregulated in disease. Here, we report that the recently identified new component of this complex, SINHCAF (SIN3A and HDAC-associated factor)/FAM60A (family of homology 60A), links the SIN3A-HDAC co-repressor complex function to the hypoxia response. We show that SINHCAF specifically represses HIF-2\u03b1 mRNA and protein expression, via its interaction with the transcription factor SP1 (specificity protein 1) and recruitment of HDAC1 to the HIF-2\u03b1 promoter. SINHCAF control over HIF-2\u03b1 results in functional cellular changes in in vitro angiogenesis and viability. Our analysis reveals an unexpected link between SINHCAF and the regulation of the hypoxia response."
+        },
+        {
+            "pmid": "39026853",
+            "title": "HyperCas12a enables multiplexed CRISPRi screens.",
+            "pubdate": "2025 Jul 8",
+            "abstract": "Interactions between multiple genes or cis-regulatory elements (CREs) underlie a wide range of biological processes in both health and disease. High-throughput screens using dCas9 fused to epigenome editing domains have allowed researchers to assess the impact of activation or repression of both coding and non-coding genomic regions on a phenotype of interest, but assessment of genetic interactions between those elements has been limited to pairs. Here, we combine a hyper-efficient version of Lachnospiraceae bacterium dCas12a (dHyperLbCas12a) with RNA Polymerase II expression of long CRISPR RNA (crRNA) arrays to enable efficient highly-multiplexed epigenome editing. We demonstrate that this system is compatible with several activation and repression domains, including the P300 histone acetyltransferase domain and SIN3A interacting domain (SID). We further show that the system can be used in cultured primary immune cells and to drive differentiation of induced pluripotent stem cells. We also developed new approaches to use the dCas12a platform for simultaneous activation and repression from a single crRNA array via co-expression of multiple dCas12a orthologues. Lastly, we demonstrate that the dHyperLbCas12a effectors are highly effective for multiple modalities of high-throughput screens, namely proliferation screens and screens to dissect the independent and combinatorial contributions of CREs on gene expression. The tools and methods introduced here create new possibilities for highly multiplexed control of gene expression in a wide variety of biological systems."
+        },
+        {
+            "pmid": "36758531",
+            "title": "SIN3A Defects Associated with Syndromic Congenital Hypogonadotropic Hypogonadism: An Overlap with Witteveen-Kolk Syndrome.",
+            "pubdate": "2023",
+            "abstract": "Congenital hypogonadotropic hypogonadism (CHH) is a rare condition caused by GnRH deficiency. More than 40 genes have been associated with the pathogenesis of CHH, but most cases still remain without a molecular diagnosis. Mutations involving the same gene (e.g., FGFR1, PROK2/PROKR2, CHD7) were found to cause normosmic CHH and Kallmann syndrome (KS), with and without associated phenotypes, illustrating the coexistence of CHH with signs of other complex syndromes. The Witteveen-Kolk syndrome (WITKOS), caused by defects of the SIN3A gene, is a heterogeneous disorder characterized by distinctive facial features, microcephaly, short stature, delayed cognitive, and motor development. Although micropenis and cryptorchidism have been reported in this syndrome, WITKOS has not been formally associated with CHH so far."
+        },
+        {
+            "pmid": "30057031",
+            "title": "IRF2BPL Is Associated with Neurological Phenotypes.",
+            "pubdate": "2018 Aug 2",
+            "abstract": "Interferon regulatory factor 2 binding protein-like (IRF2BPL) encodes a member of the IRF2BP family of transcriptional regulators. Currently the biological function of this gene is obscure, and the gene has not been associated with a Mendelian disease. Here we describe seven individuals who carry damaging heterozygous variants in IRF2BPL and are affected with neurological symptoms. Five individuals who carry IRF2BPL nonsense variants resulting in a premature stop codon display severe neurodevelopmental regression, hypotonia, progressive ataxia, seizures, and a lack of coordination. Two additional individuals, both with missense variants, display global developmental delay and seizures and a relatively milder phenotype than those with nonsense alleles. The IRF2BPL bioinformatics signature based on population genomics is consistent with a gene that is intolerant to variation. We show that the fruit-fly IRF2BPL ortholog, called pits (protein interacting with Ttk69 and Sin3A), is broadly detected, including in the nervous system. Complete loss of pits is lethal early in development, whereas partial knockdown with RNA interference in neurons leads to neurodegeneration, revealing a requirement for this gene in proper neuronal function and maintenance. The identified IRF2BPL nonsense variants behave as severe loss-of-function alleles in this model organism, and ectopic expression of the missense variants leads to a range of phenotypes. Taken together, our results show that IRF2BPL and pits are required in the nervous system in humans and flies, and their loss leads to a range of neurological phenotypes in both species."
+        },
+        {
+            "pmid": "38275371",
+            "title": "Switch-Independent 3A: An Epigenetic Regulator in Cancer with New Implications for Pulmonary Arterial Hypertension.",
+            "pubdate": "2023 Dec 20",
+            "abstract": "Epigenetic mechanisms, including DNA methylation, histone modifications, and non-coding RNA, play a crucial role in the regulation of gene expression and are pivotal in biological processes like apoptosis, cell proliferation, and differentiation. SIN3a serves as a scaffold protein and facilitates interactions with transcriptional epigenetic partners and specific DNA-binding transcription factors to modulate gene expression by adding or removing epigenetic marks. However, the activation or repression of gene expression depends on the factors that interact with SIN3a, as it can recruit both transcriptional activators and repressors. The role of SIN3a has been extensively investigated in the context of cancer, including melanoma, lung, and breast cancer. Our group is interested in defining the roles of SIN3a and its partners in pulmonary vascular disease. Pulmonary arterial hypertension (PAH) is a multifactorial disease often described as a cancer-like disease and characterized by disrupted cellular metabolism, sustained vascular cell proliferation, and resistance to apoptosis. Molecularly, PAH shares many common signaling pathways with cancer cells, offering the opportunity to further consider therapeutic strategies used for cancer. As a result, many signaling pathways observed in cancer were studied in PAH and have encouraged new research studying SIN3a's role in PAH due to its impact on cancer growth. This comparison offers new therapeutic options. In this review, we delineate the SIN3a-associated epigenetic mechanisms in cancer and PAH cells and highlight their impact on cell survival and proliferation. Furthermore, we explore in detail the role of SIN3a in cancer to provide new insights into its emerging role in PAH pathogenesis."
+        },
+        {
+            "pmid": "33692994",
+            "title": "SIN3A Regulates Porcine Early Embryonic Development by Modulating CCNB1 Expression.",
+            "pubdate": "2021",
+            "abstract": "SIN3A is the central scaffold protein of the SIN3/histone deacetylase (HDAC) transcriptional repressor complex. SIN3A participates in the mouse preimplantation development by fine-tuning HDAC1 expression. However, it remains unresolved if this functional significance of SIN3A was conserved in other mammals. Herein, RNA-seq results show a large amount of SIN3A mRNA is present in oocytes and early embryos prior to embryonic genome activation and a low amount thereafter, suggesting a maternal origin of SIN3A in pigs, cattle, mice, and humans. Interestingly, immunofluorescence data show that SIN3A protein level peaks at four-cell stage in pigs compared with morula stage in cattle. SIN3A depletion in early embryos causes a developmental arrest at two-cell stage in pigs but does not affect bovine early embryonic development. In contrast with mouse data, SIN3A depletion results in only a slight decrease and even no difference in HDAC1 expression in porcine and bovine early embryos, respectively. In addition, HDAC1 knockdown does not cause two-cell block but leads to a reduced blastocyst rate. By using unbiased RNA-seq approach, we found that Cyclin B1 (CCNB1) transcript level is dramatically reduced. Moreover, CCNB1 knockdown results in a similar phenotype as SIN3A depletion. Injection of exogenous CCNB1 mRNA into SIN3A-depleted embryos could partly rescue embryonic development to pass two-cell stage. In conclusion, our results indicate SIN3A plays an essential role in porcine early embryonic development, which probably involves the regulation of CCNB1 expression."
+        },
+        {
+            "pmid": "39377353",
+            "title": "Understanding the role of ten-eleven translocation family proteins in kidney diseases.",
+            "pubdate": "2024 Oct 30",
+            "abstract": "Epigenetic mechanisms play a critical role in the pathogenesis of human diseases including kidney disorders. As the erasers of DNA methylation, Ten-eleven translocation (TET) family proteins can oxidize 5-methylcytosine (5mC) to 5-hydroxymethylcytosine (5hmC), 5-formylcytosine (5fC), and 5-carboxylcytosine (5caC), thus leading to passive or active DNA demethylation. Similarly, TET family proteins can also catalyze the same reaction on RNA. In addition, TET family proteins can also regulate chromatin structure and gene expression in a catalytic activity-independent manner through recruiting the SIN3A/HDAC co-repressor complex. In 2012, we reported for the first time that the genomic 5-hydroxymethylcytosine level and the mRNA levels of Tet1 and Tet2 were significantly downregulated in murine kidneys upon ischemia and reperfusion injury. Since then, accumulating evidences have eventually established an indispensable role of TET family proteins in not only acute kidney injury but also chronic kidney disease. In this review, we summarize the upstream regulatory mechanisms and the pathophysiological role of TET family proteins in major types of kidney diseases and discuss their potential values in clinical diagnosis and treatment."
+        },
+        {
+            "pmid": "38841330",
+            "title": "A Witteveen-Kolk Syndrome Patient with Reflux Disease and a de novo Deletion of the SIN3A Gene.",
+            "pubdate": "2024 Jun",
+            "abstract": "The Witteveen-Kolk syndrome (WITKOS) (OMIM: 613406) is a heterogeneous emerging disorder caused by pathogenic variants or microdeletions encompassing the SIN3A gene (SIN3 Transcription Regulator Family Member A). It is characterized by distinctive facial features, developmental delay, intellectual disability, microcephaly, short stature, and subtle anomalies on brain magnetic resonance imaging (MRI). To date, about 50 patients have been reported in the medical literature."
+        },
+        {
+            "pmid": "33437032",
+            "title": "Comprehensive study of 28 individuals with SIN3A-related disorder underscoring the associated mild cognitive and distinctive facial phenotype.",
+            "pubdate": "2021 Apr",
+            "abstract": "Witteveen-Kolk syndrome (OMIM 613406) is a recently defined neurodevelopmental syndrome caused by heterozygous loss-of-function variants in SIN3A. We define the clinical and neurodevelopmental phenotypes related to SIN3A-haploinsufficiency in 28 unreported patients. Patients with SIN3A variants adversely affecting protein function have mild intellectual disability, growth and feeding difficulties. Involvement of a multidisciplinary team including a geneticist, paediatrician and neurologist should be considered in managing these patients. Patients described here were identified through a combination of clinical evaluation and gene matching strategies (GeneMatcher and Decipher). All patients consented to participate in this study. Mean age of this cohort was 8.2 years (17 males, 11 females). Out of 16 patients\u2009\u2265\u20098 years old assessed, eight (50%) had mild intellectual disability (ID), four had moderate ID (22%), and one had severe ID (6%). Four (25%) did not have any cognitive impairment. Other neurological symptoms such as seizures (4/28) and hypotonia (12/28) were common. Behaviour problems were reported in a minority. In patients \u22652 years, three were diagnosed with Autism Spectrum Disorder (ASD) and four with Attention Deficit Hyperactivity Disorder (ADHD). We report 27 novel variants and one previously reported variant. 24 were truncating variants; three were missense variants and one large in-frame gain including exons 10-12."
+        },
+        {
+            "pmid": "39049650",
+            "title": "Correlation between FOXN3-SIN3A complex expression in peripheral blood and non-syndromic cleft lip and palate in Xinjiang.",
+            "pubdate": "2024 Jun 1",
+            "abstract": "This work aimed to study the correlation between FOXN3-SIN3A complex expression and non-syndromic oral clefts (NSOC) in Xinjiang."
+        },
+        {
+            "pmid": "36158056",
+            "title": "Exome Sequencing Identifies a Novel SIN3A Variant in a Patient with Witteveen-Kolk Syndrome.",
+            "pubdate": "2022 Jul",
+            "abstract": "Witteveen-Kolk syndrome (WITKOS; OMIM #613406) is a recently described, rare neurodevelopmental syndrome characterized by mild intellectual disability and a recognizable facial gestalt. WITKOS is caused by heterozygous loss-of-function variants in SIN3A. It shares some features with 15q24 deletion syndrome but to date has only been described in a limited number of patients mostly of Northern European ancestry. Here, we report the first patient with Hispanic ancestry to our knowledge diagnosed with WITKOS, who has a novel, truncating variant in the SIN3A gene. Clinical exome sequencing performed in-house using a custom bioinformatics pipeline identified a de novo heterozygous, nonsense variant in SIN3A, c.1015C>T (p.Gln339Ter) that has not been previously described in the literature. This 3-year-old boy with WITKOS demonstrated classic features including mild developmental delay and triangular facies with hypotelorism and deep-set, hooded eyes. This patient supports the currently described phenotype for WITKOS in more diverse populations."
+        },
+        {
+            "pmid": "30206297",
+            "title": "Hydroxyurea in the management of sickle cell disease: pharmacogenomics and enzymatic metabolism.",
+            "pubdate": "2018 Dec",
+            "abstract": "Hydroxyurea (HU) was approved to be used in the treatment of sickle cell disease (SCD) because of its anti-sickling potential. However, there is variability in HU response among SCD patients and this can be due to physiological, socioeconomic, environmental, metabolic and/or genetic factors. The present review focuses on the latter two. Three quantitative trait loci, HBG2, BCL11A and HMIP, have been suggested as important markers for HU response. Other genes (ASS1, KLF10, HAO2, MAP3K5, PDE7B, TOX, NOS1, NOS2A, FLT1, ARG1, ARG2, UGT1A1, OR51B5/6, SIN3A, SALL2, SAR1A, UTB, OCTN1, CYP2C9, AQP9, MPO, CYP2E1, and GSTT1) have also been considered. Studies implicate catalase, urease, horseradish peroxidase and enzymes of CYP450 family in HU metabolism. However, little is known about these enzymes. Therefore, further studies are needed to elucidate the metabolic pathway of HU, which will facilitate pharmacogenomic studies and help in identification of candidate genes for predicting HU response."
+        },
+        {
+            "pmid": "23912219",
+            "title": "MeCP2 phosphorylation in the brain: from transcription to behavior.",
+            "pubdate": "2013 Dec",
+            "abstract": "Methyl-CpG binding protein 2 (MeCP2), a nuclear protein highly expressed in neurons, was identified because of its ability to bind methylated DNA. In association with the transcriptional corepressor proteins Sin3a and histone deacetylases, it represses gene transcription. However, it has since become clear that MeCP2 is a multifunctional protein involved not only in transcriptional silencing but also in transcriptional activation, chromatin remodeling, and RNA splicing. Especially, its involvement in the X-linked neurologic disorder Rett syndrome emphasizes the importance of MeCP2 for normal development and maturation of the central nervous system. A number of animal models with complete or partial lack of MeCP2 functions have been generated to correlate the clinical phenotype of Rett syndrome, and studies involving different mutations of MeCP2 have shown similar effects. Animal model studies have further demonstrated that even the loss of a specific phosphorylation site of MeCP2 (S80, S421, and S424) disturbs normal maturation of the mammalian brain. This review covers recent findings regarding MeCP2 functions and its regulation by posttranslational modification, particularly MeCP2 phosphorylation and its effects on mammalian brain maturation, learning, and plasticity."
+        },
+        {
+            "pmid": "36975863",
+            "title": "Left-Sided Heart Defects and Laterality Disturbance in Hypoplastic Left Heart Syndrome.",
+            "pubdate": "2023 Feb 24",
+            "abstract": "Hypoplastic left heart syndrome (HLHS) is a complex congenital heart disease characterized by hypoplasia of left-sided heart structures. The developmental basis for restriction of defects to the left side of the heart in HLHS remains unexplained. The observed clinical co-occurrence of rare organ situs defects such as biliary atresia, gut malrotation, or heterotaxy with HLHS would suggest possible laterality disturbance. Consistent with this, pathogenic variants in genes regulating left-right patterning have been observed in HLHS patients. Additionally, Ohia HLHS mutant mice show splenic defects, a phenotype associated with heterotaxy, and HLHS in Ohia mice arises in part from mutation in Sap130, a component of the Sin3A chromatin complex known to regulate Lefty1 and Snai1, genes essential for left-right patterning. Together, these findings point to laterality disturbance mediating the left-sided heart defects associated with HLHS. As laterality disturbance is also observed for other CHD, this suggests that heart development integration with left-right patterning may help to establish the left-right asymmetry of the cardiovascular system essential for efficient blood oxygenation."
+        }
+    ],
+    "pubmed_pmids": [
+        "34921686",
+        "36790478",
+        "18464933",
+        "32991815",
+        "10508514",
+        "37642942",
+        "24440532",
+        "36399132",
+        "22216833",
+        "29784889",
+        "39026853",
+        "36758531",
+        "30057031",
+        "38275371",
+        "33692994",
+        "39377353",
+        "38841330",
+        "33437032",
+        "39049650",
+        "36158056",
+        "30206297",
+        "23912219",
+        "36975863"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically for evidence linking SIN3A to Type 2 diabetes.\n\n## Step-by-step analysis:\n\n**Direct evidence for SIN3A and Type 2 diabetes:**\n\n1. **PMID 34921686** - \"Human and mouse muscle transcriptomic analyses identify insulin receptor mRNA downregulation in hyperinsulinemia-associated insulin resistance\"\n   - This is the most relevant paper. It uses human transcriptomic meta-analysis (>450 samples) and identifies SIN3A as a negative regulator of INSR mRNA in the context of hyperinsulinemia-induced insulin resistance, which is directly relevant to Type 2 diabetes pathogenesis.\n   - The study establishes a mechanistic link: SIN3A negatively regulates insulin receptor expression, a key mechanism in insulin resistance progression to T2D.\n   - This is human-based evidence with clear mechanistic relevance.\n\n2. **PMID 18464933** - \"Development of type 2 diabetes following intrauterine growth retardation in rats\"\n   - Uses a rodent model (not human), but demonstrates that SIN3A (as a corepressor with HDAC1) is recruited to the Pdx1 promoter during epigenetic silencing.\n   - This shows SIN3A involvement in a T2D-relevant developmental pathway, but in an animal model.\n   - This is mechanistic but not human evidence.\n\n**Indirect/related evidence:**\n- Other papers discuss SIN3A's role in various diseases (Witteveen-Kolk syndrome, pulmonary fibrosis, neurological disorders, cancer) but do not mention Type 2 diabetes or insulin resistance.\n- PMID 36790478 mentions insulin resistance and biomarkers but does not specifically implicate SIN3A.\n\n**Assessment:**\n\nThe evidence falls into the **Existing** category because:\n- PMID 34921686 provides credible human evidence (transcriptomic meta-analysis in >450 samples) showing SIN3A as a negative regulator of INSR mRNA in hyperinsulinemia-associated insulin resistance, which is a well-recognized precursor and mechanism of Type 2 diabetes.\n- However, this is a single human study identifying SIN3A's role in insulin resistance mechanisms rather than direct genetic association with T2D diagnosis or multiple replicated studies.\n- PMID 18464933 provides mechanistic support in an animal model but is not human evidence.\n- No genome-wide association studies or multiple independent human genetic studies directly linking SIN3A variants to T2D are present.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>One credible human transcriptomic meta-analysis (PMID 34921686) identifies SIN3A as a negative regulator of insulin receptor (INSR) mRNA expression in the context of hyperinsulinemia-associated insulin resistance, a well-established precursor and mechanism of Type 2 diabetes. The study uses >450 human samples and establishes a mechanistic link between SIN3A activity and insulin resistance progression. However, evidence is limited to a single human study without independent replication or direct genetic association studies in T2D populations. Supporting mechanistic evidence from a rodent model (PMID 18464933) demonstrates SIN3A recruitment to the Pdx1 promoter in diabetes development, but this is animal-based rather than human genetic evidence.</justification>\n  <pmids>\n    <pmid>34921686</pmid>\n    <pmid>18464933</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "One credible human transcriptomic meta-analysis (PMID 34921686) identifies SIN3A as a negative regulator of insulin receptor (INSR) mRNA expression in the context of hyperinsulinemia-associated insulin resistance, a well-established precursor and mechanism of Type 2 diabetes. The study uses >450 human samples and establishes a mechanistic link between SIN3A activity and insulin resistance progression. However, evidence is limited to a single human study without independent replication or direct genetic association studies in T2D populations. Supporting mechanistic evidence from a rodent model (PMID 18464933) demonstrates SIN3A recruitment to the Pdx1 promoter in diabetes development, but this is animal-based rather than human genetic evidence.",
+        "pmids": [
+            "34921686",
+            "18464933"
+        ]
+    },
+    "api_response": {
+        "gene_name": "SIN3A",
+        "gene_aliases": [
+            "KIAA0700",
+            "DKFZP434K2235"
+        ],
+        "phenotype": "Type 2 diabetes",
+        "synonyms": [
+            "T2DM",
+            "Type 2 diabetes mellitus",
+            "Non-insulin-dependent diabetes mellitus",
+            "NIDDM",
+            "Adult-onset diabetes",
+            "Insulin-resistant diabetes"
+        ],
+        "verdict": "Existing",
+        "justification": "One credible human transcriptomic meta-analysis (PMID 34921686) identifies SIN3A as a negative regulator of insulin receptor (INSR) mRNA expression in the context of hyperinsulinemia-associated insulin resistance, a well-established precursor and mechanism of Type 2 diabetes. The study uses >450 human samples and establishes a mechanistic link between SIN3A activity and insulin resistance progression. However, evidence is limited to a single human study without independent replication or direct genetic association studies in T2D populations. Supporting mechanistic evidence from a rodent model (PMID 18464933) demonstrates SIN3A recruitment to the Pdx1 promoter in diabetes development, but this is animal-based rather than human genetic evidence.",
+        "articles_found": 23,
+        "cited_articles": [
+            {
+                "pmid": "34921686",
+                "title": "Human and mouse muscle transcriptomic analyses identify insulin receptor mRNA downregulation in hyperinsulinemia-associated insulin resistance.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34921686/"
+            },
+            {
+                "pmid": "18464933",
+                "title": "Development of type 2 diabetes following intrauterine growth retardation in rats is associated with progressive epigenetic silencing of Pdx1.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18464933/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "32499647",
+                "title": "Identification of type 2 diabetes loci in 433,540 East Asian individuals.",
+                "abstract": "",
+                "year": "2020 Jun",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "30297969",
+                "title": "Fine-mapping type 2 diabetes loci to single-variant resolution using high-density imputation and islet-specific epigenome maps.",
+                "abstract": "",
+                "year": "2018 Nov",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38685053",
+                "title": "Genome-wide association study and trans-ethnic meta-analysis identify novel susceptibility loci for type 2 diabetes mellitus.",
+                "abstract": "",
+                "year": "2024 Apr 29",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32541925",
+                "title": "Discovery of 318 new risk loci for type 2 diabetes and related vascular outcomes among 1.4 million participants in a multi-ancestry meta-analysis.",
+                "abstract": "",
+                "year": "2020 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38374256",
+                "title": "Genetic drivers of heterogeneity in type 2 diabetes pathophysiology.",
+                "abstract": "",
+                "year": "2024 Mar",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "35551307",
+                "title": "Multi-ancestry genetic study of type 2 diabetes highlights the power of diverse populations for discovery and translation.",
+                "abstract": "",
+                "year": "2022 May",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "33902539",
+                "title": "Investigation of candidate genes and mechanisms underlying obesity associated type 2 diabetes mellitus using bioinformatics analysis and screening of small drug molecules.",
+                "abstract": "",
+                "year": "2021 Apr 26",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.016278,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000956,
+                "output_cost": 0.00188,
+                "total_cost": 0.002836
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.008763,
+                "output_cost": 0.0041849999999999995,
+                "total_cost": 0.012948
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000394,
+                "output_cost": 0.0001,
+                "total_cost": 0.000494
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000169375",
+            "traits_count": 39,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_SIN3A_Type_2_diabetes.txt",
+            "traits": [
+                {
+                    "disease_id": "Orphanet_94065",
+                    "name": "15q24 microdeletion syndrome",
+                    "score": 0.7524296591812488,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044699",
+                    "name": "SIN3A-related intellectual disability syndrome",
+                    "score": 0.6176172144920946,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013256",
+                    "name": "chromosome 15q24 deletion syndrome",
+                    "score": 0.5711305765586076,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000508",
+                    "name": "syndromic intellectual disability",
+                    "score": 0.5543697820270527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.5363332581328087,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.4297177840216899,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000309",
+                    "name": "Burkitts lymphoma",
+                    "score": 0.37170493884913886,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003758",
+                    "name": "autism",
+                    "score": 0.37050380432141355,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010726",
+                    "name": "Rett syndrome",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005952",
+                    "name": "non-Hodgkins lymphoma",
+                    "score": 0.33157889789224093,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.2876668146801,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001249",
+                    "name": "Intellectual disability",
+                    "score": 0.26945591513001543,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010642",
+                    "name": "Neurodevelopmental disorder",
+                    "score": 0.2667442601186835,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.23945273106040219,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020829",
+                    "name": "tyrosine-protein kinase receptor TYRO3 measurement",
+                    "score": 0.191175005153826,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007874",
+                    "name": "gut microbiome measurement",
+                    "score": 0.1674681516219668,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009115",
+                    "name": "tobacco smoke exposure measurement",
+                    "score": 0.1674681516219668,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.16449808273578156,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004908",
+                    "name": "testosterone measurement",
+                    "score": 0.15692038451295975,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.13090222220970685,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.11397677514824696,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.11254689047625822,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_183757",
+                    "name": "Rare genetic intellectual disability",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.10553677610049403,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.1010814078728826,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005265",
+                    "name": "blood urea nitrogen amount",
+                    "score": 0.10016886964763913,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003756",
+                    "name": "autism spectrum disorder",
+                    "score": 0.09347547144077446,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004468",
+                    "name": "glucose measurement",
+                    "score": 0.0795795601144554,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.07566678886861773,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041289",
+                    "name": "level of desmin in blood serum",
+                    "score": 0.07230055966610081,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007984",
+                    "name": "platelet component distribution width",
+                    "score": 0.06828940211887558,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.06794023833638882,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.06522714855330303,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007763",
+                    "name": "nonpapillary renal cell carcinoma",
+                    "score": 0.0628285752963993,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.059366160969695346,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.056478746952995415,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004736",
+                    "name": "aspartate aminotransferase measurement",
+                    "score": 0.05530818424443517,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006941",
+                    "name": "grip strength measurement",
+                    "score": 0.05408180601485474,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001297",
+                    "name": "Stroke",
+                    "score": 0.05063244009180415,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "32499647",
+                    "title": "Identification of type 2 diabetes loci in 433,540 East Asian individuals.",
+                    "abstract": "",
+                    "year": "2020 Jun",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "30297969",
+                    "title": "Fine-mapping type 2 diabetes loci to single-variant resolution using high-density imputation and islet-specific epigenome maps.",
+                    "abstract": "",
+                    "year": "2018 Nov",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38685053",
+                    "title": "Genome-wide association study and trans-ethnic meta-analysis identify novel susceptibility loci for type 2 diabetes mellitus.",
+                    "abstract": "",
+                    "year": "2024 Apr 29",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32541925",
+                    "title": "Discovery of 318 new risk loci for type 2 diabetes and related vascular outcomes among 1.4 million participants in a multi-ancestry meta-analysis.",
+                    "abstract": "",
+                    "year": "2020 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38374256",
+                    "title": "Genetic drivers of heterogeneity in type 2 diabetes pathophysiology.",
+                    "abstract": "",
+                    "year": "2024 Mar",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "35551307",
+                    "title": "Multi-ancestry genetic study of type 2 diabetes highlights the power of diverse populations for discovery and translation.",
+                    "abstract": "",
+                    "year": "2022 May",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "33902539",
+                    "title": "Investigation of candidate genes and mechanisms underlying obesity associated type 2 diabetes mellitus using bioinformatics analysis and screening of small drug molecules.",
+                    "abstract": "",
+                    "year": "2021 Apr 26",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "type 2 diabetes mellitus\nglucose measurement\nHbA1c measurement",
+                "input_tokens": 394,
+                "output_tokens": 20
+            }
+        },
+        "open_targets_verdict": "Hypothesized",
+        "open_targets_max_score": 0.13090222220970685,
+        "raw_response": "Let me analyze the provided literature systematically for evidence linking SIN3A to Type 2 diabetes.\n\n## Step-by-step analysis:\n\n**Direct evidence for SIN3A and Type 2 diabetes:**\n\n1. **PMID 34921686** - \"Human and mouse muscle transcriptomic analyses identify insulin receptor mRNA downregulation in hyperinsulinemia-associated insulin resistance\"\n   - This is the most relevant paper. It uses human transcriptomic meta-analysis (>450 samples) and identifies SIN3A as a negative regulator of INSR mRNA in the context of hyperinsulinemia-induced insulin resistance, which is directly relevant to Type 2 diabetes pathogenesis.\n   - The study establishes a mechanistic link: SIN3A negatively regulates insulin receptor expression, a key mechanism in insulin resistance progression to T2D.\n   - This is human-based evidence with clear mechanistic relevance.\n\n2. **PMID 18464933** - \"Development of type 2 diabetes following intrauterine growth retardation in rats\"\n   - Uses a rodent model (not human), but demonstrates that SIN3A (as a corepressor with HDAC1) is recruited to the Pdx1 promoter during epigenetic silencing.\n   - This shows SIN3A involvement in a T2D-relevant developmental pathway, but in an animal model.\n   - This is mechanistic but not human evidence.\n\n**Indirect/related evidence:**\n- Other papers discuss SIN3A's role in various diseases (Witteveen-Kolk syndrome, pulmonary fibrosis, neurological disorders, cancer) but do not mention Type 2 diabetes or insulin resistance.\n- PMID 36790478 mentions insulin resistance and biomarkers but does not specifically implicate SIN3A.\n\n**Assessment:**\n\nThe evidence falls into the **Existing** category because:\n- PMID 34921686 provides credible human evidence (transcriptomic meta-analysis in >450 samples) showing SIN3A as a negative regulator of INSR mRNA in hyperinsulinemia-associated insulin resistance, which is a well-recognized precursor and mechanism of Type 2 diabetes.\n- However, this is a single human study identifying SIN3A's role in insulin resistance mechanisms rather than direct genetic association with T2D diagnosis or multiple replicated studies.\n- PMID 18464933 provides mechanistic support in an animal model but is not human evidence.\n- No genome-wide association studies or multiple independent human genetic studies directly linking SIN3A variants to T2D are present.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>One credible human transcriptomic meta-analysis (PMID 34921686) identifies SIN3A as a negative regulator of insulin receptor (INSR) mRNA expression in the context of hyperinsulinemia-associated insulin resistance, a well-established precursor and mechanism of Type 2 diabetes. The study uses >450 human samples and establishes a mechanistic link between SIN3A activity and insulin resistance progression. However, evidence is limited to a single human study without independent replication or direct genetic association studies in T2D populations. Supporting mechanistic evidence from a rodent model (PMID 18464933) demonstrates SIN3A recruitment to the Pdx1 promoter in diabetes development, but this is animal-based rather than human genetic evidence.</justification>\n  <pmids>\n    <pmid>34921686</pmid>\n    <pmid>18464933</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "34921686",
+            "36790478",
+            "18464933",
+            "32991815",
+            "10508514",
+            "37642942",
+            "24440532",
+            "36399132",
+            "22216833",
+            "29784889",
+            "39026853",
+            "36758531",
+            "30057031",
+            "38275371",
+            "33692994",
+            "39377353",
+            "38841330",
+            "33437032",
+            "39049650",
+            "36158056",
+            "30206297",
+            "23912219",
+            "36975863"
+        ]
+    }
+}

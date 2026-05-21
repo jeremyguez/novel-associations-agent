@@ -1,0 +1,825 @@
+{
+    "gene_name": "ZNF638",
+    "phenotype": "height",
+    "synonyms": [
+        "Stature",
+        "Body height",
+        "Standing height",
+        "Linear growth",
+        "Tallness",
+        "Vertical measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "28744006",
+            "title": "Association of human height-related genetic variants with familial short stature in Han Chinese in Taiwan.",
+            "pubdate": "2017 Jul 25",
+            "abstract": "Human height can be described as a classical and inherited trait model. Genome-wide association studies (GWAS) have revealed susceptible loci and provided insights into the polygenic nature of human height. Familial short stature (FSS) represents a suitable trait for investigating short stature genetics because disease associations with short stature have been ruled out in this case. In addition, FSS is caused only by genetically inherited factors. In this study, we explored the correlations of FSS risk with the genetic loci associated with human height in previous GWAS, alone and cumulatively. We systematically evaluated 34 known human height single nucleotide polymorphisms (SNPs) in relation to FSS in the additive model (p\u2009<\u20090.00005). A cumulative effect was observed: the odds ratios gradually increased with increasing genetic risk score quartiles (p\u2009<\u20090.001; Cochran-Armitage trend test). Six affected genes-ZBTB38, ZNF638, LCORL, CABLES1, CDK10, and TSEN15-are located in the nucleus and have been implicated in embryonic, organismal, and tissue development. In conclusion, our study suggests that 13 human height GWAS-identified SNPs are associated with FSS risk both alone and cumulatively."
+        },
+        {
+            "pmid": "23456168",
+            "title": "Genome-wide association study in Han Chinese identifies three novel loci for human height.",
+            "pubdate": "2013 Jun",
+            "abstract": "Human height is a complex genetic trait with high heritability but discovery efforts in Asian populations are limited. We carried out a meta-analysis of genome-wide association studies (GWAS) for height in 6,534 subjects with in silico replication of 1,881 subjects in Han Chinese. We identified three novel loci reaching the genome-wide significance threshold (P < 5 \u00d7 10(-8)), which mapped in or near ZNF638 (rs12612930, P = 2.02 \u00d7 10(-10)), MAML2 (rs11021504, P = 7.81 \u00d7 10(-9)), and C18orf12 (rs11082671, P = 1.87 \u00d7 10(-8)). We also confirmed two loci previously reported in European populations including CS (rs3816804, P = 2.63 \u00d7 10(-9)) and CYP19A1 (rs3751599, P = 4.80 \u00d7 10(-10)). In addition, we provided evidence supporting 35 SNPs identified by previous GWAS (P < 0.05). Our study provides new insights into the genetic determination of biological regulation of human height."
+        },
+        {
+            "pmid": "37380766",
+            "title": "Locus for severity implicates CNS resilience in progression of multiple sclerosis.",
+            "pubdate": "2023 Jul",
+            "abstract": "Multiple sclerosis (MS) is an autoimmune disease of the central nervous system (CNS) that results in significant neurodegeneration in the majority of those affected and is a common cause of chronic neurological disability in young adults1,2. Here, to provide insight into the potential mechanisms involved in progression, we conducted a genome-wide association study of the age-related MS severity score in 12,584 cases and replicated our findings in a further 9,805 cases. We identified a significant association with rs10191329 in the DYSF-ZNF638 locus, the risk allele of which is associated with a\u00a0shortening in the median time to requiring a walking aid of a median of 3.7 years in homozygous carriers\u00a0and with increased brainstem and cortical pathology in brain tissue. We also identified suggestive association with rs149097173 in the DNM3-PIGC locus and significant heritability enrichment in CNS tissues. Mendelian randomization analyses suggested a potential protective role for higher educational attainment. In contrast to immune-driven susceptibility3, these findings suggest a key role for CNS resilience and potentially neurocognitive reserve in determining outcome in MS."
+        },
+        {
+            "pmid": "33627673",
+            "title": "Genome-wide meta-analysis identifies 127 open-angle glaucoma loci with consistent effect across ancestries.",
+            "pubdate": "2021 Feb 24",
+            "abstract": "Primary open-angle glaucoma (POAG), is a heritable common cause of blindness world-wide. To identify risk loci, we conduct a large multi-ethnic meta-analysis of genome-wide association studies on a total of 34,179 cases and 349,321 controls, identifying 44 previously unreported risk loci and confirming 83 loci that were previously known. The majority of loci have broadly consistent effects across European, Asian and African ancestries. Cross-ancestry data improve fine-mapping of causal variants for several loci. Integration of multiple lines of genetic evidence support the functional relevance of the identified POAG risk loci and highlight potential contributions of several genes to POAG pathogenesis, including SVEP1, RERE, VCAM1, ZNF638, CLIC5, SLC2A12, YAP1, MXRA5, and SMAD6. Several drug compounds targeting POAG risk genes may be potential glaucoma therapeutic candidates."
+        },
+        {
+            "pmid": "33040080",
+            "title": "USP7 mediates pathological hepatic de novo lipogenesis through promoting stabilization and transcription of ZNF638.",
+            "pubdate": "2020 Oct 10",
+            "abstract": "Aberrant de novo lipogenesis (DNL) results in excessive hepatic lipid accumulation and liver steatosis, the causative factors of many liver diseases, such as non-alcoholic fatty liver disease (NAFLD), non-alcoholic steatohepatitis (NASH), and hepatocellular carcinoma (HCC). However, the underlying mechanism of DNL dysregulation remains largely unknown. Ubiquitination of proteins in hepatocytes has been shown to be widely involved in lipid metabolism of liver. Here, we revealed that Ubiquitin-specific peptidase 7 (USP7), a deubiquitinase (DUB), played key roles in DNL through regulation of zinc finger protein 638 (ZNF638) in hepatocytes. USP7 has been shown not only to interact with and deubiquitylate ZNF638, but also to facilitate the transcription of ZNF638 via the stabilization of cAMP responsive element binding protein (CREB). USP7/ZNF638 axis selectively increased the cleavage of sterol regulatory element binding protein (SREBP1C) through AKT/mTORC1/S6K signaling, and formed USP7/ZNF638/SREBP1C nuclear complex to regulate lipogenesis-associated enzymes, including acetyl-CoA carboxylase (ACACA), fatty acid synthase (FASN), and Stearoyl-CoA desaturase (SCD). In the mice liver steatosis model induced by fructose, USP7 or ZNF638 abrogation significantly ameliorated disease progression. Furthermore, USP7/ZNF638 axis participated in the progression of lipogenesis-associated HCC. Our results have uncovered a novel mechanism of hepatic DNL, which might be beneficial to the development of new therapeutic targets for hepatic lipogenesis-associated diseases."
+        },
+        {
+            "pmid": "39493765",
+            "title": "Multiple sclerosis and COVID-19: a bidirectional Mendelian randomization study.",
+            "pubdate": "2024",
+            "abstract": "This study aimed to investigate the potential relationship between multiple sclerosis (MS) and coronavirus disease 2019 (COVID-19) outcomes using Mendelian randomization analysis. Specifically, it evaluates whether genetic factors, including the single-nucleotide polymorphism (SNP) rs10191329, influence the susceptibility of MS patients to three COVID-19 outcomes [severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) infection, hospitalized COVID-19, and severe COVID-19]. This study utilized genome-wide association study summary statistics from the International Multiple Sclerosis Genetics Consortium to conduct a Mendelian randomization analysis. SNPs strongly associated with MS were selected to examine their impact on COVID-19 outcomes. The analysis focused on identifying any causal associations between MS and COVID-19 severity, as well as assessing the role of interferon beta (IFN\u03b2) treatment in modifying these outcomes. The results suggest a potential association between MS and an increased risk of COVID-19, but individuals carrying the rs10191329 SNP appeared less likely to develop severe COVID-19. This SNP, located within the DYSF-ZNF638 locus, may influence immune responses and MS severity, highlighting its relevance for personalized treatment strategies. Importantly, no significant causal relationship was found between IFN\u03b2 treatment and the three COVID-19 outcomes, indicating that the findings in treated patients differ from those observed in untreated patients. This suggests that IFN\u03b2 may offer protective effects against SARS-CoV-2 in MS patients. These findings underscore the importance of genetic factors, such as rs10191329, in shaping the clinical outcomes of MS patients in the context of COVID-19. Further research should explore targeted therapies and personalized approaches for managing MS during the ongoing pandemic."
+        },
+        {
+            "pmid": "40507797",
+            "title": "Association of Functional Gene Variants in DYSF-ZNF638, MTSS1 and Ferroptosis-Related Genes with Multiple Sclerosis Severity and Target Gene Expression.",
+            "pubdate": "2025 May 22",
+            "abstract": "Multiple sclerosis (MS) is a chronic inflammatory, neurodegenerative disease with yet-unresolved mechanisms of progression. To address MS severity and neurological deficits, we analyzed seven potentially functional genetic variants and their haplotypes in 845 MS patients. Based on our previous results of targeted RNAseq on ferroptosis-related genes in distinctive MS phenotypes, we selected putative regulatory variants in the top three DEGs (CDKN1A, MAP1B and EGLN2) and investigated their association with gene expression, plasma/serum parameters and disease severity (EDSS, MSSS, gARMSS). The study included 604 patients with relapsing-remitting (RR) and 241 with progressive (P) MS. The variants CDKN1A rs3176326 and rs3176336, EGLN2 rs111833532, MAP1B rs62363242 and rs1217817 with the previously reported DYSF-ZNF638 locus rs10191329, and MTSS1 rs9643199 were genotyped using TaqMan\u00ae, and the HLA-DRB1*15:01 status was also determined. Significant association of the rare MAP1B rs62363242 allele with PMS in females, independent of HLA-DRB1*1501, was found. The A allele-containing genotypes were associated with molecular components of iron metabolism. CDKN1A haplotypes were significantly associated with CDKN1A mRNA levels in RRMS and SPMS patients. RAB4B-EGLN2 locus rs111833532 and DYSF-ZNF638 locus rs10191329 showed significant associations with EDSS, MSSS and gARMSS. We detected haplotypes associated with the expression of CDKN1A, a part of the p53-p21 axis known to affect T cell activation/proliferation. RAB4B-EGLN2, an oxygen sensor and critical regulator of the response to hypoxia, variant rs111833532, along with DYSF-ZNF638 locus rs10191329, was associated with clinical severity. The indicated, novel, sex-specific association of MAP1B rs62363242 with the course of MS remains to be validated in larger studies."
+        },
+        {
+            "pmid": "39455528",
+            "title": "Identification of JAZF1, KNOP1, and PLEKHA1 as causally associated genes and drug targets for Alzheimer's disease: a summary data-based Mendelian randomization study.",
+            "pubdate": "2024 Dec",
+            "abstract": "There is a growing body of evidence indicating the significant role of the immune system and immune cells in the progression of Alzheimer's disease (AD). However, the exact role of genes from various immune cell types in AD remains unclear. We aimed to utilize summary data-based Mendelian randomization (SMR) to explore the potential causal relationships between genes in specific immune cells and the risk of AD."
+        },
+        {
+            "pmid": "37325561",
+            "title": "The long non-coding RNA MALAT1 regulates intestine host-microbe interactions and polyposis.",
+            "pubdate": "2023",
+            "abstract": "The long non-coding RNA (lncRNA) Metastasis-associated lung adenocarcinoma transcript 1 (MALAT1) maintains the integrity of the intestinal epithelial barrier and regulates local inflammation. However, its influences on intestinal microbial communities and tissue susceptibility to cancer development remain unexplored. Here, we report that MALAT1 regulates host anti-microbial response gene expression and the composition of mucosal-associated microbial communities in a region-specific manner. In the APC mutant mouse model of intestine tumorigenesis, knocking out MALAT1 results in higher polyp counts in the small intestine and colon. Interestingly, intestine polyps that developed in the absence of MALAT1 were smaller in size. These findings highlight the unexpected bivalent role of MALAT1 in restricting and promoting cancer progression at different disease stages. Among the 30 MALAT1-targets shared by both the small intestine and colon, ZNF638 and SENP8 levels are predictive of colon adenoma patient overall survival and disease-free survival. Genomic assays further revealed that MALAT1 modulates intestinal target expression and splicing through both direct and indirect mechanisms. This study expands the role of lncRNAs in regulating intestine homeostasis, microbial communities, and cancer pathogenesis."
+        },
+        {
+            "pmid": "37753809",
+            "title": "A Genetic Risk Variant for Multiple Sclerosis Severity is Associated with Brain Atrophy.",
+            "pubdate": "2023 Dec",
+            "abstract": "The minor allele of the genetic variant rs10191329 in the DYSF-ZNF638 locus is associated with unfavorable long-term clinical outcomes in multiple sclerosis patients. We investigated if rs10191329 is associated with brain atrophy measured by magnetic resonance imaging in a discovery cohort of 748 and a replication cohort of 360 people with relapsing multiple sclerosis. We observed an association with 28% more brain atrophy per rs10191329*A allele. Our results encourage stratification for rs10191329 in clinical trials. Unraveling the underlying mechanisms may enhance our understanding of pathophysiology and identify treatment targets. ANN NEUROL 2023;94:1080-1085."
+        },
+        {
+            "pmid": "32151258",
+            "title": "Long noncoding RNA and messenger RNA abnormalities in pediatric sepsis: a preliminary study.",
+            "pubdate": "2020 Mar 10",
+            "abstract": "Sepsis represents a complex disease with dysregulated inflammatory response and high mortality rate. Long noncoding RNAs (lncRNAs) have been reported to play regulatory roles in a variety of biological processes. However, studies evaluating the function of lncRNAs in pediatric sepsis are scarce, and current knowledge of the role of lncRNAs in pediatric sepsis is still limited. The present study explored the expression patterns of both lncRNAs and mRNAs between pediatric sepsis patients and healthy controls based on a comprehensive microarray analysis."
+        },
+        {
+            "pmid": "40760841",
+            "title": "The rs10191329 Risk Allele Is Associated With Pronounced Retinal Layer Atrophy in Multiple Sclerosis.",
+            "pubdate": "2025 Nov",
+            "abstract": "To investigate whether the rs10191329 risk allele in the DYSF-ZNF638 locus, which is implicated in central nervous system resilience rather than immune-mediated pathology, is associated with retinal layer thinning, a biomarker of neuroaxonal damage in relapsing multiple sclerosis (RMS)."
+        },
+        {
+            "pmid": "25875936",
+            "title": "Diagnostic potential of zinc finger protein-specific autoantibodies and associated linear B-cell epitopes in colorectal cancer.",
+            "pubdate": "2015",
+            "abstract": "Colorectal cancer is one of the most common cancers worldwide with almost 700,000 deaths every year. Detection of colorectal cancer at an early stage significantly improves patient survival. Cancer-specific autoantibodies found in sera of cancer patients can be used for pre-symptomatic detection of the disease. In this study we assess the zinc finger proteins ZNF346, ZNF638, ZNF700 and ZNF768 as capture antigens for the detection of autoantibodies in colorectal cancer. Sera from 96 patients with colorectal cancer and 35 control patients with no evidence of cancer on colonoscopy were analysed for the presence of ZNF-specific autoantibodies using an indirect ELISA. Autoantibodies to individual ZNF proteins were detected in 10-20% of colorectal cancer patients and in 0-5.7% of controls. A panel of all four ZNF proteins resulted in an assay specificity of 91.4% and sensitivity of 41.7% for the detection of cancer patients in a cohort of non-cancer controls and colorectal cancer patients. Clinicopathological and survival analysis revealed that ZNF autoantibodies were independent of disease stage and did not correlate with disease outcome. Since ZNF autoantibodies were shared between patients and corresponding ZNF proteins showed similarities in their zinc finger motifs, we performed an in silico epitope sequence analysis. Zinc finger proteins ZNF700 and ZNF768 showed the highest sequence similarity with a bl2seq score of 262 (E-value 1E-81) and their classical C2H2 ZNF motifs were identified as potential epitopes contributing to their elevated immunogenic potential. Our findings show an enhanced and specific immunogenicity to zinc finger proteins, thereby providing a multiplexed autoantibody assay for minimally invasive detection of colorectal cancer."
+        },
+        {
+            "pmid": "26314924",
+            "title": "Ridaifen G, tamoxifen analog, is a potent anticancer drug working through a combinatorial association with multiple cellular factors.",
+            "pubdate": "2015 Sep 15",
+            "abstract": "Ridaifen-G (RID-G), a tamoxifen analog that we previously synthesized, has potent growth inhibitory activity against various cancer cell lines. Tamoxifen is an anticancer drug known to act on an estrogen receptor (ER) and other proteins. However, our previous studies interestingly suggested that the mechanism of action of RID-G was different from that of tamoxifen. In order to investigate the molecular mode of action of RID-G, we developed a novel chemical genetic approach that combined a phage display screen with a statistical analysis of drug potency and gene expression profiles in thirty-nine cancer cell lines. Application of this method to RID-G revealed that three proteins, calmodulin (CaM), heterogeneous nuclear ribonucleoproteins A2/B1 (hnRNP A2/B1), and zinc finger protein 638 (ZNF638) were the candidates of direct targets of RID-G. Moreover, cell lines susceptible to RID-G show similar expression profiles of RID-G target genes. These results suggest that RID-G involves CaM, hnRNP A2/B1, and ZNF638 in its growth inhibitory activity."
+        },
+        {
+            "pmid": "34603722",
+            "title": "IgM and IgA augmented autoantibody signatures improve early-stage detection of colorectal cancer prior to nodal and distant spread.",
+            "pubdate": "2021",
+            "abstract": "Tumor-associated autoantibodies (AAbs) in individuals with cancer can precede clinical diagnosis by several months to years. The objective of this study was to determine whether the primary immune response in form of IgM and gut mucosa-associated IgA can aid IgG AAbs in the detection of early-stage colorectal cancer (CRC)."
+        },
+        {
+            "pmid": "34878926",
+            "title": "Epigenetic Silencing of Recombinant Adeno-associated Virus Genomes by NP220 and the HUSH Complex.",
+            "pubdate": "2022 Feb 23",
+            "abstract": "The single-stranded DNA genome of adeno-associated viruses (AAV) undergoes second-strand synthesis and transcription in the host cell nucleus. While wild-type AAV genomes are naturally silenced upon integration into the host genome, recombinant AAV (rAAV) genomes typically provide robust expression of transgenes persisting as extrachromosomal DNA or episomes. Episomal DNA associating with host histones is subject to epigenetic modifications, although the mechanisms underlying such are not well understood. Here, we provide evidence that the double-stranded DNA binding protein NP220, in association with the human silencing hub (HUSH) complex, mediates transcriptional silencing of single-stranded as well as self-complementary rAAV genomes. In cells lacking NP220 or other components of the HUSH complex, AAV genome transcript levels are increased and correlate with a marked reduction in repressive H3K9 histone methylation marks. We also provide evidence that the AAV capsid (serotype) can profoundly influence NP220-mediated silencing of packaged genomes, indicating potential role(s) for capsid-genome or capsid-host factor interactions in regulating epigenetic silencing of rAAV genomes. IMPORTANCE Recombinant AAV vectors can enable long-term gene expression in a wide variety of tissues. However, transgene silencing has been reported in some human gene therapy clinical trials. Here, we demonstrate the HUSH complex can suppress transcript formation from rAAV vector genomes by epigenetic modification of associated host histones. Further, the AAV capsid appears to play an important role in this pathway. We postulate that modulation of epigenetic pathways could help improve rAAV expression."
+        }
+    ],
+    "pubmed_pmids": [
+        "28744006",
+        "23456168",
+        "37380766",
+        "33627673",
+        "33040080",
+        "39493765",
+        "40507797",
+        "39455528",
+        "37325561",
+        "37753809",
+        "32151258",
+        "40760841",
+        "25875936",
+        "26314924",
+        "34603722",
+        "34878926"
+    ],
+    "llm_raw_response": "Let me analyze the evidence for a genetic association between ZNF638 and Height.\n\n## Step-by-step analysis:\n\n**Relevant papers for Height:**\n1. PMID 28744006 - \"Association of human height-related genetic variants with familial short stature in Han Chinese in Taiwan\"\n   - Explicitly mentions ZNF638 as one of six affected genes associated with familial short stature (FSS)\n   - Evaluated 34 known height SNPs; ZNF638 was among genes implicated in development\n   - Human study with direct height phenotype\n\n2. PMID 23456168 - \"Genome-wide association study in Han Chinese identifies three novel loci for human height\"\n   - Identified a novel locus mapped in or near ZNF638 (rs12612930, P = 2.02 \u00d7 10\u207b\u00b9\u2070)\n   - Meta-analysis of GWAS in 6,534 Han Chinese subjects with replication in 1,881 subjects\n   - Genome-wide significance threshold achieved\n   - Human study with direct height phenotype\n\n**Other papers mentioning ZNF638:**\n- Papers 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 15 discuss ZNF638 in contexts of MS severity, glaucoma, lipogenesis, colorectal cancer, AAV silencing, etc. - none relate to height\n\n## Classification rationale:\n\nThe two GWAS papers provide **credible, replicated evidence** that genetic variants in ZNF638 are associated with human height:\n- PMID 23456168 identified ZNF638 as a novel locus reaching genome-wide significance in a large Han Chinese GWAS\n- PMID 28744006 confirmed this association in a separate cohort, showing ZNF638 variants contribute to familial short stature risk\n\nBoth are human genetic studies with direct height measurements. However, these are **association studies** rather than mechanistic proof of causation. The evidence is strong and replicated but limited to association data without functional validation of the causal mechanism.\n\nThis fits the **\"Existing\"** category: credible studies report that variation in ZNF638 is associated with Height, with replicated findings in human populations, but without definitive mechanistic proof of causation.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Two independent human GWAS studies provide credible evidence that genetic variants in ZNF638 are associated with height. PMID 23456168 identified ZNF638 (rs12612930) as a novel locus reaching genome-wide significance (P = 2.02 \u00d7 10\u207b\u00b9\u2070) in a Han Chinese GWAS meta-analysis. PMID 28744006 replicated this association, showing ZNF638 among six genes implicated in familial short stature with cumulative genetic effects. While the evidence is strong and replicated across populations, these are association studies without mechanistic proof of causation, placing this in the \"Existing\" rather than \"Established\" category.</justification>\n  <pmids>\n    <pmid>23456168</pmid>\n    <pmid>28744006</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "Two independent human GWAS studies provide credible evidence that genetic variants in ZNF638 are associated with height. PMID 23456168 identified ZNF638 (rs12612930) as a novel locus reaching genome-wide significance (P = 2.02 \u00d7 10\u207b\u00b9\u2070) in a Han Chinese GWAS meta-analysis. PMID 28744006 replicated this association, showing ZNF638 among six genes implicated in familial short stature with cumulative genetic effects. While the evidence is strong and replicated across populations, these are association studies without mechanistic proof of causation, placing this in the \"Existing\" rather than \"Established\" category.",
+        "pmids": [
+            "23456168",
+            "28744006"
+        ]
+    },
+    "api_response": {
+        "gene_name": "ZNF638",
+        "gene_aliases": [
+            "ZFP638",
+            "MGC26130",
+            "NP220",
+            "ZFML"
+        ],
+        "phenotype": "height",
+        "synonyms": [
+            "Stature",
+            "Body height",
+            "Standing height",
+            "Linear growth",
+            "Tallness",
+            "Vertical measurement"
+        ],
+        "verdict": "Existing",
+        "justification": "Two independent human GWAS studies provide credible evidence that genetic variants in ZNF638 are associated with height. PMID 23456168 identified ZNF638 (rs12612930) as a novel locus reaching genome-wide significance (P = 2.02 \u00d7 10\u207b\u00b9\u2070) in a Han Chinese GWAS meta-analysis. PMID 28744006 replicated this association, showing ZNF638 among six genes implicated in familial short stature with cumulative genetic effects. While the evidence is strong and replicated across populations, these are association studies without mechanistic proof of causation, placing this in the \"Existing\" rather than \"Established\" category.",
+        "articles_found": 16,
+        "cited_articles": [
+            {
+                "pmid": "23456168",
+                "title": "Genome-wide association study in Han Chinese identifies three novel loci for human height.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23456168/"
+            },
+            {
+                "pmid": "28744006",
+                "title": "Association of human height-related genetic variants with familial short stature in Han Chinese in Taiwan.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28744006/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38116116",
+                "title": "Analysis across Taiwan Biobank, Biobank Japan, and UK Biobank identifies hundreds of novel loci for 36 quantitative traits.",
+                "abstract": "",
+                "year": "2023 Dec 13",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "41062462",
+                "title": "Characterization of prevalent genetic variants in the Estonian Biobank body-mass index GWAS.",
+                "abstract": "",
+                "year": "2025 Oct 8",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40436827",
+                "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                "abstract": "",
+                "year": "2025 May 28",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36224396",
+                "title": "A saturated map of common genetic variants associated with human height.",
+                "abstract": "",
+                "year": "2022 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "30595370",
+                "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                "abstract": "",
+                "year": "2019 Jan 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "35399580",
+                "title": "Ancestral diversity improves discovery and fine-mapping of genetic loci for anthropometric traits-The Hispanic/Latino Anthropometry Consortium.",
+                "abstract": "",
+                "year": "2022 Apr 14",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37106081",
+                "title": "Participation bias in the UK Biobank distorts genetic associations and downstream analyses.",
+                "abstract": "",
+                "year": "2023 Jul",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.012856,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.0015400000000000001,
+                "total_cost": 0.00248
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.00581,
+                "output_cost": 0.0038450000000000003,
+                "total_cost": 0.009655
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000631,
+                "output_cost": 9e-05,
+                "total_cost": 0.0007210000000000001
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000075292",
+            "traits_count": 75,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_ZNF638_Height.txt",
+            "traits": [
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.546121331355486,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.5352322054255148,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.4901428993510431,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.4808304104998512,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.464869182188031,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.4628453477636866,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.4563904244064587,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.4505049581912495,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005763",
+                    "name": "pulse pressure measurement",
+                    "score": 0.4487232659530025,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.44773555918327473,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004337",
+                    "name": "intelligence",
+                    "score": 0.4211070359479801,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008354",
+                    "name": "cognitive function measurement",
+                    "score": 0.41390727775729075,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004736",
+                    "name": "aspartate aminotransferase measurement",
+                    "score": 0.4133871750143357,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009805",
+                    "name": "whole body water mass",
+                    "score": 0.41283158228608274,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010701",
+                    "name": "mean reticulocyte volume",
+                    "score": 0.4012885461391806,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.3992685960899001,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000275",
+                    "name": "atrial fibrillation",
+                    "score": 0.3988095203064906,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.39751832898220546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.3912651140386934,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.38946709000676116,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004324",
+                    "name": "body weights and measures",
+                    "score": 0.38646679627394115,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0010934",
+                    "name": "aspartate aminotransferase to alanine aminotransferase ratio",
+                    "score": 0.3852731385695284,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009270",
+                    "name": "heel bone mineral density",
+                    "score": 0.38184750148336705,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045206",
+                    "name": "level of serum globulin type protein",
+                    "score": 0.3573764125402547,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004784",
+                    "name": "self reported educational attainment",
+                    "score": 0.3518804578939346,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045231",
+                    "name": "height growth attribute",
+                    "score": 0.350074866454976,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007777",
+                    "name": "base metabolic rate measurement",
+                    "score": 0.3466581307356598,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008039",
+                    "name": "BMI-adjusted hip circumference",
+                    "score": 0.3335654091747566,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004725",
+                    "name": "metabolite measurement",
+                    "score": 0.3040121835947236,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009681",
+                    "name": "post term pregnancy",
+                    "score": 0.29996815926297404,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010967",
+                    "name": "urinary microalbumin measurement",
+                    "score": 0.29933567191896493,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000566",
+                    "name": "Testicular Germ Cell Tumor",
+                    "score": 0.2941391513186215,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008393",
+                    "name": "reaction time measurement",
+                    "score": 0.2872097008669558,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000110",
+                    "name": "bone tissue density",
+                    "score": 0.2871165457267204,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000032",
+                    "name": "hip circumference",
+                    "score": 0.2864232771353758,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011015",
+                    "name": "educational attainment",
+                    "score": 0.2849661903643573,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007660",
+                    "name": "neuroticism measurement",
+                    "score": 0.28307910383870455,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004348",
+                    "name": "hematocrit",
+                    "score": 0.28009589242622585,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000668",
+                    "name": "preeclampsia",
+                    "score": 0.2782453452784167,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000188",
+                    "name": "blood glucose amount",
+                    "score": 0.2770218567827862,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.27685049571253517,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003756",
+                    "name": "autism spectrum disorder",
+                    "score": 0.2757622791203768,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003888",
+                    "name": "attention deficit hyperactivity disorder",
+                    "score": 0.2757622791203768,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003911",
+                    "name": "atrial flutter",
+                    "score": 0.2752589238748137,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021796",
+                    "name": "sexual dimorphism measurement",
+                    "score": 0.27507282562034907,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000620",
+                    "name": "breast benign neoplasm",
+                    "score": 0.2744468807930985,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006941",
+                    "name": "grip strength measurement",
+                    "score": 0.27394198354021854,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005115",
+                    "name": "metabolic rate measurement",
+                    "score": 0.273035415409982,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004468",
+                    "name": "glucose measurement",
+                    "score": 0.2729604297970325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002315",
+                    "name": "Headache",
+                    "score": 0.2729604297970325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007427",
+                    "name": "pericarditis",
+                    "score": 0.26940304094579653,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005090",
+                    "name": "schizophrenia",
+                    "score": 0.26765707011830914,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005128",
+                    "name": "albumin:globulin ratio measurement",
+                    "score": 0.2603644126741045,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004536",
+                    "name": "total blood protein measurement",
+                    "score": 0.26026123404650114,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004190",
+                    "name": "open-angle glaucoma",
+                    "score": 0.24760618464372985,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004574",
+                    "name": "total cholesterol measurement",
+                    "score": 0.23413406785883165,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.23095747220731627,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004611",
+                    "name": "low density lipoprotein cholesterol measurement",
+                    "score": 0.2157705946027364,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004980",
+                    "name": "appendicular lean mass",
+                    "score": 0.2153422974811812,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002009",
+                    "name": "major depressive disorder",
+                    "score": 0.1973457880056145,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.08751430690115325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000519",
+                    "name": "glioblastoma multiforme",
+                    "score": 0.07711899634420778,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.06663896002145765,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022039",
+                    "name": "ultraviolet radiation exposure measurement",
+                    "score": 0.0663562371102948,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803536",
+                    "name": "multiple sclerosis symptom measurement",
+                    "score": 0.06565354988318729,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045223",
+                    "name": "myeloid leukocyte count",
+                    "score": 0.0642962254783983,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.0642962254783983,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.06388599598138016,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045210",
+                    "name": "brain attribute",
+                    "score": 0.06052127365180628,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.059653504410172496,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050068",
+                    "name": "serum albumin amount",
+                    "score": 0.05674535047613905,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004979",
+                    "name": "asthma",
+                    "score": 0.05627940801100134,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007490",
+                    "name": "spinal stenosis",
+                    "score": 0.05417938610418171,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004346",
+                    "name": "neuroimaging measurement",
+                    "score": 0.05340481029938855,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004555",
+                    "name": "glycoprotein measurement",
+                    "score": 0.05044120712920388,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38116116",
+                    "title": "Analysis across Taiwan Biobank, Biobank Japan, and UK Biobank identifies hundreds of novel loci for 36 quantitative traits.",
+                    "abstract": "",
+                    "year": "2023 Dec 13",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "41062462",
+                    "title": "Characterization of prevalent genetic variants in the Estonian Biobank body-mass index GWAS.",
+                    "abstract": "",
+                    "year": "2025 Oct 8",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40436827",
+                    "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                    "abstract": "",
+                    "year": "2025 May 28",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36224396",
+                    "title": "A saturated map of common genetic variants associated with human height.",
+                    "abstract": "",
+                    "year": "2022 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "30595370",
+                    "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                    "abstract": "",
+                    "year": "2019 Jan 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "35399580",
+                    "title": "Ancestral diversity improves discovery and fine-mapping of genetic loci for anthropometric traits-The Hispanic/Latino Anthropometry Consortium.",
+                    "abstract": "",
+                    "year": "2022 Apr 14",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37106081",
+                    "title": "Participation bias in the UK Biobank distorts genetic associations and downstream analyses.",
+                    "abstract": "",
+                    "year": "2023 Jul",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body height\nsitting height measurement\nheight growth attribute\nbody weights and measures",
+                "input_tokens": 631,
+                "output_tokens": 18
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.546121331355486,
+        "raw_response": "Let me analyze the evidence for a genetic association between ZNF638 and Height.\n\n## Step-by-step analysis:\n\n**Relevant papers for Height:**\n1. PMID 28744006 - \"Association of human height-related genetic variants with familial short stature in Han Chinese in Taiwan\"\n   - Explicitly mentions ZNF638 as one of six affected genes associated with familial short stature (FSS)\n   - Evaluated 34 known height SNPs; ZNF638 was among genes implicated in development\n   - Human study with direct height phenotype\n\n2. PMID 23456168 - \"Genome-wide association study in Han Chinese identifies three novel loci for human height\"\n   - Identified a novel locus mapped in or near ZNF638 (rs12612930, P = 2.02 \u00d7 10\u207b\u00b9\u2070)\n   - Meta-analysis of GWAS in 6,534 Han Chinese subjects with replication in 1,881 subjects\n   - Genome-wide significance threshold achieved\n   - Human study with direct height phenotype\n\n**Other papers mentioning ZNF638:**\n- Papers 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 15 discuss ZNF638 in contexts of MS severity, glaucoma, lipogenesis, colorectal cancer, AAV silencing, etc. - none relate to height\n\n## Classification rationale:\n\nThe two GWAS papers provide **credible, replicated evidence** that genetic variants in ZNF638 are associated with human height:\n- PMID 23456168 identified ZNF638 as a novel locus reaching genome-wide significance in a large Han Chinese GWAS\n- PMID 28744006 confirmed this association in a separate cohort, showing ZNF638 variants contribute to familial short stature risk\n\nBoth are human genetic studies with direct height measurements. However, these are **association studies** rather than mechanistic proof of causation. The evidence is strong and replicated but limited to association data without functional validation of the causal mechanism.\n\nThis fits the **\"Existing\"** category: credible studies report that variation in ZNF638 is associated with Height, with replicated findings in human populations, but without definitive mechanistic proof of causation.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Two independent human GWAS studies provide credible evidence that genetic variants in ZNF638 are associated with height. PMID 23456168 identified ZNF638 (rs12612930) as a novel locus reaching genome-wide significance (P = 2.02 \u00d7 10\u207b\u00b9\u2070) in a Han Chinese GWAS meta-analysis. PMID 28744006 replicated this association, showing ZNF638 among six genes implicated in familial short stature with cumulative genetic effects. While the evidence is strong and replicated across populations, these are association studies without mechanistic proof of causation, placing this in the \"Existing\" rather than \"Established\" category.</justification>\n  <pmids>\n    <pmid>23456168</pmid>\n    <pmid>28744006</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "28744006",
+            "23456168",
+            "37380766",
+            "33627673",
+            "33040080",
+            "39493765",
+            "40507797",
+            "39455528",
+            "37325561",
+            "37753809",
+            "32151258",
+            "40760841",
+            "25875936",
+            "26314924",
+            "34603722",
+            "34878926"
+        ]
+    }
+}

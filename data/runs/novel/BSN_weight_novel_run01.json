@@ -1,0 +1,1216 @@
+{
+    "gene_name": "BSN",
+    "phenotype": "weight",
+    "synonyms": [
+        "body weight",
+        "body mass",
+        "BW",
+        "body weight measurement",
+        "corporal weight"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "39910307",
+            "title": "A comprehensive spatio-cellular map of the human hypothalamus.",
+            "pubdate": "2025 Mar",
+            "abstract": "The hypothalamus is a brain region that plays a key role in coordinating fundamental biological functions1. However, our understanding of the underlying cellular components and neurocircuitries have, until recently, emerged primarily from rodent studies2,3. Here we combine single-nucleus sequencing of 433,369 human hypothalamic cells with spatial transcriptomics, generating a comprehensive spatio-cellular transcriptional map of the hypothalamus, the 'HYPOMAP'. Although conservation of neuronal cell types between humans and mice, as\u00a0based on transcriptomic identity, is generally high, there are notable exceptions. Specifically, there are significant disparities in the identity of pro-opiomelanocortin neurons and in the expression levels of G-protein-coupled receptors between the two species that carry direct implications for currently approved obesity treatments. Out of the 452 hypothalamic cell types, we find that\u00a0291 neuronal clusters are significantly enriched for expression of body mass index (BMI) genome-wide association study genes. This enrichment is driven by 426 'effector' genes. Rare deleterious variants in six of these (MC4R, PCSK1, POMC, CALCR, BSN and CORO1A) associate with BMI at population level, and CORO1A has not been linked previously to BMI. Thus, HYPOMAP provides a detailed atlas of the human hypothalamus in a spatial context and serves as an important resource to identify new druggable targets for treating a wide range of conditions, including reproductive, circadian and metabolic disorders."
+        },
+        {
+            "pmid": "38575728",
+            "title": "Protein-truncating variants in BSN are associated with severe adult-onset obesity, type 2 diabetes and fatty liver disease.",
+            "pubdate": "2024 Apr",
+            "abstract": "Obesity is a major risk factor for many common diseases and has a substantial heritable component. To identify new genetic determinants, we performed exome-sequence analyses for adult body mass index (BMI) in up to 587,027 individuals. We identified rare loss-of-function variants in two genes (BSN and APBA1) with effects substantially larger than those of well-established obesity genes such as MC4R. In contrast to most other obesity-related genes, rare variants in BSN and APBA1 were not associated with normal variation in childhood adiposity. Furthermore, BSN protein-truncating variants (PTVs) magnified the influence of common genetic variants associated with BMI, with a common variant polygenic score exhibiting an effect twice as large in BSN PTV carriers than in noncarriers. Finally, we explored the plasma proteomic signatures of BSN PTV carriers as well as the functional consequences of BSN deletion in human induced pluripotent stem cell-derived hypothalamic neurons. Collectively, our findings implicate degenerative processes in synaptic function in the etiology of adult-onset obesity."
+        },
+        {
+            "pmid": "39228706",
+            "title": "Replicating the Association of Variants in BSN and APBA1 with Obesity in Diverse Populations.",
+            "pubdate": "2024 Aug 22",
+            "abstract": "In a recent study by Zhao et al., rare protein-truncating variants (PTVs) in the BSN and APBA1 genes showed effects on obesity that exceeded those of well-known genes such as MC4R in a UK cohort. In this study, we leveraged the All of Us Research Program, to investigate the association of predicted LoF (pLoF) PTVs in BSN and APBA1 with body mass index (BMI) across a population of diverse ancestry. Our analysis revealed that the impact of pLoF variants in BSN and APBA1 on BMI was notably greater in this cohort, especially among individuals of European ancestry. Additionally, a phenome-wide association study (PheWAS) using the extensive phenotypic data available in the All of Us Research Program uncovered novel associations of BSN and APBA1 heterozygous pLoF carriers with various phenotypes. Specifically, BSN pLoF variants were associated with pulmonary hypertension, atrial fibrillation, and anticoagulant use, while APBA1 pLoF variants were linked to disorders of the temporomandibular joint. These findings underscore the potential of large-scale biobanks in advancing genetic discovery."
+        },
+        {
+            "pmid": "38807976",
+            "title": "Brassinin alleviates cancer cachexia by suppressing diverse inflammatory mechanisms in mice.",
+            "pubdate": "2024 Jun",
+            "abstract": "Cancer cachexia is a multifactorial condition that contributes to the death of about 20% of cancer patients. It has the potential to cause weight loss, reduction in muscle mass, and loss of fat tissue, significantly lowering the quality of life. Currently, there are no approved drugs for cancer cachexia. Here, we have explored the possible impact of brassinin (BSN) on cancer cachexia under in vitro and in vivo settings. After differentiation, C2C12 and 3T3-L1 cells were incubated with colorectal carcinoma cells conditioned media or BSN. For preclinical studies, mice were injected with HT-29 cells followed by intraperitoneal administration of BSN, and muscle and adipose tissues were evaluated by Western blotting and hematoxylin and eosin staining. BSN effectively suppressed muscle atrophy by down-regulating the levels of Muscle RING-finger protein-1 and Atrogin-1, while also increasing the expression of myosin heavy chain in cachexia-induced-C2C12 myotubes. The induction of adipogenesis by BSN prevented adipocyte atrophy in cachexia-induced 3T3-L1 adipocytes. We also noted that BSN disrupted the interaction between COX-2 and signaling transducer and activator of transcription 3 (STAT3) promoter, leading to down-regulation of STAT3 activation. Moreover, it was found that BSN inhibited weight loss in mice and demonstrated anti-cachexic effects. Overall, our observations indicate that BSN can attenuate cancer cachexia through diverse mechanisms."
+        },
+        {
+            "pmid": "41009961",
+            "title": "Obesity and the Genome: Emerging Insights from Studies in 2024 and 2025.",
+            "pubdate": "2025 Aug 27",
+            "abstract": "Obesity is an epidemic that currently impacts many nations. The persistence of this disease is shaped by both genetic and epigenetic factors that extend beyond calorie balance. Research in the past year has revealed that epigenetic and cellular memory within adipose tissue can predispose individuals to weight regain after initial fat loss, as shown by studies indicating persistent transcriptional and chromatin changes even after fat mass reduction. Independent studies also demonstrate long-lasting metabolic shifts, such as those triggered by glucose-dependent insulinotropic polypeptide receptor (GIPR)-induced thermogenesis and sarcolipin (SLN) stabilization that also support a form of \"metabolic memory\" that is associated with sustained weight loss. At the neural level, rare variants in synaptic genes like BSN (Bassoon presynaptic cytomatrix protein), a presynaptic scaffold protein, and APBA1 (amyloid beta precursor protein binding family A member 1), a neuronal adaptor involved in vesicular trafficking, disrupt communication in feeding circuits, elevating obesity risk and illustrating how synaptic integrity influences food intake regulation. Similarly, the spatial compartmentalization of metabolic signaling within neuronal cilia is emerging as crucial, with cilia-localized receptors G protein-coupled receptor 75 (GPR75) and G protein-coupled receptor 45 (GPR45) exerting opposing effects on energy balance and satiety. Meanwhile, genome-wide association studies (GWAS) have advanced through larger, more diverse cohorts and better integration of environmental and biological data. These studies have identified novel obesity-related loci and demonstrated the value of polygenic risk scores (PRS) in predicting treatment responses. For example, genetic variants in GLP-1R (glucagon-like peptide-1 receptor) and GIPR (glucose-dependent insulinotropic polypeptide receptor) may modulate the effectiveness of incretin-based therapies, while PRS for satiation can help match individuals to the most appropriate anti-obesity medications. This review focuses on studies in the last two years that highlight how advances in obesity genetics are driving a shift toward more personalized and mechanism-based treatment strategies."
+        },
+        {
+            "pmid": "31547359",
+            "title": "Unconscious Weight Bias Among Nursing Students: A Descriptive Study.",
+            "pubdate": "2019 Sep 12",
+            "abstract": "There has been both an increase in obesity and anti-obesity bias in the United States. The Harvard Weight Implicit Association Test (IAT) is a reliable, valid test that can measure unconscious weight bias. First semester Bachelor of Science in Nursing (BSN) students were surveyed anonymously mid-semester and at the end of the semester after completing the Harvard Weight IAT. Sixty-nine out of 77 students completed pre- and post-surveys. Weight preference towards others was not shown to be related to the respondent's own self-reported body mass index (BMI). The majority of respondents exhibited more weight-related bias on the IAT than they realized. The three qualitative themes that emerged included Awareness of Personal Beliefs and Stereotypes, Reminder to be Impartial, and Skepticism about the IAT. It is important for undergraduate nursing students to be aware of possible unconscious weight bias in order to provide high-quality care to patients."
+        },
+        {
+            "pmid": "34455201",
+            "title": "Three-dimensional acceleration of the body center of mass in people with transfemoral amputation: Identification of a minimal body segment network.",
+            "pubdate": "2021 Oct",
+            "abstract": "The analysis of biomechanical parameters derived from the body center of mass (BCoM) 3D motion allows for the characterization of gait impairments in people with lower-limb amputation, assisting in their rehabilitation. In this context, magneto-inertial measurement units are promising as they allow to measure the motion of body segments, and therefore potentially of the BCoM, directly in the field. Finding a compromise between the accuracy of computed parameters and the number of required sensors is paramount to transfer this technology in clinical routine."
+        },
+        {
+            "pmid": "21071679",
+            "title": "Loss of rachis cell viability is associated with ripening disorders in grapes.",
+            "pubdate": "2011 Jan",
+            "abstract": "Rachises of grape (Vitis vinifera L.) clusters that appeared healthy or displayed symptoms of the ripening disorders berry shrivel (BS) or bunch-stem necrosis (BSN) were treated with the cellular viability stain fluorescein diacetate and examined by confocal microscopy. Clusters with BS and BSN symptoms experienced a decrease of cell viability throughout the rachis, and their berries contained 70-80% less sugar than healthy berries. The xylem-mobile dye basic fuchsin, infiltrated via the cut base of shoots with one healthy and one BS cluster, moved to all berries on the healthy cluster but generally failed to move into the peduncle of the BS cluster. Peduncle girdling did not interrupt dye movement in the xylem, but stopped solute accumulation in berries and led to berry shrinkage. In contrast, surgically destroying the peduncle xylem at the onset of ripening did not affect berry growth and solute accumulation. These results indicate that cessation of sugar and water accumulation in BS and BSN is associated with phloem death in the rachis. Although xylem flow to the berries may also cease, a functional xylem connection to the shoot may not be required for normal ripening, while water loss from berries by transpiration and xylem efflux may explain the characteristic berry shrinkage that is associated with these ripening disorders. The similarity of internal tissue breakdown in BS and BSN rachises and the correlation observed here between the proportion of shrinking berries on a cluster and the severity of rachis necrosis suggest that there may be a gradual transition between the two ripening disorders. Seeds from healthy and BS clusters showed no differences in colour, morphology, weight, viability, and ability to germinate, which indicates that the disorder may not appear until seeds are mature."
+        },
+        {
+            "pmid": "12883447",
+            "title": "Production of high-molecular-weight ribonuclease Bsn from the recombinant strain of Bacillus subtilis.",
+            "pubdate": "2003 Jul",
+            "abstract": "Ribonucleases (RNases) can be used in both basic and clinical sciences, e.g. in research on developmental processes or on antiviral and antitumor therapy. RNases have great potential as therapeutic entities. On the basis of new ribonucleases new medications can be created. Bacilli synthesize two types of secretory ribonucleases, the well-studied low-molecular-weight ribonucleases and high-molecular-weight ribonucleases. Only two RNases of the second type have so far been described: RNase Bsn from B. subtilis and binase II from B. intermedius."
+        },
+        {
+            "pmid": "32257654",
+            "title": "An Unorthodox Skin Traction Technique for the Initial Management of Distal Femur Fractures in a High-volume Trauma Centre: A Technical Review.",
+            "pubdate": "2020 Feb 26",
+            "abstract": "Distal femur fractures account for 3% of femur fractures and require definitive fixation to allow for weight-bearing and return of functional capability. However, if these fractures must wait a period of time to be taken to theatre, skin traction is routinely\u00a0applied in the pre-operative period\u00a0to maximise pain management, prevent deformity\u00a0and protect neurovascular status. Pre-made traction kits are usually widely available in emergency departments worldwide, allowing for the rapid application and stabilisation of the limb once analgesia in the form of a femoral block has been delivered.\u00a0 Unfortunately, as in many aspects of healthcare, demand can sometimes outweigh supply. In high-volume-trauma centres\u00a0or mass-casualty incidents, the pre-made kits designed for skin traction such as\u00a0Sterotrac (Steroplast Healthcare, Manchester, UK) or Tensoplast (BSN medical GmbH,\u00a0Hamburg, Germany) kits\u00a0can be rapidly depleted, leaving emergency and orthopaedic physicians with no means of providing the traction required. Hence, we propose and describe a modified technique that provides a simple and inexpensive way to achieve and maintain skin traction using readily available hospital supplies, which\u00a0can provide adequate support in a safe manner until definitive surgical fixation. This method not only provides sufficient traction but protects the bony pressure areas around the foot and ankle, thereby reducing the risk of iatrogenic pressure sores."
+        },
+        {
+            "pmid": "37340723",
+            "title": "Pass rates of four P2/N95 respirators or filtering facepiece respirators in Australian healthcare providers: A prospective observational study.",
+            "pubdate": "2023 Jul",
+            "abstract": "P2/N95 respirators or filtering facepiece respirators may not have the same pass rate on quantitative fit testing. The aim of this study was to investigate the pass rate of four commonly used filtering facepiece respirators in Australian healthcare providers. The secondary objectives included assessing the ease of donning, doffing and comfort of wearing these four filtering facepiece respirators for more than 30 minutes. A multivariable analysis was also conducted to assess if certain variables (e.g. age, sex, body mass index, ethnicity, facial width and length) were associated with passing or failing fit testing. We conducted a prospective observational study of 150 hospital staff who presented for fit testing in a metropolitan hospital in Victoria, Australia. The order of the four filtering facepiece respirators being tested was randomised. A Cochran's Q test was used to test the global null hypothesis that all four filtering facepiece respirators being tested have the same pass rate. A difference in pass rate was found between the four filtering facepiece respirators that were tested (P\u2009<\u20090.001). The 3M\u2122 Aura 1870+ (3M Australia Pty Ltd, North Ryde, NSW) had the highest pass rate (83%) followed by the 3M\u2122 1860 (3M Australia Pty Ltd, North Ryde, NSW) (61%), BSN ProShield\u2122 N95 (BSN Medical, Mulgrave, Victoria) (55%) and the BYD DE2322 N95 (BYD Care, Los Angeles, CA, USA) (44%). There was also a difference in the ease of donning, doffing and comfort. Therefore, healthcare facilities that perform fit testing should take these factors into consideration when designing an effective respiratory protection programme."
+        },
+        {
+            "pmid": "779738",
+            "title": "Studies in infant behavioural audiometry. III. Six-month-old infants.",
+            "pubdate": "1976 Sep-Oct",
+            "abstract": "The behaviour of 95 clinically normal 6-month-old babies previously studied as neonates and as 6-week-old infants was video-recorded while they were presented with sound stimuli. The stimulus series varied in sound pressure level (SPL) (30 and 60 dB), band with (BW) and rise time (RT), and included two voice signals and a no-sound (control) trial. Video-records were made both for the whole body aspect and for a 3 1/2 X 'close-up' of the head. Later, the video-records were shown to 6 observers who were allowed to see the babies for 13 s at each trial. The first 5 s was a pre-stimulus observation period, and the second 8 s usually contained a sound stimulus. Between the trials, the observers were given 20 s in which to record pre-stimulus activity, confidence in response, and movement details. Data for movement details are not reported here. Different segments of the baby's body were observed on different occasions as detailed in our previous reports. The confidence ratings for response to tonal stimuli were analyzed using aspects of signal detection theory for differences amongst various body segments (n.s.), SPL (p less than 0.001), BW (p less than 0.05), and RT (p less than 0.01). A 60-dB broad-spectrum noise band (BSN) and the 2 voices were by far the most effective stimuli. They elicited detectablities which differed between segments. The response to different sound stimuli was affected by the baby's pre-stimulus activity state. The results are discussed in relation to our previous studies."
+        },
+        {
+            "pmid": "31412542",
+            "title": "Dietary Non-Drug Feed Additive as an Alternative for Antibiotic Growth Promoters for Broilers During a Necrotic Enteritis Challenge.",
+            "pubdate": "2019 Aug 13",
+            "abstract": "Necrotic enteritis, caused by Clostridium perfringens, is an enteric disease that leads to poor performance and increased mortality, resulting in significant economic losses in poultry production. This study evaluated the effects of a proprietary prebiotic, probiotic, and plant extract blend on performance of broilers during coccidiosis challenge leading to necrotic enteritis (NE). In total, 744 Cobb500 male broilers were randomly allocated to 3 treatments (8 replicates, 31 birds/pen) including, the negative control (NC) fed a basal diet; the positive control (PC) fed a basal diet with Virginiamycin; and the additive group fed basal diet with a blend of prebiotic, probiotic, and plant extract (BSN). A unique, naturally occurring NE model developed to mimic field conditions was implemented to challenge the birds. This model consists of spraying a concentrated commercial coccidiosis vaccine on litter and feed upon bird placement, which, in conjunction with the presence of C. perfringens spores in the environment, leads to the development of a NE outbreak one week post vaccine application. At the onset of NE on d7, three birds/pen were selected for scoring NE lesions. Body weight gain (BWG), feed intake (FI), and feed conversion ratio (FCR) were recorded on days 7, 14, 28, and 42. Carcass composition was assessed by dual energy X-ray absorptiometry (DXA) analysis on day 42. Dietary supplementation of BSN significantly (p < 0.05) improved FCR during starter and grower periods. Dietary treatments had no effect on NE lesions in the small intestine. DXA analysis revealed slightly higher lean content in BSN birds compared to NC. These results showed that dietary supplementation of the BSN blend significantly improved broilers performance during the early NE challenge phase, as well as in the grower period."
+        },
+        {
+            "pmid": "24532445",
+            "title": "Control of spoilage fungi by protective lactic acid bacteria displaying probiotic properties.",
+            "pubdate": "2014 Apr",
+            "abstract": "Thirty-six lactic acid bacteria belong to Lactococcus, Lactobacillus, Enterococcus, and Pediococcus were isolated, and the spectrum of antifungal activity was verified against Fusarium oxysporum (KACC 42109), Aspergillus niger (KACC 42589), Fusarium moniliforme (KACC 08141), Penicillium chrysogenum (NII 08137), and the yeast Candida albicans (MTCC 3017). Three isolates, identified as Pediococcus pentosaceus (TG2), Lactobacillus casei (DY2), and Lactococcus (BSN) were selected further, and their antifungal compounds were identified by ESI-MS and HPLC analysis as a range of carboxylic acids along with some unidentified, higher molecular weight compounds. An attempt to check out the shelf life extension of wheat bread without fungal spoilage was performed by fermenting the dough with the Lactococcus isolate. Apart from growth in low pH and tolerance to bile salts, probiotic potential of these three isolates was further substantiated by in vitro screening methods that include transit tolerance to the conditions in the upper human gastrointestinal tract and bacterial adhesion capacity to human intestinal cell lines."
+        },
+        {
+            "pmid": "21724520",
+            "title": "Quasi-static modeling of human limb for intra-body communications with experiments.",
+            "pubdate": "2011 Nov",
+            "abstract": "In recent years, the increasing number of wearable devices on human has been witnessed as a trend. These devices can serve for many purposes: personal entertainment, communication, emergency mission, health care supervision, delivery, etc. Sharing information among the devices scattered across the human body requires a body area network (BAN) and body sensor network (BSN). However, implementation of the BAN/BSN with the conventional wireless technologies cannot give optimal result. It is mainly because the high requirements of light weight, miniature, energy efficiency, security, and less electromagnetic interference greatly limit the resources available for the communication modules. The newly developed intra-body communication (IBC) can alleviate most of the mentioned problems. This technique, which employs the human body as a communication channel, could be an innovative networking method for sensors and devices on the human body. In order to encourage the research and development of the IBC, the authors are favorable to lay a better and more formal theoretical foundation on IBC. They propose a multilayer mathematical model using volume conductor theory for galvanic coupling IBC on a human limb with consideration on the inhomogeneous properties of human tissue. By introducing and checking with quasi-static approximation criteria, Maxwell's equations are decoupled and capacitance effect is included to the governing equation for further improvement. Finally, the accuracy and potential of the model are examined from both in vitro and in vivo experimental results."
+        },
+        {
+            "pmid": "41117297",
+            "title": "Mapping Gastroesophageal Reflux Disease and Coronary Artery Disease: A Comprehensive Analysis of Multivariable Mendelian Randomization and Shared Genetic Etiology.",
+            "pubdate": "2025 Oct",
+            "abstract": "We employed a robust genetic approach to provide a better understanding of whether Gastroesophageal reflux disease (GERD) contributes to coronary artery disease (CAD) risk from a genetic perspective."
+        },
+        {
+            "pmid": "3131585",
+            "title": "Endogenous N-excretion and minimal protein requirement for maintenance of the common marmoset (Callithrix jacchus).",
+            "pubdate": "1988 Apr",
+            "abstract": "The protein requirement for maintenance of the marmoset Callithrix jacchus was investigated by factorial calculation via the N balance technique. Six adult male marmosets were fed a protein-free pelleted diet for 22 days. When a low protein diet (6%) was fed in the preperiod, only 7 days were necessary and when fed a higher protein diet (18%) 10 days were necessary to reach a minimum of N excretion during protein depletion. Body weight losses averaged 11% and food intake was 21% lower in the protein free period. The average endogenous urine N (EUN) was 62.1 mg N and endogenous fecal N (EFN) 49.2 mg N/kg W0.75. Body surface losses (BSN) were assumed to be 20 mg N/kg W0.75. The total endogenous loss of 131.3 mg N/kg W0.75 is similar to that of other species. Net protein utilization (NPU) of well balanced proteins, determined near the N equilibrium, was 51.8%. The calculated net protein requirement amounts to 313.6 mg N/kg W0.75, which corresponds to a dietary protein content of 6% in a diet of high caloric density, (about 19-20 MJ/kg dry matter) when the food intake is 3.3% of body weight."
+        },
+        {
+            "pmid": "12139480",
+            "title": "Novel extracellular ribonuclease from Bacillus intermedius--binase II: purification and some properties of the enzyme.",
+            "pubdate": "2002 Jul",
+            "abstract": "The recombinant enzyme binase II was isolated from the culture liquid of Bacillus subtilis 3922 transformed with the pJF28 plasmid bearing the birB gene. The procedure of the enzyme purification included precipitation by polyethylene glycol with subsequent chromatography on DEAE-cellulose, heparin-Sepharose, and Toyopearl TSK-gel. The enzyme was purified 142-fold yielding a preparation with specific activity 1633 U/mg. The molecular weight of binase II is 30 kD. The enzyme is activated by Mg2+ and virtually completely inhibited by EDTA. The pH optimum for the reaction of RNA hydrolysis is 8.5. The properties of the enzyme are close to those of RNase Bsn from B. subtilis. The character of cleaving of synthetic single- and double-stranded polyribonucleotides by binase II suggests that the enzyme binds the substrate in the helix conformation, and its catalytic mechanism is close to that of RNase VI from cobra venom."
+        },
+        {
+            "pmid": "29497712",
+            "title": "Systematic exploitation of thermotropic bicontinuous cubic phase families from 1,2-bis(aryloyl)hydrazine-based molecules.",
+            "pubdate": "2018 Mar 28",
+            "abstract": "Rational design of molecules that exhibit a thermotropic bicontinuous cubic (Cub) phase has been earnestly desired. In this work, we describe the suitable selection of a molecular motif that has enabled the systematic exploitation of eight new series of Cub-phase molecules with symmetric molecular cores, N-n (1), PB-n (2), S-n (3), and PEB-n (4), and unsymmetric cores, B-N-n (5), B-PB-n (6), B-S-n (7), and B-PEB-n (8). These eight series all originate from achiral chain-core-chain type rod-like molecules that exhibit two types of Cub phases, an achiral Ia3d phase, and a chiral phase. All the Ia3d phases formed were found to be isomorphous structures, with their cell dimensions being proportional to the core size, and the same was true for the latter chiral phase. We demonstrated that the formation is mainly governed by the segregation between core and alkyl moieties of the molecules, and thus, by the weight fraction of the core portion fcore. This work also demonstrates that the central dicarbonylhydrazine linkage bearing intermolecular hydrogen bonding ability exhibits a pinning effect that prevents slippage of \u03c0-stacks of molecules, which is critical for the formation of the two Cub phases that are composed of chiral networks with twisted molecular arrangements. In each series, the emergence of spontaneous chirality formation that occurred in the chiral phase was limited to between 0.36 and 0.50 in the range of fcore. An interesting insight was that the introduced unsymmetry of the molecular core strongly influenced the phase behavior, which lowered the temperature range of Cub phases to around that of the smallest core series B-n, while the high temperature limit (Tc) was roughly proportional to the core size, as determined by the strength of intermolecular \u03c0-\u03c0 interactions."
+        },
+        {
+            "pmid": "12526202",
+            "title": "[The biosynthesis of new secretory high-molecular-weight ribonucleases in Bacillus intermedius and Bacillus subtilis].",
+            "pubdate": "2002 Nov-Dec",
+            "abstract": "The investigation of new secretory ribonucleases, the Bacillus intermedius binase II expressed in the recombinant B. subtilis strain 3922 and the native RNase Bsn of B. subtilis, showed that they are synthesized in the growth retardation phase, when inorganic phosphate is exhausted in the medium. The biosynthesis of these ribonucleases was found to be suppressed by the presence of inorganic phosphate in the medium and activated by small amounts of the transcriptional inhibitor actinomycin D. The cultivation media of the producing strains were optimized for the maximum production of the enzymes."
+        },
+        {
+            "pmid": "36914876",
+            "title": "The genetic basis of endometriosis and comorbidity with other pain and inflammatory conditions.",
+            "pubdate": "2023 Mar",
+            "abstract": "Endometriosis is a common condition associated with debilitating pelvic pain and infertility. A genome-wide association study meta-analysis, including 60,674 cases and 701,926 controls of European and East Asian descent, identified 42 genome-wide significant loci comprising 49 distinct association signals. Effect sizes were largest for stage 3/4 disease, driven by ovarian endometriosis. Identified signals explained up to 5.01% of disease variance and regulated expression or methylation of genes in endometrium and blood, many of which were associated with pain perception/maintenance (SRP14/BMF, GDAP1, MLLT10, BSN and NGF). We observed significant genetic correlations between endometriosis and 11 pain conditions, including migraine, back and multisite chronic pain (MCP), as well as inflammatory conditions, including asthma and osteoarthritis. Multitrait genetic analyses identified substantial sharing of variants associated with endometriosis and MCP/migraine. Targeted investigations of genetically regulated mechanisms shared between endometriosis and other pain conditions are needed to aid the development of new treatments and facilitate early symptomatic intervention."
+        },
+        {
+            "pmid": "40262193",
+            "title": "The phenotypic and genetic association between endometriosis and immunological diseases.",
+            "pubdate": "2025 Jun 1",
+            "abstract": "Is there an increased risk of immunological diseases among endometriosis patients, and does a shared genetic basis contribute to this risk?"
+        },
+        {
+            "pmid": "17764206",
+            "title": "Nurse staffing and quality of patient care.",
+            "pubdate": "2007 Mar",
+            "abstract": "To assess how nurse to patient ratios and nurse work hours were associated with patient outcomes in acute care hospitals, factors that influence nurse staffing policies, and nurse staffing strategies that improved patient outcomes."
+        },
+        {
+            "pmid": "37838005",
+            "title": "Linking epileptic phenotypes and neural extracellular matrix remodeling signatures in mouse models of epilepsy.",
+            "pubdate": "2023 Nov",
+            "abstract": "Epilepsies are multifaceted neurological disorders characterized by abnormal brain activity, e.g. caused by imbalanced synaptic excitation and inhibition. The neural extracellular matrix (ECM) is dynamically modulated by physiological and pathophysiological activity and critically involved in controlling the brain's excitability. We used different epilepsy models, i.e. mice lacking the presynaptic scaffolding protein Bassoon at excitatory, inhibitory or all synapse types as genetic models for rapidly generalizing early-onset epilepsy, and intra-hippocampal kainate injection, a model for acquired temporal lobe epilepsy, to study the relationship between epileptic seizures and ECM composition. Electroencephalogram recordings revealed Bassoon deletion at excitatory or inhibitory synapses having diverse effects on epilepsy-related phenotypes. While constitutive Bsn mutants and to a lesser extent GABAergic neuron-specific knockouts (BsnDlx5/6cKO) displayed severe epilepsy with more and stronger seizures than kainate-injected animals, mutants lacking Bassoon solely in excitatory forebrain neurons (BsnEmx1cKO) showed only mild impairments. By semiquantitative immunoblotting and immunohistochemistry we show model-specific patterns of neural ECM remodeling, and we also demonstrate significant upregulation of the ECM receptor CD44 in null and BsnDlx5/6cKO mutants. ECM-associated WFA-binding chondroitin sulfates were strongly augmented in seizure models. Strikingly, Brevican, Neurocan, Aggrecan and link proteins Hapln1 and Hapln4 levels reliably predicted seizure properties across models, suggesting a link between ECM state and epileptic phenotype."
+        },
+        {
+            "pmid": "36600631",
+            "title": "Variants in BSN gene associated with epilepsy with favourable outcome.",
+            "pubdate": "2023 Aug",
+            "abstract": "BSN gene encodes Bassoon, an essential protein to assemble the cytomatrix at the active zone of neurotransmitter release. This study aims to explore the relationship between BSN variants and epilepsy."
+        },
+        {
+            "pmid": "40393460",
+            "title": "Variants in BSN, encoding the presynaptic protein Bassoon, result in a distinct neurodevelopmental disorder with a broad phenotypic range.",
+            "pubdate": "2025 Jun 5",
+            "abstract": "Disease-causing variants in synaptic function genes are a common cause of neurodevelopmental disorders (NDDs) and epilepsy. Here, we describe 14 individuals with de novo disruptive variants in BSN, which encodes the presynaptic protein Bassoon. To expand the phenotypic spectrum, we identified 15 additional individuals with protein-truncating variants (PTVs) from large biobanks. Clinical features were standardized using the Human Phenotype Ontology (HPO) across all 29 individuals, which revealed common clinical characteristics including epilepsy (13/29, 45%), febrile seizures (7/29, 25%), generalized tonic-clonic seizures (5/29, 17%), and focal-onset seizures (3/29, 10%). Behavioral phenotypes were present in almost half of all individuals (14/29, 48%), which included ADHD (7/29, 25%) and autistic behavior (5/29, 17%). Additional common features included developmental delay (11/29, 38%), obesity (10/29, 34%), and delayed speech (8/29, 28%). In adults with BSN PTVs, milder features were common, suggesting phenotypic variability, including a range of individuals without obvious neurodevelopmental features (7/29, 24%). To detect gene-specific signatures, we performed association analysis in a cohort of 14,895 individuals with NDDs. A total of 66 clinical features were associated with BSN, including febrile seizures (p = 1.26e-06) and behavioral disinhibition (p = 3.39e-17). Furthermore, individuals carrying BSN variants were phenotypically more similar than expected by chance (p = 0.00014), exceeding phenotypic relatedness in 179/256 NDD-related conditions. In summary, integrating information derived from community-based gene matching and large data repositories through computational phenotyping approaches, we identify BSN variants as the cause of a synaptic disorder with a broad phenotypic range across the age spectrum."
+        },
+        {
+            "pmid": "39809838",
+            "title": "Integrating genetics and transcriptomics to characterize shared mechanisms in digestive diseases and psychiatric disorders.",
+            "pubdate": "2025 Jan 14",
+            "abstract": "Digestive and psychiatric disorders tend to co-occur, yet mechanisms remain unclear. Leveraging genetic and transcriptomic data integration, we conduct multi-trait analysis of GWAS (MTAG) and weighted gene co-expression network analysis (WGCNA) to explore shared mechanism between psychiatric and gastrointestinal disorders. Significant genetic correlations were found between these disorders, especially in irritable bowel syndrome (IBS), gastroesophageal reflux disease (GERD), depression (DEP), and neuroticism (NE). MTAG identify 60 novel pleiotropic loci for IBS and 14 for GERD, predominantly located near genes associated with neurological pathways. Further WGCNA identifies multiple co-expression modules enriched with genes involved in neurological pathways in digestive tissues, with some modules strongly preserved across brain and digestive tissues. Moreover, our network analysis suggests BSN, CELF4, and NRXN1 as central players in the regulation of the gut-brain axis (GBA). This study enhances our understanding of the GBA and underscores BSN, CELF4, and NRXN1 as crucial targets for future research."
+        },
+        {
+            "pmid": "36344699",
+            "title": "Bassoon contributes to tau-seed propagation and neurotoxicity.",
+            "pubdate": "2022 Dec",
+            "abstract": "Tau aggregation is a defining histopathological feature of Alzheimer's disease and other tauopathies. However, the cellular mechanisms involved in tau propagation remain unclear. Here, we performed an unbiased quantitative proteomic study to identify proteins that specifically interact with this tau seed. We identified Bassoon (BSN), a presynaptic scaffolding protein, as an interactor of the tau seed isolated from a mouse model of tauopathy, and from Alzheimer's disease and progressive supranuclear palsy postmortem samples. We show that BSN exacerbates tau seeding and toxicity in both mouse and Drosophila models for tauopathy, and that BSN downregulation decreases tau spreading and overall disease pathology, rescuing synaptic and behavioral impairments and reducing brain atrophy. Our findings improve the understanding of how tau seeds can be stabilized by interactors such as BSN. Inhibiting tau-seed interactions is a potential new therapeutic approach for neurodegenerative tauopathies."
+        },
+        {
+            "pmid": "9082189",
+            "title": "[X chromosomal bulbospinal neuropathy (X-BSN, Kennedy syndrome): an illness with repetitive triplet sequences. Case report, differential diagnosis and molecular genetics aspects].",
+            "pubdate": "1996 Dec",
+            "abstract": "X-chromosomal recessive bulbospinal neuronopathy (X-BNS, Kennedy's disease) is an important differential diagnosis of amyotrophic lateral sclerosis. We present the data of ten own patients along with a review of the literature on this uncommon disease which is caused by an expanded CAG-repeat in the androgen receptor gene. This mutation probably affects the transcription regulating activity of the androgen receptor in neurons. Signs and symptoms of X-BSN can be derived from partial insensitivity for androgens and a mixed, mainly motor neuronopathy. The clinical diagnosis is based on: 1. lower motor neuron weakness of bulbar and proximal limb muscles with onset in the third to fifth decade, 2. cramps and pronounced fasciculations, particularly of facial muscles, 3. postural tremor, 4. diminished or absent sensory action potentials inspite of only minor sensory impairment, 5. gynecomastia, and 6. infertility, diabetes mellitus and hyperlipoproteinemia in a minority of cases. Unlike amyotrophic lateral sclerosis, disease progression is slow with barely shortened life expectancy, which should be stressed in patient counselling. Causal treatment is as yet unavailable but several aspects of palliative medicine should be considered."
+        },
+        {
+            "pmid": "39616287",
+            "title": "Whole exome sequencing revealed ultra-rare genetic variations in juvenile myoclonic epilepsy.",
+            "pubdate": "2025 Feb",
+            "abstract": "Juvenile Myoclonic Epilepsy (JME) is the most common adolescent and adult-onset genetic generalized epilepsy. In this study, we aimed to identify all rare variants present in exons and exon-intron junctions in patients who met the criteria of JME, determine potentially pathogenic variants, and find the assumed genotype/phenotype correlation between the identified variants and the JME clinical features."
+        },
+        {
+            "pmid": "41359987",
+            "title": "Higher Proportions of Baccalaureate-Prepared Nurses in Veterans Affairs Medical Centers Associated With Lower Surgical Mortality.",
+            "pubdate": "2026 Jan 1",
+            "abstract": "Multiple studies have linked higher levels of BSN-prepared nurses to lower odds of postsurgical mortality and failure-to-rescue (FTR; ie, death following the development of a postsurgical complication)."
+        },
+        {
+            "pmid": "32745027",
+            "title": "Doctoral Student Self-Assessment of Writing Development.",
+            "pubdate": "2019 Oct 1",
+            "abstract": "Doctoral nursing students struggle with scholarly writing. While writing improvement strategies have been shared, few studies have used student self-assessment of evidenced-based knowledge, skills, and attitudes (KSAs) to aid with writing development."
+        },
+        {
+            "pmid": "27074771",
+            "title": "Neurological Disorders Associated with Striatal Lesions: Classification and Diagnostic Approach.",
+            "pubdate": "2016 Jun",
+            "abstract": "Neostriatal abnormalities can be observed in a very large number of neurological conditions clinically dominated by the presence of movement disorders. The neuroradiological picture in some cases has been described as \"bilateral striatal necrosis\" (BSN). BSN represents a condition histo-pathologically defined by the involvement of the neostriata and characterized by initial swelling of putamina and caudates followed by degeneration and cellular necrosis. After the first description in 1975, numerous acquired and hereditary conditions have been associated with the presence of BSN. At the same time, a large number of disorders involving neostriata have been described as BSN, in some cases irrespective of the presence of signs of cavitation on MRI. As a consequence, the etiological spectrum and the nosographic boundaries of the syndrome have progressively become less clear. In this study, we review the clinical and radiological features of the conditions associated with MRI evidence of bilateral striatal lesions. Based on MRI findings, we have distinguished two groups of disorders: BSN and other neostriatal lesions (SL). This distinction is extremely helpful in narrowing the differential diagnosis to a small group of known conditions. The clinical picture and complementary exams will finally lead to the diagnosis. We provide an update on the etiological spectrum of BSN and propose a diagnostic flowchart for clinicians."
+        },
+        {
+            "pmid": "39990563",
+            "title": "Variants in BSN, encoding the presynaptic protein Bassoon, result in a novel neurodevelopmental disorder with a broad phenotypic range.",
+            "pubdate": "2025 Feb 12",
+            "abstract": "Disease-causing variants in synaptic function genes are a common cause of neurodevelopmental disorders and epilepsy. Here, we describe 14 individuals with de novo disruptive variants in BSN, which encodes the presynaptic protein Bassoon. To expand the phenotypic spectrum, we identified 15 additional individuals with protein-truncating variants (PTVs) from large biobanks. Clinical features were standardized using the Human Phenotype Ontology (HPO) across all 29 individuals, which revealed common clinical characteristics including epilepsy (13/29 45%), febrile seizures (7/29 25%), generalized tonic-clonic seizures (5/29 17%), and focal onset seizures (3/29 10%). Behavioral phenotypes were present in almost half of all individuals (14/29 48%), which comprised ADHD (7/29 25%) and autistic behavior (5/29 17%). Additional common features included developmental delay (11/29 38%), obesity (10/29 34%), and delayed speech (8/29 28%). In adults with BSN PTVs, milder features were common, suggesting phenotypic variability including a range of individuals without obvious neurodevelopmental features (7/29 24%). To detect gene-specific signatures, we performed association analysis in a cohort of 14,895 individuals with neurodevelopmental disorders (NDDs). A total of 66 clinical features were associated with BSN, including febrile seizures (p=1.26e-06) and behavioral disinhibition (p = 3.39e-17). Furthermore, individuals carrying BSN variants were phenotypically more similar than expected by chance (p=0.00014), exceeding phenotypic relatedness in 179/256 NDD-related conditions. In summary, integrating information derived from community-based gene matching and large data repositories through computational phenotyping approaches, we identify BSN variants as the cause of a new class of synaptic disorder with a broad phenotypic range across the age spectrum."
+        },
+        {
+            "pmid": "26985758",
+            "title": "Implementing Nursing Professional Development.",
+            "pubdate": "2016 Mar-Apr",
+            "abstract": "Sandra Bruce is the Nurse Education Program Manager, Air Force Personnel Center, Joint Base San Antonio-Randolph in Texas, and is responsible for the Air Force Continuing Nursing Education program and facilitation of selection boards for graduate education and fellowship programs. She served as editor for the third and fourth editions of the Association for Nursing Professional Development (ANPD) Core Curriculums for Nursing Professional Development. Sandy previously served as the Education Consultant to the Air Force Surgeon General for Nursing Education programs for over 3,000 Air Force Nurse Corps members. She received her BSN from Mercy College of Detroit in 1976 and entered the Air Force in 1982. The Air Force sponsored her Master's Degree in Nursing as a Clinical Nurse Specialist."
+        },
+        {
+            "pmid": "33200177",
+            "title": "Infanticide vs. inherited cardiac arrhythmias.",
+            "pubdate": "2021 Mar 8",
+            "abstract": "In 2003, an Australian woman was convicted by a jury of smothering and killing her four children over a 10-year period. Each child died suddenly and unexpectedly during a sleep period, at ages ranging from 19\u2009days to 18\u2009months. In 2019 we were asked to investigate if a genetic cause could explain the children's deaths as part of an inquiry into the mother's convictions."
+        },
+        {
+            "pmid": "9806829",
+            "title": "Cloning and mapping of ZNF231, a novel brain-specific gene encoding neuronal double zinc finger protein whose expression is enhanced in a neurodegenerative disorder, multiple system atrophy (MSA).",
+            "pubdate": "1998 Nov 15",
+            "abstract": "A novel brain-specific gene, neuronal double zinc finger protein (ZNF231), was cloned and mapped. We used the high-density cDNA filter method to analyze the gene-expression profile in brains with multiple system atrophy (MSA). MSA is a sporadic progressive neurodegenerative disease characterized clinically by cerebellar symptoms, parkinsonism, autonomic dysfunction, or their various combinations, but its pathogenesis has yet to be clarified. In total, 8300 cDNA clones were screened, and a novel gene, ZNF231, was identified, whose expression was elevated in cerebella of patients with MSA. Its transcript is approximately 16 kb long and encodes an open reading frame of 3926 amino acid residues that has several interesting motifs; two glycine-proline dipeptide repeats (aa 22-32 and aa 61-74), a pair of homologous C8 double zinc finger motifs (aa 169-226 and aa 465-521), a leucine zipper motif (aa 561-582), a SH3 domain-binding motif (aa 825-831), two nuclear targeting signals (aa 1011-1028 and aa 1071-1091), two glutamine-rich domains (aa 2428-2473 and aa 3775-3804), and a histidine-rich domain (aa 3597-3682). These features suggest that the new gene encodes a nuclear protein or transcription regulator. Northern blot and RT-PCR analyses showed that its expression is specific to the brain and apparently restricted to the neurons. Elevation of ZNF231 expression may be involved in the pathogenesis of multiple system atrophy. The gene for ZNF231 is located on chromosome 3p21."
+        }
+    ],
+    "pubmed_pmids": [
+        "39910307",
+        "38575728",
+        "39228706",
+        "38807976",
+        "41009961",
+        "31547359",
+        "34455201",
+        "21071679",
+        "12883447",
+        "32257654",
+        "37340723",
+        "779738",
+        "31412542",
+        "24532445",
+        "21724520",
+        "41117297",
+        "3131585",
+        "12139480",
+        "29497712",
+        "12526202",
+        "36914876",
+        "40262193",
+        "17764206",
+        "37838005",
+        "36600631",
+        "40393460",
+        "39809838",
+        "36344699",
+        "9082189",
+        "39616287",
+        "41359987",
+        "32745027",
+        "27074771",
+        "39990563",
+        "26985758",
+        "33200177",
+        "9806829"
+    ],
+    "llm_raw_response": "<response>\n  <verdict>Established</verdict>\n  <justification>Multiple human genetic studies provide strong, replicated evidence that rare protein-truncating variants in BSN cause weight gain and obesity. Two independent studies (PMID: 38575728 and PMID: 39228706) demonstrate that BSN loss-of-function variants associate with severe adult-onset obesity with effect sizes exceeding well-established obesity genes like MC4R. A comprehensive hypothalamic atlas (PMID: 39910307) identifies BSN among six genes with rare deleterious variants associated with BMI at the population level, with enrichment in neuronal clusters regulating body weight. Additionally, a recent neurodevelopmental disorder study (PMID: 40393460) documents obesity in 34% of individuals carrying BSN protein-truncating variants, and a review of obesity genetics (PMID: 41009961) highlights BSN as a synaptic gene disrupting feeding circuits. The evidence is consistent across large biobanks and diverse populations, establishing a clear causal relationship.</justification>\n  <pmids>\n    <pmid>38575728</pmid>\n    <pmid>39228706</pmid>\n    <pmid>39910307</pmid>\n    <pmid>40393460</pmid>\n    <pmid>41009961</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Established",
+        "justification": "Multiple human genetic studies provide strong, replicated evidence that rare protein-truncating variants in BSN cause weight gain and obesity. Two independent studies (PMID: 38575728 and PMID: 39228706) demonstrate that BSN loss-of-function variants associate with severe adult-onset obesity with effect sizes exceeding well-established obesity genes like MC4R. A comprehensive hypothalamic atlas (PMID: 39910307) identifies BSN among six genes with rare deleterious variants associated with BMI at the population level, with enrichment in neuronal clusters regulating body weight. Additionally, a recent neurodevelopmental disorder study (PMID: 40393460) documents obesity in 34% of individuals carrying BSN protein-truncating variants, and a review of obesity genetics (PMID: 41009961) highlights BSN as a synaptic gene disrupting feeding circuits. The evidence is consistent across large biobanks and diverse populations, establishing a clear causal relationship.",
+        "pmids": [
+            "38575728",
+            "39228706",
+            "39910307",
+            "40393460",
+            "41009961"
+        ]
+    },
+    "api_response": {
+        "gene_name": "BSN",
+        "gene_aliases": [
+            "ZNF231"
+        ],
+        "phenotype": "weight",
+        "synonyms": [
+            "body weight",
+            "body mass",
+            "BW",
+            "body weight measurement",
+            "corporal weight"
+        ],
+        "verdict": "Established",
+        "justification": "Multiple human genetic studies provide strong, replicated evidence that rare protein-truncating variants in BSN cause weight gain and obesity. Two independent studies (PMID: 38575728 and PMID: 39228706) demonstrate that BSN loss-of-function variants associate with severe adult-onset obesity with effect sizes exceeding well-established obesity genes like MC4R. A comprehensive hypothalamic atlas (PMID: 39910307) identifies BSN among six genes with rare deleterious variants associated with BMI at the population level, with enrichment in neuronal clusters regulating body weight. Additionally, a recent neurodevelopmental disorder study (PMID: 40393460) documents obesity in 34% of individuals carrying BSN protein-truncating variants, and a review of obesity genetics (PMID: 41009961) highlights BSN as a synaptic gene disrupting feeding circuits. The evidence is consistent across large biobanks and diverse populations, establishing a clear causal relationship.",
+        "articles_found": 37,
+        "cited_articles": [
+            {
+                "pmid": "38575728",
+                "title": "Protein-truncating variants in BSN are associated with severe adult-onset obesity, type 2 diabetes and fatty liver disease.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38575728/"
+            },
+            {
+                "pmid": "39228706",
+                "title": "Replicating the Association of Variants in BSN and APBA1 with Obesity in Diverse Populations.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39228706/"
+            },
+            {
+                "pmid": "39910307",
+                "title": "A comprehensive spatio-cellular map of the human hypothalamus.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39910307/"
+            },
+            {
+                "pmid": "40393460",
+                "title": "Variants in BSN, encoding the presynaptic protein Bassoon, result in a distinct neurodevelopmental disorder with a broad phenotypic range.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40393460/"
+            },
+            {
+                "pmid": "41009961",
+                "title": "Obesity and the Genome: Emerging Insights from Studies in 2024 and 2025.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/41009961/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "36653562",
+                "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                "abstract": "",
+                "year": "2023 Jan",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "31669095",
+                "title": "Shared genetic and experimental links between obesity-related traits and asthma subtypes in UK Biobank.",
+                "abstract": "",
+                "year": "2020 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38351177",
+                "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                "abstract": "",
+                "year": "2024 Feb 13",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "31669095",
+                "title": "Shared genetic and experimental links between obesity-related traits and asthma subtypes in UK Biobank.",
+                "abstract": "",
+                "year": "2020 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "30595370",
+                "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                "abstract": "",
+                "year": "2019 Jan 3",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.017187,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.00134,
+                "total_cost": 0.00228
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.011943,
+                "output_cost": 0.001615,
+                "total_cost": 0.013558
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.001159,
+                "output_cost": 0.00019,
+                "total_cost": 0.0013490000000000002
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000164061",
+            "traits_count": 110,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_BSN_weight.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.30817858396267844,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000474",
+                    "name": "epilepsy",
+                    "score": 0.30744850478417546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002272",
+                    "name": "reticulocyte amount",
+                    "score": 0.28215160379998044,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.24022163188003262,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.21269139447768187,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2043099",
+                    "name": "level of protein tyrosine phosphatase type IVA 3 in blood serum",
+                    "score": 0.20934560358401605,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.1906500673923102,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.18938687586924316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022300",
+                    "name": "phospholipids in very small VLDL measurement ",
+                    "score": 0.18421540295194738,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.17425971541221755,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.17134509634938802,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004348",
+                    "name": "hematocrit",
+                    "score": 0.16665985247176457,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007788",
+                    "name": "BMI-adjusted waist-hip ratio",
+                    "score": 0.16487755110546218,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007805",
+                    "name": "HDL cholesterol change measurement",
+                    "score": 0.1466395428616626,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022267",
+                    "name": "free cholesterol in medium HDL measurement ",
+                    "score": 0.1458387784620361,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050170",
+                    "name": "hepatocyte growth factor-like protein  level",
+                    "score": 0.14507418300665031,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042854",
+                    "name": "level of ATP-dependent 6-phosphofructokinase, muscle type in blood serum",
+                    "score": 0.13803306032390947,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.13743250262783507,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.13054431839768482,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.12957410313522125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050068",
+                    "name": "serum albumin amount",
+                    "score": 0.1292214795570866,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003767",
+                    "name": "inflammatory bowel disease",
+                    "score": 0.12908006930524168,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.12877356386321517,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004458",
+                    "name": "C-reactive protein measurement",
+                    "score": 0.1278677836407329,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006340",
+                    "name": "mean arterial pressure",
+                    "score": 0.12770983307951733,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005180",
+                    "name": "Parkinson disease",
+                    "score": 0.12573347172346167,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.12475225334566453,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.12095563679369056,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.11903428352050473,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021095",
+                    "name": "parkinsonian disorder",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.1146513312329798,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.11435997868362228,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001250",
+                    "name": "Seizure",
+                    "score": 0.11161311611477993,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008006",
+                    "name": "Mobius syndrome",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_570",
+                    "name": "Moebius syndrome",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000729",
+                    "name": "ulcerative colitis",
+                    "score": 0.10912142084673879,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.10832867657008347,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001087",
+                    "name": "heart rate",
+                    "score": 0.10473518414240807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004617",
+                    "name": "cystatin C measurement",
+                    "score": 0.10381351075221279,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.10084610480486944,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008002",
+                    "name": "physical activity measurement",
+                    "score": 0.0983386570329245,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001063",
+                    "name": "deafness",
+                    "score": 0.09670502447803724,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019588",
+                    "name": "hearing loss, autosomal recessive",
+                    "score": 0.09597620876496366,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.09574538382993165,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.09552938496364498,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019587",
+                    "name": "autosomal dominant nonsyndromic hearing loss",
+                    "score": 0.09236721890213341,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010911",
+                    "name": "C-X-C motif chemokine 16 measurement",
+                    "score": 0.09232942836021044,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004875",
+                    "name": "mathematical ability",
+                    "score": 0.09173458897951352,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.0915676188867703,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004343",
+                    "name": "waist-hip ratio",
+                    "score": 0.0913908800996568,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004732",
+                    "name": "lipoprotein measurement",
+                    "score": 0.0910977148694511,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042371",
+                    "name": "level of MIT domain-containing protein 1 in blood serum",
+                    "score": 0.09090875499054495,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.09030916776243557,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004570",
+                    "name": "bilirubin measurement",
+                    "score": 0.08985966668107409,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004985",
+                    "name": "bipolar disorder",
+                    "score": 0.08848108858995543,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.08703106368375979,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009282",
+                    "name": "sodium measurement",
+                    "score": 0.08574288866958461,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.08120812945840558,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007984",
+                    "name": "platelet component distribution width",
+                    "score": 0.08106107211462754,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011015",
+                    "name": "educational attainment",
+                    "score": 0.08044659798838577,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000341",
+                    "name": "chronic obstructive pulmonary disease",
+                    "score": 0.07975180474189592,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004143",
+                    "name": "carpal tunnel syndrome",
+                    "score": 0.07956993461642231,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004784",
+                    "name": "self reported educational attainment",
+                    "score": 0.07758676467389107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.07357780441267528,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.07354639108225566,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.0734172864902043,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004533",
+                    "name": "alkaline phosphatase measurement",
+                    "score": 0.07005993519311618,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007789",
+                    "name": "BMI-adjusted waist circumference",
+                    "score": 0.06827142052373149,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004614",
+                    "name": "apolipoprotein A 1 measurement",
+                    "score": 0.06519310649838378,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002373",
+                    "name": "Febrile seizure (within the age range of 3 months to 6 years)",
+                    "score": 0.064862406507784,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042727",
+                    "name": "level of 3-oxoacyl-[acyl-carrier-protein] synthase, mitochondrial in blood serum",
+                    "score": 0.06455360990504436,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.06352241607036373,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859235",
+                    "name": "auditory neuropathy, autosomal dominant 3",
+                    "score": 0.06301336522374165,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012977",
+                    "name": "autosomal recessive nonsyndromic hearing loss 1B",
+                    "score": 0.06186027607712539,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014470",
+                    "name": "autosomal dominant nonsyndromic hearing loss 65",
+                    "score": 0.061438955042784835,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004503",
+                    "name": "hematological measurement",
+                    "score": 0.06076691768183549,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019448",
+                    "name": "benign adult familial myoclonic epilepsy",
+                    "score": 0.060289988764769716,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004531",
+                    "name": "urate measurement",
+                    "score": 0.06028342128764546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.0596760894677612,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_168609",
+                    "name": "Mitochondrial non-syndromic sensorineural deafness with susceptibility to aminoglycoside exposure",
+                    "score": 0.05877058849196129,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011074",
+                    "name": "autosomal dominant nonsyndromic hearing loss 7",
+                    "score": 0.05877058849196129,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011350",
+                    "name": "autosomal dominant nonsyndromic hearing loss 17",
+                    "score": 0.05877058849196129,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014428",
+                    "name": "autosomal recessive nonsyndromic hearing loss 102",
+                    "score": 0.05877058849196129,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010799",
+                    "name": "deafness, aminoglycoside-induced",
+                    "score": 0.05877058849196129,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859528",
+                    "name": "hearing loss, autosomal dominant 89",
+                    "score": 0.0585044909965883,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859527",
+                    "name": "hearing loss, autosomal dominant 88",
+                    "score": 0.0585044909965883,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013826",
+                    "name": "autosomal recessive nonsyndromic hearing loss 86",
+                    "score": 0.0585044909965883,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006527",
+                    "name": "smoking status measurement",
+                    "score": 0.0583459221370706,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011774",
+                    "name": "autosomal recessive nonsyndromic hearing loss 30",
+                    "score": 0.05736618504415942,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010238",
+                    "name": "hearing loss, X-linked 4",
+                    "score": 0.05632396985394855,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009592",
+                    "name": "social interaction measurement",
+                    "score": 0.05585067951068451,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.055727361169069255,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000384",
+                    "name": "Crohn's disease",
+                    "score": 0.055429645795758244,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045206",
+                    "name": "level of serum globulin type protein",
+                    "score": 0.055001127218699826,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009676",
+                    "name": "musculoskeletal system disease",
+                    "score": 0.054747846321346445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010117",
+                    "name": "pyruvate measurement",
+                    "score": 0.054632497290086804,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_87884",
+                    "name": "Non-syndromic genetic deafness",
+                    "score": 0.05457216134274306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2043930",
+                    "name": "level of pro-thyrotropin-releasing hormone in blood serum",
+                    "score": 0.0543929533373795,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_306530",
+                    "name": "Congenital hereditary facial paralysis with variable hearing loss",
+                    "score": 0.054320847041557464,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859366",
+                    "name": "hearing loss, autosomal dominant 85",
+                    "score": 0.054010399963622314,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.0539232890012333,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010067",
+                    "name": "corneal resistance factor",
+                    "score": 0.053157788955096874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008111",
+                    "name": "diet measurement",
+                    "score": 0.052066832699343604,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859525",
+                    "name": "hearing loss, autosomal dominant 87",
+                    "score": 0.05188901159773214,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006862",
+                    "name": "Meniere disease",
+                    "score": 0.05173378805876456,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859524",
+                    "name": "hearing loss, autosomal dominant 86",
+                    "score": 0.050957670363926684,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019586",
+                    "name": "X-linked nonsyndromic hearing loss",
+                    "score": 0.05068418127146001,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009090",
+                    "name": "hearing loss, sensorineural, autosomal-mitochondrial type",
+                    "score": 0.050558524120867206,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_228012",
+                    "name": "Progressive sensorineural hearing loss - hypertrophic cardiomyopathy",
+                    "score": 0.050558524120867206,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_90641",
+                    "name": "Mitochondrial non-syndromic sensorineural deafness",
+                    "score": 0.050558524120867206,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "36653562",
+                    "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                    "abstract": "",
+                    "year": "2023 Jan",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "31669095",
+                    "title": "Shared genetic and experimental links between obesity-related traits and asthma subtypes in UK Biobank.",
+                    "abstract": "",
+                    "year": "2020 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38351177",
+                    "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                    "abstract": "",
+                    "year": "2024 Feb 13",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "31669095",
+                    "title": "Shared genetic and experimental links between obesity-related traits and asthma subtypes in UK Biobank.",
+                    "abstract": "",
+                    "year": "2020 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "30595370",
+                    "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                    "abstract": "",
+                    "year": "2019 Jan 3",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body weight\nbody mass index\nlean body mass\nwaist-hip ratio\nBMI-adjusted waist circumference\nBMI-adjusted waist-hip ratio",
+                "input_tokens": 1159,
+                "output_tokens": 38
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.24022163188003262,
+        "raw_response": "<response>\n  <verdict>Established</verdict>\n  <justification>Multiple human genetic studies provide strong, replicated evidence that rare protein-truncating variants in BSN cause weight gain and obesity. Two independent studies (PMID: 38575728 and PMID: 39228706) demonstrate that BSN loss-of-function variants associate with severe adult-onset obesity with effect sizes exceeding well-established obesity genes like MC4R. A comprehensive hypothalamic atlas (PMID: 39910307) identifies BSN among six genes with rare deleterious variants associated with BMI at the population level, with enrichment in neuronal clusters regulating body weight. Additionally, a recent neurodevelopmental disorder study (PMID: 40393460) documents obesity in 34% of individuals carrying BSN protein-truncating variants, and a review of obesity genetics (PMID: 41009961) highlights BSN as a synaptic gene disrupting feeding circuits. The evidence is consistent across large biobanks and diverse populations, establishing a clear causal relationship.</justification>\n  <pmids>\n    <pmid>38575728</pmid>\n    <pmid>39228706</pmid>\n    <pmid>39910307</pmid>\n    <pmid>40393460</pmid>\n    <pmid>41009961</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "39910307",
+            "38575728",
+            "39228706",
+            "38807976",
+            "41009961",
+            "31547359",
+            "34455201",
+            "21071679",
+            "12883447",
+            "32257654",
+            "37340723",
+            "779738",
+            "31412542",
+            "24532445",
+            "21724520",
+            "41117297",
+            "3131585",
+            "12139480",
+            "29497712",
+            "12526202",
+            "36914876",
+            "40262193",
+            "17764206",
+            "37838005",
+            "36600631",
+            "40393460",
+            "39809838",
+            "36344699",
+            "9082189",
+            "39616287",
+            "41359987",
+            "32745027",
+            "27074771",
+            "39990563",
+            "26985758",
+            "33200177",
+            "9806829"
+        ]
+    }
+}

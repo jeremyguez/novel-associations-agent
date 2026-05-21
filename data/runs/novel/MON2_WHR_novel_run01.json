@@ -1,0 +1,890 @@
+{
+    "gene_name": "MON2",
+    "phenotype": "WHR",
+    "synonyms": [
+        "waist-to-hip ratio",
+        "waist hip ratio",
+        "abdominal obesity index",
+        "central adiposity measure",
+        "body shape index",
+        "central obesity measure"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "31354986",
+            "title": "Correlations between Traditional and Nontraditional Indicators of Adiposity, Inflammation, and Monocyte Subtypes in Patients with Stable Coronary Artery Disease.",
+            "pubdate": "2019",
+            "abstract": "Recruitment of monocytes and low-grade inflammation process are both involved in obesity and in atherosclerosis. Thus, the aim of this study was to evaluate the correlation among indicators of adiposity, monocyte subtypes, and inflammatory markers in patients with stable coronary artery disease (CAD)."
+        },
+        {
+            "pmid": "35388894",
+            "title": "Dopey proteins are essential but overlooked regulators of membrane trafficking.",
+            "pubdate": "2022 Apr 1",
+            "abstract": "Dopey family proteins play crucial roles in diverse processes from morphogenesis to neural function and are conserved from yeast to mammals. Understanding the mechanisms behind these critical functions could have major clinical significance, as dysregulation of Dopey proteins has been linked to the cognitive defects in Down syndrome, as well as neurological diseases. Dopey proteins form a complex with the non-essential GEF-like protein Mon2 and an essential lipid flippase from the P4-ATPase family. Different combinations of Dopey, Mon2 and flippases have been linked to regulating membrane remodeling, from endosomal recycling to extracellular vesicle formation, through their interactions with lipids and other membrane trafficking regulators, such as ARL1, SNX3 and the kinesin-1 light chain KLC2. Despite these important functions and their likely clinical significance, Dopey proteins remain understudied and their roles elusive. Here, we review the major scientific discoveries relating to Dopey proteins and detail key open questions regarding their function to draw attention to these fascinating enigmas."
+        },
+        {
+            "pmid": "29423944",
+            "title": "Impact of Mon2 monocyte-platelet aggregates on human coronary artery disease.",
+            "pubdate": "2018 May",
+            "abstract": "Monocyte-platelet aggregates (MPAs) form when Mon1, Mon2 or Mon3 monocyte subsets adhere to platelets. They are pathophysiologically linked to coronary artery disease (CAD). However, their individual roles in the occurrence of diffuse CAD remain unknown."
+        },
+        {
+            "pmid": "30213940",
+            "title": "SNX3-retromer requires an evolutionary conserved MON2:DOPEY2:ATP9A complex to mediate Wntless sorting and Wnt secretion.",
+            "pubdate": "2018 Sep 13",
+            "abstract": "Wntless transports Wnt morphogens to the cell surface and is required for Wnt secretion and morphogenic gradients formation. Recycling of endocytosed Wntless requires the sorting nexin-3 (SNX3)-retromer-dependent endosome-to-Golgi transport pathway. Here we demonstrate the essential role of SNX3-retromer assembly for Wntless transport and report that SNX3 associates with an evolutionary conserved endosome-associated membrane re-modelling complex composed of MON2, DOPEY2 and the putative aminophospholipid translocase, ATP9A. In vivo suppression of Ce-mon-2, Ce-pad-1 or Ce-tat-5 (respective MON2, DOPEY2 and ATP9A orthologues) phenocopy a loss of SNX3-retromer function, leading to enhanced lysosomal degradation of Wntless and a Wnt phenotype. Perturbed Wnt signalling is also observed upon overexpression of an ATPase-inhibited TAT-5(E246Q) mutant, suggesting a role for phospholipid flippase activity during SNX3-retromer-mediated Wntless sorting. Together, these findings provide in vitro and in vivo mechanistic details to describe SNX3-retromer-mediated transport during Wnt secretion and the formation of Wnt-morphogenic gradients."
+        },
+        {
+            "pmid": "30644612",
+            "title": "Mon2 predicts poor outcome in ST-elevation myocardial infarction.",
+            "pubdate": "2019 Mar",
+            "abstract": "There are limited data on the role of human monocyte subsets in ST-elevation myocardial infarction (STEMI). The study aimed to establish the relationship between monocyte subsets, their phagocytic and nuclear factor \u03baB (NF\u03baB) activity and outcomes in STEMI."
+        },
+        {
+            "pmid": "30967277",
+            "title": "Analysis of monocitary subpopulations in relation to cardiovascular risk factors.",
+            "pubdate": "2019 Jul-Aug",
+            "abstract": "Monocytes play an important role in atherosclerotic progression having both pro and anti-inflammatory effects depending on different circulating monocyte subpopulations. The objective of this study is to characterize these subpopulations and their association with cardiovascular risk factors."
+        },
+        {
+            "pmid": "24844803",
+            "title": "Monocyte subsets and monocyte-platelet aggregates in patients with unstable angina.",
+            "pubdate": "2014 Nov",
+            "abstract": "Monocyte subsets and monocyte-platelet aggregates (MPAs) play important role in atherosclerosis and thrombosis. We aimed to determine their changes in patients with unstable angina (UA). In this cross-sectional case-control study, Global Registry of Acute Coronary Events (GRACE) score was determined in 95 UA patients without elevated troponin level. Thirty age-and-sex matched stable coronary heart disease (CHD) subjects served as control group. The classical (CD14++CD16-, Mon1), the intermediate (CD14++CD16+, Mon2) and the non-classical (CD14+CD16++, Mon3) monocytes, as well as subset-specific MPAs, were measured by flow cytometry. Compared with stable CHD patients, UA patients had increased Mon2 and Mon3 counts (all P < 0.001). For UA subjects, compared with GRACE score-determined low risk patients (GRACE score \u2264108, n = 70), intermediate-to-high risk patients (GRACE score >108, n = 25) had higher counts of Mon2 and total MPAs, as well as Mon1- and Mon2-associated MPAs (all P < 0.001). Adjusted binary logistic regression analysis revealed that increased counts of Mon2 subset (for per 5 cells/\u03bcL increase, OR 1.186, 95% CI 1.044-1.347, P = 0.009), Mon2 MPAs (for per 5 cells/\u03bcL increase, OR 1.228, 95% CI 1.062-1.421, P = 0.006) and total MPAs (for per 5 cells/\u03bcL increase, OR 1.072, 95 % CI 1.010-1.137, P = 0.022) independently associated with GRACE score-determined intermediate-to-high risk UA patients. In UA patients with intermediate-to-high risk (determined by GRACE score), counts of Mon2 subset, Mon2-associated MPAs and total MPAs are increased, which are independent of traditional risk factors."
+        },
+        {
+            "pmid": "23223950",
+            "title": "CXCR4 positive and angiogenic monocytes in myocardial infarction.",
+            "pubdate": "2013 Feb",
+            "abstract": "Limited data are available on the role of monocytes in cardiac repair. In the present study, we evaluated the dynamic alterations of monocytes with reparative and angiogenic potential in patients with myocardial infarction(MI). Reparative CXCR4+ monocytes, and CD34+ and KDR+ monocytes with angiogenic potential derived from individual monocyte subsets were quantified by flow cytometry in patients with ST-elevation MI (n=50) and stable coronary artery disease (CAD, n=40). Parameters were measured on days 1, 3, 7 and 30 post MI. Monocyte subsets were defined as CD14++CD16-CCR2+ ('classical', Mon1), CD14++CD16+CCR2+ ('intermediate', Mon2), CD14+CD16++CCR2- ('non-classical', Mon3). Plasma levels of inflammatory cytokines, fibrinolytic factors and microparticles (MPs) were assessed on day 1. CXCR4+ and KDR+ monocytes were increased following MI, being more prominently associated with Mon2 (median[IQR] of CXCR4+ Mon2 60[25-126] per \u03bcl in STEMI vs. 27[21-41] per \u03bcl in stable CAD). The counts of CXCR4+ Mon2 in STEMI significantly reduced by day 30 of follow-up (27[18-47], p<0.001). Expression of the pro-reparative scavenger receptor CD163 on Mon3 was reduced in acute MI (p=0.008), and on other subsets later during the follow-up with lowest levels at day 3 post-MI (p<0.001 for Mon1, p=0.02 for Mon2). CD204 expression on Mon1 correlated with tissue type plasminogen activator levels (r=0.46, p=0.001). Interleukin(IL)6 levels correlated with counts of Mon2-derived CXCR4+ and KDR+ cells. Interleukin-1\u03b2 correlated with KDR+ Mon2 counts. IL10 correlated with CXCR4+ Mon2 levels. Low count of CXCR4+ Mon2 and low CD163 expression by Mon2 were associated with higher ejection fraction six-weeks after MI. In conclusion, the Mon2 subset has the most prominent role in the observed changes in reparative monocytes in MI. The association of reparative monocytes with inflammatory/fibrinolytic markers indicates a complex interplay of these cells in the post-MI state."
+        },
+        {
+            "pmid": "39713590",
+            "title": "Altered compositions of monocyte, T lymphocyte and NK cell subsets in heart failure of adult congenital heart disease.",
+            "pubdate": "2022 Dec",
+            "abstract": "Adults with congenital heart disease (ACHD) display changes in adaptive immunity related to early open-heart surgery and subsequent incidental thymectomy. In acquired heart failure (HF) systemic inflammation, innate and adaptive immune cells play an important role. However, cellular immune alterations of monocyte, T lymphocyte and natural killer (NK) cell subsets have not been related to HF in ACHD."
+        },
+        {
+            "pmid": "24583499",
+            "title": "Monocyte subsets in coronary artery disease and their associations with markers of inflammation and fibrinolysis.",
+            "pubdate": "2014 May",
+            "abstract": "The multiple roles of monocytes in atherogenesis, including inflammation, angiogenesis and repair are attributed to the existence of different monocyte sub-populations. Scarce data are available on changes in phenotype and functional status of human monocyte subsets in patients with coronary artery disease (CAD), especially when monocytes are evaluated as three distinct subsets."
+        },
+        {
+            "pmid": "32802883",
+            "title": "Blood Monocyte Phenotype Fingerprint of Stable Coronary Artery Disease: A Cross-Sectional Substudy of SMARTool Clinical Trial.",
+            "pubdate": "2020",
+            "abstract": "Atherosclerosis is an inflammatory disease with long-lasting activation of innate immunity and monocytes are the main blood cellular effectors. We aimed to investigate monocyte phenotype (subset fraction and marker expression) at different stages of coronary atherosclerosis in stable coronary artery disease (CAD) patients."
+        },
+        {
+            "pmid": "23121518",
+            "title": "TLR4 expression on monocyte subsets in myocardial infarction.",
+            "pubdate": "2013 Mar",
+            "abstract": "Monocyte toll-like receptor 4 (TLR4) has been implicated in the pathogenesis of atherosclerosis with increased levels in myocardial infarction. The aim of this study was to assess the numbers of TLR4(+) monocytes in each monocyte subset in MI, the expression of TLR4 and association with markers of monocyte activation, inflammation, myocardial damage and postmyocardial infarction (MI) cardiac contractility."
+        },
+        {
+            "pmid": "22519984",
+            "title": "Monocyte-derived and CD34+/KDR+ endothelial progenitor cells in heart failure.",
+            "pubdate": "2012 Jul",
+            "abstract": "Endothelial progenitor cells (EPCs) are known to be altered in heart failure (HF), but monocyte-derived EPCs in HF have not been assessed. We aimed to characterize monocyte-derived EPCs in systolic HF."
+        },
+        {
+            "pmid": "23152489",
+            "title": "Increased formation of monocyte-platelet aggregates in ischemic heart failure.",
+            "pubdate": "2013 Jan",
+            "abstract": "Cross-talk between monocytes and platelets is reflected by the formation of monocyte-platelet aggregates (MPAs). It is not known whether MPAs are affected in heart failure (HF), and we examined differences in patients with acute HF (AHF), stable HF (SHF), stable coronary artery disease (CAD) without HF, and healthy controls (HCs)."
+        },
+        {
+            "pmid": "23677452",
+            "title": "Receptors to interleukin-6 and adhesion molecules on circulating monocyte subsets in acute myocardial infarction.",
+            "pubdate": "2013 Aug",
+            "abstract": "The role of individual monocyte subsets in inflammation and recovery post-myocardial infarction (MI) is insufficiently understood. It was the objective of this study to evaluate the dynamics of monocyte expression of receptors to vascular cell adhesion molecule (VCAM-1r), intercellular adhesion molecule (ICAM-1r), and interleukin-6 (IL-6r) following MI and their relation to inflammatory cytokines, fibrinolytic factors and annexin V-binding microparticles. Expression of VCAM-1r, ICAM-1r, IL-6r on CD14++CD16-(Mon1), CD14++CD16+(Mon2), CD14+CD16++(Mon3) monocyte subsets were quantified by flow cytometry in patients with ST-elevation MI (STEMI, n=50), non-STEMI (n=48) and stable coronary artery disease (n=40). In STEMI, parameters were measured on days 1, 3, 7, 30. On admission with STEMI, VCAM-1r expression was reduced on Mon1 (p=0.007), Mon2 (p=0.036), Mon3 (p=0.005), whilst in NSTEMI there was significant up-regulation of expression by Mon2 (p=0.024) and Mon3 (p=0.049). VCAM-1r on Mon1 correlated positively with plasma IL-1\u03b2 levels (p=0.001). IL-6r was reduced on Mon2 in acute STEMI, with upregulation of the receptor on Mon1 and Mon2 during follow-up. IL-6r density correlated negatively with plasma levels of tissue-type plasminogen activator (p=0.0005 for Mon1, p=0.001 for Mon2 and Mon3), and positively with annexin V-binding microparticles (p=0.03 for Mon1, p=0.005 for Mon2 and p=0.005 for Mon3). There was no change in monocyte ICAM-1r expression. In conclusion, expression of IL-6r and VCAM-1r is reduced on circulating monocyte subsets involved in inflammatory responses in STEMI. This may represent a regulatory feed-back mechanism aiming to re-balance the marked inflammation which is typically present following acute MI or selective homing of monocytes with high receptor expression to damaged myocardium."
+        },
+        {
+            "pmid": "22594927",
+            "title": "Mon2 is a negative regulator of the monomeric G protein, Arl1.",
+            "pubdate": "2012 Sep",
+            "abstract": "Using site-directed mutants of ARL1 predicted to alter nucleotide binding, we examined phenotypes associated with the loss of ARL1 , including effects on membrane traffic and K (+) homeostasis. The GTP-restricted allele, ARL[Q72L] , complemented the membrane traffic phenotype (CPY secretion), but not the K (+) homeostasis phenotypes (sensitivity to hygromycin B, steady-state levels of K (+) , and accumulation of (86) Rb (+) ), while the XTP-restricted mutant, ARL1[D130N] , complemented the ion phenotypes, but not the membrane traffic phenotype. A GDP-restricted allele, ARL1[T32N] , did not effectively complement either phenotype. These results are consistent with a model in which Arl1 has three different conformations in vivo. We also explored the relationship between ARL1 and MON2 using the synthetic lethal phenotype exhibited by these two genes and demonstrated that MON2 is a negative regulator of the GTP-restricted allele of ARL1 , ARL1[Q72L] . Finally, we constructed several new alleles predicted to alter binding of Arl1 to the sole GRIP domain containing protein in yeast, Imh1, and found that ARL1[F52G] and ARL1[Y82G] were unable to complement the loss of ARL1 with respect to either the membrane traffic or K (+) homeostasis phenotypes. Our study expands understanding of the roles of Arl1 in vivo."
+        },
+        {
+            "pmid": "23240665",
+            "title": "CD14++CD16+ monocytes in patients with acute ischaemic heart failure.",
+            "pubdate": "2013 Feb",
+            "abstract": "Monocytes play important roles in inflammation, angiogenesis and tissue repair and may contribute to the pathophysiology of heart failure (HF)."
+        },
+        {
+            "pmid": "23740177",
+            "title": "Increased expression of cell adhesion molecule receptors on monocyte subsets in ischaemic heart failure.",
+            "pubdate": "2013 Jul",
+            "abstract": "The objective of this study was to evaluate the expression of cell adhesion molecule (CAM) receptors (integrins) on monocyte subsets in heart failure (HF) and examine their prognostic implication.Increased levels of soluble CAMs have been observed in patients with HF, but the precise mechanism of monocyte adhesion to the vascular endothelium remains unknown. Patients with acute HF (AHF, n=51) were compared to those with stable HF (SHF, n=42) and stable coronary artery disease (CAD, n=44) without HF. Expression of integrins-receptors to intercellular adhesion molecule-1 (ICAM-1R) and vascular CAM-1 (VCAM-1R) on monocyte subsets was assessed by flow cytometry. Monocyte subsets were defined as CD14++CD16-CCR2+ ('classical', Mon1), CD14++CD16+CCR2+ ('intermediate', Mon2), and CD14+CD16++CCR2- ('non-classical', Mon3). Compared to patients with SHF, those with AHF had significantly higher expression of ICAM-1R on Mon2 (p=0.01). Compared to those with stable CAD, patients with SHF had a significantly higher expression of ICAM-1R on Mon2 (p=0.025).Compared to SHF, patients with AHF had a similar expression of VCAM-1R on both Mon1 and Mon3 but significantly higher expression on Mon2 (p=0.019). There were no significant differences between SHF and CAD in monocyte expression of VCAM-1R. In multivariate Cox regression analysis, VCAM-1R expression on Mon2 was associated with adverse clinical outcome (death or rehospitalisation) in AHF [HR 1.07 (1.01-1.14), p=0.029]. In conclusion, HF is associated with increased monocyte expression of integrins-receptors to both ICAM-1 and VCAM-1, being particularly linked to Mon2 subset. Expression of VCAM-1R on Mon2 may have prognostic value in patients with AHF."
+        },
+        {
+            "pmid": "22212813",
+            "title": "The CD14++CD16+ monocyte subset and monocyte-platelet interactions in patients with ST-elevation myocardial infarction.",
+            "pubdate": "2012 Jul",
+            "abstract": "Monocytes contribute to both myocardial damage and repair by virtue of subset heterogeneity. The dynamics and functional characteristics of the three human monocyte subsets, including the unique CD14++CD16+ subset, and their contributions to monocyte platelet aggregates (MPAs) following ST-elevation myocardial infarction (STEMI) are unknown. We aimed to examine dynamic changes and relation to left ventricular ejection fraction (LVEF) of the three human monocyte subsets and their aggregates with platelets following STEMI."
+        },
+        {
+            "pmid": "21342432",
+            "title": "Immunophenotypic characterization of human monocyte subsets: possible implications for cardiovascular disease pathophysiology.",
+            "pubdate": "2011 May",
+            "abstract": "Monocytes include several subsets with different and sometimes divergent roles in immunity, atherogenesis and reparative processes."
+        },
+        {
+            "pmid": "25404518",
+            "title": "Platelets induce a proinflammatory phenotype in monocytes via the CD147 pathway in rheumatoid arthritis.",
+            "pubdate": "2014 Nov 18",
+            "abstract": "Activated platelets exert a proinflammatory action that can be largely ascribed to their ability to interact with monocytes. However, the mechanisms that promote dynamic changes in monocyte subsets in rheumatoid arthritis (RA) have not been clearly identified. The aim of this study was to determine whether platelet activation and the consequent formation of monocyte-platelet aggregates (MPA) might induce a proinflammatory phenotype in circulating monocytes in RA."
+        }
+    ],
+    "pubmed_pmids": [
+        "31354986",
+        "35388894",
+        "29423944",
+        "30213940",
+        "30644612",
+        "30967277",
+        "24844803",
+        "23223950",
+        "39713590",
+        "24583499",
+        "32802883",
+        "23121518",
+        "22519984",
+        "23152489",
+        "23677452",
+        "22594927",
+        "23240665",
+        "23740177",
+        "22212813",
+        "21342432",
+        "25404518"
+    ],
+    "llm_raw_response": "Let me analyze this systematically.\n\n**Step 1: Identify the gene and phenotype**\n- Gene: MON2 (a membrane trafficking protein)\n- Phenotype: WHR (Waist-to-Hip Ratio, a measure of adiposity/body fat distribution)\n\n**Step 2: Review the articles for relevance**\n\nMost articles discuss MON2 in the context of monocyte subsets (Mon1, Mon2, Mon3) in cardiovascular disease. These are about monocyte biology, not the MON2 gene itself. The acronym \"Mon2\" refers to the intermediate monocyte subset (CD14++CD16+), NOT the MON2 gene.\n\nArticles mentioning MON2 gene specifically:\n- PMID 35388894: Discusses MON2 protein in membrane trafficking (Dopey proteins complex)\n- PMID 30213940: Discusses MON2 in SNX3-retromer complex for Wnt secretion\n- PMID 22594927: Discusses MON2 as a negative regulator of ARL1 protein\n\n**Step 3: Assess relevance to WHR**\n\nNone of the articles:\n- Report genetic variants in MON2 associated with WHR\n- Measure WHR in any study population\n- Discuss body composition, adiposity distribution, or metabolic phenotypes related to WHR\n- Provide mechanistic links between MON2 function and fat distribution\n\nThe MON2 gene articles focus on membrane trafficking and vesicle formation. While one article (PMID 31354986) mentions adiposity and monocytes, it does not examine MON2 gene variants or the MON2 protein's role in WHR.\n\n**Step 4: Determine category**\n\nThere is no evidence\u2014direct, indirect, or mechanistic\u2014linking MON2 gene variants or function to WHR. The co-mentions of \"adiposity\" and \"monocytes\" are incidental and do not establish a logical biological basis for a MON2-WHR relationship.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles report genetic variants in MON2 associated with WHR, measure WHR in study populations, or establish mechanistic links between MON2 function and body fat distribution. Most articles discussing \"Mon2\" refer to the intermediate monocyte subset, not the MON2 gene. The few articles addressing MON2 protein focus on membrane trafficking and vesicle formation, with no connection to adiposity or metabolic phenotypes. Co-mentions of adiposity and monocytes are incidental and provide no logical basis for a MON2-WHR relationship.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles report genetic variants in MON2 associated with WHR, measure WHR in study populations, or establish mechanistic links between MON2 function and body fat distribution. Most articles discussing \"Mon2\" refer to the intermediate monocyte subset, not the MON2 gene. The few articles addressing MON2 protein focus on membrane trafficking and vesicle formation, with no connection to adiposity or metabolic phenotypes. Co-mentions of adiposity and monocytes are incidental and provide no logical basis for a MON2-WHR relationship.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "MON2",
+        "gene_aliases": [
+            "KIAA1040"
+        ],
+        "phenotype": "WHR",
+        "synonyms": [
+            "waist-to-hip ratio",
+            "waist hip ratio",
+            "abdominal obesity index",
+            "central adiposity measure",
+            "body shape index",
+            "central obesity measure"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles report genetic variants in MON2 associated with WHR, measure WHR in study populations, or establish mechanistic links between MON2 function and body fat distribution. Most articles discussing \"Mon2\" refer to the intermediate monocyte subset, not the MON2 gene. The few articles addressing MON2 protein focus on membrane trafficking and vesicle formation, with no connection to adiposity or metabolic phenotypes. Co-mentions of adiposity and monocytes are incidental and provide no logical basis for a MON2-WHR relationship.",
+        "articles_found": 21,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "34021172",
+                "title": "GWAS of allometric body-shape indices in UK Biobank identifies loci suggesting associations with morphogenesis, organogenesis, adrenal cell renewal and cancer.",
+                "abstract": "",
+                "year": "2021 May 21",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.012805,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000944,
+                "output_cost": 0.0015550000000000002,
+                "total_cost": 0.0024990000000000004
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.005788,
+                "output_cost": 0.0031550000000000003,
+                "total_cost": 0.008943
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.001303,
+                "output_cost": 6e-05,
+                "total_cost": 0.0013629999999999998
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000061987",
+            "traits_count": 103,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_MON2_WHR.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.5587297348479079,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.491182149878554,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004574",
+                    "name": "total cholesterol measurement",
+                    "score": 0.47087164678464233,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022155",
+                    "name": "triglycerides in medium VLDL measurement",
+                    "score": 0.4651212679968736,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004529",
+                    "name": "lipid measurement",
+                    "score": 0.46365474080180863,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.45828653344773007,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022145",
+                    "name": "triglycerides in small VLDL measurement",
+                    "score": 0.4519606981499797,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022322",
+                    "name": "triglycerides in medium LDL measurement ",
+                    "score": 0.4470786143317338,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050068",
+                    "name": "serum albumin amount",
+                    "score": 0.4458690927050546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022158",
+                    "name": "triglycerides in small HDL measurement",
+                    "score": 0.4320684516835233,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022144",
+                    "name": "triglycerides in very small VLDL measurement",
+                    "score": 0.42351733516324386,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022326",
+                    "name": "triglycerides in VLDL measurement ",
+                    "score": 0.41779351231085166,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022323",
+                    "name": "triglycerides in small LDL measurement ",
+                    "score": 0.4164883622131535,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022306",
+                    "name": "total lipids in chylomicrons and extremely large VLDL measurement ",
+                    "score": 0.41090652173358355,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022292",
+                    "name": "phospholipids in chylomicrons and extremely large VLDL measurement ",
+                    "score": 0.4077857422310586,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022260",
+                    "name": "concentration of chylomicrons and extremely large VLDL particles measurement ",
+                    "score": 0.40641467644835244,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.4017120604348744,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022178",
+                    "name": "triglycerides in large VLDL measurement",
+                    "score": 0.40135000276736366,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022313",
+                    "name": "total lipids in very large VLDL measurement ",
+                    "score": 0.4001074312427913,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022149",
+                    "name": "triglycerides in IDL measurement",
+                    "score": 0.3916426805942225,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022231",
+                    "name": "cholesterol in very small VLDL measurement ",
+                    "score": 0.39108394525730955,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022272",
+                    "name": "free cholesterol in small VLDL measurement ",
+                    "score": 0.389440473859039,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022146",
+                    "name": "phospholipids in small VLDL measurement",
+                    "score": 0.389440473859039,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022154",
+                    "name": "phospholipids in medium VLDL measurement",
+                    "score": 0.389440473859039,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022225",
+                    "name": "cholesterol in medium VLDL measurement ",
+                    "score": 0.389440473859039,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022182",
+                    "name": "cholesterol esters in medium VLDL measurement",
+                    "score": 0.389440473859039,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021899",
+                    "name": "cholesterol in IDL measurement ",
+                    "score": 0.38926187086156794,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022335",
+                    "name": "triglycerides to total lipids in medium VLDL percentage ",
+                    "score": 0.38649622015998597,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005144",
+                    "name": "blood VLDL cholesterol amount",
+                    "score": 0.38295827712244895,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022230",
+                    "name": "cholesterol in very large VLDL measurement ",
+                    "score": 0.3805118604856324,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022340",
+                    "name": "triglycerides to total lipids in very large VLDL percentage ",
+                    "score": 0.37627241976948944,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022327",
+                    "name": "triglycerides to phosphoglycerides ratio ",
+                    "score": 0.37627241976948944,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022169",
+                    "name": "phospholipids in large VLDL measurement",
+                    "score": 0.3701789740918086,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002561",
+                    "name": "lysosomal storage disease",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050114",
+                    "name": "VLDL particle size",
+                    "score": 0.3681626847923746,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022274",
+                    "name": "free cholesterol in very large VLDL measurement ",
+                    "score": 0.36761122901500304,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022176",
+                    "name": "free cholesterol in large LDL measurement",
+                    "score": 0.3660943509102747,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022175",
+                    "name": "total lipids in large VLDL",
+                    "score": 0.36542095631501786,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022325",
+                    "name": "triglycerides in very large VLDL measurement ",
+                    "score": 0.35953657378648435,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022299",
+                    "name": "phospholipids in very large VLDL measurement ",
+                    "score": 0.35581377160750516,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022314",
+                    "name": "total lipids in VLDL measurement ",
+                    "score": 0.35581377160750516,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001421",
+                    "name": "liver disease",
+                    "score": 0.31885036928761773,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002471",
+                    "name": "bursitis",
+                    "score": 0.31885036928761773,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006818",
+                    "name": "stricture",
+                    "score": 0.3180365639118261,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007788",
+                    "name": "BMI-adjusted waist-hip ratio",
+                    "score": 0.3137545858224147,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0022341",
+                    "name": "triglycerides to total lipids in very small VLDL percentage ",
+                    "score": 0.31319585048550175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022259",
+                    "name": "cholesteryl esters to total lipids in very small VLDL percentage ",
+                    "score": 0.31319585048550175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022253",
+                    "name": "cholesteryl esters to total lipids in medium VLDL percentage ",
+                    "score": 0.31319585048550175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022245",
+                    "name": "cholesterol to total lipids in very small VLDL percentage ",
+                    "score": 0.31319585048550175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022329",
+                    "name": "triglycerides to total lipids in IDL percentage ",
+                    "score": 0.3115523790872312,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022239",
+                    "name": "cholesterol to total lipids in medium VLDL percentage ",
+                    "score": 0.3115523790872312,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022247",
+                    "name": "cholesteryl esters to total lipids in IDL percentage ",
+                    "score": 0.3115523790872312,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022228",
+                    "name": "cholesterol in small VLDL measurement ",
+                    "score": 0.3115523790872312,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022331",
+                    "name": "triglycerides to total lipids in large LDL percentage ",
+                    "score": 0.3115523790872312,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022334",
+                    "name": "triglycerides to total lipids in medium LDL percentage ",
+                    "score": 0.3115523790872312,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022148",
+                    "name": "total lipids in small VLDL",
+                    "score": 0.3115523790872312,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022233",
+                    "name": "cholesterol to total lipids in IDL percentage ",
+                    "score": 0.3115523790872312,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022153",
+                    "name": "total lipids in medium VLDL",
+                    "score": 0.3115523790872312,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022287",
+                    "name": "free cholesterol to total lipids in small VLDL percentage ",
+                    "score": 0.3115523790872312,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004517",
+                    "name": "arterial stiffness measurement",
+                    "score": 0.30229943201057574,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022303",
+                    "name": "polyunsaturated fatty acids to total fatty acids percentage ",
+                    "score": 0.30101793581559155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022337",
+                    "name": "triglycerides to total lipids in small LDL percentage ",
+                    "score": 0.30101793581559155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022324",
+                    "name": "triglycerides in very large HDL measurement ",
+                    "score": 0.30101793581559155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005680",
+                    "name": "omega-6 polyunsaturated fatty acid measurement",
+                    "score": 0.30101793581559155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022332",
+                    "name": "triglycerides to total lipids in large VLDL percentage ",
+                    "score": 0.30101793581559155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022336",
+                    "name": "triglycerides to total lipids in small HDL percentage ",
+                    "score": 0.30101793581559155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022339",
+                    "name": "triglycerides to total lipids in very large HDL percentage ",
+                    "score": 0.30101793581559155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022338",
+                    "name": "triglycerides to total lipids in small VLDL percentage ",
+                    "score": 0.30101793581559155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.29997212614563623,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009678",
+                    "name": "paralytic strabismus",
+                    "score": 0.29936858276084116,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022280",
+                    "name": "free cholesterol to total lipids in large LDL percentage ",
+                    "score": 0.2931192236219225,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022170",
+                    "name": "cholesterol esters in large VLDL measurement",
+                    "score": 0.291900509153409,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.28877510263764317,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021902",
+                    "name": "cholesterol in large VLDL measurement ",
+                    "score": 0.2837809154259429,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044093",
+                    "name": "level of variable charge X-linked protein 3 in blood serum",
+                    "score": 0.26332947064099577,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.2578684737571411,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022263",
+                    "name": "free cholesterol in chylomicrons and extremely large VLDL measurement ",
+                    "score": 0.24551981963867953,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022265",
+                    "name": "free cholesterol in large VLDL measurement ",
+                    "score": 0.2340745518835713,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042801",
+                    "name": "level of PEST proteolytic signal-containing nuclear protein in blood serum",
+                    "score": 0.22627056299650705,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005405",
+                    "name": "response to antihypertensive drug",
+                    "score": 0.17241135346317008,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010107",
+                    "name": "CD8-positive T-lymphocyte count",
+                    "score": 0.14972034130862033,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050255",
+                    "name": "neurofilament light polypeptide amount",
+                    "score": 0.14879631545268976,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009595",
+                    "name": "guilt measurement",
+                    "score": 0.13413145861036588,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004329",
+                    "name": "alcohol drinking",
+                    "score": 0.13413145861036588,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.13284386425832093,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000537",
+                    "name": "hypertension",
+                    "score": 0.1154937045889693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000822",
+                    "name": "Hypertension",
+                    "score": 0.1154937045889693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.11060687160235526,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.09391687119798264,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005670",
+                    "name": "smoking initiation",
+                    "score": 0.09323254349549108,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.08821494530842006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001666",
+                    "name": "aortic aneurysm",
+                    "score": 0.07467670482662209,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006527",
+                    "name": "smoking status measurement",
+                    "score": 0.07207295387896867,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004725",
+                    "name": "metabolite measurement",
+                    "score": 0.07111144623090132,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000614",
+                    "name": "Abnormal nasolacrimal system morphology",
+                    "score": 0.07111144623090132,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000546",
+                    "name": "injury",
+                    "score": 0.0638716502852179,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004784",
+                    "name": "self reported educational attainment",
+                    "score": 0.06366852937140932,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_381",
+                    "name": "Griscelli disease",
+                    "score": 0.05819876632790746,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009270",
+                    "name": "heel bone mineral density",
+                    "score": 0.055265542234956014,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012220",
+                    "name": "Griscelli syndrome type 3",
+                    "score": 0.05283698392499839,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_79478",
+                    "name": "Griscelli disease type 3",
+                    "score": 0.05283698392499839,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.05258927984650968,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "34021172",
+                    "title": "GWAS of allometric body-shape indices in UK Biobank identifies loci suggesting associations with morphogenesis, organogenesis, adrenal cell renewal and cancer.",
+                    "abstract": "",
+                    "year": "2021 May 21",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "BMI-adjusted waist-hip ratio",
+                "input_tokens": 1303,
+                "output_tokens": 12
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.3137545858224147,
+        "raw_response": "Let me analyze this systematically.\n\n**Step 1: Identify the gene and phenotype**\n- Gene: MON2 (a membrane trafficking protein)\n- Phenotype: WHR (Waist-to-Hip Ratio, a measure of adiposity/body fat distribution)\n\n**Step 2: Review the articles for relevance**\n\nMost articles discuss MON2 in the context of monocyte subsets (Mon1, Mon2, Mon3) in cardiovascular disease. These are about monocyte biology, not the MON2 gene itself. The acronym \"Mon2\" refers to the intermediate monocyte subset (CD14++CD16+), NOT the MON2 gene.\n\nArticles mentioning MON2 gene specifically:\n- PMID 35388894: Discusses MON2 protein in membrane trafficking (Dopey proteins complex)\n- PMID 30213940: Discusses MON2 in SNX3-retromer complex for Wnt secretion\n- PMID 22594927: Discusses MON2 as a negative regulator of ARL1 protein\n\n**Step 3: Assess relevance to WHR**\n\nNone of the articles:\n- Report genetic variants in MON2 associated with WHR\n- Measure WHR in any study population\n- Discuss body composition, adiposity distribution, or metabolic phenotypes related to WHR\n- Provide mechanistic links between MON2 function and fat distribution\n\nThe MON2 gene articles focus on membrane trafficking and vesicle formation. While one article (PMID 31354986) mentions adiposity and monocytes, it does not examine MON2 gene variants or the MON2 protein's role in WHR.\n\n**Step 4: Determine category**\n\nThere is no evidence\u2014direct, indirect, or mechanistic\u2014linking MON2 gene variants or function to WHR. The co-mentions of \"adiposity\" and \"monocytes\" are incidental and do not establish a logical biological basis for a MON2-WHR relationship.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles report genetic variants in MON2 associated with WHR, measure WHR in study populations, or establish mechanistic links between MON2 function and body fat distribution. Most articles discussing \"Mon2\" refer to the intermediate monocyte subset, not the MON2 gene. The few articles addressing MON2 protein focus on membrane trafficking and vesicle formation, with no connection to adiposity or metabolic phenotypes. Co-mentions of adiposity and monocytes are incidental and provide no logical basis for a MON2-WHR relationship.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "31354986",
+            "35388894",
+            "29423944",
+            "30213940",
+            "30644612",
+            "30967277",
+            "24844803",
+            "23223950",
+            "39713590",
+            "24583499",
+            "32802883",
+            "23121518",
+            "22519984",
+            "23152489",
+            "23677452",
+            "22594927",
+            "23240665",
+            "23740177",
+            "22212813",
+            "21342432",
+            "25404518"
+        ]
+    }
+}

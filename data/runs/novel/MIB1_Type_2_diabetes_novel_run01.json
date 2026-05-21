@@ -1,0 +1,630 @@
+{
+    "gene_name": "MIB1",
+    "phenotype": "Type 2 diabetes",
+    "synonyms": [
+        "T2DM",
+        "Type 2 diabetes mellitus",
+        "Non-insulin-dependent diabetes mellitus",
+        "NIDDM",
+        "Adult-onset diabetes",
+        "Insulin-resistant diabetes"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "31933128",
+            "title": "The pathogenic role of the GIP/GIPR axis in human endocrine tumors: emerging clinical mechanisms beyond diabetes.",
+            "pubdate": "2020 Mar",
+            "abstract": "The glucose-dependent insulinotropic polypeptide (GIP) is an incretin hormone produced in the gastrointestinal tract in response to nutrients. GIP has a variety of effects on different systems, including the potentiation of insulin secretion from pancreatic \u03b2-cells after food intake (i.e. incretin effect), which is probably the most important. GIP effects are mediated by the GIP receptor (GIPR), a G protein-coupled receptor expressed in several tissues, including islet \u03b2-cells, adipocytes, bone cells, and brain. As well as its involvement in metabolic disorders (e.g. it contributes to the impaired postprandial insulin secretion in type 2 diabetes (T2DM), and to the pathogenesis of obesity and associated insulin resistance), an inappropriate GIP/GIPR axis activation of potential diagnostic and prognostic value has been reported in several endocrine tumors in recent years. The ectopic GIPR expression seen in patients with overt Cushing syndrome and primary bilateral macronodular adrenal hyperplasia or unilateral cortisol-producing adenoma has been associated with an inverse rhythm of cortisol secretion, with low fasting morning plasma levels that increase after eating. On the other hand, most acromegalic patients with an unusual GH response to oral glucose suppression have GIPR-positive somatotropinomas, and a milder phenotype, and are more responsive to medical treatment. Neuroendocrine tumors are characterized by a strong GIPR expression that may correlate positively or inversely with the proliferative index MIB-1, and that seems an attractive target for developing novel radioligands. The main purpose of this review is to summarize the role of the GIP/GIPR axis in endocrine neoplasia, in the experimental and the clinical settings."
+        },
+        {
+            "pmid": "38541912",
+            "title": "Inflammatory Cytokines Associated with Obesity, Type-2 Diabetes, and Hypertension Exacerbate Breast Cancer Risk in Underserved African American and Latin American Women.",
+            "pubdate": "2024 Mar 15",
+            "abstract": "Background: Comorbid chronic diseases, such as obesity, Type-2 Diabetes (T2D), and hypertension (HTN), are major public health issues and highly prevalent among underserved African Americans (AA) and Latin Americans (LA). Elevated inflammatory cytokines are underlying processes in comorbidities (obesity, T2D, and HTN) that could contribute to tumorigenesis and adverse cancer outcomes. Methods: A panel of 19 cytokines was measured by Luminex assay from 570 AA and LA women's serum samples. The comorbidities and breast cancer information were extracted from our existing clinical database. Comorbidity-associated cytokines were identified by linear regression analysis, and the odds ratios of increasing cytokines for breast cancer were evaluated by Logistic regression. Results: Women with obesity, T2D, and HTN elevated specific groups of cytokines. EGF, MCP1, MDC, MIP-1b, and Gro\u03b1 were independent of T2D and HTN significantly associated with obesity. TGF\u03b21 and TGF\u03b22 were T2D-associated cytokines, and MIB-1b, TNF\u03b1, and VEGF\u03b1 were HTN-associated cytokines. Among those comorbidity-associated cytokines, CXCL1, CCL4, CXCL10, TNF\u03b1, TGF\u03b21, and TGF\u03b22 were also significantly associated with breast cancer diagnosed at age < 50. Two or more comorbidities further increased the levels of Gro\u03b1, MIP-1b, TNF\u03b1, and TGF\u03b2s. Conclusions: Comorbidity-associate cytokines could augment the risk of breast cancer for AA and LA women."
+        },
+        {
+            "pmid": "24030101",
+            "title": "Quantitative proteomic and functional analysis of liver mitochondria from high fat diet (HFD) diabetic mice.",
+            "pubdate": "2013 Dec",
+            "abstract": "Insulin resistance plays a major role in the development of type 2 diabetes and obesity and affects a number of biological processes such as mitochondrial biogenesis. Though mitochondrial dysfunction has been linked to the development of insulin resistance and pathogenesis of type 2 diabetes, the precise mechanism linking the two is not well understood. We used high fat diet (HFD)-induced obesity dependent diabetes mouse models to gain insight into the potential pathways altered with metabolic disease, and carried out quantitative proteomic analysis of liver mitochondria. As previously reported, proteins involved in fatty acid oxidation, branched chain amino acid degradation, tricarboxylic acid cycle, and oxidative phosphorylation were uniformly up-regulated in the liver of HFD fed mice compared with that of normal diet. Further, our studies revealed that retinol metabolism is distinctly down-regulated and the mitochondrial structural proteins-components of mitochondrial inter-membrane space bridging (MIB) complex (Mitofilin, Sam50, and ChChd3), and Tim proteins-essential for protein import, are significantly up-regulated in HFD fed mice. Structural and functional studies on HFD and normal diet liver mitochondria revealed remodeling of HFD mitochondria to a more condensed form with increased respiratory capacity and higher ATP levels compared with normal diet mitochondria. Thus, it is likely that the structural remodeling is essential to accommodate the increased protein content in presence of HFD: the mechanism could be through the MIB complex promoting contact site and crista junction formation and in turn facilitating the lipid and protein uptake."
+        },
+        {
+            "pmid": "36325906",
+            "title": "A Human Hereditary Cardiomyopathy Shares a Genetic Substrate With Bicuspid Aortic Valve.",
+            "pubdate": "2023 Jan 3",
+            "abstract": "The complex genetics underlying human cardiac disease is evidenced by its heterogenous manifestation, multigenic basis, and sporadic occurrence. These features have hampered disease modeling and mechanistic understanding. Here, we show that 2 structural cardiac diseases, left ventricular noncompaction (LVNC) and bicuspid aortic valve, can be caused by a set of inherited heterozygous gene mutations affecting the NOTCH ligand regulator MIB1 (MINDBOMB1) and cosegregating genes."
+        },
+        {
+            "pmid": "18580839",
+            "title": "\"Silent\"corticotropinoma.",
+            "pubdate": "2008 Jun",
+            "abstract": "The aim of the study was to evaluate the ACTH-immunopositive pituitary adenomas, especially those without manifestation of Cushing's disease"
+        },
+        {
+            "pmid": "30322850",
+            "title": "MIB1 mutations reduce Notch signaling activation and contribute to congenital heart disease.",
+            "pubdate": "2018 Dec 12",
+            "abstract": "Congenital heart disease (CHD) is one of the most common birth defects in humans, but its genetic etiology remains largely unknown despite decades of research. The Notch signaling pathway plays critical roles in embryonic cardiogenesis. Mind bomb 1 (Mib1) is a vital protein that activates the Notch signaling pathway through promoting ubiquitination, endocytosis and subsequent activation of Notch ligands. Previous studies show that Mib1 knockout in mice completely abolishes Notch signaling, leading to cardiac deformity. However, the function of MIB1 and its potential disease-causing mutations are poorly studied in human CHD. In this research, we identified four novel non-synonymous heterozygous rare mutations of MIB1 from 417 Han Chinese CHD patients. The following biochemical analyses revealed that mutations p.T312K fs*55 and p.W271G significantly deplete MIB1's function, resulting in a lower level of JAGGED1 (JAG1) ubiquitination and Notch signaling induction. Our results suggest that pathologic variants in MIB1 may contribute to CHD occurrence, shedding new light on the genetic mechanism of CHD in the context of the Notch signaling pathway."
+        },
+        {
+            "pmid": "38252226",
+            "title": "N(6)-methyladenosine-modified MIB1 promotes stemness properties and peritoneal metastasis of gastric cancer cells by ubiquitinating DDX3X.",
+            "pubdate": "2024 Mar",
+            "abstract": "Peritoneal metastasis (PM), one of the most typical forms of metastasis in advanced gastric cancer (GC), indicates a poor prognosis. Exploring the potential molecular mechanism of PM is urgently necessary, as it has not been well studied. E3 ubiquitin ligase has been widely established to exert a biological function in various cancers, but its mechanism of action in GC with PM remains unknown."
+        },
+        {
+            "pmid": "39057643",
+            "title": "Intricate MIB1-NOTCH-GATA6 Interactions in Cardiac Valvular and Septal Development.",
+            "pubdate": "2024 Jul 15",
+            "abstract": "Genome-wide association studies and experimental mouse models implicate the MIB1 and GATA6 genes in congenital heart disease (CHD). Their close physical proximity and conserved synteny suggest that these two genes might be involved in analogous cardiac developmental processes. Heterozygous Gata6 loss-of-function mutations alone or humanized Mib1 mutations in a NOTCH1-sensitized genetic background cause bicuspid aortic valve (BAV) and a membranous ventricular septal defect (VSD), consistent with MIB1 and NOTCH1 functioning in the same pathway. To determine if MIB1-NOTCH and GATA6 interact in valvular and septal development, we generated compound heterozygote mice carrying different Mib1 missense (Mib1K735R and Mib1V943F) or nonsense (Mib1R530X) mutations with the Gata6STOP/+ heterozygous null mutation. Combining Mib1R530X/+ or Mib1K735R/+ with Gata6STOP/+ does not affect Gata6STOP/+ single mutant phenotypes. In contrast, combining Mib1V943F/+ with Gata6STOP/+ decreases the incidence of BAV and VSD by 50%, suggesting a suppressive effect of Mib1V943F/+ on Gata6STOP/+. Transcriptomic and functional analyses revealed that while the EMT pathway term is depleted in the Gata6STOP/+ mutant, introducing the Mib1V943F variant robustly enriches this term, consistent with the Mib1V943F/+ phenotypic suppression of Gata6STOP/+. Interestingly, combined Notch1 and Gata6 insufficiency led to a nearly fully penetrant VSD but did not affect the BAV phenotype, underscoring the complex functional relationship between MIB1, NOTCH, and GATA6 in valvular and septal development."
+        },
+        {
+            "pmid": "32652764",
+            "title": "MIB1-mediated degradation of WRN promotes cellular senescence in response to camptothecin treatment.",
+            "pubdate": "2020 Sep",
+            "abstract": "Werner syndrome protein (WRN) plays critical roles in DNA replication, recombination, and repair, as well as transcription and cellular senescence. Ubiquitination and degradation of WRN have been reported, however, the E3 ubiquitin ligase of WRN is little known. Here, we identify mindbomb E3 ubiquitin protein ligase 1 (MIB1) as a novel E3 ubiquitin ligase for WRN protein. MIB1 physically interacts with WRN in vitro and in vivo and induces ubiquitination and degradation of WRN in the ubiquitin-proteasome pathway. Camptothecin (CPT) enhances the interaction between MIB1 and WRN, and promotes WRN degradation in a MIB1-dependent manner. In addition, CPT-induced cellular senescence is facilitated by the expression of MIB1 and attenuated by WRN expression. Our results show that MIB1-mediated degradation of WRN promotes cellular senescence and reveal a novel model executed by MIB1 and WRN to regulate cellular senescence."
+        },
+        {
+            "pmid": "35776924",
+            "title": "Genome-wide association study revealed ABCD4 on SSC7 and GREB1L and MIB1 on SSC6 as crucial candidate genes for rib number in Beijing Black pigs.",
+            "pubdate": "2022 Oct",
+            "abstract": "As one of the few animals with variation in the number of rib pairs (RIB), the pig is a good model to study the mechanism of RIB regulation. Quantitative trait loci (QTL) for porcine RIB are present on Sus scrofa chromosome 7 (SSC7). Although several candidate genes exist in this QTL region on SSC7, the causal gene has yet to be verified. Beijing Black pig with 14-17 RIB is a good population for candidate gene mining and 1104 individuals were genotyped using the Illumina Porcine 50K BeadChip. A total of 14 SNPs from 95.49 to 97.78\u00a0Mb on SSC7 showed genome-wide significant association with RIB. On SSC7, a locuszoom plot using pairwise linkage disequilibrium displayed the narrowest linkage region encompassing only two genes, ABCD4 and VRTN. In mice, a transcriptome expression profile was obtained using three embryos at E9.5 (the critical period for rib formation). ABCD4 was highly expressed, but no expression of VRTN was detected. On SSC6, there were four genome-wide significant SNPs from 106.42 to 106.92\u00a0Mb associated with RIB. GREB1L and MIB1, in this region, were regarded as novel candidate genes. These results revealed a crucial candidate causal gene on SSC7 and novel genes on SSC6 for rib number and provided interesting new insights into its genetic basis."
+        },
+        {
+            "pmid": "37405741",
+            "title": "Novel Association of the NOTCH Pathway Regulator MIB1 Gene With the Development of Bicuspid Aortic Valve.",
+            "pubdate": "2023 Aug 1",
+            "abstract": "Nonsyndromic bicuspid aortic valve (nsBAV) is the most common congenital heart valve malformation. BAV has a heritable component, yet only a few causative genes have been identified; understanding BAV genetics is a key point in developing personalized medicine."
+        },
+        {
+            "pmid": "31322262",
+            "title": "MicroRNA\u2011198 suppresses prostate tumorigenesis by targeting MIB1.",
+            "pubdate": "2019 Sep",
+            "abstract": "MicroRNAs are small non\u2011coding RNA molecules which act as modulators of gene function, and have been identified as playing important roles in cancer as both tumor suppressors and oncogenes. The present study aimed to examine the role of miR\u2011198 in prostate cancer aggression by analyzing how it influences several hallmarks of cancer. Abundance of miR\u2011198 in prostate cancer and association with clinical characteristics was analyzed using a CPC\u2011Gene prostate cancer dataset. Overexpression of miR\u2011198 was performed using transient transfection of miR\u2011198 mimic prior to assaying proliferation, cell cycle, and colony formation in LNCaP and DU145 cell lines using standard protocols. In\u00a0vivo tumor formation in athymic nude mice was examined using LNCaP xenografts with stable overexpression conferred using lentiviral miR\u2011198 transduction. Protein and mRNA abundance of MIB1 was determined using western blotting and RT\u2011qPCR respectively, while miR\u2011198 binding to MIB1 was validated using a luciferase reporter assay. miR\u2011198 abundance was lower in high Gleason grade prostate cancer relative to intermediate and low\u2011grade cancer. Overexpression of miR\u2011198 diminished proliferation of prostate cancer cell lines, increased G0/G1 cell cycle arrest, and significantly impaired colony formation. Elevated miR\u2011198 abundance was also demonstrated to impair tumor formation in\u00a0vivo using LNCaP xenografts. Mindbomb E3 ubiquitin protein ligase\u00a01 (MIB1) was demonstrated to be directly targeted by miR\u2011198, and knockdown of MIB1 recapitulated the effects of miR\u2011198 on proliferation and colony formation. The present evidence supports miR\u2011198 as an important tumor suppressor in prostate cancer, and demonstrates for the first time that it acts by targeting MIB1. The present study reinforces the importance and complexity of miRNA in regulating prostate cancer aggression."
+        },
+        {
+            "pmid": "34775541",
+            "title": "A Novel Long-Noncoding RNA LncZFAS1 Prevents MPP(+)-Induced Neuroinflammation Through MIB1 Activation.",
+            "pubdate": "2022 Feb",
+            "abstract": "Parkinson's disease remains one of the leading neurodegenerative diseases in developed countries. Despite well-defined symptomology and pathology, the complexity of Parkinson's disease prevents a full understanding of its etiological mechanism. Mechanistically, \u03b1-synuclein misfolding and aggregation appear to be central for disease progression, but mitochondrial dysfunction, dysfunctional protein clearance and ubiquitin/proteasome systems, and neuroinflammation have also been associated with Parkinson's disease. Particularly, neuroinflammation, which was initially thought to be a side effect of Parkinson's disease pathogenesis, has now been recognized as driver of Parkinson's disease exacerbation. Next-generation sequencing has been used to identify a plethora of long noncoding RNAs (lncRNA) with important transcriptional regulatory functions. Moreover, a myriad of lncRNAs are known to be regulators of inflammatory signaling and neurodegenerative diseases, including IL-1\u03b2 secretion and Parkinson's disease. Here, LncZFAS1 was identified as a regulator of inflammasome activation, and pyroptosis in human neuroblast SH-SY5Y cells following MPP+ treatment, a common in vitro Parkinson's disease cell model. Mechanistically, TXNIP ubiquitination through MIB1 E3 ubiquitin ligase regulates NLRP3 inflammasome activation in neuroblasts. In contrast, MPP+ activates the NLPR3 inflammasome through miR590-3p upregulation and direct interference with MIB1-dependent TXNIP ubiquitination. LncZFAS overexpression inhibits this entire pathway through direct interference with miR590-3p, exposing a novel research idea regarding the mechanism of Parkinson's disease."
+        },
+        {
+            "pmid": "29787142",
+            "title": "Intercellular Signaling in Cardiac Development and Disease: The NOTCH pathway.",
+            "pubdate": "2016",
+            "abstract": ""
+        },
+        {
+            "pmid": "9703782",
+            "title": "Prognostic impact of tumor biological factors on survival in node-negative breast cancer.",
+            "pubdate": "1998 May-Jun",
+            "abstract": "Tumor biological factors uPA, PAI-1, cathepsin D, S-phase fraction (SPF), MIB1 (Ki-67), p53, and HER-2/neu were assessed in 100 node-negative breast cancer patients. Their prognostic impact on disease-free (DFS) as well as overall survival (OS) was compared to that of traditional factors tumor size, grading, and steroid hormone receptor status. Antigen levels of uPA, its inhibitor PAI-1, and cathepsin D were determined in tumor tissue extracts by immunoenzymatic methods. SPF was determined by flow cytofluorometry, MIB1, p53, and HER-2/neu by immunohistochemistry in adjacent routinely formalin-fixed paraffin sections. Median follow-up in all patients still alive at time of analysis was 76 months. Univariate analysis determined PAI-1 (p = 0.0001), uPA (p = 0.0437), MIB1 (p = 0.0214), and SPF (p = 0.0248) as statistically significant prognostic factors for DFS. In contrast, tumor size, steroid hormone receptor status, grading, p53, HER-2/neu, and cathepsin. D failed to be of prognostic value. In multivariate analysis, including the statistically significant prognostic factors PAI-1, uPA, MIB1, and SPF, only PAI-1 (p = 0.0003, relative risk: 4.7) proved to be of independent statistical significance for DFS. Regarding OS, PAI-1 was the only statistically significant prognostic factor in univariate (p = 0.0001) as well as multivariate analysis (p = 0.0000, relative risk: 7.1). Thus, factors describing the invasive and metastatic capacity of tumor cells (uPA, PAI-1) and factors related to their proliferative activity (SPF, MIB1) provide valuable prognostic information in node-negative breast cancer patients."
+        },
+        {
+            "pmid": "40513658",
+            "title": "A novel peptide MIB1-223aa encoded by exosomal circMIB1 from cancer-associated fibroblasts drives triple-negative breast cancer metastasis and stemness via stabilizing MIB1 to activate Notch signaling.",
+            "pubdate": "2025 Jun 11",
+            "abstract": "Emerging evidence has indicated that the complex interactions between tumor microenvironment (TME) and cancer cells play a pivotal role in driving tumor initiation and metastasis. Cancer associated fibroblasts (CAFs), major cell components in the TME, exert significant effects on malignant behaviors of various cancers. Triple negative breast cancer (TNBC) is the most malignant subtype of breast cancer with a high metastatic potential and poorer prognosis. However, the underlying mechanism by which CAFs promote TNBC development has not been sufficiently studied."
+        },
+        {
+            "pmid": "9864969",
+            "title": "Prognostic significance of Ki-67 and p53 antigen expression in carcinomas of bile duct and gallbladder.",
+            "pubdate": "1998 Aug",
+            "abstract": "Ki-67 and p53 protein expression was evaluated immunohistochemically in 32 patients with intrahepatic, extrahepatic bile duct and gallbladder carcinomas, who underwent surgery at First Department of Surgery, The University of Tokushima School of Medicine. p53 expression was found more in the well differentiated group than poorly differentiated group (p = 0.007). MIB1 labelling index (MIB1 LI) was higher in EHC than in GBC (p = 0.0061). MIB1 LI (T), (MIB1 LI in tumor) was higher in cases with lymph node metastasis than in those without lymph node metastasis (p = 0.0189). Moreover, MIB1 LI (L) (MIB1 LI in metastasized lymph node) was higher in poorly differentiated than in well differentiated carcinoma (p = 0.0404). Prognostically, patients with high MIB1 LI (T) (> 56.93) had a worse prognosis after surgery than those with low MIB1 LI (T) (p < 0.05). There was no association between p53 positive tumors and MIB1 expression. These results suggest that cancer cell proliferative activity was markedly increased in cases with EHC compared to those with GBC and the poorly differentiated and lymph node metastasis group. MIB1 LI in tumor was found to be a good prognostic indicator whereas there was no association of p53 positive tumor with MIB1 expression and prognosis of the patients."
+        },
+        {
+            "pmid": "37546549",
+            "title": "Comprehensive bioinformatic analysis of mind bomb 1 gene in stomach adenocarcinoma.",
+            "pubdate": "2023 Jul 15",
+            "abstract": "The carcinogenesis of stomach adenocarcinoma (STAD) involves many different molecules and multiple pathways, including the NOTCH signaling pathway. As a key factor that functions as a critical link in the NOTCH pathway, mind bomb 1 (MIB1) is upregulated in various tumors and has been reported to promote cell metastasis and invasion. However, studies on the role of MIB1 in STAD are limited. Here, we evaluated the prognostic value of MIB1 in STAD and its association with immune infiltration and copy number variation."
+        },
+        {
+            "pmid": "33723149",
+            "title": "Role of WT1, B-cell lymphoma 2, Ki-67 (Mib1), and Her2/Neu as diagnostic and prognostic immunomarkers in ovarian serous and endometroid carcinoma.",
+            "pubdate": "2021 Jan-Mar",
+            "abstract": "Ovarian cancer is the fifth common cause of death due to cancer in women. It constitutes 3% of all cancers in females and 15%-20% of genital malignancy. Most of the ovarian cancers are serous type followed by the endometrioid type. Sometimes, glands of these two carcinomas are indistinguishable histologically. It also becomes difficult to differentiate these two types when they are poorly differentiated."
+        },
+        {
+            "pmid": "22584714",
+            "title": "Diagnostic work-up of gastroenteropancreatic neuroendocrine tumors.",
+            "pubdate": "2012",
+            "abstract": "Neuroendocrine tumors are a heterogeneous group of malignancies that present a diagnostic challenge. The majority of patients (more than 60%) present with metastatic disease at diagnosis. The diagnosis is based on histopathology, imaging, and circulating biomarkers. The histopathology should contain specific neuroendocrine markers such as chromogranin A, synaptophysin, and neuron-specific enolase and also an estimate of the proliferation by Ki-67 (MIB1). Standard imaging procedures consist of computed tomography or magnetic resonance imaging together with somatostatin receptor scintigraphy. 68Ga-DOTA-octreotate scans will in the future replace somatostatin receptor scintigraphy because they have higher specificity and sensitivity. Other positron imaging tomographic scanning tracers that will come into clinical use are 18F-DOPA and 11C-5HTP. Neuroendocrine tumors secrete many different peptides and amines that can be used as circulating biomarkers. The most useful general marker is chromogranin A, which is both a diagnostic and prognostic marker in most neuroendocrine tumors. However, there is still a need for improved biomarkers for early detection and follow-up of patients during treatment. In addition, molecular imaging can be further developed for both detection and evaluation of treatment."
+        },
+        {
+            "pmid": "36008935",
+            "title": "Spectrum of Rare and Common Genetic Variants in Arrhythmogenic Cardiomyopathy Patients.",
+            "pubdate": "2022 Jul 28",
+            "abstract": "Arrhythmogenic cardiomyopathy (ACM) is a rare inherited disorder, whose genetic cause is elusive in about 50-70% of cases. ACM presents a variable disease course which could be influenced by genetics. We performed next-generation sequencing on a panel of 174 genes associated with inherited cardiovascular diseases on 82 ACM probands (i) to describe and classify the pathogenicity of rare variants according to the American College of Medical Genetics and Genomics both for ACM-associated genes and for genes linked to other cardiovascular genetic conditions; (ii) to assess, for the first time, the impact of common variants on the ACM clinical disease severity by genotype-phenotype correlation and survival analysis. We identified 15 (likely) pathogenic variants and 66 variants of uncertain significance in ACM-genes and 4 high-impact variants in genes never associated with ACM (ABCC9, APOB, DPP6, MIB1), which deserve future consideration. In addition, we found 69 significant genotype-phenotype associations between common variants and clinical parameters. Arrhythmia-associated polymorphisms resulted in an increased risk of arrhythmic events during patients' follow-up. The description of the genetic framework of our population and the observed genotype-phenotype correlation constitutes the starting point to address the current lack of knowledge in the genetics of ACM."
+        },
+        {
+            "pmid": "35052463",
+            "title": "Phenotyping Zebrafish Mutant Models to Assess Candidate Genes Associated with Aortic Aneurysm.",
+            "pubdate": "2022 Jan 10",
+            "abstract": "(1) Background: Whole Exome Sequencing of patients with thoracic aortic aneurysm often identifies \"Variants of Uncertain Significance\" (VUS), leading to uncertainty in clinical management. We assess a novel mechanism for potential routine assessment of these genes in TAA patients. Zebrafish are increasingly used as experimental models of disease. Advantages include low cost, rapid maturation, and physical transparency, permitting direct microscopic assessment. (2) Methods: Zebrafish loss of function mutations were generated using a CRISPRC/CAS9 approach for EMILIN1 and MIB1 genes similar to VUSs identified in clinical testing. Additionally, \"positive control\" mutants were constructed for known deleterious variants in FBN1 (Marfan's) and COL1A2, COL5A1, COL5A2 (Ehlers-Danlos). Zebrafish embryos were followed to six days post-fertilization. Embryos were studied by brightfield and confocal microscopy to ascertain any vascular, cardiac, and skeletal abnormalities. (3) Results: A dramatic pattern of cardiac, cerebral, aortic, and skeletal abnormalities was identified for the known pathogenic FBN1 and COL1A2, COL5A1, and COL5A2 mutants, as well as for the EMILIN1 and MIB1 mutants of prior unknown significance. Visualized abnormalities included hemorrhage (peri-aortic and cranial), cardiomegaly, reduced diameter of the aorta and intersegmental vessels, lower aortic cell counts, and scoliosis (often extremely severe). (4) Conclusion: This pilot study suggests that candidate genes arising in clinical practice may be rapidly assessed via zebrafish mutants-thus permitting evidence-based decisions about pathogenicity. Thus, years-long delays to clinically demonstrate pathogenicity may be obviated. Zebrafish data would represent only one segment of analysis, which would also include frequency of the variant in the general population, in silico genetic analysis, and degree of preservation in phylogeny."
+        },
+        {
+            "pmid": "8977336",
+            "title": "Epithelial cell proliferation in childhood enteropathies.",
+            "pubdate": "1996 Aug",
+            "abstract": "The aim of this study was to investigate epithelial cell turnover in childhood enteropathy to establish whether common disease related mechanisms operate. Levels of epithelial cell proliferation were measured in children with food intolerance (cows' milk protein intolerance and coeliac disease), and after infection with Giardia lamblia, Cryptosporidium, and enteropathogenic Escherichia coli."
+        }
+    ],
+    "pubmed_pmids": [
+        "31933128",
+        "38541912",
+        "24030101",
+        "36325906",
+        "18580839",
+        "30322850",
+        "38252226",
+        "39057643",
+        "32652764",
+        "35776924",
+        "37405741",
+        "31322262",
+        "34775541",
+        "29787142",
+        "9703782",
+        "40513658",
+        "9864969",
+        "37546549",
+        "33723149",
+        "22584714",
+        "36008935",
+        "35052463",
+        "8977336"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically for evidence of a genetic association between MIB1 and Type 2 diabetes.\n\n## Step-by-step analysis:\n\n**Screening for Type 2 diabetes mentions:**\n- PMID 31933128: Mentions T2DM in context of GIP/GIPR axis, but discusses MIB-1 only as a proliferative index marker in neuroendocrine tumors (homonym issue - MIB-1 here refers to Ki-67 proliferation marker, not the MIB1 gene)\n- PMID 38541912: Discusses T2D and inflammatory cytokines, mentions \"MIB-1b\" as a cytokine (homonym - not the MIB1 gene)\n- PMID 24030101: Studies HFD-induced diabetes in mice, mentions \"MIB complex\" (mitochondrial inter-membrane space bridging complex with Mitofilin, Sam50, ChChd3) - this is NOT the MIB1 gene\n- All other papers focus on: congenital heart disease, cancer biology, Parkinson's disease, or other conditions with no Type 2 diabetes connection\n\n**Critical finding:** \nThe papers mentioning \"MIB-1\" in diabetes/obesity contexts are using it as:\n1. A proliferation marker (Ki-67 antigen) - not the MIB1 gene\n2. A cytokine designation (MIB-1b) - not the MIB1 gene\n3. A mitochondrial complex component - not the MIB1 gene\n\n**Papers actually about MIB1 gene:**\n- PMID 36325906, 30322850, 37405741, 39057643: All focus on congenital heart disease (CHD), bicuspid aortic valve, and cardiac development\n- PMID 38252226, 31322262, 34775541, 37546549, 40513658: Focus on cancer, prostate cancer, Parkinson's disease, gastric cancer\n- PMID 36008935, 35052463: Arrhythmogenic cardiomyopathy and aortic aneurysm\n\n**Conclusion:**\nThere is NO credible evidence in this literature that MIB1 gene variants are associated with or cause Type 2 diabetes. The mentions of \"MIB-1\" in diabetes papers are homonyms (proliferation markers or cytokines), not references to the MIB1 gene itself. The actual MIB1 gene literature focuses on cardiac development and cancer biology.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No evidence exists in the provided literature that variants or biological activity of the MIB1 gene influence Type 2 diabetes. While some papers mention T2D and others discuss MIB1 biology, these are entirely separate discussions. References to \"MIB-1\" in diabetes contexts refer to Ki-67 proliferation markers or cytokines (homonyms), not the MIB1 gene. The actual MIB1 gene literature focuses exclusively on congenital heart disease, cardiac development, cancer biology, and neurodegeneration\u2014with no mechanistic or genetic links to Type 2 diabetes pathogenesis.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "No evidence exists in the provided literature that variants or biological activity of the MIB1 gene influence Type 2 diabetes. While some papers mention T2D and others discuss MIB1 biology, these are entirely separate discussions. References to \"MIB-1\" in diabetes contexts refer to Ki-67 proliferation markers or cytokines (homonyms), not the MIB1 gene. The actual MIB1 gene literature focuses exclusively on congenital heart disease, cardiac development, cancer biology, and neurodegeneration\u2014with no mechanistic or genetic links to Type 2 diabetes pathogenesis.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "MIB1",
+        "gene_aliases": [
+            "ZZZ6",
+            "DIP-1",
+            "KIAA1323",
+            "MIB",
+            "ZZANK2"
+        ],
+        "phenotype": "Type 2 diabetes",
+        "synonyms": [
+            "T2DM",
+            "Type 2 diabetes mellitus",
+            "Non-insulin-dependent diabetes mellitus",
+            "NIDDM",
+            "Adult-onset diabetes",
+            "Insulin-resistant diabetes"
+        ],
+        "verdict": "Novel",
+        "justification": "No evidence exists in the provided literature that variants or biological activity of the MIB1 gene influence Type 2 diabetes. While some papers mention T2D and others discuss MIB1 biology, these are entirely separate discussions. References to \"MIB-1\" in diabetes contexts refer to Ki-67 proliferation markers or cytokines (homonyms), not the MIB1 gene. The actual MIB1 gene literature focuses exclusively on congenital heart disease, cardiac development, cancer biology, and neurodegeneration\u2014with no mechanistic or genetic links to Type 2 diabetes pathogenesis.",
+        "articles_found": 23,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "39210047",
+                "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39210047",
+                "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "39210047",
+                "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.015485,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000956,
+                "output_cost": 0.00188,
+                "total_cost": 0.002836
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.008095,
+                "output_cost": 0.003895,
+                "total_cost": 0.01199
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000564,
+                "output_cost": 9.5e-05,
+                "total_cost": 0.0006590000000000001
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000101752",
+            "traits_count": 47,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_MIB1_Type_2_diabetes.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0018901",
+                    "name": "left ventricular noncompaction",
+                    "score": 0.6202130175370875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045210",
+                    "name": "brain attribute",
+                    "score": 0.4001547174111641,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.3973229949758814,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.39252644307874635,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0030682",
+                    "name": "Left ventricular noncompaction",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.32379952881757573,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.3038919537248044,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004346",
+                    "name": "neuroimaging measurement",
+                    "score": 0.3011914116387342,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009268",
+                    "name": "family history of Alzheimer\u2019s disease",
+                    "score": 0.3011201048146691,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009676",
+                    "name": "musculoskeletal system disease",
+                    "score": 0.298676904364542,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009805",
+                    "name": "whole body water mass",
+                    "score": 0.2941458425289427,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0800454",
+                    "name": "1-myristoyl-2-docosahexaenoyl-GPC (14:0/22:6) measurement",
+                    "score": 0.29367906039263325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045267",
+                    "name": "cerebral cortex area attribute",
+                    "score": 0.2924152532244406,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.28408889834446444,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.2691871268784273,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007777",
+                    "name": "base metabolic rate measurement",
+                    "score": 0.2651621339459103,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010967",
+                    "name": "urinary microalbumin measurement",
+                    "score": 0.2553670735451418,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004348",
+                    "name": "hematocrit",
+                    "score": 0.24883499837902157,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.1938853781468524,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.19157169556171688,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000400",
+                    "name": "diabetes mellitus",
+                    "score": 0.16303555983094237,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0000819",
+                    "name": "Diabetes mellitus",
+                    "score": 0.1560566031428364,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.15318773180240797,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0006527",
+                    "name": "smoking status measurement",
+                    "score": 0.1527531943423628,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024573",
+                    "name": "familial hypertrophic cardiomyopathy",
+                    "score": 0.13859244550676317,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000407",
+                    "name": "dilated cardiomyopathy",
+                    "score": 0.11918950313581633,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0004757",
+                    "name": "Paroxysmal atrial fibrillation",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040609",
+                    "name": "level of AP-1 complex subunit gamma-like 2 in blood serum",
+                    "score": 0.11119615222565803,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024355",
+                    "name": "respiratory tract infectious disorder",
+                    "score": 0.11119615222565803,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.10720204487362167,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2043946",
+                    "name": "level of tRNA-splicing endonuclease subunit Sen34 in blood serum",
+                    "score": 0.10720204487362167,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042895",
+                    "name": "level of peptidyl-prolyl cis-trans isomerase NIMA-interacting 4 in blood serum",
+                    "score": 0.10720204487362167,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.10382034285061555,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.1017024647638325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.09806926422429871,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004533",
+                    "name": "alkaline phosphatase measurement",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007355",
+                    "name": "male reproductive organ cancer",
+                    "score": 0.09125901093822346,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018899",
+                    "name": "posterior cortical atrophy",
+                    "score": 0.07447034071896741,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000503",
+                    "name": "gastric adenocarcinoma",
+                    "score": 0.07095933209946274,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041572",
+                    "name": "level of protein FEV in blood serum",
+                    "score": 0.06958410450509457,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040200",
+                    "name": "level of ribosomal protein S6 kinase beta-1 in blood serum",
+                    "score": 0.06958410450509457,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_233655",
+                    "name": "Rare genetic vascular disease",
+                    "score": 0.06863000373477704,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002108",
+                    "name": "thyroid cancer",
+                    "score": 0.06707874362527337,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016642",
+                    "name": "meningioma",
+                    "score": 0.06532061698523416,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019625",
+                    "name": "familial thoracic aortic aneurysm and aortic dissection",
+                    "score": 0.06416583840393345,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000519",
+                    "name": "glioblastoma multiforme",
+                    "score": 0.056829084729728765,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000681",
+                    "name": "renal cell carcinoma",
+                    "score": 0.051282757153730756,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "39210047",
+                    "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39210047",
+                    "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "39210047",
+                    "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "diabetes mellitus\nDiabetes mellitus\ntype 2 diabetes mellitus",
+                "input_tokens": 564,
+                "output_tokens": 19
+            }
+        },
+        "open_targets_verdict": "Hypothesized",
+        "open_targets_max_score": 0.16303555983094237,
+        "raw_response": "Let me analyze the provided literature systematically for evidence of a genetic association between MIB1 and Type 2 diabetes.\n\n## Step-by-step analysis:\n\n**Screening for Type 2 diabetes mentions:**\n- PMID 31933128: Mentions T2DM in context of GIP/GIPR axis, but discusses MIB-1 only as a proliferative index marker in neuroendocrine tumors (homonym issue - MIB-1 here refers to Ki-67 proliferation marker, not the MIB1 gene)\n- PMID 38541912: Discusses T2D and inflammatory cytokines, mentions \"MIB-1b\" as a cytokine (homonym - not the MIB1 gene)\n- PMID 24030101: Studies HFD-induced diabetes in mice, mentions \"MIB complex\" (mitochondrial inter-membrane space bridging complex with Mitofilin, Sam50, ChChd3) - this is NOT the MIB1 gene\n- All other papers focus on: congenital heart disease, cancer biology, Parkinson's disease, or other conditions with no Type 2 diabetes connection\n\n**Critical finding:** \nThe papers mentioning \"MIB-1\" in diabetes/obesity contexts are using it as:\n1. A proliferation marker (Ki-67 antigen) - not the MIB1 gene\n2. A cytokine designation (MIB-1b) - not the MIB1 gene\n3. A mitochondrial complex component - not the MIB1 gene\n\n**Papers actually about MIB1 gene:**\n- PMID 36325906, 30322850, 37405741, 39057643: All focus on congenital heart disease (CHD), bicuspid aortic valve, and cardiac development\n- PMID 38252226, 31322262, 34775541, 37546549, 40513658: Focus on cancer, prostate cancer, Parkinson's disease, gastric cancer\n- PMID 36008935, 35052463: Arrhythmogenic cardiomyopathy and aortic aneurysm\n\n**Conclusion:**\nThere is NO credible evidence in this literature that MIB1 gene variants are associated with or cause Type 2 diabetes. The mentions of \"MIB-1\" in diabetes papers are homonyms (proliferation markers or cytokines), not references to the MIB1 gene itself. The actual MIB1 gene literature focuses on cardiac development and cancer biology.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No evidence exists in the provided literature that variants or biological activity of the MIB1 gene influence Type 2 diabetes. While some papers mention T2D and others discuss MIB1 biology, these are entirely separate discussions. References to \"MIB-1\" in diabetes contexts refer to Ki-67 proliferation markers or cytokines (homonyms), not the MIB1 gene. The actual MIB1 gene literature focuses exclusively on congenital heart disease, cardiac development, cancer biology, and neurodegeneration\u2014with no mechanistic or genetic links to Type 2 diabetes pathogenesis.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "31933128",
+            "38541912",
+            "24030101",
+            "36325906",
+            "18580839",
+            "30322850",
+            "38252226",
+            "39057643",
+            "32652764",
+            "35776924",
+            "37405741",
+            "31322262",
+            "34775541",
+            "29787142",
+            "9703782",
+            "40513658",
+            "9864969",
+            "37546549",
+            "33723149",
+            "22584714",
+            "36008935",
+            "35052463",
+            "8977336"
+        ]
+    }
+}

@@ -1,0 +1,1112 @@
+{
+    "gene_name": "CEBPE",
+    "phenotype": "basophil percentage",
+    "synonyms": [
+        "basophil count percentage",
+        "basophils percentage",
+        "% basophils",
+        "basophil proportion",
+        "relative basophil count",
+        "basophil differential percentage",
+        "basophil differential",
+        "basophil fraction",
+        "basophils %",
+        "percentage of basophils",
+        "basophil relative count"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "28158719",
+            "title": "Genome-wide association of white blood cell counts in Hispanic/Latino Americans: the Hispanic Community Health Study/Study of Latinos.",
+            "pubdate": "2017 Mar 15",
+            "abstract": "Circulating white blood cell (WBC) counts (neutrophils, monocytes, lymphocytes, eosinophils, basophils) differ by ethnicity. The genetic factors underlying basal WBC traits in Hispanics/Latinos are unknown. We performed a genome-wide association study of total WBC and differential counts in a large, ethnically diverse US population sample of Hispanics/Latinos ascertained by the Hispanic Community Health Study and Study of Latinos (HCHS/SOL). We demonstrate that several previously known WBC-associated genetic loci (e.g. the African Duffy antigen receptor for chemokines null variant for neutrophil count) are generalizable to WBC traits in Hispanics/Latinos. We identified and replicated common and rare germ-line variants at FLT3 (a gene often somatically mutated in leukemia) associated with monocyte count. The common FLT3 variant rs76428106 has a large allele frequency differential between African and non-African populations. We also identified several novel genetic loci involving or regulating hematopoietic transcription factors (CEBPE-SLC7A7, CEBPA and CRBN-TRNT1) associated with basophil count. The minor allele of the CEBPE variant associated with lower basophil count has been previously associated with Amerindian ancestry and higher risk of acute lymphoblastic leukemia in Hispanics. Together, these data suggest that germline genetic variation affecting transcriptional and signaling pathways that underlie WBC development and lineage specification can contribute to inter-individual as well as ethnic differences in peripheral blood cell counts (normal hematopoiesis) in addition to susceptibility to leukemia (malignant hematopoiesis)."
+        },
+        {
+            "pmid": "37001051",
+            "title": "Genomic landscape of Down syndrome-associated acute lymphoblastic leukemia.",
+            "pubdate": "2023 Jul 13",
+            "abstract": "Trisomy 21, the genetic cause of Down syndrome (DS), is the most common congenital chromosomal anomaly. It is associated with a 20-fold increased risk of acute lymphoblastic leukemia (ALL) during childhood and results in distinctive leukemia biology. To comprehensively define the genomic landscape of DS-ALL, we performed whole-genome sequencing and whole-transcriptome sequencing (RNA-Seq) on 295 cases. Our integrated genomic analyses identified 15 molecular subtypes of DS-ALL, with marked enrichment of CRLF2-r, IGH::IGF2BP1, and C/EBP altered (C/EBPalt) subtypes compared with 2257 non-DS-ALL cases. We observed abnormal activation of the CEBPD, CEBPA, and CEBPE genes in 10.5% of DS-ALL cases via a variety of genomic mechanisms, including chromosomal rearrangements and noncoding mutations leading to enhancer hijacking. A total of 42.3% of C/EBP-activated DS-ALL also have concomitant FLT3 point mutations or insertions/deletions, compared with 4.1% in other subtypes. CEBPD overexpression enhanced the differentiation of mouse hematopoietic progenitor cells into pro-B cells in\u00a0vitro, particularly in a DS genetic background. Notably, recombination-activating gene-mediated somatic genomic abnormalities were common in DS-ALL, accounting for a median of 27.5% of structural alterations, compared with 7.7% in non-DS-ALL. Unsupervised hierarchical clustering analyses of CRLF2-rearranged DS-ALL identified substantial heterogeneity within this group, with the BCR::ABL1-like subset linked to an inferior event-free survival, even after adjusting for known clinical risk factors. These results provide important insights into the biology of DS-ALL and point to opportunities for targeted therapy and treatment individualization."
+        },
+        {
+            "pmid": "39642330",
+            "title": "A new severe congenital neutropenia syndrome associated with autosomal recessive COPZ1 mutations.",
+            "pubdate": "2025 May 15",
+            "abstract": "We have identified a new inherited bone marrow failure syndrome with severe congenital neutropenia (CN) caused by autosomal recessive mutations in the coatomer protein complex I (COPI) subunit zeta 1 (COPZ1) gene. A stop-codon COPZ1 mutation and a missense (MS) mutation were found in 3 patients from 2 unrelated families. Although 2 affected siblings with a stop-codon COPZ1 mutation suffered from CN that involves other hematologic lineages and nonhematologic tissues, the patient with a MS COPZ1 mutation had isolated neutropenia. Both COPZ1 mutations were localized to a highly evolutionarily conserved region. The resulting truncated (TR) COPZ1 protein was predicted to display diminished interaction with its COPI complex partner, COPG1. These findings were consistent with the observed block in retrograde protein transport from the Golgi apparatus to the endoplasmic reticulum (ER) in human fibroblasts carrying TR COPZ1. Human CD34+ cells with TR or MS COPZ1 had significantly impaired granulocytic differentiation, and in zebrafish embryos, TR Copz1 also resulted in defective myelopoiesis. Intracellularly, TR COPZ1 downregulated JAK/STAT/CEBPE/G-CSFR signaling and hypoxia-responsive pathways, while inducing STING, interferon-stimulated genes, stimulating oxidative phosphorylation activity, and increasing reactive oxygen species levels in hematopoietic cells. MS COPZ1 deregulated interferon and JAK/STAT signaling but less than the TR protein. Finally, treatment with the small molecule HIF1\u03b1 stabilizer IOX2 or transduction of cells with COPZ2 restored defective granulopoiesis in COPZ1-mutated human CD34+ cells, offering potential therapeutic options."
+        },
+        {
+            "pmid": "40158777",
+            "title": "Single-cell sequencing reveals the same heterogeneity of neutrophils in heatstroke-induced lung and liver injury.",
+            "pubdate": "2025 Jun",
+            "abstract": "Heatstroke (HS) is typically considered a sepsis-like syndrome caused by hyperthermia, often accompanied by multiple organ dysfunctions (MODS). To explore the mechanisms of MODS, we established a mouse model of HS by exposing mice to a hyperthermic and high-humidity environment. Then, we utilized single-cell RNA sequencing (scRNA-seq) to depict the cellular landscape of HS mice lung tissue and liver tissue. We found that the enhancement of neutrophil infiltration mediated by the \"Cxcr2-Cxcl2\u2033 receptor-ligand pair is a prominent feature of HS-induced lung injury. By effectively suppressing the recruitment of neutrophils in HS-induced lung injury, the application of Cxcr2 inhibitor held positive implications for improving HS-induced lung injury. In addition to the chemotactic effect of immune cells on neutrophils, we identified a subcluster of fibroblasts labeled as Col14a1+, which possessed notable chemotactic factor-secretion characteristics and likely exerted a role in the early stages of neutrophil infiltration. Furthermore, our study unveiled significant heterogeneity among neutrophils within the HS-induced lung injury. Particularly, Cd177\u00a0+\u00a0neutrophils exhibited a dominant presence, characterized by heightened pro-inflammatory responses and oxidative stress. In heatstroke-induced liver injury, neutrophils exhibited similar heterogeneous characteristics. Cd177\u00a0+\u00a0neutrophils exhibited an enhanced ability to produce neutrophil extracellular traps (NETs) while lowering the levels of NETs can significantly improve heatstroke-induced lung and liver injury. Additionally, our study identified Cebpe as a key transcriptional regulatory factor in Cd177\u00a0+\u00a0neutrophil differentiation. Knockdown of the expression of Cebpe can suppress the Cd177\u00a0+\u00a0neutrophil differentiation and decrease the expression levels of NETs. Our research indicated a common heterogeneity in neutrophils during MODS in HS. Cd177\u00a0+\u00a0neutrophils contributed to organ damage in HS, and Cebpe may serve as a crucial intervention target in the treatment of HS."
+        },
+        {
+            "pmid": "27644650",
+            "title": "Association of Genetic Variants in ARID5B, IKZF1 and CEBPE with Risk of Childhood de novo B-Lineage Acute Lymphoblastic Leukemia in India.",
+            "pubdate": "2016",
+            "abstract": "Childhood acute lymphoblastic leukemia (ALL) is a heterogeneous genetic disease and its etiology remains poorly understood. Recent genome wide association and replication studies have highlighted specic polymorphisms contributing to childhood ALL predispositions mostly in European populations. It is unclear if these observations generalize to other populations with a lower incidence of ALL. The current case-control study evaluated variants in ARID5B (rs7089424, rs10821936), IKZF1 (rs4132601) and CEBPE (rs2239633) genes, which appear most significantly associated with risk of developing childhood B-lineage ALL."
+        },
+        {
+            "pmid": "28476190",
+            "title": "ARID5B, CEBPE and PIP4K2A Germline Genetic Polymorphisms and Risk of Childhood Acute Lymphoblastic Leukemia in Mexican Patients: A\u00a0MIGICCL Study.",
+            "pubdate": "2016 Nov",
+            "abstract": "Childhood acute lymphoblastic leukemia (ALL) is the leading cause of childhood cancer-related deaths worldwide. Multiples studies have shown that ALL seems to be originated by an interaction between environmental and genetic susceptibility factors. The ARID5B polymorphisms are among the most reproducible ALL associated-risk alleles in different populations. The aim of the present study was to examine the contribution of ARID5B, CEBPE, and PIP4K2 risk alleles for the development of ALL in children from Mexico City and Yucatan, Mexico."
+        },
+        {
+            "pmid": "38374245",
+            "title": "Vitamin A deficiency impairs neutrophil-mediated control of Salmonella via SLC11A1 in mice.",
+            "pubdate": "2024 Mar",
+            "abstract": "In sub-Saharan Africa, multidrug-resistant non-typhoidal Salmonella serovars are a common cause of fatal bloodstream infection. Malnutrition is a predisposing factor, but the underlying mechanisms are unknown. Here we show that vitamin A deficiency, one of the most prevalent micronutrient deficits afflicting African children, increases susceptibility to disseminated non-typhoidal Salmonella disease in mice and impairs terminal neutrophil maturation. Immature neutrophils had reduced expression of Slc11a1, a gene that encodes a metal ion transporter generally thought to restrict pathogen growth in macrophages. Adoptive transfer of SLC11A1-proficient neutrophils, but not SLC11A1-deficient neutrophils, reduced systemic Salmonella burden in Slc11a1-/- mice or mice with vitamin A deficiency. Loss of terminal granulopoiesis regulator CCAAT/enhancer-binding protein \u03f5 (C/EBP\u03f5) also decreased neutrophil-mediated control of Salmonella, but not that mediated by peritoneal macrophages. Susceptibility to infection increased in Cebpe-/- Slc11a1+/+ mice compared with wild-type controls, in an Slc11a1-expression-dependent manner. These data suggest that SLC11A1 deficiency impairs Salmonella control in part by blunting neutrophil-mediated defence."
+        },
+        {
+            "pmid": "37578068",
+            "title": "ARID5B, IKZF1, GATA3, CEBPE, and CDKN2A germline polymorphisms and predisposition to childhood acute lymphoblastic leukemia.",
+            "pubdate": "2024",
+            "abstract": "Acute lymphoblastic leukemia (ALL) is the most frequent type of pediatric cancer. Germline single nucleotide polymorphisms (SNPs), including ARID5B (rs10821936 T/C), IKZF1 (rs4132601 T/G), GATA3 (rs3824662\u2009G/T), CEBPE (rs2239633\u2009G/A), and CDKN2A (rs3731217 A/C) have been linked to pediatric ALL in different populations. Hitherto, no previous studies have tested the relationship between these SNPs and pediatric ALL in Gaza strip. Therefore, we investigated the association between these polymorphisms and the occurrence of childhood ALL in this part of Palestine. This case-control study recruited 100 healthy controls and 78 ALL patients. Allele-specific PCR (AS-PCR) technique was used for SNPs genotyping. Relevant statistical tests were used and the multifactor dimensionality reduction (MDR) approach was applied in the analysis of gene-gene interactions. Minor alleles of ARID5B rs10821936 T/C (p\u2009=\u20090.007) and IKZF1 rs4132601 T/G (p\u2009=\u20090.045) were significantly higher in ALL patients. The homozygous (TT) genotype of GATA3 rs3824662\u2009G/T (p\u2009=\u20090.038), (CC) of ARID5B rs10821936 T/C (p\u2009=\u20090.008), and (AC and CC) genotypes of CDKN2A rs3731217 A/C (p\u2009<\u20090.0001) were significantly higher in ALL cases. On MDR analysis, the best model for ALL risk was the five-factor model combination of the examined SNPs (CVC = 10/10; TBA = 0.632; p\u2009<\u20090.0001). This work demonstrates the association of ARID5B rs10821936 T/C, IKZF1 rs4132601 T/G, GATA3 rs3824662\u2009G/T, and CDKN2A rs3731217 A/C polymorphisms with increased risk of pediatric ALL among a patient cohort from Gaza Strip. Further studies with a larger sample size are needed in order to confirm these findings and test the value of these SNPs in prognosis and treatment sensitivity."
+        },
+        {
+            "pmid": "36897378",
+            "title": "Significance of CEBPE Gene Promoter Polymorphism (Rs2239630 G > A ) Assessment in Childhood B-cell Acute Lymphoblastic Leukemia.",
+            "pubdate": "2023 Apr 1",
+            "abstract": "A significant association has been reported between CEBPE gene promoter polymorphisms (rs2239630 G > A ) and the incidence of B-cell acute lymphoblastic leukemia (B-ALL). However, no previous study on this issue has been included among the Egyptian cohort of pediatric patients with B-ALL. Therefore, this study was designed to address the associations between CEBPE polymorphisms and susceptibility to B-ALL, as well as its impact on the outcome of B-ALL Egyptian patients with B-ALL."
+        },
+        {
+            "pmid": "33397280",
+            "title": "The CEBPE rs2239633 genetic polymorphism on susceptibility to childhood acute lymphoblastic leukemia: an updated meta-analysis.",
+            "pubdate": "2021 Jan 4",
+            "abstract": "We performed an updated meta-analysis to clarify the relationship between the CEBPE rs2239633 polymorphism and the childhood acute lymphoblastic leukemia (CALL) susceptibility."
+        },
+        {
+            "pmid": "30952671",
+            "title": "Identification of a novel enhancer of CEBPE essential for granulocytic differentiation.",
+            "pubdate": "2019 Jun 6",
+            "abstract": "CCAAT/enhancer binding protein \u03b5 (CEBPE) is an essential transcription factor for granulocytic differentiation. Mutations of CEBPE occur in individuals with neutrophil-specific granule deficiency (SGD), which is characterized by defects in neutrophil maturation. Cebpe-knockout mice also exhibit defects in terminal differentiation of granulocytes, a phenotype reminiscent of SGD. Analysis of DNase I hypersensitive sites sequencing data revealed an open chromatin region 6 kb downstream of the transcriptional start site of Cebpe in murine myeloid cells. We identified an interaction between this +6-kb region and the core promoter of Cebpe using circular chromosome conformation capture sequencing (4C-seq). To understand the role of this putative enhancer in transcriptional regulation of Cebpe, we targeted it using catalytically inactive Cas9 fused to Kr\u00fcppel-associated box (KRAB) domain and observed a significant downregulation of transcript and protein levels of CEBPE in cells expressing guide RNA targeting the +6-kb region. To further investigate the role of this novel enhancer further in myelopoiesis, we generated mice with deletion of this region using CRISPR/Cas9 technology. Germline deletion of the +6-kb enhancer resulted in reduced levels of CEBPE and its target genes and caused a severe block in granulocytic differentiation. We also identified binding of CEBPA and CEBPE to the +6-kb enhancer, which suggests their role in regulating the expression of Cebpe In summary, we have identified a novel enhancer crucial for regulating expression of Cebpe and required for normal granulocytic differentiation."
+        },
+        {
+            "pmid": "36906285",
+            "title": "CEBPB upregulates P4HA2 to promote the malignant biological behavior in IDH1 wildtype glioma.",
+            "pubdate": "2023 Apr",
+            "abstract": "Temozolomide (TMZ), the primary drug for glioma treatment, has limited treatment efficacy. Additionally, considerable evidence shows that isocitrate dehydrogenase 1 mutation-type (IDH1 mut) gliomas have a better response to TMZ than isocitrate dehydrogenase 1 wildtype (IDH1 wt) gliomas. Here, we aimed to identify potential mechanisms underlying this phenotype. Herein, the Cancer Genome Atlas bioinformatic data and 30 clinical samples from patients were analyzed to reveal the expression level of cytosine-cytosine-adenosine-adenosine-thymidine (CCAAT) Enhancer Binding Protein Beta (CEBPB) and prolyl 4-hydroxylase subunit alpha 2 (P4HA2) in gliomas. Next, cellular and animal experiments, including cell proliferation, colony formation, transwell, CCK-8, and xenograft assays, were performed to explore the tumor-promoting effects of P4HA2 and CEBPB. Then, chromatin immunoprecipitation (ChIP) assays were used to confirm the regulatory relationships between them. Finally, a co-immunoprecipitation (Co-IP) assay was performed to confirm the effect of IDH1-132H to CEBPB proteins. We found that CEBPB and P4HA2 expression was significantly upregulated in IDH1 wt gliomas and associated with poor prognosis. CEBPB knockdown inhibited the proliferation, migration, invasion, and temozolomide resistance of glioma cells and hindered the growth of glioma xenograft tumors. CEBPE, as a transcription factor, exerted its function by transcriptionally upregulating P4HA2 expression in glioma cells. Importantly, CEBPB is prone to ubiquitin-proteasomal degradation in IDH1 R132H glioma cells. We also demonstrated that both genes are related to collagen synthesis, as confirmed by in vivo experiments. Thus, CEBPE promotes proliferation and TMZ resistance by inducing P4HA2 expression in glioma cells and offers a potential therapeutic target for glioma treatment."
+        },
+        {
+            "pmid": "39017853",
+            "title": "The Molecular and Biological Function of MEF2D in Leukemia.",
+            "pubdate": "2024",
+            "abstract": "Myocyte enhancer factor 2 (MEF2) is a key transcription factor (TF) in skeletal, cardiac, and neural tissue development and includes four isoforms: MEF2A, MEF2B, MEF2C, and MEF2D. These isoforms significantly affect embryonic development, nervous system regulation, muscle cell differentiation, B- and T-cell development, thymocyte selection, and effects on tumorigenesis and leukemia. This chapter describes the multifaceted roles of MEF2 family proteins, covering embryonic development, nervous system regulation, and muscle cell differentiation. It further elucidates the contribution of MEF2 to various blood and immune cell functions. Specifically, in B-cell precursor acute lymphoblastic leukemia (BCP-ALL), MEF2D is aberrantly expressed and forms a fusion protein with BCL9, CSF1R, DAZAP1, HNRNPUL1, and SS18. These fusion proteins are closely related to the pathogenesis of leukemia. In addition, it specifically introduces the regulatory effect of MEF2D fusion protein on the proliferation and growth of B-cell acute lymphoblastic leukemia (B-ALL) cells. Finally, we detail the positive feedback loop between MEF2D and IRF8 that significantly promotes the progression of acute myeloid leukemia (AML) and the importance of the ZMYND8-BRD4 interaction in regulating the IRF8 and MYC transcriptional programs. The MEF2D-CEBPE axis is highlighted as a key transcriptional mechanism controlling the block of leukemic cell self-renewal and differentiation in AML. This chapter starts with the structure and function of MEF2 family proteins, specifically summarizing and analyzing the role of MEF2D in B-ALL and AML, mediating the complex molecular mechanisms of transcriptional regulation and exploring their implications for human health and disease."
+        },
+        {
+            "pmid": "25761407",
+            "title": "Association of genetic variation in IKZF1, ARID5B, and CEBPE and surrogates for early-life infections with the risk of acute lymphoblastic leukemia in Hispanic children.",
+            "pubdate": "2015 Apr",
+            "abstract": "Genome-wide association studies focusing on European-ancestry populations have identified ALL risk loci on IKZF1, ARID5B, and CEBPE. To capture the impacts of these genes on ALL risk in the California Hispanic population, we comprehensively assessed the variation within the genes and further assessed the joint effects between the genetic variation and surrogates for early-life infections (the presence of older siblings, daycare attendance, and ear infections)."
+        },
+        {
+            "pmid": "28905228",
+            "title": "Genetic susceptibility in childhood acute lymphoblastic leukemia.",
+            "pubdate": "2017 Sep 13",
+            "abstract": "Acute lymphoblastic leukemia (ALL) is the most common childhood malignancy and a leading cause of death due to disease in children. The genetic basis of ALL susceptibility has been supported by its association with certain congenital disorders and, more recently, by several genome-wide association studies (GWAS). These GWAS identified common variants in ARID5B, IKZF1, CEBPE, CDKN2A, PIP4K2A, LHPP and ELK3 influencing ALL risk. However, the risk variants of these SNPs were not validated in all populations, suggesting that some of the loci could be population specific. On the other hand, the currently identified risk SNPs in these genes only account for 19% of the additive heritable risk. This estimation indicates that additional susceptibility variants could be discovered. In this review, we will provide an overview of the most important findings carried out in genetic susceptibility of childhood ALL in all GWAS and subsequent studies and we will also point to future directions that could be explored in the near future."
+        },
+        {
+            "pmid": "40341597",
+            "title": "A rare case of B-cell acute lymphoblastic leukemia with translocation (14;14)(q11.2;q32) involving IGH and CEBPE with review of the literature.",
+            "pubdate": "2025 May 9",
+            "abstract": "Translocation (14;14)(q11;q32) with immunoglobulin heavy chain (IGH) (14q32) and CCAAT enhancer-binding protein (CEBPE) (14q11) involvement is a rare cytogenetic aberration in B-cell acute lymphoblastic leukemia/lymphoma (B-ALL) associated with a favorable prognosis. This study compares the genetic profile and outcome of a new case with previously reported cases of B-ALL with t(14;14)(q11;q32). In the context of routine diagnostic procedure, a case of B-ALL with t(14;14)(q11;q32) and IGH-CEBPE fusion was identified in a 53-year-old female. The patient achieved complete remission (CR) during induction chemotherapy and remained stable on maintenance therapy for 8\u00a0months before passing away from infectious complications, without evidence of leukemic disease. The rapid and sustained treatment response supports the concept that t(14;14)(q11;q32) with IGH and CEBPE involvement may represent a novel B-ALL subgroup distinguished by a favorable prognosis."
+        },
+        {
+            "pmid": "29977016",
+            "title": "Genetic predisposition to B-cell acute lymphoblastic leukemia at 14q11.2 is mediated by a CEBPE promoter polymorphism.",
+            "pubdate": "2019 Jan",
+            "abstract": "Acute lymphoblastic leukaemia (ALL) is the most common paediatric malignancy. Genome-wide association studies have shown variation at 14q11.2 influences ALL risk. We sought to decipher causal variant(s) at 14q11.2 and the mechanism of tumorigenesis. We show rs2239630 G>A resides in the promoter of the CCAT enhancer-binding protein epsilon (CEBPE) gene. The rs2239630-A risk allele is associated with increased promotor activity and CEBPE expression. Depletion of CEBPE in ALL cells reduces cell growth, correspondingly CEBPE binds to the promoters of electron transport and energy generation genes. RNA-seq in CEBPE depleted cells demonstrates CEBPE regulates the expression of genes involved in B-cell development (IL7R), apoptosis (BCL2), and methotrexate resistance (RASS4L). CEBPE regulated genes significantly overlapped in CEBPE depleted cells, ALL blasts and IGH-CEBPE translocated ALL. This suggests CEBPE regulates a similar set of genes in each, consistent with a common biological mechanism of leukemogenesis for rs2239630 associated and CEBPE translocated ALL. Finally, we map IGH-CEBPE translocation breakpoints in two cases, implicating RAG recombinase activity in their formation."
+        },
+        {
+            "pmid": "40577680",
+            "title": "Integrative single-cell RNA-seq and ATAC-seq identifies transcriptional and epigenetic blueprint guiding osteoclastogenic trajectory.",
+            "pubdate": "2025 Sep 28",
+            "abstract": "Osteoclasts (OCs) are multinucleated bone resorbing cells essential for skeletal development and remodeling. In adulthood, OCs originate from the serial fusion of monocytes, yet the transcriptional and epigenetic mechanisms shaping their osteoclastogenic potential at a single-cell resolution remain poorly understood. Here, we present an integrative multi-omics analysis, combining single-cell (sc) RNA-seq, scATAC-seq, bulk RNA-seq, and Chromatin Immunoprecipitation (ChIP)-seq, to comprehensively define the regulatory landscape of osteoclastogenesis in WT and interferon regulatory factor 8 (IRF8) conditional KO mice. We uncovered a highly structured and sequential differentiation trajectory from hematopoietic stem and progenitor cells to common monocyte progenitors (cMoPs) to mature monocytes, with each stage exhibiting distinct transcriptional and epigenetic signatures. cMoPs and monocytes are the critical stages when OC lineage priming occurs, characterized by transcriptional and epigenetic activation of cytoskeletal, immune, and cell migration pathways. This priming is tightly regulated to prevent premature OC differentiation and IRF8 acts as a negative regulator of osteoclastogenesis by maintaining monocyte identity and restricting chromatin accessibility at osteoclastogenic loci. IRF8 deficiency disrupts this balance, leading to chromatin reprogramming characterized by increased accessibility at OC-promoting loci (Nfatc1, Cebpe) and reduced accessibility at monocyte-specific genes (Mafb, Klf4), thereby priming precursors towards pre-mature osteoclastogenesis. Just as NFATc1 is recognized as a master activator of osteoclastogenesis, our findings position IRF8 as a master negative regulator of osteoclastogenesis, maintaining the delicate balance required for proper bone homeostasis. Collectively, this study provides unprecedented resolution into the molecular mechanisms shaping OC precursor identity and offers novel insights into potential therapeutic targets for osteolytic disorders."
+        },
+        {
+            "pmid": "28369034",
+            "title": "SMARCD2 subunit of SWI/SNF chromatin-remodeling complexes mediates granulopoiesis through a CEBP\u025b dependent mechanism.",
+            "pubdate": "2017 May",
+            "abstract": "Recent studies suggest that individual subunits of chromatin-remodeling complexes produce biologically specific meaning in different cell types through combinatorial assembly. Here we show that granulocyte development requires SMARCD2, a subunit of ATP-dependent SWI/SNF (BAF) chromatin-remodeling complexes. Smarcd2-deficient mice fail to generate functionally mature neutrophils and eosinophils, a phenotype reminiscent of neutrophil-specific granule deficiency (SGD) in humans, for which loss-of-function mutations in CEBPE (encoding CEBP\u025b) have been reported. SMARCD2-containing SWI/SNF complexes are necessary for CEBP\u025b transcription factor recruitment to the promoter of neutrophilic secondary granule genes and for granulocyte differentiation. The homologous SMARCD1 protein (63% identical at the amino acid level) cannot replace the role of SMARCD2 in granulocyte development. We find that SMARCD2 functional specificity is conferred by its divergent coiled-coil 1 and SWIB domains. Strikingly, both CEBPE and SMARCD2 loss-of-function mutations identified in patients with SGD abolish the interaction with SWI/SNF and thereby secondary granule gene expression, thus providing a molecular basis for this disease."
+        },
+        {
+            "pmid": "25938438",
+            "title": "Association between CEBPE Variant and Childhood Acute Leukemia Risk: Evidence from a Meta-Analysis of 22 Studies.",
+            "pubdate": "2015",
+            "abstract": "The CCAAT/enhancer binding proteins (CEBPs) have been involved in the etiology of acute leukemia (AL) and investigated in numerous genetic association studies, however, the results were inconclusive. The current meta-analysis was conducted to clarify the effect of CEBPE rs2239633 variant on childhood AL risk. Electronic literature search was performed on August 15, 2014, from databases of Medline, PubMed, Embase, and Web of Science. A total of 22 case-control studies were eligible for the pooled analysis. The results demonstrated that rs2239633 A allele was significantly associated with a decreased risk of childhood AL (A vs G: OR=0.87, 95%CI = 0.80, 0.94, p<0.001), especially in B-cell ALL subgroup (A vs G: OR = 0.79, 95%CI = 0.74, 0.83, p<0.001), but not among T-cell ALL or AML subgroups. In the stratified analysis by ethnicity, the association was observed in Europeans (A vs G: OR = 0.80, 95%CI = 0.76, 0.84, p<0.001) but not in Asian and mixed populations. Moreover, the results of sensitivity and cumulative meta-analysis indicated the robustness of our results. Also, Begg's and Egger's tests did not indicate any evidence of obvious asymmetry. In summary, our study provided evidence that CEBPE rs2239633 variant is associated with decreased risk of childhood B-cell ALL in Europeans."
+        },
+        {
+            "pmid": "39733427",
+            "title": "Association of B-Lineage Lymphoblastic Leukaemia Gene Polymorphisms with Poor Prognostic Features.",
+            "pubdate": "2024 Dec 1",
+            "abstract": "Of this study was to analyse the correlation of gene polymorphisms with clinical and laboratory data of paediatric patients with B-lineage acute lymphoblastic leukaemia with prognostically unfavourable features."
+        }
+    ],
+    "pubmed_pmids": [
+        "28158719",
+        "37001051",
+        "39642330",
+        "40158777",
+        "27644650",
+        "28476190",
+        "38374245",
+        "37578068",
+        "36897378",
+        "33397280",
+        "30952671",
+        "36906285",
+        "39017853",
+        "25761407",
+        "28905228",
+        "40341597",
+        "29977016",
+        "40577680",
+        "28369034",
+        "25938438",
+        "39733427"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant articles**\n\nThe key article is:\n- PMID 28158719: \"Genome-wide association of white blood cell counts in Hispanic/Latino Americans\" - This GWAS study explicitly identifies CEBPE-SLC7A7 variants associated with basophil count in a large human population.\n\n**Step 2: Assess the evidence quality**\n\nFrom PMID 28158719:\n- This is a large, well-powered GWAS study in a diverse human population (Hispanic/Latino Americans)\n- The study identified \"novel genetic loci involving or regulating hematopoietic transcription factors (CEBPE-SLC7A7, CEBPA and CRBN-TRNT1) associated with basophil count\"\n- The minor allele of the CEBPE variant was associated with **lower basophil count**\n- This represents a direct genetic association between CEBPE variation and basophil percentage in humans\n\n**Step 3: Check for additional supporting evidence**\n\nOther articles mention CEBPE in various contexts (leukemia, neutrophil differentiation, granulopoiesis), but these are not directly about basophil percentage. While CEBPE is a transcription factor important for myeloid differentiation (including basophils), the only direct human genetic evidence linking CEBPE variants to basophil percentage is from PMID 28158719.\n\n**Step 4: Determine category**\n\nThe evidence meets the \"Existing\" criterion: At least one credible human study reports that variation in CEBPE is associated with basophil percentage. However, the evidence is limited to a single GWAS study without extensive replication studies specifically focused on basophil percentage in other populations.\n\nThis does not quite reach \"Established\" because:\n- Only one primary GWAS study directly demonstrates the association\n- No mechanistic studies confirm causality\n- Limited replication in independent cohorts for this specific phenotype\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>A large genome-wide association study (PMID 28158719) in Hispanic/Latino Americans identified CEBPE-SLC7A7 variants significantly associated with basophil count, with the minor allele associated with lower basophil percentage. This represents credible human genetic evidence of an association between CEBPE variation and basophil percentage. However, the evidence is limited to a single primary GWAS study without extensive independent replication specifically for basophil percentage, and no mechanistic studies confirm causality, preventing classification as \"Established.\"</justification>\n  <pmids>\n    <pmid>28158719</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "A large genome-wide association study (PMID 28158719) in Hispanic/Latino Americans identified CEBPE-SLC7A7 variants significantly associated with basophil count, with the minor allele associated with lower basophil percentage. This represents credible human genetic evidence of an association between CEBPE variation and basophil percentage. However, the evidence is limited to a single primary GWAS study without extensive independent replication specifically for basophil percentage, and no mechanistic studies confirm causality, preventing classification as \"Established.\"",
+        "pmids": [
+            "28158719"
+        ]
+    },
+    "api_response": {
+        "gene_name": "CEBPE",
+        "gene_aliases": [
+            "CRP1"
+        ],
+        "phenotype": "basophil percentage",
+        "synonyms": [
+            "basophil count percentage",
+            "basophils percentage",
+            "% basophils",
+            "basophil proportion",
+            "relative basophil count",
+            "basophil differential percentage",
+            "basophil differential",
+            "basophil fraction",
+            "basophils %",
+            "percentage of basophils",
+            "basophil relative count"
+        ],
+        "verdict": "Existing",
+        "justification": "A large genome-wide association study (PMID 28158719) in Hispanic/Latino Americans identified CEBPE-SLC7A7 variants significantly associated with basophil count, with the minor allele associated with lower basophil percentage. This represents credible human genetic evidence of an association between CEBPE variation and basophil percentage. However, the evidence is limited to a single primary GWAS study without extensive independent replication specifically for basophil percentage, and no mechanistic studies confirm causality, preventing classification as \"Established.\"",
+        "articles_found": 21,
+        "cited_articles": [
+            {
+                "pmid": "28158719",
+                "title": "Genome-wide association of white blood cell counts in Hispanic/Latino Americans: the Hispanic Community Health Study/Study of Latinos.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28158719/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "33441150",
+                "title": "Clinical laboratory test-wide association scan of polygenic scores identifies biomarkers of complex disease.",
+                "abstract": "",
+                "year": "2021 Jan 13",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "29403010",
+                "title": "Genetic analysis of quantitative traits in the Japanese population links cell types to complex human diseases.",
+                "abstract": "",
+                "year": "2018 Mar",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "27863252",
+                "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                "abstract": "",
+                "year": "2016 Nov 17",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37596262",
+                "title": "A genome-wide association study of blood cell morphology identifies cellular proteins implicated in disease aetiology.",
+                "abstract": "",
+                "year": "2023 Aug 18",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.016083,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.00183,
+                "total_cost": 0.002782
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.008434,
+                "output_cost": 0.00315,
+                "total_cost": 0.011584
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.001557,
+                "output_cost": 0.00015999999999999999,
+                "total_cost": 0.001717
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000092067",
+            "traits_count": 116,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_CEBPE_basophil_percentage.txt",
+            "traits": [
+                {
+                    "disease_id": "Orphanet_169142",
+                    "name": "Recurrent infection due to specific granule deficiency",
+                    "score": 0.7619369036825959,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009506",
+                    "name": "specific granule deficiency",
+                    "score": 0.6730702176677302,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.5862182098605769,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.5668027282658542,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009842",
+                    "name": "Pelger-Huet-like anomaly and episodic fever with abdominal pain",
+                    "score": 0.5017946223303574,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.4654249001338814,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.4148749737219308,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005090",
+                    "name": "basophil count",
+                    "score": 0.31573218780083767,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0803539",
+                    "name": "basophil measurement",
+                    "score": 0.2948244519303044,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007992",
+                    "name": "basophil percentage of leukocytes",
+                    "score": 0.27009601994565696,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007996",
+                    "name": "eosinophil percentage of granulocytes",
+                    "score": 0.23803543723868356,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007994",
+                    "name": "neutrophil percentage of granulocytes",
+                    "score": 0.23323658655742643,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009389",
+                    "name": "sum of eosinophil and basophil counts",
+                    "score": 0.23323658655742643,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007990",
+                    "name": "neutrophil percentage of leukocytes",
+                    "score": 0.1986122223198205,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000220",
+                    "name": "acute lymphoblastic leukemia",
+                    "score": 0.19639597048162197,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000094",
+                    "name": "B-cell acute lymphoblastic leukemia",
+                    "score": 0.19123319793995075,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.1909071722872887,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.18436219248439215,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004503",
+                    "name": "hematological measurement",
+                    "score": 0.17260930314529832,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007995",
+                    "name": "basophil percentage of granulocytes",
+                    "score": 0.14699679291395668,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0001421",
+                    "name": "liver disease",
+                    "score": 0.12769657774873605,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0600088",
+                    "name": "lymphocyte:monocyte ratio",
+                    "score": 0.12506404082877895,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007997",
+                    "name": "granulocyte percentage of myeloid white cells",
+                    "score": 0.1197627077882434,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.08089692374765141,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.07760944211745832,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015517",
+                    "name": "common variable immunodeficiency",
+                    "score": 0.06996430116301411,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016462",
+                    "name": "isolated agammaglobulinemia",
+                    "score": 0.06928039424542734,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010023",
+                    "name": "combined immunodeficiency due to ZAP70 deficiency",
+                    "score": 0.0661843603769364,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1334",
+                    "name": "Chronic mucocutaneous candidosis",
+                    "score": 0.06561399600008716,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000222",
+                    "name": "acute myeloid leukemia",
+                    "score": 0.06532448203719805,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0033551",
+                    "name": "immunodeficiency 72 with autoinflammation",
+                    "score": 0.06459258329500762,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011086",
+                    "name": "severe combined immunodeficiency, autosomal recessive, T cell-negative, B cell-negative, NK cell-positive",
+                    "score": 0.06453448198965295,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010938",
+                    "name": "T-B+ severe combined immunodeficiency due to JAK3 deficiency",
+                    "score": 0.06438719415145402,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009685",
+                    "name": "Miyoshi myopathy",
+                    "score": 0.06338294507842634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018338",
+                    "name": "activated PI3K-delta syndrome",
+                    "score": 0.061797190849152125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009478",
+                    "name": "combined immunodeficiency due to DOCK8 deficiency",
+                    "score": 0.0614836639390946,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_169446",
+                    "name": "Autosomal recessive hyper-IgE syndrome",
+                    "score": 0.061440135645098405,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_572",
+                    "name": "Immunodeficiency by defective expression of HLA class 2",
+                    "score": 0.0608506557768763,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014493",
+                    "name": "autoimmune lymphoproliferative syndrome due to CTLA4 haploinsufficiency",
+                    "score": 0.06001709921295618,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010421",
+                    "name": "Bruton-type agammaglobulinemia",
+                    "score": 0.05986315893737294,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_47",
+                    "name": "X-linked agammaglobulinemia",
+                    "score": 0.05986315893737294,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018305",
+                    "name": "chronic granulomatous disease",
+                    "score": 0.05972256460098662,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011225",
+                    "name": "severe combined immunodeficiency due to DCLRE1C deficiency",
+                    "score": 0.05953721003775519,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_2686",
+                    "name": "Cyclic neutropenia",
+                    "score": 0.059236259108864,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008090",
+                    "name": "cyclic hematopoiesis",
+                    "score": 0.059236259108864,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011864",
+                    "name": "immunodeficiency, common variable, 1",
+                    "score": 0.059058860778615344,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054696",
+                    "name": "immunodeficiency 53",
+                    "score": 0.05888515824691354,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_277",
+                    "name": "Severe combined immunodeficiency due to adenosine deaminase deficiency",
+                    "score": 0.05799688333228594,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005555",
+                    "name": "gamma chain deficiency",
+                    "score": 0.057926406507218975,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0033554",
+                    "name": "immunodeficiency 73b with defective neutrophil chemotaxis and lymphopenia",
+                    "score": 0.05773022120102385,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_2442",
+                    "name": "X-linked lymphoproliferative disease",
+                    "score": 0.057033583707157325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014353",
+                    "name": "immunodeficiency 23",
+                    "score": 0.056930696782055944,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0958011",
+                    "name": "immunodeficiency 117",
+                    "score": 0.056384950529971535,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009194",
+                    "name": "immunodeficiency 32B",
+                    "score": 0.05612439673241881,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018039",
+                    "name": "selective IgM deficiency",
+                    "score": 0.05602645807092738,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_70592",
+                    "name": "Immunodeficiency due to interleukin-1 receptor-associated kinase-4 deficiency",
+                    "score": 0.055844850636778146,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005140",
+                    "name": "autoimmune disease",
+                    "score": 0.05566678500956963,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030858",
+                    "name": "immunodeficiency 75",
+                    "score": 0.055608832835133654,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015703",
+                    "name": "T-B+ severe combined immunodeficiency due to CD3delta/CD3epsilon/CD3zeta",
+                    "score": 0.05556078745402464,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013500",
+                    "name": "immunodeficiency 51",
+                    "score": 0.055520133670009325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_2314",
+                    "name": "Autosomal dominant hyper-IgE syndrome",
+                    "score": 0.055436824211099155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024777",
+                    "name": "immunodeficiency 98 with autoinflammation, X-linked",
+                    "score": 0.05471075378824983,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011985",
+                    "name": "hyper-IgM syndrome type 4",
+                    "score": 0.054707057989702976,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030898",
+                    "name": "immunodeficiency 76",
+                    "score": 0.054629446220219195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957807",
+                    "name": "hyper-IgE syndrome 6, autosomal dominant, with recurrent infections",
+                    "score": 0.054448352091423693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010455",
+                    "name": "X-linked immunodeficiency with magnesium defect, Epstein-Barr virus infection and neoplasia",
+                    "score": 0.05413790501348855,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0970993",
+                    "name": "immunodeficiency 119",
+                    "score": 0.05405290164691106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007269",
+                    "name": "Felty's syndrome",
+                    "score": 0.05396420248178674,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014081",
+                    "name": "severe combined immunodeficiency due to CARD11 deficiency",
+                    "score": 0.05392539659704484,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054697",
+                    "name": "immunodeficiency 11b with atopic dermatitis",
+                    "score": 0.05392539659704484,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030971",
+                    "name": "immunodeficiency 78 with autoimmunity and developmental delay",
+                    "score": 0.05381267474136601,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_51636",
+                    "name": "WHIM syndrome",
+                    "score": 0.05364123075322061,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044721",
+                    "name": "severe combined immunodeficiency due to LAT deficiency",
+                    "score": 0.05363712431039078,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_540",
+                    "name": "Familial hemophagocytic lymphohistiocytosis",
+                    "score": 0.053611561703775075,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014160",
+                    "name": "TCR-alpha-beta-positive T-cell deficiency",
+                    "score": 0.05360386212346916,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030717",
+                    "name": "immunodeficiency 97 with autoinflammation",
+                    "score": 0.05355951254090699,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0971014",
+                    "name": "MHC class II deficiency 3",
+                    "score": 0.05339874530411914,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007883",
+                    "name": "periodic fever, immunodeficiency, and thrombocytopenia syndrome",
+                    "score": 0.053232434369511014,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013283",
+                    "name": "immunodeficiency, common variable, 3",
+                    "score": 0.05322504277241733,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030066",
+                    "name": "granulomatous disease, chronic, autosomal recessive, 5",
+                    "score": 0.05308829822618399,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008742",
+                    "name": "autosomal dominant severe congenital neutropenia",
+                    "score": 0.05299035956469256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013863",
+                    "name": "combined immunodeficiency due to LRBA deficiency",
+                    "score": 0.05298666376614569,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008855",
+                    "name": "MHC class II deficiency",
+                    "score": 0.05287763770901371,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011338",
+                    "name": "Omenn syndrome",
+                    "score": 0.05280002593952993,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024781",
+                    "name": "immunodeficiency 102",
+                    "score": 0.052498818357961885,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014456",
+                    "name": "autosomal recessive severe congenital neutropenia due to JAGN1 deficiency",
+                    "score": 0.05236576961027539,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014278",
+                    "name": "immunodeficiency 18",
+                    "score": 0.05235468221463486,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010580",
+                    "name": "immune dysregulation-polyendocrinopathy-enteropathy-X-linked syndrome",
+                    "score": 0.052229949013678764,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030333",
+                    "name": "immunodeficiency 84",
+                    "score": 0.05199434185631728,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_238569",
+                    "name": "Autosomal recessive early-onset inflammatory bowel disease",
+                    "score": 0.05194106076060024,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032763",
+                    "name": "immunodeficiency 62",
+                    "score": 0.05188162000063844,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013607",
+                    "name": "monocytopenia with susceptibility to infections",
+                    "score": 0.051772593943506445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_631",
+                    "name": "Non-acquired isolated growth hormone deficiency",
+                    "score": 0.05172085276385059,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010615",
+                    "name": "isolated growth hormone deficiency type III",
+                    "score": 0.05172085276385059,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032599",
+                    "name": "immunodeficiency 15a",
+                    "score": 0.05165248049073392,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014267",
+                    "name": "severe combined immunodeficiency due to IKK2 deficiency",
+                    "score": 0.05165248049073392,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014226",
+                    "name": "idiopathic CD4 lymphocytopenia",
+                    "score": 0.05156193342633617,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013934",
+                    "name": "combined immunodeficiency due to STK4 deficiency",
+                    "score": 0.051425188880102835,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0023655",
+                    "name": "immunodeficiency 14b, autosomal recessive",
+                    "score": 0.05135312080843931,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010514",
+                    "name": "combined immunodeficiency due to moesin deficiency",
+                    "score": 0.051349425009892466,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015701",
+                    "name": "T-B+ severe combined immunodeficiency due to IL-7Ralpha deficiency",
+                    "score": 0.051330946017158235,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_83471",
+                    "name": "Thymic aplasia",
+                    "score": 0.05122376785929968,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032723",
+                    "name": "immunodeficiency 60",
+                    "score": 0.0511480039890893,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014760",
+                    "name": "TFRC-related combined immunodeficiency",
+                    "score": 0.051002019946488834,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957535",
+                    "name": "immunodeficiency 112",
+                    "score": 0.050998324147942004,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014083",
+                    "name": "agammaglobulinemia 7, autosomal recessive",
+                    "score": 0.05089668968790371,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_99844",
+                    "name": "Leukocyte adhesion deficiency type III",
+                    "score": 0.05060287370342938,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013016",
+                    "name": "leukocyte adhesion deficiency 3",
+                    "score": 0.05060287370342938,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019093",
+                    "name": "immunodeficiency due to selective anti-polysaccharide antibody deficiency",
+                    "score": 0.05058254681142171,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0971151",
+                    "name": "immunodeficiency 122",
+                    "score": 0.05055113252377351,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032654",
+                    "name": "hyper-IgE recurrent infection syndrome 3, autosomal recessive",
+                    "score": 0.05054558882595324,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018037",
+                    "name": "hyper-IgE syndrome",
+                    "score": 0.05054558882595324,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014453",
+                    "name": "immunodeficiency 36 with lymphoproliferation",
+                    "score": 0.05041438797754017,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030498",
+                    "name": "immunodeficiency 92",
+                    "score": 0.050321993013869,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012163",
+                    "name": "immunodeficiency 104",
+                    "score": 0.050290578726220794,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009413",
+                    "name": "immunodeficiency, common variable, 2",
+                    "score": 0.05011872409379241,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "33441150",
+                    "title": "Clinical laboratory test-wide association scan of polygenic scores identifies biomarkers of complex disease.",
+                    "abstract": "",
+                    "year": "2021 Jan 13",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "29403010",
+                    "title": "Genetic analysis of quantitative traits in the Japanese population links cell types to complex human diseases.",
+                    "abstract": "",
+                    "year": "2018 Mar",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "27863252",
+                    "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                    "abstract": "",
+                    "year": "2016 Nov 17",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37596262",
+                    "title": "A genome-wide association study of blood cell morphology identifies cellular proteins implicated in disease aetiology.",
+                    "abstract": "",
+                    "year": "2023 Aug 18",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "basophil count\nbasophil measurement\nbasophil percentage of leukocytes\nbasophil percentage of granulocytes",
+                "input_tokens": 1557,
+                "output_tokens": 32
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.31573218780083767,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant articles**\n\nThe key article is:\n- PMID 28158719: \"Genome-wide association of white blood cell counts in Hispanic/Latino Americans\" - This GWAS study explicitly identifies CEBPE-SLC7A7 variants associated with basophil count in a large human population.\n\n**Step 2: Assess the evidence quality**\n\nFrom PMID 28158719:\n- This is a large, well-powered GWAS study in a diverse human population (Hispanic/Latino Americans)\n- The study identified \"novel genetic loci involving or regulating hematopoietic transcription factors (CEBPE-SLC7A7, CEBPA and CRBN-TRNT1) associated with basophil count\"\n- The minor allele of the CEBPE variant was associated with **lower basophil count**\n- This represents a direct genetic association between CEBPE variation and basophil percentage in humans\n\n**Step 3: Check for additional supporting evidence**\n\nOther articles mention CEBPE in various contexts (leukemia, neutrophil differentiation, granulopoiesis), but these are not directly about basophil percentage. While CEBPE is a transcription factor important for myeloid differentiation (including basophils), the only direct human genetic evidence linking CEBPE variants to basophil percentage is from PMID 28158719.\n\n**Step 4: Determine category**\n\nThe evidence meets the \"Existing\" criterion: At least one credible human study reports that variation in CEBPE is associated with basophil percentage. However, the evidence is limited to a single GWAS study without extensive replication studies specifically focused on basophil percentage in other populations.\n\nThis does not quite reach \"Established\" because:\n- Only one primary GWAS study directly demonstrates the association\n- No mechanistic studies confirm causality\n- Limited replication in independent cohorts for this specific phenotype\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>A large genome-wide association study (PMID 28158719) in Hispanic/Latino Americans identified CEBPE-SLC7A7 variants significantly associated with basophil count, with the minor allele associated with lower basophil percentage. This represents credible human genetic evidence of an association between CEBPE variation and basophil percentage. However, the evidence is limited to a single primary GWAS study without extensive independent replication specifically for basophil percentage, and no mechanistic studies confirm causality, preventing classification as \"Established.\"</justification>\n  <pmids>\n    <pmid>28158719</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "28158719",
+            "37001051",
+            "39642330",
+            "40158777",
+            "27644650",
+            "28476190",
+            "38374245",
+            "37578068",
+            "36897378",
+            "33397280",
+            "30952671",
+            "36906285",
+            "39017853",
+            "25761407",
+            "28905228",
+            "40341597",
+            "29977016",
+            "40577680",
+            "28369034",
+            "25938438",
+            "39733427"
+        ]
+    }
+}

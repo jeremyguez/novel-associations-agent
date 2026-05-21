@@ -1,0 +1,706 @@
+{
+    "gene_name": "LARP1",
+    "phenotype": "red cell distribution width",
+    "synonyms": [
+        "RDW",
+        "red cell distribution width-standard deviation",
+        "RDW-SD",
+        "red cell distribution width-coefficient of variation",
+        "RDW-CV",
+        "erythrocyte distribution width",
+        "RBC distribution width",
+        "anisocytosis index",
+        "red cell distribution width index",
+        "coefficient of variation of red blood cell volume",
+        "standard deviation of red blood cell volume"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "35844803",
+            "title": "AKAP1 contributes to impaired mtDNA replication and mitochondrial dysfunction in podocytes of diabetic kidney disease.",
+            "pubdate": "2022",
+            "abstract": "Podocyte injury is involved in the onset and progression of diabetic kidney disease (DKD) and is associated with mitochondrial abnormalities. Defective mitochondrial DNA (mtDNA) replication results in mitochondrial dysfunction. However, whether podocyte mtDNA replication is impaired in DKD is still unclear. A-kinase anchoring protein 1 (AKAP1) is localized in the outer mitochondrial membrane (OMM) and acts as a regulator and conductor of mitochondrial signals. Herein, we investigated the role of AKAP1 in high glucose-induced mtDNA replication. Decreased mtDNA replication and mitochondrial dysfunction occurred in podocytes of DKD. AKAP1 expression was up-regulated, and protein kinase C (PKC) signaling was activated under hyperglycemic conditions. AKAP1 recruited PKC and mediated La-related protein 1 (Larp1) phosphorylation, which reduced the expression of mitochondrial transcription factor A (TFAM), a key factor in mtDNA replication. In addition, mtDNA replication, mitochondrial function and podocyte injury were rescued by knocking down AKAP1 expression and the PKC inhibitor enzastaurin. In contrast, AKAP1 overexpression worsened the impairment of mtDNA replication and podocyte injury. In conclusion, our study revealed that AKAP1 phosphorylates Larp1 via PKC signaling activation to decrease mtDNA replication, which accelerates mitochondrial dysfunction and podocyte injury in DKD."
+        },
+        {
+            "pmid": "29722158",
+            "title": "LARP1 on TOP of ribosome production.",
+            "pubdate": "2018 Sep",
+            "abstract": "The ribosome is an essential unit of all living organisms that commands protein synthesis, ultimately fuelling cell growth (accumulation of cell mass) and cell proliferation (increase in cell number). The eukaryotic ribosome consists of 4 ribosomal RNAs (rRNAs) and 80 ribosomal proteins (RPs). Despite its fundamental role in every living organism, our present understanding of how higher eukaryotes produce the various ribosome components is incomplete. Uncovering the mechanisms utilized by human cells to generate functional ribosomes will likely have far-reaching implications in human disease. Recent biochemical and structural studies revealed La-related protein 1 (LARP1) as a key new player in RP production. LARP1 is an RNA-binding protein that belongs to the LARP superfamily; it controls the translation and stability of the mRNAs that encode RPs and translation factors, which are characterized by a 5' terminal oligopyrimidine (5'TOP) motif and are thus known as TOP mRNAs. The activity of LARP1 is regulated by the mammalian target of rapamycin complex 1 (mTORC1): a eukaryotic protein kinase complex that integrates nutrient sensing with mRNA translation, particularly that of TOP mRNAs. In this review, we provide an overview of the role of LARP1 in the control of ribosome production in multicellular eukaryotes. This article is categorized under: Translation > Translation Regulation RNA Interactions with Proteins and Other Molecules > Protein-RNA Interactions: Functional Implications RNA Processing > Capping and 5' End Modifications."
+        },
+        {
+            "pmid": "38363833",
+            "title": "Distinct roles of LARP1 and 4EBP1/2 in regulating translation and stability of 5'TOP mRNAs.",
+            "pubdate": "2024 Feb 16",
+            "abstract": "A central mechanism of mTOR complex 1 (mTORC1) signaling is the coordinated translation of ribosomal protein and translation factor mRNAs mediated by the 5'-terminal oligopyrimidine motif (5'TOP). Recently, La-related protein 1 (LARP1) was proposed to be the specific regulator of 5'TOP mRNA translation downstream of mTORC1, while eIF4E-binding proteins (4EBP1/2) were suggested to have a general role in translational repression of all transcripts. Here, we use single-molecule translation site imaging of 5'TOP and canonical mRNAs to study the translation of single mRNAs in living cells. Our data reveal that 4EBP1/2 has a dominant role in repression of translation of both 5'TOP and canonical mRNAs during pharmacological inhibition of mTOR. In contrast, we find that LARP1 selectively protects 5'TOP mRNAs from degradation in a transcriptome-wide analysis of mRNA half-lives. Our results clarify the roles of 4EBP1/2 and LARP1 in regulating 5'TOP mRNAs and provide a framework to further study how these factors control cell growth during development and disease."
+        },
+        {
+            "pmid": "32525608",
+            "title": "Novel FMRP interaction networks linked to cellular stress.",
+            "pubdate": "2021 Feb",
+            "abstract": "Silencing of the fragile X mental retardation 1 (FMR1) gene and consequently lack of synthesis of FMR protein (FMRP) are associated with fragile X syndrome, which is one of the most prevalent inherited intellectual disabilities, with additional roles in increased viral infection, liver disease, and reduced cancer risk. FMRP plays critical roles in chromatin dynamics, RNA binding, mRNA transport, and mRNA translation. However, the underlying molecular mechanisms, including the (sub)cellular FMRP protein networks, remain elusive. Here, we employed affinity pull-down and quantitative LC-MS/MS analyses with FMRP. We identified known and novel candidate FMRP-binding proteins as well as protein complexes. FMRP interacted with 180 proteins, 28 of which interacted with its N terminus. Interaction with the C terminus of FMRP was observed for 102 proteins, and 48 proteins interacted with both termini. This FMRP interactome comprises known FMRP-binding proteins, including the ribosomal proteins FXR1P, NUFIP2, Caprin-1, and numerous novel FMRP candidate interacting proteins that localize to different subcellular compartments, including CARF, LARP1, LEO1, NOG2, G3BP1, NONO, NPM1, SKIP, SND1, SQSTM1, and TRIM28. Our data considerably expand the protein and RNA interaction networks of FMRP, which thereby suggest that, in addition to its known functions, FMRP participates in transcription, RNA metabolism, ribonucleoprotein stress granule formation, translation, DNA damage response, chromatin dynamics, cell cycle regulation, ribosome biogenesis, miRNA biogenesis, and mitochondrial organization. Thus, FMRP seems associated with multiple cellular processes both under normal and cell stress conditions in neuronal as well as non-neuronal cell types, as exemplified by its role in the formation of stress granules."
+        },
+        {
+            "pmid": "37070251",
+            "title": "O-GlcNAcylated LARP1 positively regulated by circCLNS1A facilitates hepatoblastoma progression through DKK4/\u03b2-catenin signalling.",
+            "pubdate": "2023 Apr",
+            "abstract": "Accumulating studies have shown that La-related protein 1 (LARP1) is involved in the occurrence and development of various tumours. However, the expression pattern and biological role of LARP1 in hepatoblastoma (HB) remain unclear so far."
+        },
+        {
+            "pmid": "39182167",
+            "title": "LARP1 haploinsufficiency is associated with an autosomal dominant neurodevelopmental disorder.",
+            "pubdate": "2024 Oct 10",
+            "abstract": "Autism spectrum disorder (ASD) is a neurodevelopmental disorder (NDD) that affects approximately 4% of males and 1% of females in the United States. While causes of ASD are multi-factorial, single rare genetic variants contribute to around 20% of cases. Here, we report a case series of seven unrelated probands (6 males, 1 female) with ASD or another variable NDD phenotype attributed to de novo heterozygous loss of function or missense variants in the gene LARP1 (La ribonucleoprotein 1). LARP1 encodes an RNA-binding protein that post-transcriptionally regulates the stability and translation of thousands of mRNAs, including those regulating cellular metabolism and metabolic plasticity. Using lymphocytes collected and immortalized from an index proband who carries a truncating variant in one allele of LARP1, we demonstrated that lower cellular levels of LARP1 protein cause reduced rates of aerobic respiration and glycolysis. As expression of LARP1 increases during neurodevelopment, with higher levels in neurons and astrocytes, we propose that LARP1 haploinsufficiency contributes to ASD or related NDDs through attenuated metabolic activity in the developing fetal brain."
+        },
+        {
+            "pmid": "41109578",
+            "title": "Insights into key kinase regulatory network of LARP1 based on co-occurring phosphorylation events.",
+            "pubdate": "2025 Oct 16",
+            "abstract": "LARP1 (La-related protein 1) is an important mediator of translation regulation that stabilizes terminal oligopyrimidine motif-containing mRNAs. LARP1, being a direct target of mechanistic Target of Rapamycin Complex 1 (mTORC1), undergoes phosphorylation in the presence of growth factors. Phosphorylation-dependent conformational changes in LARP1 dictate its ability to stabilize or repress mRNAs with 5' terminal oligopyrimidine (TOP), which code for key proteins in ribosome biogenesis and translation. Due to this important role, LARP1 is involved in cancer cell survival, facilitating selective translation of oncogenic proteins with a tradeoff in cap-dependent translation. As the function of LARP1 is governed by phosphorylation, this review provides phosphoproteomics-based regulatory network of LARP1, identifying major phosphorylation sites, upstream kinases, and interactors, with mutual co-differential regulation events. Extensive literature synthesis identified 11 major phosphorylation sites of LARP1, and an understanding of interaction dynamics that contribute to functional plasticity of LARP1. Specially, this article synthesizes the co-regulatory network of LARP1 with other proteins, and the interactions central to mTOR signaling, phosphorylation of LARP1, and its functional role in disease manifestation. This approach focusing on the LARP1-kinase regulatory network is crucial in untangling its miscellaneous role in cancer, which provides novel therapeutic paths for malignancies."
+        },
+        {
+            "pmid": "25531318",
+            "title": "LARP1 post-transcriptionally regulates mTOR and contributes to cancer progression.",
+            "pubdate": "2015 Sep 24",
+            "abstract": "RNA-binding proteins (RBPs) bind to and post-transcriptionally regulate the stability of mRNAs. La-related protein 1 (LARP1) is a conserved RBP that interacts with poly-A-binding protein and is known to regulate 5'-terminal oligopyrimidine tract (TOP) mRNA translation. Here, we show that LARP1 is complexed to 3000 mRNAs enriched for cancer pathways. A prominent member of the LARP1 interactome is mTOR whose mRNA transcript is stabilized by LARP1. At a functional level, we show that LARP1 promotes cell migration, invasion, anchorage-independent growth and in vivo tumorigenesis. Furthermore, we show that LARP1 expression is elevated in epithelial cancers such as cervical and non-small cell lung cancers, where its expression correlates with disease progression and adverse prognosis, respectively. We therefore conclude that, through the post-transcriptional regulation of genes such as mTOR within cancer pathways, LARP1 contributes to cancer progression."
+        },
+        {
+            "pmid": "40186163",
+            "title": "Identification and validation of hub m7G-related genes and infiltrating immune cells in osteoarthritis based on integrated computational and bioinformatics analysis.",
+            "pubdate": "2025 Apr 4",
+            "abstract": "Osteoarthritis (OA) is a joint disease closely associated with synovial tissue inflammation, with the severity of synovitis impacting disease progression. m7G RNA methylation is critical in RNA processing, metabolism, and function, but its role in OA synovial tissue is not well understood. This study explores the relationship between m7G methylation and immune infiltration in OA."
+        },
+        {
+            "pmid": "33332560",
+            "title": "The mTOR regulated RNA-binding protein LARP1 requires PABPC1 for guided mRNA interaction.",
+            "pubdate": "2021 Jan 11",
+            "abstract": "The mammalian target of rapamycin (mTOR) is a critical regulator of cell growth, integrating multiple signalling cues and pathways. Key among the downstream activities of mTOR is the control of the protein synthesis machinery. This is achieved, in part, via the co-ordinated regulation of mRNAs that contain a terminal oligopyrimidine tract (TOP) at their 5'ends, although the mechanisms by which this occurs downstream of mTOR signalling are still unclear. We used RNA-binding protein (RBP) capture to identify changes in the protein-RNA interaction landscape following mTOR inhibition. Upon mTOR inhibition, the binding of LARP1 to a number of mRNAs, including TOP-containing mRNAs, increased. Importantly, non-TOP-containing mRNAs bound by LARP1 are in a translationally-repressed state, even under control conditions. The mRNA interactome of the LARP1-associated protein PABPC1 was found to have a high degree of overlap with that of LARP1 and our data show that PABPC1 is required for the association of LARP1 with its specific mRNA targets. Finally, we demonstrate that mRNAs, including those encoding proteins critical for cell growth and survival, are translationally repressed when bound by both LARP1 and PABPC1."
+        },
+        {
+            "pmid": "39611741",
+            "title": "A novel N7-Methylguanine-related gene signature for predicting prognosis in acute myeloid leukemia: bioinformatic analysis and experimental verification.",
+            "pubdate": "2024 Dec",
+            "abstract": "Background: The involvement of N7-Methylguanine (m7G) RNA methylation regulators in the progression of different types of solid cancers in humans has been established. However, the specific impact of m7G-related genes on Acute myeloid leukemia (AML) remains uncertain. Our research aims to build a novel signature of M7Gs that could enhance our understanding of the molecular heterogeneity in leukemia.Methods: The RNA-seq and clinical data of patients with AML were acquired from the UCSC XENA website. Prognostic-related genes were selected using LASSO to construct a risk-scoring model. External datasets were utilized to validate the effectiveness of the model, and the mRNA expressions of candidate genes were measured using RT-qPCR.Results: A prognostic model was developed using a risk-scoring approach based on three candidate genes (IFIT5, EIF4E2, and LARP1) and their respective risk coefficients. Multivariate Cox regression analysis revealed a significant association between the risk score and overall survival (p<0.001). In both the experimental and validation cohorts, individuals classified as high risk exhibited a poorer prognosis. The 5-year area under the curve (AUC) was calculated as 0.715 for the TCGA-LAML cohort and 0.646 for GSE37642. Additionally, analysis using ssGSEA demonstrated that the high-risk group exhibited higher levels of immune cell infiltration compared to low-risk group. RT-qPCR results indicated that the expression levels of LARP1, EIF4E2 and IFIT5 were consistent with the results of the bioinformatic analysis.Conclusions: In summary, the m7G-related genes are potential prognostic biomarkers for patients with AML."
+        },
+        {
+            "pmid": "38067212",
+            "title": "The MYC-Regulated RNA-Binding Proteins hnRNPC and LARP1 Are Drivers of Multiple Myeloma Cell Growth and Disease Progression and Negatively Predict Patient Survival.",
+            "pubdate": "2023 Nov 21",
+            "abstract": "Multiple myeloma (MM) is a malignant plasma cell disorder in which the MYC oncogene is frequently dysregulated. Due to its central role, MYC has been proposed as a drug target; however, the development of a clinically applicable molecule modulating MYC activity remains an unmet challenge. Consequently, an alternative is the development of therapeutic options targeting proteins located downstream of MYC. Therefore, we aimed to identify undescribed MYC-target proteins in MM cells using Stable Isotope Labeling with Amino Acids in Cell Culture (SILAC) and mass spectrometry. We revealed a cluster of proteins associated with the regulation of translation initiation. Herein, the RNA-binding proteins Heterogeneous Nuclear Ribonucleoprotein C (hnRNPC) and La Ribonucleoprotein 1 (LARP1) were predominantly downregulated upon MYC depletion. CRISPR-mediated knockout of either hnRNPC or LARP1 in conjunction with redundant LARP family proteins resulted in a proliferative disadvantage for MM cells. Moreover, high expression levels of these proteins correlate with high MYC expression and with poor survival and disease progression in MM patients. In conclusion, our study provides valuable insights into MYC's role in translation initiation by identifying hnRNPC and LARP1 as proliferation drivers of MM cells and as both predictive factors for survival and disease progression in MM patients."
+        },
+        {
+            "pmid": "36538171",
+            "title": "Therapeutic role of mTOR inhibitors in control of SARS-CoV-2 viral replication.",
+            "pubdate": "2023 Mar",
+            "abstract": "By the end of 2019, COVID-19 was reported in Wuhan city of China, and through human-human transmission, this virus spread worldwide and became a pandemic. Initial symptoms of the disease include fever, cough, loss of smell, taste, and shortness of breath, but a decrease in the oxygen levels in the body leads, and pneumonia may ultimately lead to the patient's death. However, the symptoms vary from patient to patient. To understand COVID-19 disease pathogenesis, researchers have tried to understand the cellular pathways that could be targeted to suppress viral replication. Thus, this article reviews the markers that could be targeted to inhibit viral replication by inhibiting the translational initiation complex/regulatory kinases and upregulating host autophagic flux that may lead to a reduction in the viral load. The article also highlights that mTOR inhibitors may act as potential inhibitors of viral replication. mTOR inhibitors such as metformin may inhibit the interaction of SARS-CoV-2 Nsp's and ORFs with mTORC1, LARP1, and 4E-BP. They may also increase autophagic flux by decreasing protein degradation via inhibition of Skp2, further promoting viral cell death. These events result in cell cycle arrest at G1 by p27, ultimately causing cell death."
+        },
+        {
+            "pmid": "24159927",
+            "title": "LARP1 predict the prognosis for early-stage and AFP-normal hepatocellular carcinoma.",
+            "pubdate": "2013 Oct 26",
+            "abstract": "The La-related protein 1 (LARP1) has been found to be a RNA binding protein and was related to spermatogenesis, embryogenesis and cell-cycle progression. The aim of this study was to investigate the prognostic value of LARP1 in hepatocellular carcinoma (HCC)."
+        },
+        {
+            "pmid": "26717985",
+            "title": "The RNA-binding protein LARP1 is a post-transcriptional regulator of survival and tumorigenesis in ovarian cancer.",
+            "pubdate": "2016 Feb 18",
+            "abstract": "RNA-binding proteins (RBPs) are increasingly identified as post-transcriptional drivers of cancer progression. The RBP LARP1 is an mRNA stability regulator, and elevated expression of the protein in hepatocellular and lung cancers is correlated with adverse prognosis. LARP1 associates with an mRNA interactome that is enriched for oncogenic transcripts. Here we explore the role of LARP1 in epithelial ovarian cancer, a disease characterized by the rapid acquisition of resistance to chemotherapy through the induction of pro-survival signalling. We show, using ovarian cell lines and xenografts, that LARP1 is required for cancer cell survival and chemotherapy resistance. LARP1 promotes tumour formation in vivo and maintains cancer stem cell-like populations. Using transcriptomic analysis following LARP1 knockdown, cross-referenced against the LARP1 interactome, we identify BCL2 and BIK as LARP1 mRNA targets. We demonstrate that, through an interaction with the 3' untranslated regions (3' UTRs) of BCL2 and BIK, LARP1 stabilizes BCL2 but destabilizes BIK with the net effect of resisting apoptosis. Together, our data indicate that by differentially regulating the stability of a selection of mRNAs, LARP1 promotes ovarian cancer progression and chemotherapy resistance."
+        },
+        {
+            "pmid": "41126333",
+            "title": "LARP1 acts as a key mediator in preventing angiotensin II-induced cardiac dysfunction and fibrosis.",
+            "pubdate": "2025 Oct 22",
+            "abstract": "Cardiac remodeling underlies many cardiovascular diseases and is characterized by cardiomyocyte hypertrophy, apoptosis, and interstitial fibrosis, leading to structural and functional deterioration of the heart. Angiotensin II (Ang II), a component of the renin-angiotensin system, drives pathological remodeling through hypertrophy and fibrosis. La-related protein 1 (LARP1), an RNA-binding protein involved in post-transcriptional regulation, has been implicated in cancer biology but its role in cardiovascular disease is largely unexplored. This study investigates the role of LARP1 in regulating Ang II-induced cardiac remodeling and its interaction with ATP2A2, a gene essential for calcium homeostasis."
+        },
+        {
+            "pmid": "28673543",
+            "title": "Autogenous Control of 5\u2032TOP mRNA Stability by 40S Ribosomes.",
+            "pubdate": "2017 Jul 6",
+            "abstract": "Ribosomal protein (RP) expression in higher eukaryotes is regulated translationally through the 5\u2032TOP sequence. This mechanism evolved to more rapidly produce RPs on demand in different tissues. Here we show that 40S ribosomes, in a complex with the mRNA binding protein LARP1, selectively stabilize 5\u2032TOP mRNAs, with disruption of this complex leading to induction of the impaired ribosome biogenesis checkpoint (IRBC) and p53 stabilization. The importance of this mechanism is underscored in 5q\u2212 syndrome, a macrocytic anemia caused by a large monoallelic deletion, which we found to also encompass the LARP1 gene. Critically, depletion of LARP1 alone in human adult CD34+ bone marrow precursor cells leads to a reduction in 5\u2032TOP mRNAs and the induction of p53. These studies identify a 40S ribosome function independent of those in translation that, with LARP1, mediates the autogenous control of 5\u2032TOP mRNA stability, whose disruption is implicated in the pathophysiology of 5q\u2212 syndrome."
+        },
+        {
+            "pmid": "27614686",
+            "title": "Overexpression of LARP1 predicts poor prognosis of colorectal cancer and is expected to be a potential therapeutic target.",
+            "pubdate": "2016 Nov",
+            "abstract": "This study investigated the significance of La-related protein 1 (LARP1) in the development and progression of colorectal cancer (CRC). Quantitative real-time polymerase chain reaction and Western blot analyses were carried out to determine the mRNA and protein expression of LARP1 in CRC tumor tissues and paired adjacent normal mucosa. The expression of LARP1 was upregulated in CRC. Immunohistochemical analysis using tissue microarray was performed. A positive correlation between LARP1 and proliferating cell nuclear antigen (PCNA) in the area of proliferation was observed using the Spearman's correlation coefficient test (r\u00a0=\u00a00.332, P\u00a0<\u00a00.01). The elevated expression of LARP1 significantly correlated with T stage (P\u00a0=\u00a00.02), N stage (P\u00a0=\u00a00.006), M stage (P\u00a0<\u00a00.001), American Joint Committee on Cancer (AJCC) stage (P\u00a0=\u00a00.04), differentiation rank (P\u00a0<\u00a00.001), and PCNA level (P\u00a0<\u00a00.001). In addition, the inhibitory effect of LARP1 knockdown on CRC cell proliferation was demonstrated using Cell Counting Kit-8 (CCK8) and colony-forming cell (CFC) assays. Multivariate analysis showed that LARP1 was an independent prognostic factor for overall survival (OS; hazard rate (HR)\u00a0=\u00a00.244; 95\u00a0% confidence interval (CI), 0.078-0.769; P\u00a0=\u00a00.016) and disease-free survival (DFS; HR\u00a0=\u00a00.281; 95\u00a0% CI, 0.086-0.917; P\u00a0=\u00a00.035) in CRC patients. LARP1 plays an important role in the proliferation of colorectal cancer and represents a new prognostic indicator."
+        },
+        {
+            "pmid": "37395180",
+            "title": "Post-natal muscle growth and protein turnover: a narrative review of current understanding.",
+            "pubdate": "2024 Jun",
+            "abstract": "A model explaining the dietary-protein-driven post-natal skeletal muscle growth and protein turnover in the rat is updated, and the mechanisms involved are described, in this narrative review. Dietary protein controls both bone length and muscle growth, which are interrelated through mechanotransduction mechanisms with muscle growth induced both from stretching subsequent to bone length growth and from internal work against gravity. This induces satellite cell activation, myogenesis and remodelling of the extracellular matrix, establishing a growth capacity for myofibre length and cross-sectional area. Protein deposition within this capacity is enabled by adequate dietary protein and other key nutrients. After briefly reviewing the experimental animal origins of the growth model, key concepts and processes important for growth are reviewed. These include the growth in number and size of the myonuclear domain, satellite cell activity during post-natal development and the autocrine/paracrine action of IGF-1. Regulatory and signalling pathways reviewed include developmental mechanotransduction, signalling through the insulin/IGF-1-PI3K-Akt and the Ras-MAPK pathways in the myofibre and during mechanotransduction of satellite cells. Likely pathways activated by maximal-intensity muscle contractions are highlighted and the regulation of the capacity for protein synthesis in terms of ribosome assembly and the translational regulation of 5-TOPmRNA classes by mTORC1 and LARP1 are discussed. Evidence for and potential mechanisms by which volume limitation of muscle growth can occur which would limit protein deposition within the myofibre are reviewed. An understanding of how muscle growth is achieved allows better nutritional management of its growth in health and disease."
+        },
+        {
+            "pmid": "29903759",
+            "title": "L-leucine increases translation of RPS14 and LARP1 in erythroblasts from del(5q) myelodysplastic syndrome patients.",
+            "pubdate": "2018 Nov",
+            "abstract": ""
+        }
+    ],
+    "pubmed_pmids": [
+        "35844803",
+        "29722158",
+        "38363833",
+        "32525608",
+        "37070251",
+        "39182167",
+        "41109578",
+        "25531318",
+        "40186163",
+        "33332560",
+        "39611741",
+        "38067212",
+        "36538171",
+        "24159927",
+        "26717985",
+        "41126333",
+        "28673543",
+        "27614686",
+        "37395180",
+        "29903759"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nI need to find papers that discuss both LARP1 and red cell distribution width (RDW). Let me review the abstracts:\n\n- Most papers focus on LARP1's role in translation, mTOR signaling, cancer, and various diseases (cardiac, kidney, neurological)\n- One paper mentions \"5q\u2212 syndrome, a macrocytic anemia\" (PMID: 28673543) - this is relevant to RBC abnormalities\n- One paper title mentions \"L-leucine increases translation of RPS14 and LARP1 in erythroblasts from del(5q) myelodysplastic syndrome patients\" (PMID: 29903759) - this directly involves erythroid cells and LARP1\n- The last abstract is incomplete but appears to be about erythroblasts and LARP1\n\n**Step 2: Evaluate the evidence**\n\nThe paper on 5q\u2212 syndrome (PMID: 28673543) discusses:\n- LARP1 deletion in 5q\u2212 syndrome\n- Effects on 5\u2032TOP mRNA stability\n- Macrocytic anemia (enlarged RBCs)\n- However, it does not specifically measure or discuss red cell distribution width (RDW)\n\nThe paper on erythroblasts (PMID: 29903759) appears to discuss LARP1 translation in erythroblasts from del(5q) patients, which is relevant to RBC biology but the abstract is incomplete.\n\n**Step 3: Critical assessment**\n\n- No paper directly demonstrates that LARP1 variants CAUSE or are ASSOCIATED with RDW in humans\n- The 5q\u2212 syndrome paper discusses macrocytic anemia (related to RBC size) but does not measure RDW specifically\n- The connection is biological/mechanistic (LARP1 affects ribosomal protein translation, which could theoretically affect RBC maturation and size distribution) but not empirically demonstrated for RDW\n- The evidence is suggestive but indirect and incomplete\n\n**Conclusion:**\n\nThe relationship is **Hypothesized** rather than Existing or Established because:\n1. No human genetic studies directly link LARP1 variants to RDW\n2. While LARP1 is involved in 5q\u2212 syndrome (which causes macrocytic anemia), RDW is not specifically measured or discussed\n3. The biological plausibility exists (LARP1 regulates ribosomal protein translation, affecting RBC maturation), but this is mechanistic inference rather than direct evidence\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While LARP1 is implicated in 5q\u2212 syndrome, which causes macrocytic anemia, no studies directly measure or associate LARP1 variants with red cell distribution width (RDW) in humans. The biological plausibility exists because LARP1 regulates 5\u2032TOP mRNA translation of ribosomal proteins, which could theoretically affect erythroid cell maturation and RBC size distribution. However, the connection remains mechanistic inference rather than empirical evidence of a genetic or phenotypic association with RDW.</justification>\n  <pmids>\n    <pmid>28673543</pmid>\n    <pmid>29903759</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Hypothesized",
+        "justification": "While LARP1 is implicated in 5q\u2212 syndrome, which causes macrocytic anemia, no studies directly measure or associate LARP1 variants with red cell distribution width (RDW) in humans. The biological plausibility exists because LARP1 regulates 5\u2032TOP mRNA translation of ribosomal proteins, which could theoretically affect erythroid cell maturation and RBC size distribution. However, the connection remains mechanistic inference rather than empirical evidence of a genetic or phenotypic association with RDW.",
+        "pmids": [
+            "28673543",
+            "29903759"
+        ]
+    },
+    "api_response": {
+        "gene_name": "LARP1",
+        "gene_aliases": [
+            "LARP",
+            "LAR1",
+            "KIAA0731",
+            "LHP1",
+            "MGC19556"
+        ],
+        "phenotype": "red cell distribution width",
+        "synonyms": [
+            "RDW",
+            "red cell distribution width-standard deviation",
+            "RDW-SD",
+            "red cell distribution width-coefficient of variation",
+            "RDW-CV",
+            "erythrocyte distribution width",
+            "RBC distribution width",
+            "anisocytosis index",
+            "red cell distribution width index",
+            "coefficient of variation of red blood cell volume",
+            "standard deviation of red blood cell volume"
+        ],
+        "verdict": "Hypothesized",
+        "justification": "While LARP1 is implicated in 5q\u2212 syndrome, which causes macrocytic anemia, no studies directly measure or associate LARP1 variants with red cell distribution width (RDW) in humans. The biological plausibility exists because LARP1 regulates 5\u2032TOP mRNA translation of ribosomal proteins, which could theoretically affect erythroid cell maturation and RBC size distribution. However, the connection remains mechanistic inference rather than empirical evidence of a genetic or phenotypic association with RDW.",
+        "articles_found": 20,
+        "cited_articles": [
+            {
+                "pmid": "28673543",
+                "title": "Autogenous Control of 5\u2032TOP mRNA Stability by 40S Ribosomes.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28673543/"
+            },
+            {
+                "pmid": "29903759",
+                "title": "L-leucine increases translation of RPS14 and LARP1 in erythroblasts from del(5q) myelodysplastic syndrome patients.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29903759/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "27863252",
+                "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                "abstract": "",
+                "year": "2016 Nov 17",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39789286",
+                "title": "A scalable variational inference approach for increased mixed-model association power.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "29403010",
+                "title": "Genetic analysis of quantitative traits in the Japanese population links cell types to complex human diseases.",
+                "abstract": "",
+                "year": "2018 Mar",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40436827",
+                "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                "abstract": "",
+                "year": "2025 May 28",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34662886",
+                "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                "abstract": "",
+                "year": "2021 Nov",
+                "source": "gene_burden"
+            }
+        ],
+        "run_price_total": 0.015153,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.00233,
+                "total_cost": 0.003282
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.007202,
+                "output_cost": 0.00394,
+                "total_cost": 0.011141999999999999
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000509,
+                "output_cost": 0.00021999999999999998,
+                "total_cost": 0.000729
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000155506",
+            "traits_count": 48,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_LARP1_red_cell_distribution_width.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.5052990830807433,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.5034172227253905,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.4793612929597076,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.4627663846958154,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.44014116662142255,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.402431038048279,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_0002272",
+                    "name": "reticulocyte amount",
+                    "score": 0.39757067507506844,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045260",
+                    "name": "red blood cell density",
+                    "score": 0.34985219447934995,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.34122196564082546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.3372089646199745,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.31512460236473677,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050146",
+                    "name": "platelet-derived growth factor C  level",
+                    "score": 0.3072260793017992,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2043587",
+                    "name": "level of sorting nexin-17 in blood serum",
+                    "score": 0.3072260793017992,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001657",
+                    "name": "brain cancer",
+                    "score": 0.3057610842361129,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000326",
+                    "name": "central nervous system cancer",
+                    "score": 0.3057610842361129,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007392",
+                    "name": "nervous system cancer",
+                    "score": 0.3057610842361129,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009270",
+                    "name": "heel bone mineral density",
+                    "score": 0.2919865605045797,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041159",
+                    "name": "level of gamma-crystallin C in blood serum",
+                    "score": 0.27492135644448507,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009003",
+                    "name": "ovarian dysfunction",
+                    "score": 0.27186804978511875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004799",
+                    "name": "cholelithiasis",
+                    "score": 0.25585417162785046,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007442",
+                    "name": "placenta praevia",
+                    "score": 0.22178752092090437,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000110",
+                    "name": "bone tissue density",
+                    "score": 0.21198326217113259,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.20057815269228965,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007629",
+                    "name": "hemoglobin A1 measurement",
+                    "score": 0.19815360158154646,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002108",
+                    "name": "thyroid cancer",
+                    "score": 0.1943643168585362,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000614",
+                    "name": "Abnormal nasolacrimal system morphology",
+                    "score": 0.1943643168585362,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001754",
+                    "name": "Abruptio Placentae",
+                    "score": 0.1943643168585362,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.19375819783964474,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010107",
+                    "name": "CD8-positive T-lymphocyte count",
+                    "score": 0.1899598152734652,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010282",
+                    "name": "gastrointestinal disease",
+                    "score": 0.1771110723490469,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.17312278056746255,
+                    "matched": false
+                },
+                {
+                    "disease_id": "GO_0009410",
+                    "name": "response to xenobiotic stimulus",
+                    "score": 0.0935870564847978,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.08004990893754699,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001873",
+                    "name": "Thrombocytopenia",
+                    "score": 0.08001588643851136,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008170",
+                    "name": "ovarian cancer",
+                    "score": 0.07972507974683084,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011142",
+                    "name": "Ehlers-Danlos syndrome, musculocontractural type",
+                    "score": 0.07668781984707562,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030827",
+                    "name": "macrothrombocytopenia, isolated, 2, autosomal dominant",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.07321099649414452,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012775",
+                    "name": "thrombocytopenia 4",
+                    "score": 0.0687935941510104,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015372",
+                    "name": "autosomal dominant macrothrombocytopenia",
+                    "score": 0.06799530166489144,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.06763049892547379,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000571",
+                    "name": "lung adenocarcinoma",
+                    "score": 0.06199012976087541,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.059173841177850586,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0700076",
+                    "name": "isolated scaphocephaly",
+                    "score": 0.05882972126871084,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.057016581064848096,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008903",
+                    "name": "lung cancer",
+                    "score": 0.05547468344343928,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009804",
+                    "name": "pulse wave reflection index measurement",
+                    "score": 0.05238844295455068,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009685",
+                    "name": "Miyoshi myopathy",
+                    "score": 0.05174117965585824,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "27863252",
+                    "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                    "abstract": "",
+                    "year": "2016 Nov 17",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39789286",
+                    "title": "A scalable variational inference approach for increased mixed-model association power.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "29403010",
+                    "title": "Genetic analysis of quantitative traits in the Japanese population links cell types to complex human diseases.",
+                    "abstract": "",
+                    "year": "2018 Mar",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40436827",
+                    "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                    "abstract": "",
+                    "year": "2025 May 28",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34662886",
+                    "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2021 Nov",
+                    "source": "gene_burden"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "Red cell distribution width\nerythrocyte volume\nmean corpuscular hemoglobin concentration\nmean corpuscular hemoglobin\nerythrocyte count\nreticulocyte count",
+                "input_tokens": 509,
+                "output_tokens": 44
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.5052990830807433,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nI need to find papers that discuss both LARP1 and red cell distribution width (RDW). Let me review the abstracts:\n\n- Most papers focus on LARP1's role in translation, mTOR signaling, cancer, and various diseases (cardiac, kidney, neurological)\n- One paper mentions \"5q\u2212 syndrome, a macrocytic anemia\" (PMID: 28673543) - this is relevant to RBC abnormalities\n- One paper title mentions \"L-leucine increases translation of RPS14 and LARP1 in erythroblasts from del(5q) myelodysplastic syndrome patients\" (PMID: 29903759) - this directly involves erythroid cells and LARP1\n- The last abstract is incomplete but appears to be about erythroblasts and LARP1\n\n**Step 2: Evaluate the evidence**\n\nThe paper on 5q\u2212 syndrome (PMID: 28673543) discusses:\n- LARP1 deletion in 5q\u2212 syndrome\n- Effects on 5\u2032TOP mRNA stability\n- Macrocytic anemia (enlarged RBCs)\n- However, it does not specifically measure or discuss red cell distribution width (RDW)\n\nThe paper on erythroblasts (PMID: 29903759) appears to discuss LARP1 translation in erythroblasts from del(5q) patients, which is relevant to RBC biology but the abstract is incomplete.\n\n**Step 3: Critical assessment**\n\n- No paper directly demonstrates that LARP1 variants CAUSE or are ASSOCIATED with RDW in humans\n- The 5q\u2212 syndrome paper discusses macrocytic anemia (related to RBC size) but does not measure RDW specifically\n- The connection is biological/mechanistic (LARP1 affects ribosomal protein translation, which could theoretically affect RBC maturation and size distribution) but not empirically demonstrated for RDW\n- The evidence is suggestive but indirect and incomplete\n\n**Conclusion:**\n\nThe relationship is **Hypothesized** rather than Existing or Established because:\n1. No human genetic studies directly link LARP1 variants to RDW\n2. While LARP1 is involved in 5q\u2212 syndrome (which causes macrocytic anemia), RDW is not specifically measured or discussed\n3. The biological plausibility exists (LARP1 regulates ribosomal protein translation, affecting RBC maturation), but this is mechanistic inference rather than direct evidence\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While LARP1 is implicated in 5q\u2212 syndrome, which causes macrocytic anemia, no studies directly measure or associate LARP1 variants with red cell distribution width (RDW) in humans. The biological plausibility exists because LARP1 regulates 5\u2032TOP mRNA translation of ribosomal proteins, which could theoretically affect erythroid cell maturation and RBC size distribution. However, the connection remains mechanistic inference rather than empirical evidence of a genetic or phenotypic association with RDW.</justification>\n  <pmids>\n    <pmid>28673543</pmid>\n    <pmid>29903759</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "35844803",
+            "29722158",
+            "38363833",
+            "32525608",
+            "37070251",
+            "39182167",
+            "41109578",
+            "25531318",
+            "40186163",
+            "33332560",
+            "39611741",
+            "38067212",
+            "36538171",
+            "24159927",
+            "26717985",
+            "41126333",
+            "28673543",
+            "27614686",
+            "37395180",
+            "29903759"
+        ]
+    }
+}

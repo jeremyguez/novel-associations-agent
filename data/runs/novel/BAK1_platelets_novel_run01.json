@@ -1,0 +1,1394 @@
+{
+    "gene_name": "BAK1",
+    "phenotype": "platelets",
+    "synonyms": [
+        "thrombocytes",
+        "blood platelets",
+        "platelet count",
+        "thrombocyte count",
+        "platelet number"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "29066854",
+            "title": "2SNP heritability and effects of genetic variants for neutrophil-to-lymphocyte and platelet-to-lymphocyte ratio.",
+            "pubdate": "2017 Nov",
+            "abstract": "Neutrophil-to-lymphocyte ratio (NLR) and platelet-to-lymphocyte ratio (PLR) are important biomarkers for disease development and progression. To gain insight into the genetic causes of variance in NLR and PLR in the general population, we conducted genome-wide association (GWA) analyses and estimated SNP heritability in a sample of 5901 related healthy Dutch individuals. GWA analyses identified a new genome-wide significant locus on the HBS1L-MYB intergenic region for PLR, which replicated in a sample of 2538 British twins. For platelet count, we replicated three known genome-wide significant loci in our cohort (at CCDC71L-PIK3CG, BAK1 and ARHGEF3). For neutrophil count, we replicated the PSMD3 locus. For the identified top SNPs, we found significant cis and trans expression quantitative trait loci effects for several loci involved in hematological and immunological pathways. Linkage Disequilibrium score (LD) regression analyses for PLR and NLR confirmed that both traits are heritable, with a polygenetic SNP heritability for PLR of 14.1%, and for NLR of 2.4%. Genetic correlations were present between ratios and the constituent counts, with the genetic correlation (r=0.45) of PLR with platelet count reaching statistical significance. In conclusion, we established that two important biomarkers have a significant heritable SNP component, and identified the first genome-wide locus for PLR."
+        },
+        {
+            "pmid": "26805783",
+            "title": "Genome-wide Association Study of Platelet Count Identifies Ancestry-Specific Loci in Hispanic/Latino Americans.",
+            "pubdate": "2016 Feb 4",
+            "abstract": "Platelets play an essential role in hemostasis and thrombosis. We performed a genome-wide association study of platelet count in 12,491 participants of the Hispanic Community Health Study/Study of Latinos by using a mixed-model method that accounts for admixture and family relationships. We discovered and replicated associations with five genes (ACTN1, ETV7, GABBR1-MOG, MEF2C, and ZBTB9-BAK1). Our strongest association was with Amerindian-specific variant rs117672662 (p value = 1.16\u00a0\u00d7 10(-28)) in ACTN1, a\u00a0gene implicated in congenital macrothrombocytopenia. rs117672662 exhibited allelic differences in transcriptional activity and protein binding in hematopoietic cells. Our results underscore the value of diverse populations to extend insights into the allelic architecture of complex traits."
+        },
+        {
+            "pmid": "25705162",
+            "title": "Genome-wide association study identifies candidate Loci associated with platelet count in koreans.",
+            "pubdate": "2014 Dec",
+            "abstract": "Platelets are derived from the fragments that are formed from the cytoplasm of bone marrow megakaryocytes-small irregularly shaped anuclear cells. Platelets respond to vascular damage, contracts blood vessels, and attaches to the damaged region, thereby stopping bleeding, together with the action of blood coagulation factors. Platelet activation is known to affect genes associated with vascular risk factors, as well as with arteriosclerosis and myocardial infarction. Here, we performed a genome-wide association study with 352,228 single-nucleotide polymorphisms typed in 8,842 subjects of the Korea Association Resource (KARE) project and replicated the results in 7,861 subjects from an independent population. We identified genetic associations between platelet count and common variants nearby chromosome 4p16.1 (p = 1.46 \u00d7 10(-10), in the KIAA0232 gene), 6p21 (p = 1.36 \u00d7 10(-7), in the BAK1 gene), and 12q24.12 (p = 1.11 \u00d7 10(-15), in the SH2B3 gene). Our results illustrate the value of large-scale discovery and a focus for several novel research avenues."
+        },
+        {
+            "pmid": "27401010",
+            "title": "Association of BAK1 single nucleotide polymorphism with a risk for dengue hemorrhagic fever.",
+            "pubdate": "2016 Jul 11",
+            "abstract": "Dengue hemorrhagic fever (DHF) is a severe life-threatening form of dengue infection. Low platelet count is one of the characteristic clinical manifestations in patients with severe dengue. However, little is known about genetic factors in the host that cause low platelet count in patients with dengue."
+        },
+        {
+            "pmid": "32467347",
+            "title": "Leveraging Genome and Phenome-Wide Association Studies to Investigate Genetic Risk of Acute Lymphoblastic Leukemia.",
+            "pubdate": "2020 Aug",
+            "abstract": "Genome-wide association studies (GWAS) of childhood cancers remain limited, highlighting the need for novel analytic strategies. We describe a hybrid GWAS and phenome-wide association study (PheWAS) approach to uncover genotype-phenotype relationships and candidate risk loci, applying it to acute lymphoblastic leukemia (ALL)."
+        },
+        {
+            "pmid": "27221652",
+            "title": "Loss of PUMA (BBC3) does not prevent thrombocytopenia caused by the loss of BCL-XL (BCL2L1).",
+            "pubdate": "2016 Sep",
+            "abstract": "Apoptosis is required to maintain tissue homeostasis in multicellular organisms. Platelets, the anucleate cells that are essential for blood clotting, are a prime example. Their brief life span in the circulation is regulated by the intrinsic apoptosis pathway. Pro-survival BCL-XL (also termed BCL2L1) is essential for platelet viability. It functions to restrain the pro-apoptotic BCL-2 family members BAK (also termed BAK1) and BAX, the essential mediators of intrinsic apoptosis. Genetic deletion or pharmacological inhibition of BCL-XL results in thrombocytopenia. Conversely, deletion of BAK in platelets doubles their circulating life span. However, what triggers platelet apoptosis in\u00a0vivo remains unclear. The pro-apoptotic BH3-only proteins are essential for initiating apoptosis in nucleated cells, and there is some evidence to suggest they also play a role in platelet biology. We investigated whether PUMA (also termed BBC3), a potent BH3-only protein that can inhibit all pro-survival BCL-2 family members as well as directly activate BAX, regulates the death of platelets. Surprisingly, loss of PUMA had no impact on the loss of platelets caused by loss of BCL-XL. It therefore remains to be established whether other BH3-only proteins play a critical role in induction of apoptosis in platelets or whether their death is controlled solely by the interactions between BCL-XL with BAK and BAX."
+        },
+        {
+            "pmid": "24960647",
+            "title": "Detection of apoptosis-associated microRNA in human apheresis platelets during storage by quantitative real-time polymerase chain reaction analysis.",
+            "pubdate": "2014 Oct",
+            "abstract": "Platelet transfusion is an essential part of the treatment of a variety of conditions such as thrombocytopenia and qualitative platelet disorders. As indicated in previous reports, during in vitro storage, platelets undergo morphological and physiological changes collectively known as the platelet storage lesion. Apoptosis is a programmed process of cell death, which has been considered as an important cause of platelet storage lesion under the common storage conditions in standard blood banks. Platelets are anucleate blood cells, but contain significant amounts of microRNA (miRNA, miR), which may play an important role in the regulation of gene expression. Drawing on previously published reports on cell apoptosis, we selected 49 miRNA for analysis to explore whether miRNA are of importance during the storage of platelets."
+        },
+        {
+            "pmid": "36739256",
+            "title": "Platelet intrinsic apoptosis.",
+            "pubdate": "2023 Nov",
+            "abstract": "In a healthy individual, the lifespan of most platelets is tightly regulated by intrinsic, or mitochondrial, apoptosis. This is a special form of programmed cell death governed by the BCL-2 family of proteins, where the prosurvival protein BCL-XL maintains platelet viability by restraining the prodeath proteins BAK and BAX. Restriction of platelet lifespan by activation of BAK and BAX mediated intrinsic apoptosis is essential to maintain a functional, haemostatically reactive platelet population. This review focuses on the molecular regulation of intrinsic apoptosis in platelets, reviews conditions linked to enhanced platelet death, discusses ex vivo storage of platelets and describes caveats associated with the assessment of platelet apoptosis."
+        },
+        {
+            "pmid": "38111039",
+            "title": "Apoptosis-resistant megakaryocytes produce large and hyperreactive platelets in response to radiation injury.",
+            "pubdate": "2023 Dec 19",
+            "abstract": "The essential roles of platelets in thrombosis have been well recognized. Unexpectedly, thrombosis is prevalent during thrombocytopenia induced by cytotoxicity of biological, physical and chemical origins, which could be suffered by military personnel and civilians during chemical, biological, radioactive, and nuclear events. Especially, thrombosis is considered a major cause of mortality from radiation injury-induced thrombocytopenia, while the underlying pathogenic mechanism remains elusive."
+        },
+        {
+            "pmid": "29475962",
+            "title": "Mechanisms of platelet clearance and translation to improve platelet storage.",
+            "pubdate": "2018 Apr 5",
+            "abstract": "Hundreds of billions of platelets are cleared daily from circulation via efficient and highly regulated mechanisms. These mechanisms may be stimulated by exogenous reagents or environmental changes to accelerate platelet clearance, leading to thrombocytopenia. The interplay between antiapoptotic Bcl-xL and proapoptotic molecules Bax and Bak sets an internal clock for the platelet lifespan, and BH3-only proteins, mitochondrial permeabilization, and phosphatidylserine (PS) exposure may also contribute to apoptosis-induced platelet clearance. Binding of plasma von Willebrand factor or antibodies to the ligand-binding domain of glycoprotein Ib\u03b1 (GPIb\u03b1) on platelets can activate GPIb-IX in a shear-dependent manner by inducing unfolding of the mechanosensory domain therein, and trigger downstream signaling in the platelet including desialylation and PS exposure. Deglycosylated platelets are recognized by the Ashwell-Morell receptor and potentially other scavenger receptors, and are rapidly cleared by hepatocytes and/or macrophages. Inhibitors of platelet clearance pathways, including inhibitors of GPIb\u03b1 shedding, neuraminidases, and platelet signaling, are efficacious at preserving the viability of platelets during storage and improving their recovery and survival in vivo. Overall, common mechanisms of platelet clearance have begun to emerge, suggesting potential strategies to extend the shelf-life of platelets stored at room temperature or to enable refrigerated storage."
+        },
+        {
+            "pmid": "26773364",
+            "title": "Lovastatin induces platelet apoptosis.",
+            "pubdate": "2016 Mar",
+            "abstract": "Statins are widely used in the prevention of atherosclerosis and treatment of coronary artery disease because of pleiotropic effects on thrombosis. Thrombocytopenia and hemorrhage occurred in some statin-treated patients, but the reason remains unclear. In the current study, we show that lovastatin dose-dependently induces depolarization of mitochondrial inner transmembrane potential, leading to up-regulation of Bak, down-regulation of Bcl-XL, and activation of caspase-3/8/9. Lovastatin treatment did not increase the surface expression of P-selectin or PAC-1 binding but led to strongly reduced collagen- and thrombin-induced platelet aggregation. The integrin \u03b1IIb\u03b23 antagonist, RGDS, inhibited lovastatin-induced apoptosis in both human platelets and Chinese hamster ovary (CHO) cells stably expressing integrin \u03b1IIb\u03b23. The number of circulating platelets in mice was significantly reduced after intraperitoneal injections with lovastatin. Taken together, these data indicate that lovastatin induced caspase-dependent platelet apoptosis. Lovastatin does not incur platelet activation, whereas impairs platelet function and reduces circulating platelets in vivo, suggesting the possible pathogenesis of thrombocytopenia and hemorrhage in patients treated with statins."
+        },
+        {
+            "pmid": "16961585",
+            "title": "Thrombin-triggered platelet apoptosis.",
+            "pubdate": "2006 Dec",
+            "abstract": "Thrombin is primarily known as a coagulation factor and as an inducer of platelet activation and aggregation. It has been reported that thrombin modulates apoptosis of nucleated cells."
+        },
+        {
+            "pmid": "40109256",
+            "title": "BAD-Glucokinase Axis Regulates Platelet Activation and Thrombosis.",
+            "pubdate": "2025 May",
+            "abstract": "BAD (Bcl2-associated death promoter), a member of the Bcl2 proapoptotic family, promotes cell apoptosis by sequestering the prosurvival proteins Bcl-XL and Bcl2 from the proapoptotic proteins BAK (Bcl2 homologous antagonist/killer) and BAX (Bcl2-associated X protein) in nucleated cells. BAD is also expressed in platelets, playing a role in regulating platelet lifespan, apoptosis, and clearance. However, whether BAD regulates platelet activation and arterial thrombosis remains unclear."
+        },
+        {
+            "pmid": "22130700",
+            "title": "Platelet life span and apoptosis.",
+            "pubdate": "2012",
+            "abstract": "Like many nucleated mammalian cells, the life and death of the anucleate platelet is regulated by Bcl-2 family proteins. Platelets depend on Bcl-x(L) for survival. Bcl-x(L) maintains platelet viability by restraining the killer protein Bak. When Bak is unleashed, it triggers classical intrinsic apoptosis by causing mitochondrial damage. The latter leads to caspase activation and phosphatidylserine (PS) exposure. Platelet apoptosis can be blocked by caspase inhibitors, or by genetic deletion of Bak and its close relative Bax. Perturbations in the platelet apoptosis program lead to changes in platelet life span in vivo. Here, we describe methods to determine platelet life span, enumerate young platelets, and measure hallmarks of platelet apoptosis, such as PS exposure, caspase activation, and mitochondrial dysfunction."
+        },
+        {
+            "pmid": "29125379",
+            "title": "Bcl-x(L)/Bak interaction and regulation by miRNA let-7b in the intrinsic apoptotic pathway of stored platelets.",
+            "pubdate": "2019",
+            "abstract": "Bcl-2 family proteins play key roles in the intrinsic apoptosis pathway in platelets, with both pro- and antiapoptotic protein expressions regulating survival during ex vivo storage. We detected a significant decrease in antiapoptotic Bcl-xL and increase in proapoptotic Bak expression on the third day of storage and as a result the ratio of Bak:Bcl-xL also decreased. Moreover, we identified an interaction between Bcl-xL and Bak. These shifts corresponded with activation of the apoptotic pathway, suggesting these proteins might play an important role in platelet survival. We then performed bioinformatic analysis to gain insight into protein expression regulation during storage. This identified a potential binding site of the microRNA (miRNA) let-7b in the 3'-UTR of the Bcl-xL gene, which we confirmed by a dual-luciferase reporter assay. We also determined that let-7b was upregulated during platelet storage, and let-7b transfection influenced Bcl-xL and Bak protein, but not mRNA, expression. Together, these data suggest that only posttranscriptional mechanisms are available for regulating gene expression in anucleate platelets."
+        },
+        {
+            "pmid": "21731431",
+            "title": "Calpain activator dibucaine induces platelet apoptosis.",
+            "pubdate": "2011",
+            "abstract": "Calcium-dependent calpains are a family of cysteine proteases that have been demonstrated to play key roles in both platelet glycoprotein Ib\u03b1 shedding and platelet activation and altered calpain activity is associated with thrombotic thrombocytopenic purpura. Calpain activators induce apoptosis in several types of nucleated cells. However, it is not clear whether calpain activators induce platelet apoptosis. Here we show that the calpain activator dibucaine induced several platelet apoptotic events including depolarization of the mitochondrial inner transmembrane potential, up-regulation of Bax and Bak, down-regulation of Bcl-2 and Bcl-X(L), caspase-3 activation and phosphatidylserine exposure. Platelet apoptosis elicited by dibucaine was not affected by the broad spectrum metalloproteinase inhibitor GM6001. Furthermore, dibucaine did not induce platelet activation as detected by P-selectin expression and PAC-1 binding. However, platelet aggregation induced by ristocetin or \u03b1-thrombin, platelet adhesion and spreading on von Willebrand factor were significantly inhibited in platelets treated with dibucaine. Taken together, these data indicate that dibucaine induces platelet apoptosis and platelet dysfunction."
+        },
+        {
+            "pmid": "35073811",
+            "title": "TSST-1 protein exerts indirect effect on platelet activation and apoptosis.",
+            "pubdate": "2022 Oct 3",
+            "abstract": "Thrombocytopenia or platelet dysfunction is a risk factor for severe infection. Staphylococcus aureus (S. aureus) releases a variety of virulence factors especially toxic shock syndrome toxin 1 (TSST-1), which may cause toxic shock syndrome. S. aureus, when carrying the tst gene, is more prone to cause toxic shock syndrome and is responsible for an especially high rate of mortality. However, the effect of TSST-1 protein on platelets is unknown. Patients with the tst gene positive S. aureus bacteremia showed more serious infection, higher mortality and lower platelet count. The tst gene positive S. aureus strains induce more platelet apoptosis and activation and corresponding up-regulation of Bak and down-regulation of Bcl-XL in addition to the activation of Caspase-3. C57BL/6 mice infected with the tst gene positive strains resulted in both a decrease in platelet count and an increase in platelet apoptosis and/or activation events and mortality. Moreover, TSST-1 protein, encoded by tst gene, caused the decrease of platelet count, the increase of platelet apoptosis and activation events and the level of inflammatory cytokines in vivo. However, TSST-1 protein was unable to induce traditional activation and apoptosis on human platelets in vitro. These results suggested that TSST-1 protein may exert indirect effects on platelet activation and apoptosis in vivo."
+        },
+        {
+            "pmid": "33170592",
+            "title": "Platelet Apoptotic Response May Be Associated With the Capacity of Aspirin to Inhibit Platelets.",
+            "pubdate": "2020 Nov",
+            "abstract": "An inadequate platelet response to aspirin (ASA) has been identified in some patients under chronic ASA treatment. The aim of this study was to analyze if ASA-sensitive and ASA-resistant platelets have differences in their apoptotic capability. Clinically stable ischemic coronary patients who had been taking ASA (100 mg/d) for at least 9 months before inclusion were divided into ASA-resistant (n = 11) and ASA-sensitive (n = 13) groups as defined by the PFA-100 test. Platelets from ASA-sensitive patients showed higher expression of the proapoptotic proteins Bak and Bax than those from ASA-resistant patients, although only Bak protein remained different when the results were adjusted by age. In resting platelets, neither caspase-3 activity nor cytosolic cytochrome C levels were different between both experimental groups. Stimulation of platelets with calcium ionophore (10 nmol/L, A23187) increased caspase-3 activity (1.91-fold higher; P < 0.05) and cytosolic cytochrome C levels (1.84-fold higher; P < 0.05) to a higher degree in ASA-sensitive than in ASA-resistant platelets. In conclusion, ASA-sensitive platelets seem to be better prepared to undergo apoptosis during robust platelet activation."
+        },
+        {
+            "pmid": "34375974",
+            "title": "Preliminary Study on Apoptotic Proteins in Platelet from Adult Patients with Chronic Immune Thrombocytopenic Purpura.",
+            "pubdate": "2022",
+            "abstract": "Adult chronic idiopathic thrombocytopenic purpura (ITP) is a chronic and usually lifelong hemorrhagic disorder in which enhanced platelet destruction and -weakened platelet production lead to thrombocytopenia. In this study, the p38 mitogen-activated protein kinase (p38-MAPK), early growth response 1 (EGR-1), p53, Bcl-xL, Bak, Bax, and reactive oxygen species (ROS) in platelets from adult patients with chronic ITP were investigated."
+        },
+        {
+            "pmid": "35068286",
+            "title": "Akt pathway activation reduces platelet apoptosis and contributes to the increase of platelet counts in solid tumor patients.",
+            "pubdate": "2022 Oct 3",
+            "abstract": "Platelets counts increase in various cancer patients, which is associated with poor prognosis. However, the cause of high platelet counts in cancer patients is still not fully understood. Here we demonstrated that compared with healthy controls, there were significant differences in platelet parameters, mean platelet volume (MPV), platelet distribution width (PDW), platelet larger cell ratio (P-LCR), and platelet crit (PCT), reflecting platelet volume in breast cancer patients by clinical retrospective analysis. The mitochondrial transmembrane potential (\u0394\u03a8m) depolarization and phosphatidylserine (PS) externalization declined, accompanied by reduced expression of pro-apoptotic factors Bak, Bax and apoptotic executor caspase-3, and elevated of anti-apoptotic factor Bcl-xl in various cancer patients' platelets. Notably, the phosphorylation level of Akt and its downstream target Bad increased in platelets from cancer patients. MK2206, the inhibitor of Akt, reduced the phosphorylation level of Akt and Bad, and induced apoptosis of platelets. When platelets from healthy controls cocultured with the cultural supernatant of cancer cells, the phosphorylation level of Akt and Bad in the platelets was elevated and the cultural supernatant of cancer cells could rescue the apoptosis of platelet induced by MK2206. Therefore, in our study the apoptosis of platelets in cancer patients was declined, which exerted an influence on the rise of platelet counts in breast cancer patients. The cross-talking between tumor and platelets could affect platelet apoptosis by regulating Akt signaling pathway in platelets."
+        },
+        {
+            "pmid": "34102655",
+            "title": "Apoptosis in platelets from adult patients with chronic idiopathic thrombocytopenic purpura.",
+            "pubdate": "2021 Oct 1",
+            "abstract": "Adult chronic idiopathic thrombocytopenic purpura (cITP) is a chronic and usually life-long haemorrhagic disorder in which enhanced platelet destruction and weakened platelet production lead to thrombocytopenia. Platelets were isolated from blood samples collected from 40 adult patients with cITP and 40 healthy volunteers. Mitochondrial membrane potential (\u0394\u03a8m) and plasma membrane phosphatidylserine externalization were determined by flow cytometry, and activation of caspase-3 and expressions of Bax, Bak and Bcl-xL were analysed by western blotting. Flow cytometry showed increased mitochondrial depolarization and lower \u0394\u03a8m in platelets from adult patients with cITP. In addition, plasma membrane phosphatidylserine externalization was observed on platelets from adult patients with cITP, but rarely from healthy volunteers. Western blot analysis of platelet proteins revealed that, in adult cITP patients, caspase-3 was activated, which cleaved gelsolin and to release a 47-kDa fragment. Moreover, the expressions of Bax and Bak were elevated, and Bcl-xL was decreased markedly in platelets from adult patients with cITP. Our findings reveal, based on loss of mitochondrial membrane potential (\u0394\u03c8m), phosphatidylserine exposure, caspase-3 activation, enhanced expression of Bax and Bak, and attenuated expression of Bcl-xL, that platelet death in the pathogenesis of thrombocytopenia in chronic ITP in adults is apoptotic."
+        },
+        {
+            "pmid": "26232171",
+            "title": "Platelets induce apoptosis via membrane-bound FasL.",
+            "pubdate": "2015 Sep 17",
+            "abstract": "After tissue injury, both wound sealing and apoptosis contribute to restoration of tissue integrity and functionality. Although the role of platelets (PLTs) for wound closure and induction of regenerative processes is well established, the knowledge about their contribution to apoptosis is incomplete. Here, we show that PLTs present the death receptor Fas ligand (FasL) on their surface after activation. Activated PLTs as well as the isolated membrane fraction of activated PLTs but not of resting PLTs induced apoptosis in a dose-dependent manner in primary murine neuronal cells, human neuroblastoma cells, and mouse embryonic fibroblasts. Membrane protein from PLTs lacking membrane-bound FasL (FasL(\u25b3m/\u25b3m)) failed to induce apoptosis. Bax/Bak-mediated mitochondrial apoptosis signaling in target cells was not required for PLT-induced cell death, but increased the apoptotic response to PLT-induced Fas signaling. In vivo, PLT depletion significantly reduced apoptosis in a stroke model and an inflammation-independent model of N-methyl-d-aspartic acid-induced retinal apoptosis. Furthermore, experiments using PLT-specific PF4Cre(+) FasL(fl/fl) mice demonstrated a role of PLT-derived FasL for tissue apoptosis. Because apoptosis secondary to injury prevents inflammation, our findings describe a novel mechanism on how PLTs contribute to tissue homeostasis."
+        },
+        {
+            "pmid": "2293505",
+            "title": "Platelet membrane glycoproteins: role in primary hemostasis and component antigens.",
+            "pubdate": "1990 Sep-Oct",
+            "abstract": "The biochemical details of the platelet surface as they relate to normal platelet function have been elucidated through study of labeled membranes from both normal platelets and those with congenitially defective function. Several cytoadhesive glycoprotein complexes which are integral components of the platelet membrane have been demonstrated to act as important receptors for extracellular matrix macromolecules. Glycoproteins Ia/IIa (collagen receptor), Ic/IIa (fibronectin receptor), and IIb/IIIa (fibrinogen receptor) belong to a family of cytoadhesive complexes called the integrins, while glycoprotein Ib/IX, the major von Willebrand receptor, has different features. These same major glycoproteins comprise all of the alloantigens and most of the autoantigens that have been characterized. Glycoprotein IIb/IIIa contains the alloantigens, PlA (Zw), Bak (Lek), and Pen (Yuk), as well as the most frequent target antigenic sites for anti-platelet autoantibodies. Because a number of platelet alloantigens were discovered independently by more than one group, nomenclature is confusing at present, although a system analogous to that used for histocompatibility antigens has been proposed. Precise identification of the antigenic epitopes has not yet been accomplished for all of the platelet antigens. Current research efforts include characterization of antigenic epitopes, elucidation of mechanisms by which platelet immunization occurs, and determination of the clinical implications of the presence of various platelet antibodies."
+        },
+        {
+            "pmid": "27734765",
+            "title": "Investigation of platelet apoptosis in adult patients with chronic immune thrombocytopenia.",
+            "pubdate": "2017 Apr",
+            "abstract": "Immune thrombocytopenia (ITP) is an acquired and heterogeneous autoimmune-mediated hematological disease typically characterized by a low platelet count. Emerging evidence over the past several years suggests that platelet biogenesis and ageing are regulated, at least in part, by apoptotic mechanisms. However, the association between decreased platelets and apoptosis in ITP patients is poorly understood. To better understand the role of platelet apoptosis in ITP pathophysiology, we investigated apoptotic markers in platelets acquired from 40 chronic ITP patients. Furthermore, the results of ITP patients were compared to those from 40 healthy individuals."
+        },
+        {
+            "pmid": "32425384",
+            "title": "14-3-3\u03b6 Regulates the Platelet Apoptosis During Storage.",
+            "pubdate": "2020 Apr",
+            "abstract": "There is an increasing interest in the possibility of storing platelet concentrates below standard temperatures. The role of 14-3-3 proteins has been demonstrated in numerous cellular functions, including both its positive and negative roles in apoptosis. The 14-3-3\u03b6 protein has a potential role in regulation of storage induced apoptosis in platelets. Apheresis platelets were collected and stored under either at room temperature (RT, 20-24\u00a0\u00b0C) or cold temperature (CT, 2-6\u00a0\u00b0C) conditions (n\u2009=\u20097 in each group). Flow cytometry was used to assess changes in phosphatidylserine and mitochondrial membrane potential in washed platelets. Proteomic changes were analyzed using Western blot and coimmunoprecipitation. During RT storage conditions used in this study, we found that both Annexin V and JC-1 exhibited significant increases at Day 3 compared to Day 1. In comparison to RT storage, a 3-day cold storage exhibited higher positive rates of Annexin V and lower positive rates of JC-1. The release of cytochrome c and caspase 3 and 9 cleavage were only observed in platelets maintained under RT storage conditions for 3\u00a0days. The anti-apoptosis protein Bcl-xL was downregulated and the pro-apoptosis protein Bak was upregulated under RT storage conditions. However, both Bcl-xL and Bak of CT-D3 exhibited no significant changes in comparison to either RT-D1 or CT-D1. Expression levels of 14-3-3\u03b6 and GPIb\u03b1 decreased significantly in RT-D3 compared to those in RT-D1, while the expression levels of CT-D3 were found to be significantly higher than those in RT-D3. Expression levels of Bad protein in CT-D3 were significantly lower than those in RT-D3. A comparative analysis of RT-D3 and CT-D3 demonstrated that both the ratios of Bad/14-3-3\u03b6 and GPIb\u03b1/14-3-3\u03b6 increased significantly following cold storage. The ratio was significantly larger following a 3-day cold storage in comparison to that at RT. During cold storage of platelets, the enhanced association between 14-3-3\u03b6 and GPIb\u03b1 was demonstrated to improve exposure of phosphatidylserine, and the enhanced association between 14-3-3\u03b6 and Bad was shown to delay the depolarization of the mitochondrial membrane potential."
+        },
+        {
+            "pmid": "23407717",
+            "title": "Platelet apoptosis and agonist-mediated activation in myelodysplastic syndromes.",
+            "pubdate": "2013 May",
+            "abstract": "Patients with myelodysplastic syndromes (MDS) have a defect in the differentiation of bone marrow multipotent progenitor cells. Thrombocytopenia in MDS patients may be due to premature megakaryocyte death, but platelet apoptotic mechanisms may also occur. This study aimed to study function and apoptotic state of platelets from MDS patients with different platelet count. Reticulated platelets, platelet activation, activated caspases and annexin-V binding were evaluated by flow cytometry. Pro-apoptotic Bax and Bak proteins were determined by western blots and plasma thrombopoietin by ELISA. Microparticle-associated procoagulant activity and thrombin generation capacity of plasma were determined by an activity kit and calibrated automated thrombography, respectively. High plasma thrombopoietin levels and low immature circulating platelet count showed a pattern of hypoplastic thrombocytopenia in MDS patients. Platelets from MDS patients showed reduced activation capacity and more apoptosis signs than controls. Patients with the lowest platelet count showed less platelet activation and the highest extent of platelet apoptosis. On this basis, patients with thrombocytopenia should suffer more haemorrhagic episodes than is actually observed. Consequently, we tested whether there were some compensatory mechanisms to counteract their expected bleeding tendency. Microparticle-associated procoagulant activity was enhanced in MDS patients with thrombocytopenia, whereas their plasma thrombin generation capacity was similar to control group. This research shows a hypoplastic thrombocytopenia that platelets from MDS patients possess an impaired ability to be stimulated and more apoptosis markers than those from healthy controls, indicating that MDS is a stem cell disorder, and then, both number and function of progeny cells, might be affected."
+        },
+        {
+            "pmid": "26299070",
+            "title": "Staurosporine Induces Platelet Apoptosis Through p38 Mitogen-Activated Protein Kinase Signaling Pathway.",
+            "pubdate": "2015",
+            "abstract": "Staurosporine (STS), a microbial alkaloid and potent PKC inhibitor, has become one of the most promising anti-cancer drugs. STS effectively induces apoptosis in many nucleated cells; however, it is still unclear whether STS induces apoptosis in enucleated platelets."
+        },
+        {
+            "pmid": "29212120",
+            "title": "Developmental Stage-Specific Manifestations of Absent TPO/c-MPL Signalling in Newborn Mice.",
+            "pubdate": "2017 Dec",
+            "abstract": "Congenital amegakaryocytic thrombocytopaenia (CAMT) is a disorder caused by c-MPL mutations that impair thrombopoietin (TPO) signalling, resulting in a near absence of megakaryocytes (MKs). While this phenotype is consistent in adults, neonates with CAMT can present with severe thrombocytopaenia despite normal MK numbers. To investigate this, we characterized MKs and platelets in newborn c-MPL \u2013/\u2013 mice. Liver MKs in c-MPL \u2013/\u2013 neonates were reduced in number and size compared with wild-type (WT) age-matched MKs, and exhibited ultrastructural abnormalities not found in adult c-MPL \u2013/\u2013 MKs. Platelet counts were lower in c-MPL \u2013/\u2013 compared with WT mice at birth and did not increase over the first 2 weeks of life. In vivo biotinylation revealed a significant reduction in the platelet half-life of c-MPL \u2013/\u2013 newborn mice (P2) compared with age-matched WT pups, which was not associated with ultrastructural abnormalities. Genetic deletion of the pro-apoptotic Bak did not rescue the severely reduced platelet half-life of c-MPL \u2013/\u2013 newborn mice, suggesting that it was due to factors other than platelets entering apoptosis early. Indeed, adult GFP+ (green fluorescent protein transgenic) platelets transfused into thrombocytopenic c-MPL \u2013/\u2013 P2 pups also had a shortened lifespan, indicating the importance of cell-extrinsic factors. In addition, neonatal platelets from WT and c-MPL \u2013/\u2013 mice exhibited reduced P-selectin surface expression following stimulation compared with adult platelets of either genotype, and platelets from c-MPL \u2013/\u2013 neonates exhibited reduced glycoprotein IIb/IIIa (GPIIb/IIIa) activation in response to thrombin compared with age-matched WT platelets. Taken together, our findings indicate that c-MPL deficiency is associated with abnormal maturation of neonatal MKs and developmental stage-specific defects in platelet function."
+        },
+        {
+            "pmid": "36258728",
+            "title": "Role of MicroRNA-326 and its Target Genes Bcl-xL and Bak as Potential Markers in Platelet Storage Lesion in Blood Banks.",
+            "pubdate": "2022 Oct",
+            "abstract": "Platelet transfusion is crucial in the management of various conditions such as quantitative and qualitative platelet disorders. A serious problem that impacts public health is the shortage of Platelet concentrates (PCs) that frequently affect few blood donors' countries, such as Egypt. This has necessitated the need to establish novel standards for determining the quality of PC during storage. It was found that microRNAs (miRNA) differential expression profile is a helpful tool for recognition of physiological platelet changes during storage. The aim of the current study was to highlight the role of platelet miRNA-326 and its putative target apoptotic genes, Bcl-xL and Bak, and their role in platelet storage lesion (PSL). Differential expression of miRNA-326 and its target genes in the apoptotic pathway, Bcl-xL and Bak was done using quantitative real time PCR (QR-PCR) on different storage points at day 0, day 3 and day 5 in blood bank. The results of the current study revealed over expression of miRNA-326 throughout days of storage resulted in down regulation of Bcl-xL gene and subsequently up regulation of Bak gene. MiRNA-326 contributes to platelet apoptosis and PSL through inhibition of anti-apoptotic Bcl-xL expression and enhancing pro-apoptotic Bak expression. Differential miRNA-326 and its target gene, Bcl-xL and Bak, expression levels at different points of platelets storage are promising tools as biomarkers for platelets undergoing PSL in blood banks."
+        },
+        {
+            "pmid": "18665919",
+            "title": "Thrombin induces activation and translocation of Bid, Bax and Bak to the mitochondria in human platelets.",
+            "pubdate": "2008 Oct",
+            "abstract": "Thrombin is a physiological platelet agonist that activates apoptotic events, including cytochrome c release and phosphatidylserine exposure; however, the mechanisms underlying these events remain unclear."
+        },
+        {
+            "pmid": "36131021",
+            "title": "Plant receptor-like protein activation by a microbial glycoside hydrolase.",
+            "pubdate": "2022 Oct",
+            "abstract": "Plants rely on cell-surface-localized pattern recognition receptors to detect pathogen- or host-derived danger signals and trigger an immune response1-6. Receptor-like proteins (RLPs) with a leucine-rich repeat (LRR) ectodomain constitute a subgroup of pattern recognition receptors and play a critical role in plant immunity1-3. Mechanisms underlying ligand recognition and activation of LRR-RLPs remain elusive. Here we report a crystal structure of the LRR-RLP RXEG1 from Nicotiana benthamiana that recognizes XEG1 xyloglucanase from the pathogen Phytophthora sojae. The structure reveals that specific XEG1 recognition is predominantly mediated by an amino-terminal and a carboxy-terminal loop-out region\u00a0(RXEG1(ID)) of RXEG1. The two loops bind to the active-site groove of XEG1, inhibiting its enzymatic activity and suppressing Phytophthora infection of N. benthamiana. Binding of XEG1 promotes association of RXEG1(LRR) with the LRR-type co-receptor BAK1 through RXEG1(ID) and the last four conserved LRRs to trigger RXEG1-mediated immune responses. Comparison of the structures of apo-RXEG1(LRR), XEG1-RXEG1(LRR) and XEG1-BAK1-RXEG1(LRR) shows that binding of XEG1 induces conformational changes in the N-terminal region of RXEG1(ID) and enhances structural flexibility of the BAK1-associating regions of RXEG1(LRR). These changes allow fold switching of RXEG1(ID) for recruitment of BAK1(LRR). Our data reveal a conserved mechanism of ligand-induced heterodimerization of an LRR-RLP with BAK1 and suggest a dual function for the LRR-RLP in plant immunity."
+        },
+        {
+            "pmid": "37055935",
+            "title": "Copper metabolism in cell death and autophagy.",
+            "pubdate": "2023 Aug",
+            "abstract": "Copper is an essential trace element in biological systems, maintaining the activity of enzymes and the function of transcription factors. However, at high concentrations, copper ions show increased toxicity by inducing regulated cell death, such as apoptosis, paraptosis, pyroptosis, ferroptosis, and cuproptosis. Furthermore, copper ions can trigger macroautophagy/autophagy, a lysosome-dependent degradation pathway that plays a dual role in regulating the survival or death fate of cells under various stress conditions. Pathologically, impaired copper metabolism due to environmental or genetic causes is implicated in a variety of human diseases, such as rare Wilson disease and common cancers. Therapeutically, copper-based compounds are potential chemotherapeutic agents that can be used alone or in combination with other drugs or approaches to treat cancer. Here, we review the progress made in understanding copper metabolic processes and their impact on the regulation of cell death and autophagy. This knowledge may help in the design of future clinical tools to improve cancer diagnosis and treatment.Abbreviations: ACSL4, acyl-CoA synthetase long chain family member 4; AIFM1/AIF, apoptosis inducing factor mitochondria associated 1; AIFM2, apoptosis inducing factor mitochondria associated 2; ALDH, aldehyde dehydrogenase; ALOX, arachidonate lipoxygenase; AMPK, AMP-activated protein kinase; APAF1, apoptotic peptidase activating factor 1; ATF4, activating transcription factor 4; ATG, autophagy related; ATG13, autophagy related 13; ATG5, autophagy related 5; ATOX1, antioxidant 1 copper chaperone; ATP, adenosine triphosphate; ATP7A, ATPase copper transporting alpha; ATP7B, ATPase copper transporting beta; BAK1, BCL2 antagonist/killer 1; BAX, BCL2 associated X apoptosis regulator; BBC3/PUMA, BCL2 binding component 3; BCS, bathocuproinedisulfonic acid; BECN1, beclin 1; BID, BH3 interacting domain death agonist; BRCA1, BRCA1 DNA repair associated; BSO, buthionine sulphoximine; CASP1, caspase 1; CASP3, caspase 3; CASP4/CASP11, caspase 4; CASP5, caspase 5; CASP8, caspase 8; CASP9, caspase 9; CCS, copper chaperone for superoxide dismutase; CD274/PD-L1, CD274 molecule; CDH2, cadherin 2; CDKN1A/p21, cyclin dependent kinase inhibitor 1A; CDKN1B/p27, cyclin-dependent kinase inhibitor 1B; COMMD10, COMM domain containing 10; CoQ10, coenzyme Q 10; CoQ10H2, reduced coenzyme Q 10; COX11, cytochrome c oxidase copper chaperone COX11; COX17, cytochrome c oxidase copper chaperone COX17; CP, ceruloplasmin; CYCS, cytochrome c, somatic; DBH, dopamine beta-hydroxylase; DDIT3/CHOP, DNA damage inducible transcript 3; DLAT, dihydrolipoamide S-acetyltransferase; DTC, diethyldithiocarbamate; EIF2A, eukaryotic translation initiation factor 2A; EIF2AK3/PERK, eukaryotic translation initiation factor 2 alpha kinase 3; ER, endoplasmic reticulum; ESCRT-III, endosomal sorting complex required for transport-III; ETC, electron transport chain; FABP3, fatty acid binding protein 3; FABP7, fatty acid binding protein 7; FADD, Fas associated via death domain; FAS, Fas cell surface death receptor; FASL, Fas ligand; FDX1, ferredoxin 1; GNAQ/11, G protein subunit alpha q/11; GPX4, glutathione peroxidase 4; GSDMD, gasdermin D; GSH, glutathione; HDAC, histone deacetylase; HIF1, hypoxia inducible factor 1; HIF1A, hypoxia inducible factor 1 subunit alpha; HMGB1, high mobility group box 1; IL1B, interleukin 1 beta; IL17, interleukin 17; KRAS, KRAS proto-oncogene, GTPase; LOX, lysyl oxidase; LPCAT3, lysophosphatidylcholine acyltransferase 3; MAP1LC3, microtubule associated protein 1 light chain 3; MAP2K1, mitogen-activated protein kinase kinase 1; MAP2K2, mitogen-activated protein kinase kinase 2; MAPK, mitogen-activated protein kinases; MAPK14/p38, mitogen-activated protein kinase 14; MEMO1, mediator of cell motility 1; MT-CO1/COX1, mitochondrially encoded cytochrome c oxidase I; MT-CO2/COX2, mitochondrially encoded cytochrome c oxidase II; MTOR, mechanistic target of rapamycin kinase; MTs, metallothioneins; NAC, N-acetylcysteine; NFKB/NF-\u039ab, nuclear factor kappa B; NLRP3, NLR family pyrin domain containing 3; NPLOC4/NPL4, NPL4 homolog ubiquitin recognition factor; PDE3B, phosphodiesterase 3B; PDK1, phosphoinositide dependent protein kinase 1; PHD, prolyl-4-hydroxylase domain; PIK3C3/VPS34, phosphatidylinositol 3-kinase catalytic subunit type 3; PMAIP1/NOXA, phorbol-12-myristate-13-acetate-induced protein 1; POR, cytochrome P450 oxidoreductase; PUFA-PL, PUFA of phospholipids; PUFAs, polyunsaturated fatty acids; ROS, reactive oxygen species; SCO1, synthesis of cytochrome C oxidase 1; SCO2, synthesis of cytochrome C oxidase 2; SLC7A11, solute carrier family 7 member 11; SLC11A2/DMT1, solute carrier family 11 member 2; SLC31A1/CTR1, solute carrier family 31 member 1; SLC47A1, solute carrier family 47 member 1; SOD1, superoxide dismutase; SP1, Sp1 transcription factor; SQSTM1/p62, sequestosome 1; STEAP4, STEAP4 metalloreductase; TAX1BP1, Tax1 binding protein 1; TEPA, tetraethylenepentamine; TFEB, transcription factor EB; TM, tetrathiomolybdate; TP53/p53, tumor protein p53; TXNRD1, thioredoxin reductase 1; UCHL5, ubiquitin C-terminal hydrolase L5; ULK1, Unc-51 like autophagy activating kinase 1; ULK1, unc-51 like autophagy activating kinase 1; ULK2, unc-51 like autophagy activating kinase 2; USP14, ubiquitin specific peptidase 14; VEGF, vascular endothelial gro wth factor; XIAP, X-linked inhibitor of apoptosis."
+        },
+        {
+            "pmid": "12150929",
+            "title": "BAK1, an Arabidopsis LRR receptor-like protein kinase, interacts with BRI1 and modulates brassinosteroid signaling.",
+            "pubdate": "2002 Jul 26",
+            "abstract": "Brassinosteroids regulate plant growth and development through a protein complex that includes the leucine-rich repeat receptor-like protein kinase (LRR-RLK) brassinosteroid-insensitive 1 (BRI1). Activation tagging was used to identify a dominant genetic suppressor of bri1, bak1-1D (bri1-associated receptor kinase 1-1Dominant), which encodes an LRR-RLK, distinct from BRI1. Overexpression of BAK1 results in elongated organ phenotypes, while a null allele of BAK1 displays a semidwarfed phenotype and has reduced sensitivity to brassinosteroids (BRs). BAK1 is a serine/threonine protein kinase, and BRI1 and BAK1 interact in vitro and in vivo. Expression of a dominant-negative mutant allele of BAK1 causes a severe dwarf phenotype, resembling the phenotype of null bri1 alleles. These results indicate BAK1 is a component of BR signaling."
+        },
+        {
+            "pmid": "38887870",
+            "title": "3D-hUMSCs Exosomes Ameliorate Vitiligo by Simultaneously Potentiating Treg Cells-Mediated Immunosuppression and Suppressing Oxidative Stress-Induced Melanocyte Damage.",
+            "pubdate": "2024 Aug",
+            "abstract": "Vitiligo is an autoimmune disease characterized by epidermal melanocyte destruction, with abnormal autoimmune responses and excessive oxidative stress as two cardinal mechanisms. Human umbilical mesenchymal stem cells-derived exosomes (hUMSCs-Exos) are regarded as promising therapeutic choice for autoimmune diseases due to potent immunosuppressive and anti-oxidative properties, which can be potentiated under 3D cell culture condition. Nevertheless, whether exosomes derived from 3D spheroids of hUMSCs (3D-Exos) exhibit considerable therapeutic effect on vitiligo and the underlying mechanism remain elusive. In this study, systemic administration of 3D-Exos showed a remarkable effect in treating mice with vitiligo, as revealed by ameliorated skin depigmentation, less CD8+T cells infiltration, and expanded Treg cells in skin, and 3D-Exos exerted a better effect than 2D-Exos. Mechanistically, 3D-Exos can prominently facilitate the expansion of Treg cells in vitiligo lesion and suppress H2O2-induced melanocytes apoptosis. Forward miRNA profile analysis and molecular experiments have demonstrated that miR-132-3p and miR-125b-5p enriched in 3D-Exos greatly contributed to these biological effects by targeting Sirt1 and Bak1 respectively. In aggregate, 3D-Exos can efficiently ameliorate vitiligo by simultaneously potentiating Treg cells-mediated immunosuppression and suppressing oxidative stress-induced melanocyte damage via the delivery of miR-132-3p and miR-125b-5p. The employment of 3D-Exos will be a promising treament for vitiligo."
+        },
+        {
+            "pmid": "32038496",
+            "title": "Association Between BAK1 Gene rs210138 Polymorphisms and Testicular Germ Cell Tumors: A Systematic Review and Meta-Analysis.",
+            "pubdate": "2020",
+            "abstract": "Background: Several studies including some genome-wide association studies (GWAS) had shown that BAK1 gene rs210138 polymorphisms might be associated with testicular germ cell tumors (TGCT). Here we tried to sum up the association through a systematic review and meta-analysis. Methods: Studies associated with BAK1 rs210138 and TGCT was systematically searched in databases. The effect size was pooled according to ORs and 95% CIs. Results: Our systematic review and meta-analysis comprised 14 articles. Significantly increased risk of TGCT was found in eligible GWAS and follow-up studies, in overall group and its Caucasian subgroup. Conclusions: Compared with adenine (A), BAK1 rs210138 guanine (G) is associated with increased risk of TGCT. Well-planned studies with larger sample size and more subgroups are needed to verify the risk identified in our systematic review and meta-analysis."
+        },
+        {
+            "pmid": "38752369",
+            "title": "Picornavirus VP3 protein induces autophagy through the TP53-BAD-BAX axis to promote viral replication.",
+            "pubdate": "2024 Sep",
+            "abstract": "Macroautophagy/autophagy and apoptosis are pivotal interconnected host cell responses to viral infection, including picornaviruses. Here, the VP3 proteins of picornaviruses were determined to trigger autophagy, with the autophagic flux being triggered by the TP53-BAD-BAX axis. Using foot-and-mouth disease virus (FMDV) as a model system, we unraveled a novel mechanism of how picornavirus hijacks autophagy to bolster viral replication and enhance pathogenesis. FMDV infection induced both autophagy and apoptosis in vivo and in vitro. FMDV VP3 protein facilitated the phosphorylation and translocation of TP53 from the nucleus into the mitochondria, resulting in BAD-mediated apoptosis and BECN1-mediated autophagy. The amino acid Gly129 in VP3 is essential for its interaction with TP53, and crucial for induction of autophagy and apoptosis. VP3-induced autophagy and apoptosis are both essential for FMDV replication, while, autophagy plays a more important role in VP3-mediated pathogenesis. Mutation of Gly129 to Ala129 in VP3 abrogated the autophagic regulatory function of VP3, which significantly decreased the viral replication and pathogenesis of FMDV. This suggested that VP3-induced autophagy benefits viral replication and pathogenesis. Importantly, this Gly is conserved and showed a common function in various picornaviruses. This study provides insight for developing broad-spectrum antivirals and genetic engineering attenuated vaccines against picornaviruses.Abbreviations: 3-MA, 3-methyladenine; ATG, autophagy related; BAD, BCL2 associated agonist of cell death; BAK1, BCL2 antagonist/killer 1; BAX, BCL2 associated X, apoptosis regulator; BBC3/PUMA, BCL2 binding component 3; BCL2, BCL2 apoptosis regulator; BID, BH3 interacting domain death agonist; BIP-V5, BAX inhibitor peptide V5; CFLAR/FLIP, CASP8 and FADD like apoptosis regulator; CPE, cytopathic effects; CQ, chloroquine; CV, coxsackievirus; DAPK, death associated protein kinase; DRAM, DNA damage regulated autophagy modulator; EV71, enterovirus 71; FMDV, foot-and-mouth disease virus; HAV, hepatitis A virus; KD, knockdown; MAP1LC3/LC3, microtubule associated protein 1 light chain 3; MOI, multiplicity of infection; MTOR, mechanistic target of rapamycin kinase; PML, promyelocytic leukemia; PV, poliovirus; SVA, Seneca Valley virus; TCID50, 50% tissue culture infectious doses; TOR, target of rapamycin. TP53/p53, tumor protein p53; WCL, whole-cell lysate."
+        },
+        {
+            "pmid": "29433359",
+            "title": "Piperlongumine restores the balance of autophagy and apoptosis by increasing BCL2 phosphorylation in rotenone-induced Parkinson disease models.",
+            "pubdate": "2018",
+            "abstract": "Parkinson disease (PD) is the second most common neurodegenerative disorder after Alzheimer disease and is caused by genetics, environmental factors and aging, with few treatments currently available. Apoptosis and macroautophagy/autophagy play critical roles in PD pathogenesis; as such, modulating their balance is a potential treatment strategy. BCL2 (B cell leukemia/lymphoma 2) is a key molecule regulating this balance. Piperlongumine (PLG) is an alkaloid extracted from Piper longum L. that has antiinflammatory and anticancer effects. The present study investigated the protective effects of PLG in rotenone-induced PD cell and mouse models. We found that PLG administration (2 and 4 mg/kg) for 4 wk attenuated motor deficits in mice and prevented the loss of dopaminergic neurons in the substantia nigra induced by oral administration of rotenone (10 mg/kg) for 6 wk. PLG improved cell viability and enhanced mitochondrial function in primary neurons and SK-N-SH cells. These protective effects were exerted via inhibition of apoptosis and induction of autophagy through enhancement of BCL2 phosphorylation at Ser70. These results demonstrate that PLG exerts therapeutic effects in a rotenone-induced PD models by restoring the balance between apoptosis and autophagy."
+        },
+        {
+            "pmid": "39305013",
+            "title": "Natural variations of maize ZmLecRK1 determine its interaction with ZmBAK1 and resistance patterns to multiple pathogens.",
+            "pubdate": "2024 Oct 7",
+            "abstract": "Maize (Zea mays) is one of the most important crops in the world, but its yield and quality are seriously affected by diverse diseases. Identifying broad-spectrum resistance genes is crucial for developing effective strategies to control the disease in maize. In a genome-wide study in maize, we identified a G-type lectin receptor kinase ZmLecRK1, as a new resistance protein against Pythium aphanidermatum, one of the causal pathogens of stalk rot in maize. Genetic analysis showed that the specific ZmLecRK1 allele can confer resistance to multiple pathogens in maize. The\u00a0cell death and disease resistance phenotype mediated by the resistant variant of ZmLecRK1 requires the co-receptor ZmBAK1. A naturally occurring A404S variant in the extracellular domain of ZmLecRK1 determines the ZmLecRK1-ZmBAK1 interaction and the formation of ZmLecRK1-related protein complexes. Interestingly, the ZmLecRK1 susceptible variant was found to possess the amino acid S404 that is present in the ancestral variants of ZmLecRK1 and\u00a0conserved among the majority of grass species, while the resistance variant of ZmLecRK1 with A404 is only present in a few maize inbred lines. Substitution of S by A at position 404 in ZmLecRK1-like proteins of sorghum and rice greatly enhances their ability to induce cell death. Further transcriptomic analysis reveals that ZmLecRK1 likely regulates gene expression related to the pathways in cell wall organization or biogenesis in response to pathogen infection. Taken together, these results suggest that the ZmLecRK1 resistance variant enhances its binding affinity to the co-receptor ZmBAK1, thereby enhancing the formation of active complexes for defense in maize. Our work highlights the biotechnological potential for generating disease-resistant crops by precisely modulating the activity of ZmLecRK1 and its homologs through targeted base editing."
+        },
+        {
+            "pmid": "30728391",
+            "title": "Cytotoxicity of eupatorin in MCF-7 and MDA-MB-231 human breast cancer cells via cell cycle arrest, anti-angiogenesis and induction of apoptosis.",
+            "pubdate": "2019 Feb 6",
+            "abstract": "Eupatorin has been reported with in vitro cytotoxic effect on several human cancer cells. However, reports on the mode of action and detail mechanism of eupatorin in vitro in breast cancer disease are limited. Hence, eupatorin's effect on the human breast carcinoma cell line MCF-7 and MDA-MB-231 was investigated. MTT assay showed that eupatorin had cytotoxic effects on MCF-7 and MDA-MB-231 cells but was non-toxic to the normal cells of MCF-10a in a time-dose dependent manner. At 24\u2009h, the eupatorin showed mild cytotoxicity on both MCF-7 and MDA-MB-231 cells with IC50 values higher than 20\u2009\u03bcg/mL. After 48\u2009h, eupatorin at 5\u2009\u03bcg/mL inhibited the proliferation of MCF-7 and MDA-MB-231 cells by 50% while the IC50 of MCF-10a was significantly (p\u2009<\u20090.05) high with 30\u2009\u03bcg/mL. The concentration of eupatorin at 5\u2009\u03bcg/mL induced apoptosis mainly through intrinsic pathway by facilitating higher fold of caspase 9 compared to caspase 8 at 48\u2009h. The cell cycle profile also showed that eupatorin (5\u2009\u03bcg/mL) exerted anti-proliferation activity with the cell cycle arrest of MCF-7 and MDA-MB-231 cells at sub G\u03b8/G1 in a time-dependent manner. In addition, wound healing assay showed an incomplete wound closure of scratched MDA-MB-231 cells, and more than 60% of the MDA-MB-231 cells were prevented to migrate and invade the membrane in the Boyden chamber after 24\u2009h. Eupatorin also inhibited angiogenic sprouting of new blood vessels in ex vivo mouse aorta ring assay. In gene expression assay, eupatorin up-regulated pro-apoptotic genes such as Bak1, HIF1A, Bax, Bad, cytochrome c and SMAC/Diablo and blocked the Phospho-Akt pathway. In conclusion, eupatorin is a potent candidate to induce apoptosis and concurrently inhibit the invasion, migration and angiogenesis of MDA-MB-231 and MCF-7 cells through inhibition of Phospho-Akt pathway and cell cycle blockade."
+        },
+        {
+            "pmid": "30714136",
+            "title": "Targeted OMA1 therapies for cancer.",
+            "pubdate": "2019 Nov 1",
+            "abstract": "The mitochondrial inner membrane proteins OMA1 and OPA1 belong to the BAX/BAK1-dependent apoptotic signaling pathway, which can be regulated by tumor protein p53 and the prohibitins PHB and PHB2 in the context of neoplastic disease. For the most part these proteins have been studied separate from each other. Here, I argue that the OMA1 mechanism of action represents the missing link between p53 and cytochrome c release. The mitochondrial fusion protein OPA1 is cleaved by OMA1 in a stress-dependent manner generating S-OPA1. Excessive S-OPA1 can facilitate outer membrane permeabilization upon BAX/BAK1 activation through its membrane shaping properties. p53 helps outer membrane permeabilization in a 2-step process. First, cytosolic p53 activates BAX/BAK1 at the mitochondrial surface. Then, in a second step, p53 binds to prohibitin thereby releasing the restraint on OMA1. This activates OMA1, which cleaves OPA1 and promotes cytochrome c release. Clearly, OMA1 and OPA1 are not root causes for cancer. Yet many cancer cells rely on this pathway for survival, which can explain why loss of p53 function promotes tumor growth and confers resistance to chemotherapies."
+        },
+        {
+            "pmid": "37532719",
+            "title": "BIK1 protein homeostasis is maintained by the interplay of different ubiquitin ligases in immune signaling.",
+            "pubdate": "2023 Aug 2",
+            "abstract": "Pathogen-associated molecular patterns (PAMPs) trigger plant innate immunity that acts as the first line of inducible defense against pathogen infection. A receptor-like cytoplasmic kinase BOTRYTIS-INDUCED KINASE 1 (BIK1) functions as a signaling hub immediately downstream of multiple pattern recognition receptors (PRRs). It is known that PLANT U-BOX PROTEIN 25 (PUB25) and PUB26 ubiquitinate BIK1 and mediate BIK1 degradation. However, how BIK1 homeostasis is maintained is not fully understood. Here, we show that two closely related ubiquitin ligases, RING DOMAIN LIGASE 1 (RGLG1) and RGLG2, preferentially associate with the hypo-phosphorylated BIK1 and promote the association of BIK1 with the co-receptor for several PRRs, BRI1-ASSOCIATED RECEPTOR KINASE1 (BAK1). PUB25 interacts with RGLG2 and mediates its degradation. In turn, RGLG2 represses the ubiquitin ligase activity of PUB25. RGLG1/2 suppress PUB25-mediated BIK1 degradation, promote BIK1 protein accumulation, and positively regulate immune signaling in a ubiquitin ligase activity-dependent manner. Our work reveals how BIK1 homeostasis is maintained by the interplay of different ubiquitin ligases."
+        },
+        {
+            "pmid": "40902075",
+            "title": "Identification of 4 autophagy-related genetic variants as risk factors for chronic lymphocytic leukemia.",
+            "pubdate": "2025 Dec 9",
+            "abstract": "We investigated the influence of 55\u2009583 autophagy-related single-nucleotide polymorphisms (SNPs) on chronic lymphocytic leukemia (CLL) risk across 4 independent populations comprising 5472 CLL cases and 726\u2009465 controls. We also examined their impact on overall survival (OS), time to first treatment (TTFT), autophagy flux, and immune responses. A meta-analysis of the 4 populations identified, to our knowledge, for the first time, significant associations between CDKN2A (rs3731204) and BCL2 (rs4940571, rs12457371, and rs1026825) SNPs and CLL risk, with CDKN2A showing the strongest association (P = 1.57 \u00d7 10-12). We also validated previously reported associations for FAS, BCL2, and BAK1 SNPs with CLL risk (P = 4.73 \u00d7 10-21 to 3.39 \u00d7 10-9). The CDKN2Ars3731204 and FASrs1926194 SNPs associated with increased CDKN2A and ACTA2 messenger RNA expression levels in the whole blood and/or lymphocytes (P = 5.1 \u00d7 10-7, P = 1.58 \u00d7 10-21, and P = 7.8 \u00d7 10-41), although no significant effect on autophagy flux was observed. However, associations were found between CDKN2A, BCL2, and FAS SNPs and various T-cell subsets, cytokine production, and circulating concentrations of interferon gamma, tumor necrosis factor-related apoptosis-inducing ligand, CD40, chemokine ligand 20, and interleukin-2 receptor subunit \u03b2 proteins (P \u2264 .005). No significant association was detected between autophagy variants and OS or TTFT, suggesting that these variants drive disease initiation rather than progression. In conclusion, this study identified 4 novel associations for CLL and provided insights into the biological pathways that influence CLL development."
+        },
+        {
+            "pmid": "39299144",
+            "title": "Novel structural insights at the extracellular plant-pathogen interface.",
+            "pubdate": "2024 Dec",
+            "abstract": "Plant pathogens represent a critical threat to global agriculture and food security, particularly under the pressures of climate change and reduced agrochemical use. Most plant pathogens initially colonize the extracellular space or apoplast and understanding the host-pathogen interactions that occur here is vital for engineering sustainable disease resistance in crops. Structural biology has played important roles in elucidating molecular mechanisms underpinning plant-pathogen interactions but only few studies have reported structures of extracellular complexes. This article highlights these resolved extracellular complexes by describing the insights gained from the solved structures of complexes consisting of CERK1-chitin, FLS2-flg22-BAK1, RXEG1-XEG1-BAK1 and PGIP2-FpPG. Finally, we discuss the potential of AI-based structure prediction platforms like AlphaFold as an alternative hypothesis generator to rapidly advance our molecular understanding of plant pathology and develop novel strategies to increase crop resilience against disease."
+        },
+        {
+            "pmid": "36583235",
+            "title": "Deletion of Bak1 alleviates microglial necroptosis and neuroinflammation after experimental subarachnoid hemorrhage.",
+            "pubdate": "2023 Mar",
+            "abstract": "Microglial necroptosis exacerbates neurodegenerative diseases, central nervous system (CNS) injury, and demonstrates a proinflammatory process, but its contribution to subarachnoid hemorrhage (SAH) is poorly characterized. BCL-2 homologous antagonist-killer protein (Bak1), a critical regulatory molecule of endogenous apoptosis, can be involved in the pathologic process of necroptosis by regulating mitochondrial permeability. In this study, we revealed microglia undergo necroptosis after SAH in vivo and vitro. Western blot revealed that Bak1 was elevated at 24\u2009h after SAH. Knocked down of Bak1 by adeno-associated virus attenuates microglial necroptosis, alleviates neuroinflammation, and improves neurologic function after SAH in mice. Furthermore, oxyhemoglobin (10\u00a0\u03bcM) induced necroptosis in BV2 microglia, increasing Bak1 expression and mediating proinflammatory phenotype transformation, exacerbating oxidative stress and neuroinflammation. Abrogating BV2 Bak1 could reduce necroptosis by down-regulating the expression of phosphorylated pseudokinase mixed lineage kinase domain-like protein (p-MLKL), then down-regulating proinflammatory phenotype gene expression. RNA-Seq showed that disrupting BV2 Bak1 down-regulates multiple immune and inflammatory pathways and ameliorates cell injury by elevating thrombospondin 1 (THBS1) expression. In summary, we identified a critical regulatory role for Bak1 in microglial necroptosis and neuroinflammation after SAH. Bak1 is expected to be a potential target for the treatment strategy of SAH."
+        },
+        {
+            "pmid": "38579538",
+            "title": "Association mechanism between Arabidopsis immune coreceptor BAK1 and Pseudomonas syringae effector HopF2.",
+            "pubdate": "2024 May 28",
+            "abstract": "Brassinosteroid activated kinase 1 (BAK1) is a cell-surface coreceptor which plays multiple roles in innate immunity of plants. HopF2 is an effector secreted by the bacterial pathogen Pseudomonas syringae pv. tomato DC3000 into Arabidopsis and suppresses host immune system through interaction with BAK1 as well as its downstream kinase MKK5. The association mechanism of HopF2 to BAK1 remains unclear, which prohibits our understanding and subsequent interfering of their interaction for pathogen management. Herein, we found the kinase domain of BAK1 (BAK1-KD) is sufficient for HopF2 association. With a combination of hydrogen/deuterium exchange mass spectrometry and mutational assays, we found a region of BAK1-KD N-lobe and a region of HopF2 head subdomain are critical for intermolecular interaction, which is also supported by unbiased protein-protein docking with ClusPro and kinase activity assay. Collectively, this research presents the interaction mechanism between Arabidopsis BAK1 and P. syringae HopF2, which could pave the way for bactericide development that blocking the functioning of HopF2 toward BAK1."
+        },
+        {
+            "pmid": "28842532",
+            "title": "The Arabidopsis Leucine-Rich Repeat Receptor Kinase BIR3 Negatively Regulates BAK1 Receptor Complex Formation and Stabilizes BAK1.",
+            "pubdate": "2017 Sep",
+            "abstract": "BAK1 is a coreceptor and positive regulator of multiple ligand binding leucine-rich repeat receptor kinases (LRR-RKs) and is involved in brassinosteroid (BR)-dependent growth and development, innate immunity, and cell death control. The BAK1-interacting LRR-RKs BIR2 and BIR3 were previously identified by proteomics analyses of in vivo BAK1 complexes. Here, we show that BAK1-related pathways such as innate immunity and cell death control are affected by BIR3 in Arabidopsis thaliana BIR3 also has a strong negative impact on BR signaling. BIR3 directly interacts with the BR receptor BRI1 and other ligand binding receptors and negatively regulates BR signaling by competitive inhibition of BRI1. BIR3 is released from BAK1 and BRI1 after ligand exposure and directly affects the formation of BAK1 complexes with BRI1 or FLAGELLIN SENSING2. Double mutants of bak1 and bir3 show spontaneous cell death and constitutive activation of defense responses. BAK1 and its closest homolog BKK1 interact with and are stabilized by BIR3, suggesting that bak1 bir3 double mutants mimic the spontaneous cell death phenotype observed in bak1 bkk1 mutants via destabilization of BIR3 target proteins. Our results provide evidence for a negative regulatory mechanism for BAK1 receptor complexes in which BIR3 interacts with BAK1 and inhibits ligand binding receptors to prevent BAK1 receptor complex formation."
+        },
+        {
+            "pmid": "40307620",
+            "title": "Genetic disruption of the circadian gene Bmal1 in the intestinal epithelium reduces colonic inflammation.",
+            "pubdate": "2025 Jun",
+            "abstract": "Disruption of the circadian clock is associated with the development of inflammatory bowel disease (IBD), but the underlying mechanisms remain unclear. Here, we observe that mice in the early active phase (Zeitgeber time 12, ZT12) of the circadian clock are more tolerant to dextran sodium sulfate (DSS)-induced colitis, compared to those in the early resting phase (ZT0). The expression of the circadian gene Bmal1 peaks in the early resting phase and declines in the early active phase. Bmal1 knockout in the intestinal epithelium reduces DSS-induced inflammatory symptoms. Mechanistically, BMAL1 promotes apoptosis by binding to apoptosis-related genes, including Bax, p53, and Bak1, and promotes their expression. Intriguingly, we observe circadian apoptotic rhythms in the homeostatic intestinal epithelium, while Bmal1 deletion reduces cell apoptosis. Consistently, reducing Bmal1 expression by the REV-ERB\u03b1 agonist SR9009 has\u00a0the best therapeutic efficacy against DSS-induced colitis at ZT0. Collectively, our data demonstrate that the Bmal1-centered circadian clock is involved in intestinal injury repair."
+        },
+        {
+            "pmid": "32518871",
+            "title": "APOL1 Kidney-Risk Variants Induce Mitochondrial Fission.",
+            "pubdate": "2020 Jun",
+            "abstract": "APOL1 G1 and G2 nephropathy-risk variants cause mitochondrial dysfunction and contribute to kidney disease. Analyses were performed to determine the genetic regulation of APOL1 and elucidate potential mechanisms in APOL1-nephropathy."
+        },
+        {
+            "pmid": "35274138",
+            "title": "MiR-29a regulates cardiomyocyte apoptosis by targeting Bak1 in diabetic cardiomyopathy.",
+            "pubdate": "2022 May 27",
+            "abstract": "This study sought to investigate the association between microRNA-29a (miR-29a) and cardiomyocyte apoptosis in diabetic cardiomyopathy (DCM). DCM rat model was established by treating rats with streptozotocin (STZ), followed by injection of NC or miR-29a-3p mimics into the myocardium of rats. High glucose (HG)-treated H9c2 cells were transfected with NC and miR-29a-3p mimics. DCM rats presented elevated levels of blood glucose, HbA1c, blood pressure, urine output, decreased body weight and cardiac contractile function after modeling. MiR-29a was lowly expressed in STZ-treated rats and HG-treated H9c2 cells. Upregulation of miR-29a improved cardiac structure and function and attenuated, alleviated myocardial histological abnormalities and fibrosis and lowered cardiomyocyte apoptosis in DCM rats. Meanwhile, HG promoted H9c2 cell apoptosis, while miR-29a overexpression attenuated the function of HG. Compared with control group, the protein expression of Bax, cleaved-caspase3 and Bak1 in DCM and HG groups were significantly upregulated, and the expression of Bcl-2 and Mcl-1 was downregulated, while miR-29a overexpression exerted opposite effect. Bioinformatics prediction method and western blot revealed that miR-29a directly targeted Bak1 and downregulated Bak1 expression. Overall, miR-29a regulated STZ- and HG-induced cardiomyocyte apoptosis by targeting Bak1, providing a novel understanding of the pathogenesis of DCM."
+        },
+        {
+            "pmid": "35629883",
+            "title": "Untargeted Metabolomics Profiling of Arabidopsis WT, lbr-2-2 and bak1-4 Mutants Following Treatment with Two LPS Chemotypes.",
+            "pubdate": "2022 Apr 22",
+            "abstract": "Plants perceive pathogenic threats from the environment that have evaded preformed barriers through pattern recognition receptors (PRRs) that recognise microbe-associated molecular patterns (MAMPs). The perception of and triggered defence to lipopolysaccharides (LPSs) as a MAMP is well-studied in mammals, but little is known in plants, including the PRR(s). Understanding LPS-induced secondary metabolites and perturbed metabolic pathways in Arabidopsis will be key to generating disease-resistant plants and improving global plant crop yield. Recently, Arabidopsis LPS-binding protein (LBP) and bactericidal/permeability-increasing protein (BPI)-related proteins (LBP/BPI related-1) and (LBP/BPI related-2) were shown to perceive LPS from Pseudomonas aeruginosa and trigger defence responses. In turn, brassinosteroid insensitive 1 (BRI1)-associated receptor kinase 1 (BAK1) is a well-established co-receptor for several defence-related PRRs in plants. Due to the lack of knowledge pertaining to LPS perception in plants and given the involvement of the afore-mentioned proteins in MAMPs recognition, in this study, Arabidopsis wild type (WT) and mutant (lbr2-2 and bak1-4) plants were pressure-infiltrated with LPSs purified from Pseudomonas syringae pv. tomato DC3000 (Pst) and Xanthomonas campestris pv. campestris 8004 (Xcc). Metabolites were extracted from the leaves at four time points over a 24 h period and analysed by UHPLC-MS, generating distinct metabolite profiles. Data analysed using unsupervised and supervised multivariate data analysis (MVDA) tools generated results that reflected time- and treatment-related variations after both LPS chemotypes treatments. Forty-five significant metabolites were putatively annotated and belong to the following groups: glucosinolates, hydroxycinnamic acid derivatives, flavonoids, lignans, lipids, oxylipins, arabidopsides and phytohormones, while metabolic pathway analysis (MetPA) showed enrichment of flavone and flavanol biosynthesis, phenylpropanoid biosynthesis, alpha-linolenic acid metabolism and glucosinolate biosynthesis. Distinct metabolite accumulations depended on the LPS chemotype and the genetic background of the lbr2-2 and bak1-4 mutants. This study highlights the role of LPSs in the reprogramming Arabidopsis metabolism into a defensive state, and the possible role of LBR and BAK1 proteins in LPSs perception and thus plant defence against pathogenic bacteria."
+        }
+    ],
+    "pubmed_pmids": [
+        "29066854",
+        "26805783",
+        "25705162",
+        "27401010",
+        "32467347",
+        "27221652",
+        "24960647",
+        "36739256",
+        "38111039",
+        "29475962",
+        "26773364",
+        "16961585",
+        "40109256",
+        "22130700",
+        "29125379",
+        "21731431",
+        "35073811",
+        "33170592",
+        "34375974",
+        "35068286",
+        "34102655",
+        "26232171",
+        "2293505",
+        "27734765",
+        "32425384",
+        "23407717",
+        "26299070",
+        "29212120",
+        "36258728",
+        "18665919",
+        "36131021",
+        "37055935",
+        "12150929",
+        "38887870",
+        "32038496",
+        "38752369",
+        "29433359",
+        "39305013",
+        "30728391",
+        "30714136",
+        "37532719",
+        "40902075",
+        "39299144",
+        "36583235",
+        "38579538",
+        "28842532",
+        "40307620",
+        "32518871",
+        "35274138",
+        "35629883"
+    ],
+    "llm_raw_response": "Let me analyze the evidence for a genetic association between BAK1 and platelets.\n\n## Step-by-step analysis:\n\n**1. Search for direct genetic association studies in humans:**\n- PMID 29066854: GWAS in 5,901 Dutch individuals - replicated BAK1 locus for platelet count\n- PMID 26805783: GWAS in Hispanic/Latino Americans - identified ZBTB9-BAK1 association with platelet count\n- PMID 25705162: GWAS in Korean population - identified BAK1 gene association with platelet count (p = 1.36 \u00d7 10\u207b\u2077)\n\nThese are three independent, large-scale GWAS studies in different populations showing consistent associations between BAK1 variants and platelet count.\n\n**2. Functional/mechanistic studies:**\nMultiple papers (PMIDs 27221652, 36739256, 22130700, 29125379, 26773364, 21731431, 35073811, 33170592, 34375974, 34102655, 35068286) demonstrate that BAK1 (also called Bak) is a pro-apoptotic BCL-2 family member that regulates platelet lifespan and apoptosis. BCL-XL restrains BAK, and when BAK is activated, it triggers intrinsic apoptosis in platelets.\n\n**3. Assessment:**\n- The GWAS studies provide **human genetic evidence** linking BAK1 variants to platelet count variation\n- Multiple independent populations replicate the association\n- The functional studies explain the biological mechanism (BAK-mediated apoptosis regulates platelet lifespan)\n- This meets criteria for \"Existing\" or \"Established\"\n\n**4. Distinction between Existing vs. Established:**\nThe evidence shows consistent replication across populations and clear mechanistic understanding. However, the GWAS studies identify associations with platelet count (a quantitative trait), not a disease phenotype. The association is well-established but not necessarily causal in a disease context. This fits \"Existing\" - credible association with clear biological relevance, but not necessarily disease causation.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple independent genome-wide association studies in diverse human populations (Dutch, Hispanic/Latino, and Korean cohorts) have identified significant associations between BAK1 genetic variants and platelet count. These findings are supported by extensive functional evidence demonstrating that BAK1, a pro-apoptotic BCL-2 family member, directly regulates platelet lifespan through intrinsic apoptosis pathways. The consistent replication across populations and clear mechanistic understanding establish a credible genetic association, though the evidence primarily concerns platelet count variation rather than a specific disease phenotype.</justification>\n  <pmids>\n    <pmid>29066854</pmid>\n    <pmid>26805783</pmid>\n    <pmid>25705162</pmid>\n    <pmid>27221652</pmid>\n    <pmid>36739256</pmid>\n    <pmid>22130700</pmid>\n    <pmid>29125379</pmid>\n    <pmid>26773364</pmid>\n    <pmid>34102655</pmid>\n    <pmid>35068286</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "Multiple independent genome-wide association studies in diverse human populations (Dutch, Hispanic/Latino, and Korean cohorts) have identified significant associations between BAK1 genetic variants and platelet count. These findings are supported by extensive functional evidence demonstrating that BAK1, a pro-apoptotic BCL-2 family member, directly regulates platelet lifespan through intrinsic apoptosis pathways. The consistent replication across populations and clear mechanistic understanding establish a credible genetic association, though the evidence primarily concerns platelet count variation rather than a specific disease phenotype.",
+        "pmids": [
+            "29066854",
+            "26805783",
+            "25705162",
+            "27221652",
+            "36739256",
+            "22130700",
+            "29125379",
+            "26773364",
+            "34102655",
+            "35068286"
+        ]
+    },
+    "api_response": {
+        "gene_name": "BAK1",
+        "gene_aliases": [
+            "BAK",
+            "BCL2L7",
+            "CDN1"
+        ],
+        "phenotype": "platelets",
+        "synonyms": [
+            "thrombocytes",
+            "blood platelets",
+            "platelet count",
+            "thrombocyte count",
+            "platelet number"
+        ],
+        "verdict": "Existing",
+        "justification": "Multiple independent genome-wide association studies in diverse human populations (Dutch, Hispanic/Latino, and Korean cohorts) have identified significant associations between BAK1 genetic variants and platelet count. These findings are supported by extensive functional evidence demonstrating that BAK1, a pro-apoptotic BCL-2 family member, directly regulates platelet lifespan through intrinsic apoptosis pathways. The consistent replication across populations and clear mechanistic understanding establish a credible genetic association, though the evidence primarily concerns platelet count variation rather than a specific disease phenotype.",
+        "articles_found": 50,
+        "cited_articles": [
+            {
+                "pmid": "29066854",
+                "title": "2SNP heritability and effects of genetic variants for neutrophil-to-lymphocyte and platelet-to-lymphocyte ratio.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29066854/"
+            },
+            {
+                "pmid": "26805783",
+                "title": "Genome-wide Association Study of Platelet Count Identifies Ancestry-Specific Loci in Hispanic/Latino Americans.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/26805783/"
+            },
+            {
+                "pmid": "25705162",
+                "title": "Genome-wide association study identifies candidate Loci associated with platelet count in koreans.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25705162/"
+            },
+            {
+                "pmid": "27221652",
+                "title": "Loss of PUMA (BBC3) does not prevent thrombocytopenia caused by the loss of BCL-XL (BCL2L1).",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27221652/"
+            },
+            {
+                "pmid": "36739256",
+                "title": "Platelet intrinsic apoptosis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36739256/"
+            },
+            {
+                "pmid": "22130700",
+                "title": "Platelet life span and apoptosis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/22130700/"
+            },
+            {
+                "pmid": "29125379",
+                "title": "Bcl-x(L)/Bak interaction and regulation by miRNA let-7b in the intrinsic apoptotic pathway of stored platelets.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29125379/"
+            },
+            {
+                "pmid": "26773364",
+                "title": "Lovastatin induces platelet apoptosis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/26773364/"
+            },
+            {
+                "pmid": "34102655",
+                "title": "Apoptosis in platelets from adult patients with chronic idiopathic thrombocytopenic purpura.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34102655/"
+            },
+            {
+                "pmid": "35068286",
+                "title": "Akt pathway activation reduces platelet apoptosis and contributes to the increase of platelet counts in solid tumor patients.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35068286/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "34662886",
+                "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                "abstract": "",
+                "year": "2021 Nov",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "19820697",
+                "title": "A genome-wide meta-analysis identifies 22 loci associated with eight hematological parameters in the HaemGen consortium.",
+                "abstract": "",
+                "year": "2009 Nov",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "31217584",
+                "title": "Genetic analyses of diverse populations improves discovery for complex traits.",
+                "abstract": "",
+                "year": "2019 Jun",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "29403010",
+                "title": "Genetic analysis of quantitative traits in the Japanese population links cell types to complex human diseases.",
+                "abstract": "",
+                "year": "2018 Mar",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "27863252",
+                "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                "abstract": "",
+                "year": "2016 Nov 17",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34553764",
+                "title": "Whole genome sequence analysis of platelet traits in the NHLBI Trans-Omics for Precision Medicine (TOPMed) initiative.",
+                "abstract": "",
+                "year": "2022 Feb 3",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.02805,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000944,
+                "output_cost": 0.0013100000000000002,
+                "total_cost": 0.002254
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.020319,
+                "output_cost": 0.003965,
+                "total_cost": 0.024284
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.001132,
+                "output_cost": 0.00038,
+                "total_cost": 0.0015119999999999999
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000030110",
+            "traits_count": 117,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_BAK1_platelets.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.6910359809598028,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.67413546379908,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.5460820811119133,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.5032051393041804,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007745",
+                    "name": "lactate measurement",
+                    "score": 0.48579995807578996,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803539",
+                    "name": "basophil measurement",
+                    "score": 0.480797990369728,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004468",
+                    "name": "glucose measurement",
+                    "score": 0.47804495192617263,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000095",
+                    "name": "chronic lymphocytic leukemia",
+                    "score": 0.470091184131047,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006312",
+                    "name": "mitochondrial DNA measurement",
+                    "score": 0.45465692234020433,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000094",
+                    "name": "B-cell acute lymphoblastic leukemia",
+                    "score": 0.4263727496598025,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010112",
+                    "name": "acetate measurement",
+                    "score": 0.424547227776274,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.4163249639897749,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007984",
+                    "name": "platelet component distribution width",
+                    "score": 0.40683765511400805,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0022257",
+                    "name": "cholesteryl esters to total lipids in very large HDL percentage ",
+                    "score": 0.40466721984862764,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.4016711632704367,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021900",
+                    "name": "cholesterol in large HDL measurement ",
+                    "score": 0.38724621213298305,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004732",
+                    "name": "lipoprotein measurement",
+                    "score": 0.38578684355828025,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022312",
+                    "name": "total lipids in very large HDL measurement ",
+                    "score": 0.385475160434106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022159",
+                    "name": "cholesterol esters in large HDL measurement",
+                    "score": 0.3831694580840263,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012775",
+                    "name": "thrombocytopenia 4",
+                    "score": 0.3662727961119342,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_2050115",
+                    "name": "HDL particle size",
+                    "score": 0.3556342764486579,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022243",
+                    "name": "cholesterol to total lipids in very large HDL percentage ",
+                    "score": 0.3548979459261987,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009283",
+                    "name": "potassium measurement",
+                    "score": 0.35461721798700196,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000685",
+                    "name": "rheumatoid arthritis",
+                    "score": 0.35407121473717684,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002243",
+                    "name": "hemorrhagic disease",
+                    "score": 0.35375352867451115,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001663",
+                    "name": "prostate carcinoma",
+                    "score": 0.34328693164922097,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003958",
+                    "name": "sunburn",
+                    "score": 0.3412738431726986,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001486",
+                    "name": "primary biliary cirrhosis",
+                    "score": 0.3412596346767079,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004503",
+                    "name": "hematological measurement",
+                    "score": 0.3404669988585087,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000183",
+                    "name": "Hodgkins lymphoma",
+                    "score": 0.33800573082124136,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001378",
+                    "name": "multiple myeloma",
+                    "score": 0.3376374097272336,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020946",
+                    "name": "phospholipids:total lipids ratio",
+                    "score": 0.3371490892507444,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007994",
+                    "name": "neutrophil percentage of granulocytes",
+                    "score": 0.3343345018455293,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007996",
+                    "name": "eosinophil percentage of granulocytes",
+                    "score": 0.3343345018455293,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010968",
+                    "name": "phosphate measurement",
+                    "score": 0.33362947407160154,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022234",
+                    "name": "cholesterol to total lipids in large HDL percentage ",
+                    "score": 0.33004700557279126,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022273",
+                    "name": "free cholesterol in very large HDL measurement ",
+                    "score": 0.3296620076495479,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010972",
+                    "name": "blood phosphate measurement",
+                    "score": 0.329509274578401,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.3262761105873379,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022248",
+                    "name": "cholesteryl esters to total lipids in large HDL percentage ",
+                    "score": 0.32156117684682617,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000566",
+                    "name": "Testicular Germ Cell Tumor",
+                    "score": 0.31748377737937283,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004838",
+                    "name": "calcium measurement",
+                    "score": 0.31289767696012544,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005088",
+                    "name": "testicular carcinoma",
+                    "score": 0.31170528563420125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.3106916648698096,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.30977079339789415,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.29626224206411406,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008446",
+                    "name": "platelet-to-lymphocyte ratio",
+                    "score": 0.28455487092693255,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0022285",
+                    "name": "free cholesterol to total lipids in small HDL percentage ",
+                    "score": 0.28450742115892635,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022288",
+                    "name": "free cholesterol to total lipids in very large HDL percentage ",
+                    "score": 0.28450742115892635,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050062",
+                    "name": "serum alanine aminotransferase amount",
+                    "score": 0.2832269382830361,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022229",
+                    "name": "cholesterol in very large HDL measurement ",
+                    "score": 0.28291780987336484,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007805",
+                    "name": "HDL cholesterol change measurement",
+                    "score": 0.2815620990690895,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022298",
+                    "name": "phospholipids in very large HDL measurement ",
+                    "score": 0.28043918731230266,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000400",
+                    "name": "diabetes mellitus",
+                    "score": 0.2744134630512201,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.2589734716667662,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000612",
+                    "name": "myocardial infarction",
+                    "score": 0.25397692131404137,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022237",
+                    "name": "cholesterol to total lipids in medium HDL percentage ",
+                    "score": 0.24781663471831533,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022295",
+                    "name": "phospholipids in medium HDL measurement ",
+                    "score": 0.24781663471831533,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021903",
+                    "name": "cholesterol in medium HDL measurement ",
+                    "score": 0.24781663471831533,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022251",
+                    "name": "cholesteryl esters to total lipids in medium HDL percentage ",
+                    "score": 0.24781663471831533,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009468",
+                    "name": "jaw disease",
+                    "score": 0.23979403325107745,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003767",
+                    "name": "inflammatory bowel disease",
+                    "score": 0.235573203241528,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.22985441561668862,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010576",
+                    "name": "liver fibrosis measurement",
+                    "score": 0.21954761455445512,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004980",
+                    "name": "appendicular lean mass",
+                    "score": 0.21131300390861482,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0800001",
+                    "name": "intracranial germ cell tumor",
+                    "score": 0.19499173760707572,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.19055921761137887,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000676",
+                    "name": "psoriasis",
+                    "score": 0.19031749403760026,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006864",
+                    "name": "breastfeeding duration",
+                    "score": 0.1857935978761954,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007874",
+                    "name": "gut microbiome measurement",
+                    "score": 0.1857935978761954,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.18343166947241835,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0022188",
+                    "name": "concentration of large HDL particles measurement",
+                    "score": 0.18061834596248613,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005090",
+                    "name": "schizophrenia",
+                    "score": 0.17868333268680195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004324",
+                    "name": "body weights and measures",
+                    "score": 0.16948210129244215,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.1689381912544466,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002009",
+                    "name": "major depressive disorder",
+                    "score": 0.1689381912544466,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005147",
+                    "name": "type 1 diabetes mellitus",
+                    "score": 0.16335844807692662,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004979",
+                    "name": "asthma",
+                    "score": 0.14871328248905555,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002381",
+                    "name": "Aphasia",
+                    "score": 0.1486348783009563,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803650",
+                    "name": "staphylococcus seropositivity",
+                    "score": 0.14674533557793465,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004985",
+                    "name": "bipolar disorder",
+                    "score": 0.1408541847387141,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.09937517685110651,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.09901091217961991,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000544",
+                    "name": "infection",
+                    "score": 0.09449255483749305,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.09253407970813597,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000479",
+                    "name": "essential thrombocythemia",
+                    "score": 0.08438801611943138,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.0813963935759968,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008903",
+                    "name": "lung cancer",
+                    "score": 0.08071137212576932,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.07931832946037984,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002503",
+                    "name": "cardiac hypertrophy",
+                    "score": 0.07814560705166526,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000713",
+                    "name": "subarachnoid hemorrhage",
+                    "score": 0.07767336612623484,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.07520467895328749,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015372",
+                    "name": "autosomal dominant macrothrombocytopenia",
+                    "score": 0.07345769191713133,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.06676078823703244,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001873",
+                    "name": "Thrombocytopenia",
+                    "score": 0.06597217540366068,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0008554",
+                    "name": "thrombocythemia 1",
+                    "score": 0.06426993672966964,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0030867",
+                    "name": "thrombocytopenia 7",
+                    "score": 0.06354556021448762,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.062484272446730355,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008170",
+                    "name": "ovarian cancer",
+                    "score": 0.061107948179835066,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010745",
+                    "name": "beta-thalassemia-X-linked thrombocytopenia syndrome",
+                    "score": 0.06066283734794695,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_231393",
+                    "name": "Beta-thalassemia - X-linked thrombocytopenia",
+                    "score": 0.06066283734794695,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050200",
+                    "name": "prostate specific antigen amount",
+                    "score": 0.05928486140662244,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.05904330833488325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002272",
+                    "name": "reticulocyte amount",
+                    "score": 0.058307674848444395,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011173",
+                    "name": "thrombocythemia 2",
+                    "score": 0.05823839350121532,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008332",
+                    "name": "platelet-type von Willebrand disease",
+                    "score": 0.057425317820908955,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030996",
+                    "name": "bleeding disorder, platelet-type, 24",
+                    "score": 0.055658726115516095,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000653",
+                    "name": "sarcopenia",
+                    "score": 0.05506739834802056,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_71202",
+                    "name": "Rare hemorrhagic disorder due to a constitutional platelet anomaly",
+                    "score": 0.05373691087115565,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014078",
+                    "name": "platelet-type bleeding disorder 15",
+                    "score": 0.05342646379322048,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000199",
+                    "name": "oral squamous cell carcinoma",
+                    "score": 0.052869528049738365,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957572",
+                    "name": "thrombocytopenia 9",
+                    "score": 0.052591213321633065,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040420",
+                    "name": "level of ubiquitin-conjugating enzyme E2 D1 in blood serum",
+                    "score": 0.051856857960751714,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0031332",
+                    "name": "Glanzmann thrombasthenia 1",
+                    "score": 0.05173748385731141,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004555",
+                    "name": "glycoprotein measurement",
+                    "score": 0.050649124787201585,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012031",
+                    "name": "platelet-type bleeding disorder 10",
+                    "score": 0.050410692178993334,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013794",
+                    "name": "thrombocythemia 3",
+                    "score": 0.050026329130121235,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "34662886",
+                    "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2021 Nov",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "19820697",
+                    "title": "A genome-wide meta-analysis identifies 22 loci associated with eight hematological parameters in the HaemGen consortium.",
+                    "abstract": "",
+                    "year": "2009 Nov",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "31217584",
+                    "title": "Genetic analyses of diverse populations improves discovery for complex traits.",
+                    "abstract": "",
+                    "year": "2019 Jun",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "29403010",
+                    "title": "Genetic analysis of quantitative traits in the Japanese population links cell types to complex human diseases.",
+                    "abstract": "",
+                    "year": "2018 Mar",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "27863252",
+                    "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                    "abstract": "",
+                    "year": "2016 Nov 17",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34553764",
+                    "title": "Whole genome sequence analysis of platelet traits in the NHLBI Trans-Omics for Precision Medicine (TOPMed) initiative.",
+                    "abstract": "",
+                    "year": "2022 Feb 3",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "platelet count\nplatelet crit\nplatelet component distribution width\nthrombocytopenia 4\nplatelet-to-lymphocyte ratio\nplatelet volume\nessential thrombocythemia\nautosomal dominant macrothrombocytopenia\nThrombocytopenia\nthrombocythemia 1",
+                "input_tokens": 1132,
+                "output_tokens": 76
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.6910359809598028,
+        "raw_response": "Let me analyze the evidence for a genetic association between BAK1 and platelets.\n\n## Step-by-step analysis:\n\n**1. Search for direct genetic association studies in humans:**\n- PMID 29066854: GWAS in 5,901 Dutch individuals - replicated BAK1 locus for platelet count\n- PMID 26805783: GWAS in Hispanic/Latino Americans - identified ZBTB9-BAK1 association with platelet count\n- PMID 25705162: GWAS in Korean population - identified BAK1 gene association with platelet count (p = 1.36 \u00d7 10\u207b\u2077)\n\nThese are three independent, large-scale GWAS studies in different populations showing consistent associations between BAK1 variants and platelet count.\n\n**2. Functional/mechanistic studies:**\nMultiple papers (PMIDs 27221652, 36739256, 22130700, 29125379, 26773364, 21731431, 35073811, 33170592, 34375974, 34102655, 35068286) demonstrate that BAK1 (also called Bak) is a pro-apoptotic BCL-2 family member that regulates platelet lifespan and apoptosis. BCL-XL restrains BAK, and when BAK is activated, it triggers intrinsic apoptosis in platelets.\n\n**3. Assessment:**\n- The GWAS studies provide **human genetic evidence** linking BAK1 variants to platelet count variation\n- Multiple independent populations replicate the association\n- The functional studies explain the biological mechanism (BAK-mediated apoptosis regulates platelet lifespan)\n- This meets criteria for \"Existing\" or \"Established\"\n\n**4. Distinction between Existing vs. Established:**\nThe evidence shows consistent replication across populations and clear mechanistic understanding. However, the GWAS studies identify associations with platelet count (a quantitative trait), not a disease phenotype. The association is well-established but not necessarily causal in a disease context. This fits \"Existing\" - credible association with clear biological relevance, but not necessarily disease causation.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple independent genome-wide association studies in diverse human populations (Dutch, Hispanic/Latino, and Korean cohorts) have identified significant associations between BAK1 genetic variants and platelet count. These findings are supported by extensive functional evidence demonstrating that BAK1, a pro-apoptotic BCL-2 family member, directly regulates platelet lifespan through intrinsic apoptosis pathways. The consistent replication across populations and clear mechanistic understanding establish a credible genetic association, though the evidence primarily concerns platelet count variation rather than a specific disease phenotype.</justification>\n  <pmids>\n    <pmid>29066854</pmid>\n    <pmid>26805783</pmid>\n    <pmid>25705162</pmid>\n    <pmid>27221652</pmid>\n    <pmid>36739256</pmid>\n    <pmid>22130700</pmid>\n    <pmid>29125379</pmid>\n    <pmid>26773364</pmid>\n    <pmid>34102655</pmid>\n    <pmid>35068286</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "29066854",
+            "26805783",
+            "25705162",
+            "27401010",
+            "32467347",
+            "27221652",
+            "24960647",
+            "36739256",
+            "38111039",
+            "29475962",
+            "26773364",
+            "16961585",
+            "40109256",
+            "22130700",
+            "29125379",
+            "21731431",
+            "35073811",
+            "33170592",
+            "34375974",
+            "35068286",
+            "34102655",
+            "26232171",
+            "2293505",
+            "27734765",
+            "32425384",
+            "23407717",
+            "26299070",
+            "29212120",
+            "36258728",
+            "18665919",
+            "36131021",
+            "37055935",
+            "12150929",
+            "38887870",
+            "32038496",
+            "38752369",
+            "29433359",
+            "39305013",
+            "30728391",
+            "30714136",
+            "37532719",
+            "40902075",
+            "39299144",
+            "36583235",
+            "38579538",
+            "28842532",
+            "40307620",
+            "32518871",
+            "35274138",
+            "35629883"
+        ]
+    }
+}

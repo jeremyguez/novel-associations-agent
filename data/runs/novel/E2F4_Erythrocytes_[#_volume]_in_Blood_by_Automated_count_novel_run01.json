@@ -1,0 +1,560 @@
+{
+    "gene_name": "E2F4",
+    "phenotype": "Erythrocytes [#/volume] in Blood by Automated count",
+    "synonyms": [
+        "Red blood cell count",
+        "RBC count",
+        "Erythrocyte count",
+        "Red cell count",
+        "RBC automated count",
+        "Automated erythrocyte count",
+        "RBCs per microliter",
+        "RBCs per cubic millimeter",
+        "RBC concentration",
+        "Erythrocytes per microliter",
+        "Automated RBC count",
+        "RBC per microliter",
+        "Red blood cells per unit volume"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "27753528",
+            "title": "Novel functions for the transcription factor E2F4 in development and disease.",
+            "pubdate": "2016 Dec",
+            "abstract": "The E2F family of transcription factors is a key determinant of cell proliferation in response to extra- and intra-cellular signals. Within this family, E2F4 is a transcriptional repressor whose activity is critical to engage and maintain cell cycle arrest in G0/G1 in conjunction with members of the retinoblastoma (RB) family. However, recent observations challenge this paradigm and indicate that E2F4 has a multitude of functions in cells besides this cell cycle regulatory role, including in embryonic and adult stem cells, during regenerative processes, and in cancer. Some of these new functions are independent of the RB family and involve direct activation of target genes. Here we review the canonical functions of E2F4 and discuss recent evidence expanding the role of this transcription factor, with a focus on cell fate decisions in tissue homeostasis and regeneration."
+        },
+        {
+            "pmid": "36292945",
+            "title": "E2F4DN Transgenic Mice: A Tool for the Evaluation of E2F4 as a Therapeutic Target in Neuropathology and Brain Aging.",
+            "pubdate": "2022 Oct 11",
+            "abstract": "E2F4 was initially described as a transcription factor with a key function in the regulation of cell quiescence. Nevertheless, a number of recent studies have established that E2F4 can also play a relevant role in cell and tissue homeostasis, as well as tissue regeneration. For these non-canonical functions, E2F4 can also act in the cytoplasm, where it is able to interact with many homeostatic and synaptic regulators. Since E2F4 is expressed in the nervous system, it may fulfill a crucial role in brain function and homeostasis, being a promising multifactorial target for neurodegenerative diseases and brain aging. The regulation of E2F4 is complex, as it can be chemically modified through acetylation, from which we present evidence in the brain, as well as methylation, and phosphorylation. The phosphorylation of E2F4 within a conserved threonine motif induces cell cycle re-entry in neurons, while a dominant negative form of E2F4 (E2F4DN), in which the conserved threonines have been substituted by alanines, has been shown to act as a multifactorial therapeutic agent for Alzheimer's disease (AD). We generated transgenic mice neuronally expressing E2F4DN. We have recently shown using this mouse strain that expression of E2F4DN in 5xFAD mice, a known murine model of AD, improved cognitive function, reduced neuronal tetraploidization, and induced a transcriptional program consistent with modulation of amyloid-\u03b2 (A\u03b2) peptide proteostasis and brain homeostasis recovery. 5xFAD/E2F4DN mice also showed reduced microgliosis and astrogliosis in both the cerebral cortex and hippocampus at 3-6 months of age. Here, we analyzed the immune response in 1 year-old 5xFAD/E2F4DN mice, concluding that reduced microgliosis and astrogliosis is maintained at this late stage. In addition, the expression of E2F4DN also reduced age-associated microgliosis in wild-type mice, thus stressing its role as a brain homeostatic agent. We conclude that E2F4DN transgenic mice represent a promising tool for the evaluation of E2F4 as a therapeutic target in neuropathology and brain aging."
+        },
+        {
+            "pmid": "29662651",
+            "title": "p27(Kip1) regulates alpha-synuclein expression.",
+            "pubdate": "2018 Mar 27",
+            "abstract": "Alpha-synuclein (\u03b1-SYN) is the main component of anomalous protein aggregates (Lewy bodies) that play a crucial role in several neurodegenerative diseases (synucleinopathies) like Parkinson's disease and multiple system atrophy. However, the mechanisms involved in its transcriptional regulation are poorly understood. We investigated here the role of the cyclin-dependent kinase (Cdk) inhibitor and transcriptional regulator p27Kip1 (p27) in the regulation of \u03b1-SYN expression. We observed that selective deletion of p27 by CRISPR/Cas9 technology in neural cells resulted in increased levels of \u03b1-SYN. Knock-down of the member of the same family p21Cip1 (p21) also led to increased \u03b1-SYN levels, indicating that p27 and p21 collaborate in the repression of \u03b1-SYN transcription. We demonstrated that this repression is mediated by the transcription factor E2F4 and the member of the retinoblastoma protein family p130 and that it is dependent of Cdk activity. Chromatin immunoprecipitation analysis revealed specific binding sites for p27, p21 and E2F4 in the proximal \u03b1-SYN gene promoter. Finally, luciferase assays revealed a direct action of p27, p21 and E2F4 in \u03b1-SYN gene expression. Our findings reveal for the first time a negative regulatory mechanism of \u03b1-SYN expression, suggesting a putative role for cell cycle regulators in the etiology of synucleinopathies."
+        },
+        {
+            "pmid": "35421860",
+            "title": "Curcumin Attenuates Hydrocephalus via Activation of E2F Transcription Factor 4.",
+            "pubdate": "2022",
+            "abstract": "Recent studies have shown that curcumin can reduce the symptoms of hydrocephalus. However, the underlying mechanisms remain unclear. Our previous studies demonstrated that E2F transcription factor 4 (E2F4) protein plays an important role in hydrocephalus; hence, we hypothesized that E2F4 may involve in curcumin mediated anti-hydrocephalus benefits."
+        },
+        {
+            "pmid": "35838496",
+            "title": "circ_0041732 Promotes Breast Cancer Progression.",
+            "pubdate": "2022 Oct 4",
+            "abstract": "Breast cancer is quite a prevalent cancer worldwide, and it is the leading cause of cancer-related deaths among female populations worldwide. Increasingly more efforts have been made in exploration of circular RNA functions in various malignancies. In this study, the primary target was to verify the putative influences of circ_0041732 on breast cancer progression and the corresponding regulatory mechanism. In addition to measurement of RNAs and proteins, functional assays were done to examine the changes in cell proliferation and cell cycle, and the potential association among genes was investigated by mechanism assays. According to experimental results, significant upregulation of circ_0041732 was confirmed in breast cancer tissues and cell lines. E2F4 was proved to transcriptionally modulate circ_0041732. Moreover, circ_0041732 was validated to accelerate breast cancer cell proliferation and impede G2-M arrest and cell apoptosis, and the oncogenic role of circ_0041732 in breast cancer was further verified via in vivo experiments. circ_0041732 could sponge miR-541-3p to enhance expression levels of RelA and GLI4, thus activating NF\u03baB and Hedgehog pathways and affecting breast cancer cell proliferation, cell cycle, and apoptosis. In all, E2F4-mediated circ_0041732 could activate RelA/NF\u03baB and GLI4/Hedgehog signaling pathways via modulation on miR-541-3p/RelA/GLI4 to promote breast cancer progression."
+        },
+        {
+            "pmid": "40764600",
+            "title": "OFD1 inhibition induces BRCAness to create a therapeutic vulnerability to PARP inhibition in pancreatic cancer.",
+            "pubdate": "2025 Aug 5",
+            "abstract": "BRCAness is a homologous recombination repair (HRR) deficiency phenotype mimicking BRCA1/2 loss, leading to PARP inhibitor sensitivity in BRCA-associated cancers including pancreatic cancer1-7. However, how to induce BRCAness in BRCA-proficient tumors remains unclear. We identify OFD1 as a positive regulator of BRCA1 in human pancreatic cancer cells and specimens, with its overexpression correlating with poor prognosis. OFD1 depletion impairs HRR and confers synthetic lethality with PARP inhibitors. Mechanistically, OFD1 interacts with E2F4 in the cytosol to prevent assembly of the transcriptional repressor DREAM complex at the BRCA1 promoter. Targeting OFD1 or disrupting its interaction with E2F4 promotes E2F4 nuclear translocation and DREAM complex formation, suppressing BRCA1 expression. OFD1 inhibition synergizes with olaparib in pancreatic cancer xenograft, spontaneous, and patient-derived xenograft models, and in other BRCA-associated cancer models. These findings reveal a mechanism of BRCA1 transcriptional regulation and highlight OFD1 as a therapeutic target to induce BRCAness in BRCA-proficient pancreatic cancer."
+        },
+        {
+            "pmid": "35840663",
+            "title": "E2F4 transcription factor is a prognostic biomarker related to immune infiltration of head and neck squamous cell carcinoma.",
+            "pubdate": "2022 Jul 15",
+            "abstract": "To investigate the relationship between the transcription factor, E2F4, and head and neck squamous cell carcinoma (HNSCC), and to preliminarily explore the signaling pathways and immunological role of E2F4. The mRNA expression of E2F4 in HNSCC was evaluated by searching Gene Expression Omnibus (GEO) and The Cancer Genome Atlas (TCGA) datasets. E2F4 protein expression was analyzed by immunohistochemistry using the CMU1h-ENT database. The association between E2F4 expression and tumor infiltration of immune cells was analyzed. Intracellular signaling by E2F4 was explored using KEGG and GO analysis. The correlation of E2F4 expression with clinical characteristics and its prognostic role were validated and analyzed in TCGA database. From the analysis of GEO and TCGA data, E2F4 expression was found to be up-regulated in HNSCC tumor tissues, and its level was associated with T, Grade, and M staging. Kaplan-Meier curve and Cox analyses indicated that the high expression of E2F4 was related to a poor prognosis. Thus, E2F4 was considered a potential prognostic factor for HNSCC. Immunohistochemical staining showed that E2F4 was mainly localized in the cell nucleus; it was highly expressed in HNSCC tissues, with a significant difference noted from that in pericancerous mucosa tissues. A correlation was observed between the differential expression of E2F4 and the immune infiltration of HNSCC. As revealed by KEGG and GO analysis, differential enrichment was found in the cell cycle, spliceosome, meiosis, microbial polysaccharide synthesis, and WNT signaling pathway, as well as in cyclic adenosine monophosphate, ERBB2, VEGF, GCNP and MYC pathways. E2F4 plays an important role in tumor progression and may be a critical biological prognostic factor for HNSCC. In addition, it functions in the nucleus as a transcription factor, regulates immune cells, and could be a promising molecular target for the diagnosis and treatment of HNSCC."
+        },
+        {
+            "pmid": "34766258",
+            "title": "E2F4-Based Gene Therapy Mitigates the Phenotype of the Alzheimer's Disease Mouse Model 5xFAD.",
+            "pubdate": "2021 Oct",
+            "abstract": "After decades of unfruitful work, no effective therapies are available for Alzheimer's disease (AD), likely due to its complex etiology that requires a multifactorial therapeutic approach. We have recently shown using transgenic mice that E2 factor 4 (E2F4), a transcription factor that regulates cell quiescence and tissue homeostasis, and controls gene networks affected in AD, represents a good candidate for a multifactorial targeting of AD. Here we show that the expression of a dominant negative form of human E2F4 (hE2F4DN), unable to become phosphorylated in a Thr-conserved motif known to modulate E2F4 activity, is an effective and safe AD multifactorial therapeutic agent. Neuronal expression of hE2F4DN in homozygous 5xFAD (h5xFAD) mice after systemic administration of an AAV.PHP.B-hSyn1.hE2F4DN vector reduced the production and accumulation of A\u03b2 in the hippocampus, attenuated reactive astrocytosis and microgliosis, abolished neuronal tetraploidization, and prevented cognitive impairment evaluated by Y-maze and Morris water maze, without triggering side effects. This treatment also reversed other alterations observed in h5xFAD mice such as paw-clasping behavior and body weight loss. Our results indicate that E2F4DN-based gene therapy is a promising therapeutic approach against AD."
+        },
+        {
+            "pmid": "39239750",
+            "title": "Transcription factor E2F4 facilitates SUMOylation to promote HCC progression through interaction with LIN9.",
+            "pubdate": "2024 Oct",
+            "abstract": "SUMOylation plays a crucial role in numerous cellular biological and pathophysiological processes associated with human disease; however, the mechanisms regulating the genes involved in SUMOylation remain unclear. In the present study, E2F transcription factor 4 (E2F4) was identified as an E2F member related to hepatocellular carcinoma (HCC) progression by public database analysis. It was found that E2F4 promoted the proliferation and invasiveness of HCC cells via SUMOylation using Soft agar and Transwell migration assays. Mechanistically, it was demonstrated that E2F4 upregulated the transcript and protein expression levels of baculoviral IAP repeat containing 5, cell division cycle associated 8 and DNA topoisomerase II \u03b1 using western blotting. Furthermore, the interaction between E2F4 with lin\u20119 DREAM multi\u2011vulva class B core complex component (LIN9) was explored by co\u2011immunoprecipitation, immunofluorescence co\u2011localization and bimolecular fluorescence complementation assays. Moreover, it was demonstrated that E2F4 promoted the progression of HCC cells via LIN9. Rescue experiments revealed that LIN9 facilitated the SUMOylation and proliferation of HCC cells, which was prevented by knocking down E2F4 expression. In conclusion, the findings of the present study indicated that E2F4 plays a major role in the proliferation of HCC cells and may be a potential therapeutic target in the future."
+        },
+        {
+            "pmid": "33767277",
+            "title": "Genome-wide transcriptome study in skin biopsies reveals an association of E2F4 with cadasil and cognitive impairment.",
+            "pubdate": "2021 Mar 25",
+            "abstract": "CADASIL is a small vessel disease caused by mutations in NOTCH3 that lead to an odd number of cysteines in the EGF-like repeat domain, causing protein misfolding and aggregation. The main symptoms are migraine, psychiatric disturbances, recurrent strokes and dementia, being executive function characteristically impaired. The molecular pathways altered by this receptor aggregation need to be studied further. A genome-wide transcriptome study (four cases paired with three healthy siblings) was carried out, in addition to a qRT-PCR for validation purposes (ten new cases and eight new controls). To study the expression profile by cell type of the significant mRNAs found, we performed an in situ hybridization (ISH) (nine cases and eight controls) and a research in the Single-nuclei Brain RNA-seq expression browser (SNBREB). Pathway analysis enrichment was carried out with Gene Ontology and Reactome. Neuropsychological tests were performed in five of the qRT-PCR cases. The two most significant differentially expressed mRNAs (BANP, p-value\u2009=\u20097.23\u2009\u00d7\u200910-4 and PDCD6IP, p-value\u2009=\u20098.36\u2009\u00d7\u200910-4) were selected for the validation study by qRT-PCR. Additionally, we selected two more mRNAs (CAMK2G, p-value\u2009=\u20094.52\u2009\u00d7\u200910-3 and E2F4, p-value\u2009=\u20094.77\u2009\u00d7\u200910-3) due to their association with ischemic neuronal death. E2F4 showed differential expression in the genome-wide transcriptome study and in the qRT-PCR (p\u2009=\u20091.23\u2009\u00d7\u200910-3), and it was upregulated in CADASIL cases. Furthermore, higher E2F4 expression was associated with worse executive function (p\u2009=\u20092.04\u2009\u00d7\u200910-2) and attention and information processing speed (IPS) (p\u2009=\u20098.73\u2009\u00d7\u200910-2). In situ hibridization showed E2F4 expression in endothelial and vascular smooth vessel cells. In silico studies indicated that E2F4 is also expressed in brain endothelial cells. Among the most significant pathways analyzed, there was an enrichment of vascular development, cell adhesion and vesicular machinery terms and autophagy process. E2F4 is more highly expressed in the skin biopsy of CADASIL patients compared to controls, and its expression is present in endothelial cells and VSMCs. Further studies are needed to understand whether E2F4 could be useful as a biomarker, to monitor the disease or be used as a therapeutic target."
+        },
+        {
+            "pmid": "24646254",
+            "title": "Activity, regulation, copy number and function in the glyoxalase system.",
+            "pubdate": "2014 Apr",
+            "abstract": "Molecular, catalytic and structural properties of glyoxalase pathway enzymes of many species are now known. Current research has focused on the regulation of activity and expression of Glo1 (glyoxalase I) and Glo2 (glyoxalase II) and their role in health and disease. Human GLO1 has MRE (metal-response element), IRE (insulin-response element), E2F4 (early gene 2 factor isoform 4), AP-2\u03b1 (activating enhancer-binding protein 2\u03b1) and ARE (antioxidant response-element) regulatory elements and is a hotspot for copy number variation. The human Glo2 gene, HAGH (hydroxyacylglutathione hydrolase), has a regulatory p53-response element. Glo1 is linked to healthy aging, obesity, diabetes and diabetic complications, chronic renal disease, cardiovascular disease, other disorders and multidrug resistance in cancer chemotherapy. Mathematical modelling of the glyoxalase pathway predicts that pharmacological levels of increased Glo1 activity markedly decrease cellular methylglyoxal and related glycation, and pharmacological Glo1 inhibition markedly increases cellular methylglyoxal and related glycation. Glo1 inducers are in development to sustain healthy aging and for treatment of vascular complications of diabetes and other disorders, and cell-permeant Glo1 inhibitors are in development for treatment of multidrug-resistant tumours, malaria and potentially pathogenic bacteria and fungi."
+        },
+        {
+            "pmid": "38395384",
+            "title": "Related cellular signaling and consequent pathophysiological outcomes of ubiquitin specific protease 24.",
+            "pubdate": "2024 Apr 1",
+            "abstract": "Ubiquitin-specific protease 24 (USP24) is an essential member of the deubiquitinating protease family found in eukaryotes. It engages in interactions with multiple proteins, including p53, MCL-1, E2F4, and FTH1, among others. Through these interactions, USP24 plays a critical role in regulating vital cellular processes such as cell cycle control, DNA damage response, cellular iron autophagy, and apoptosis. Increased levels of USP24 have been observed in various cancer types, including bladder cancer, lung cancer, myeloma, hepatocellular carcinoma, and gastric cancer. However, in certain tumors like kidney cancer, USP24 is significantly downregulated, and the specific mechanism behind this remains unclear. Currently, there are no officially approved USP24 inhibitors available for clinical use. Some existing inhibitors targeting USP24 have shown promising effects in treating malignancies; however, their precise mode of action and information regarding binding sites are not well understood. Moreover, further optimization is required to enhance the selectivity and efficacy of these inhibitors. This review aims to provide a comprehensive overview of recent advancements in understanding the cellular functions of USP24, its association with various diseases, and the development of small-molecule inhibitors that target this protein. In conclusion, USP24 represents a promising therapeutic target for various diseases, and ongoing research will contribute to validating its role and facilitating the development of effective treatments."
+        },
+        {
+            "pmid": "26885443",
+            "title": "The association of mammalian DREAM complex and HPV16 E7 proteins.",
+            "pubdate": "2015",
+            "abstract": "The mammalian DREAM (Drosophila, RB, E2F, and Myb) complex was discovered in 2004 by several research groups. It was initially identified in Drosophila followed by Caenorhaditis elegans and later in mammalian cells. The composition of DREAM is temporally regulated during cell cycle; being associated with E2F-4 and either p107 or p130 in G0/G1 (repressive DREAM complexes) and with B-myb transcription factor in S/G2 (activator DREAM complex). High risk human papillomavirus (HPV) E6 and E7 oncoproteins expression are important for malignant transformation of cervical cancer cells. In particular, the E7 of high risk HPV binds to pRB family members (pRB, p107 and p130) for degradation. It has recently been discovered that the p107 and p130 'pocket proteins' are members of mammalian DREAM complexes. With this understanding, we would like to hypothesise the mammalian DREAM complex could plays a critical role for malignant transformation in cervical cancer cells."
+        },
+        {
+            "pmid": "35254651",
+            "title": "A Mutant Variant of E2F4 Triggers Multifactorial Therapeutic Effects in 5xFAD Mice.",
+            "pubdate": "2022 May",
+            "abstract": "Alzheimer's disease (AD) has a complex etiology, which requires a multifactorial approach for an efficient treatment. We have focused on E2 factor 4 (E2F4), a transcription factor that regulates cell quiescence and tissue homeostasis, controls gene networks affected in AD, and is upregulated in the brains of Alzheimer's patients and of APPswe/PS1dE9 and 5xFAD transgenic mice. E2F4 contains an evolutionarily conserved Thr-motif that, when phosphorylated, modulates its activity, thus constituting a potential target for intervention. In this study, we generated a knock-in mouse strain with neuronal expression of a mouse E2F4 variant lacking this Thr-motif (E2F4DN), which was mated with 5xFAD mice. Here, we show that neuronal expression of E2F4DN in 5xFAD mice potentiates a transcriptional program consistent with the attenuation of the immune response and brain homeostasis. This correlates with reduced microgliosis and astrogliosis, modulation of amyloid-\u03b2 peptide proteostasis, and blocking of neuronal tetraploidization. Moreover, E2F4DN prevents cognitive impairment and body weight loss, a known somatic alteration associated with AD. We also show that our finding is significant for AD, since E2F4 is expressed in cortical neurons from Alzheimer patients in association with Thr-specific phosphorylation, as evidenced by an anti-E2F4/anti-phosphoThr proximity ligation assay. We propose E2F4DN-based gene therapy as a promising multifactorial approach against AD."
+        },
+        {
+            "pmid": "18504435",
+            "title": "Rb/E2F4 and Smad2/3 link survivin to TGF-beta-induced apoptosis and tumor progression.",
+            "pubdate": "2008 Sep 11",
+            "abstract": "Survivin is a prosurvival protein overexpressed in many cancers through mechanisms that remain poorly explored, and is implicated in control of tumor progression and resistance to cancer chemotherapeutics. Here, we report a critical role for survivin in the induction of apoptosis by transforming growth factor-beta (TGF-beta). We show that TGF-beta rapidly downregulates survivin expression in prostate epithelial cells, through a unique mechanism of transcriptional suppression involving Smads 2 and 3, Rb/E2F4, and the cell-cycle repressor elements CDE and CHR. This TGF-beta response is triggered through a Smad2/3-dependent hypophosphorylation of Rb and the subsequent association of the Rb/E2F4 repressive complex to CDE/CHR elements in the proximal region of the survivin promoter. Viral-mediated gene delivery experiments, involving overexpressing or silencing survivin, reveal critical roles of survivin in apoptosis induced by TGF-beta alone or in cooperation with cancer therapeutic agents. We propose a novel TGF-beta/Rb/survivin axis with a putative role in the functional switch of TGF-beta from tumor suppressor to tumor promoter."
+        },
+        {
+            "pmid": "40560737",
+            "title": "Implications of the KHDC4-TRAF2 axis in the context of prostate cancer prognosis.",
+            "pubdate": "2025 Jun 23",
+            "abstract": "The inability to effectively identify the formation of advanced-stage tumors poses a challenge in precisely determining when to intervene in prostate cancer (PCa). Despite the use of PSA as a screening factor, it still falls short in significantly improving the diagnosis and prognosis of advanced PCa. Identifying novel prognosis biomarkers to assist in confirming the progression of advanced PCa will contribute to more precise and effective therapeutic approaches. Through a comparative analysis between late-stage and early-stage TCGA-PRAD transcriptomes, KHDC4 has been identified as a key and specific member of the KHDC family that shows increased expression in PCa. The elevated levels of KHDC4 in late-stage and lymph node metastasis are positively correlated with poorer overall survival and disease-free survival rates in PCa patients. Simulated molecular regulation networks and in vitro results support the notion that the KHDC4-TRAF2 axis contributes to tumor malignancy features in late-stage and lymph node metastasis tumor samples, consequently correlating with worse progression-free interval and disease-free interval prognosis values in TCGA-PRAD. It is noteworthy that the positive correlation of the distribution of KHDC4 and TRAF2 with the Gleason score is superior to that of KLK3. Promoter analysis reveals that KHDC4 and TRAF2 share a similar upstream regulator, E2F4, for their transactivation. Molecular simulated profiles, mimicking downstream effectors under both KHDC4 and TRAF2 regulation, can be utilized as signatures for overall survival and disease-free survival prognosis purposes. In conclusion, this systematic analysis study indicates that the axis of KHDC4-TRAF2 may serve as a valuable prognostic model for evaluating advanced PCa."
+        },
+        {
+            "pmid": "39341888",
+            "title": "The chromatin landscape of high-grade serous ovarian cancer metastasis identifies regulatory drivers in post-chemotherapy residual tumour cells.",
+            "pubdate": "2024 Sep 28",
+            "abstract": "Disease recurrence following chemotherapy is a major clinical challenge in ovarian cancer (OC), but little is known regarding how the tumour epigenome regulates transcriptional programs underpinning chemoresistance. We determine the single cell chromatin accessibility landscape of omental OC metastasis from treatment-na\u00efve and neoadjuvant chemotherapy-treated patients and define the chromatin accessibility profiles of epithelial, fibroblast, myeloid and lymphoid cells. Epithelial tumour cells display open chromatin regions enriched with motifs for the oncogenic transcription factors MEIS and PBX. Post chemotherapy microenvironments show profound tumour heterogeneity and selection for cells with accessible chromatin enriched for TP53, TP63, TWIST1 and resistance-pathway-activating transcription factor binding motifs. An OC chemoresistant tumour subpopulation known to be present prior to treatment, and characterised by stress-associated gene expression, is enriched post chemotherapy. Nuclear receptors RORa, NR2F6 and HNF4G are uncovered as candidate transcriptional drivers of these cells whilst closure of binding sites for E2F2 and E2F4 indicate post-treated tumour having low proliferative capacity. Delineation of the gene regulatory landscape of ovarian cancer cells surviving chemotherapy treatment therefore reveals potential core transcriptional regulators of chemoresistance, suggesting novel therapeutic targets for improving clinical outcome."
+        },
+        {
+            "pmid": "35140308",
+            "title": "A framework to predict the applicability of Oncotype DX, MammaPrint, and E2F4 gene signatures for improving breast cancer prognostic prediction.",
+            "pubdate": "2022 Feb 9",
+            "abstract": "To improve cancer precision medicine, prognostic and predictive biomarkers are critically needed to aid physicians in deciding treatment strategies in a personalized fashion. Due to the heterogeneous nature of cancer, most biomarkers are expected to be valid only in a subset of patients. Furthermore, there is no current approach to determine the applicability of biomarkers. In this study, we propose a framework to improve the clinical application of biomarkers. As part of this framework, we develop a clinical outcome prediction model (CPM) and a predictability prediction model (PPM) for each biomarker and use these models to calculate a prognostic score (P-score) and a confidence score (C-score) for each patient. Each biomarker's P-score indicates its association with patient clinical outcomes, while each C-score reflects the biomarker applicability of the biomarker's CPM to a patient and therefore the confidence of the clinical prediction. We assessed the effectiveness of this framework by applying it to three biomarkers, Oncotype DX, MammaPrint, and an E2F4 signature, which have been used for predicting patient response, pathologic complete response versus residual disease to neoadjuvant chemotherapy (a classification problem), and recurrence-free survival (a Cox regression problem) in breast cancer, respectively. In both applications, our analyses indicated patients with higher C scores were more likely to be correctly predicted by the biomarkers, indicating the effectiveness of our framework. This framework provides a useful approach to develop and apply biomarkers in the context of cancer precision medicine."
+        },
+        {
+            "pmid": "39896677",
+            "title": "The E2F4 transcriptional repressor is a key mechanistic regulator of colon cancer resistance to irinotecan (CPT-11).",
+            "pubdate": "2025 Jan 24",
+            "abstract": "Colorectal carcinomas (CRCs) are seldom eradicated by cytotoxic chemotherapy. Cancer cells with stem-like functional properties, often referred to as \"cancer stem cells\" (CSCs), display preferential resistance to several anti-tumor agents used in cancer chemotherapy, but the molecular mechanisms underpinning their selective survival remain only partially understood."
+        },
+        {
+            "pmid": "38575587",
+            "title": "POLQ inhibition attenuates the stemness and ferroptosis resistance in gastric cancer cells via downregulation of dihydroorotate dehydrogenase.",
+            "pubdate": "2024 Apr 4",
+            "abstract": "Gastric cancer (GC) contains subpopulations of cancer stem cells (CSCs), which are described as the main contributors in tumor initiation and metastasis. It is necessary to clarify the molecular mechanism underlying CSCs phenotype and develop novel biomarkers and therapeutic targets for gastric cancer. Here, we show that POLQ positively regulates stem cell-like characteristics of gastric cancer cells, knockdown of POLQ suppressed the stemness of GC cells in vitro and in vivo. Further mechanistic studies revealed that POLQ knockdown could downregulate the expression of dihydroorotate dehydrogenase (DHODH). DHODH overexpression rescued the reduced stemness resulted by POLQ knockdown. Furthermore, we found that POLQ expression correlated with resistance to ferroptosis, and POLQ inhibition renders gastric cancer cells more vulnerable to ferroptosis. Further investigation revealed that POLQ regulated DHODH expression via the transcription factors E2F4, thereby regulating ferroptosis resistance and stemness of gastric cancer cells. Given the importance of POLQ in stemness and ferroptosis resistance of GC, we further evaluated the therapeutic potential of POLQ inhibitor novobiocin, the results show that novobiocin attenuates the stemness of GC cells and increased ferroptosis sensitivity. Moreover, the combination of POLQ inhibitor and ferroptosis inducer synergistically suppressed MGC-803 xenograft tumor growth and diminished metastasis. Our results identify a POLQ-mediated stemness and ferroptosis defense mechanism and provide a new therapeutic strategy for gastric cancer."
+        }
+    ],
+    "pubmed_pmids": [
+        "27753528",
+        "36292945",
+        "29662651",
+        "35421860",
+        "35838496",
+        "40764600",
+        "35840663",
+        "34766258",
+        "39239750",
+        "33767277",
+        "24646254",
+        "38395384",
+        "26885443",
+        "35254651",
+        "18504435",
+        "40560737",
+        "39341888",
+        "35140308",
+        "39896677",
+        "38575587"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant studies**\n\nI need to find studies that directly link E2F4 variants or expression to erythrocyte count (RBC #/volume) in blood.\n\n**Step 2: Review each article**\n\n- PMID 27753528: E2F4 functions in development, stem cells, regeneration, cancer - no mention of erythrocytes\n- PMID 36292945: E2F4DN in brain/neurodegeneration - no erythrocyte data\n- PMID 29662651: E2F4 regulates \u03b1-synuclein in neurons - no erythrocyte data\n- PMID 35421860: E2F4 in hydrocephalus - no erythrocyte data\n- PMID 35838496: E2F4 in breast cancer - no erythrocyte data\n- PMID 40764600: E2F4 in pancreatic cancer - no erythrocyte data\n- PMID 35840663: E2F4 in head/neck cancer - no erythrocyte data\n- PMID 34766258: E2F4DN in Alzheimer's disease - no erythrocyte data\n- PMID 39239750: E2F4 in hepatocellular carcinoma - no erythrocyte data\n- PMID 33767277: E2F4 in CADASIL (vascular disease) - no erythrocyte data\n- PMID 24646254: Glyoxalase system regulation - mentions E2F4 as regulatory element but no erythrocyte phenotype\n- PMID 38395384: USP24 interactions with E2F4 - no erythrocyte data\n- PMID 26885443: DREAM complex and HPV - no erythrocyte data\n- PMID 35254651: E2F4DN in Alzheimer's - no erythrocyte data\n- PMID 18504435: Rb/E2F4 and survivin in cancer - no erythrocyte data\n- PMID 40560737: KHDC4-TRAF2 axis with E2F4 regulation - no erythrocyte data\n- PMID 39341888: Chromatin landscape in ovarian cancer - mentions E2F4 but no erythrocyte data\n- PMID 35140308: E2F4 gene signature in breast cancer - no erythrocyte data\n- PMID 39896677: E2F4 in colon cancer resistance - no erythrocyte data\n- PMID 38575587: POLQ-E2F4 axis in gastric cancer - no erythrocyte data\n\n**Step 3: Assessment**\n\nNone of the provided articles establish, demonstrate, or even mention a relationship between E2F4 and erythrocyte count in blood. The articles focus exclusively on E2F4's roles in:\n- Cell cycle regulation\n- Transcriptional repression\n- Cancer progression\n- Neurodegeneration\n- Vascular disease\n\nThere is no evidence\u2014direct, indirect, mechanistic, or in animal models\u2014linking E2F4 to erythrocyte production or blood cell counts.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles establish or suggest a relationship between E2F4 and erythrocyte count in blood. While E2F4 is extensively studied as a transcription factor regulating cell cycle, proliferation, and tissue homeostasis across multiple disease contexts (cancer, neurodegeneration, vascular disease), there is no evidence\u2014mechanistic, functional, or clinical\u2014linking E2F4 variants or expression to erythrocyte number or volume. The gene and phenotype are not meaningfully connected in the literature provided.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles establish or suggest a relationship between E2F4 and erythrocyte count in blood. While E2F4 is extensively studied as a transcription factor regulating cell cycle, proliferation, and tissue homeostasis across multiple disease contexts (cancer, neurodegeneration, vascular disease), there is no evidence\u2014mechanistic, functional, or clinical\u2014linking E2F4 variants or expression to erythrocyte number or volume. The gene and phenotype are not meaningfully connected in the literature provided.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "E2F4",
+        "gene_aliases": [
+            "E2F-4"
+        ],
+        "phenotype": "Erythrocytes [#/volume] in Blood by Automated count",
+        "synonyms": [
+            "Red blood cell count",
+            "RBC count",
+            "Erythrocyte count",
+            "Red cell count",
+            "RBC automated count",
+            "Automated erythrocyte count",
+            "RBCs per microliter",
+            "RBCs per cubic millimeter",
+            "RBC concentration",
+            "Erythrocytes per microliter",
+            "Automated RBC count",
+            "RBC per microliter",
+            "Red blood cells per unit volume"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles establish or suggest a relationship between E2F4 and erythrocyte count in blood. While E2F4 is extensively studied as a transcription factor regulating cell cycle, proliferation, and tissue homeostasis across multiple disease contexts (cancer, neurodegeneration, vascular disease), there is no evidence\u2014mechanistic, functional, or clinical\u2014linking E2F4 variants or expression to erythrocyte number or volume. The gene and phenotype are not meaningfully connected in the literature provided.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.016953000000000003,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.001,
+                "output_cost": 0.00239,
+                "total_cost": 0.0033900000000000002
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.00853,
+                "output_cost": 0.004605000000000001,
+                "total_cost": 0.013135
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000333,
+                "output_cost": 9.5e-05,
+                "total_cost": 0.000428
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000205250",
+            "traits_count": 26,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_E2F4_Erythrocytes_volume_in_Blood_by_Automated_count.txt",
+            "traits": [
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.6613818562429736,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.6464651244452413,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010701",
+                    "name": "mean reticulocyte volume",
+                    "score": 0.5979871968499538,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.3667728910447388,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004574",
+                    "name": "total cholesterol measurement",
+                    "score": 0.34970722722891245,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004503",
+                    "name": "hematological measurement",
+                    "score": 0.292729197230367,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.28292352346289285,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001645",
+                    "name": "coronary artery disease",
+                    "score": 0.25870589827929125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.2209247974241456,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.13844735363258803,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009455",
+                    "name": "lacrimal apparatus disease",
+                    "score": 0.12577129349897803,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.12494571631437769,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.10563061491552227,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.10018622958454186,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.08408208612860904,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.08309288008391194,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000222",
+                    "name": "acute myeloid leukemia",
+                    "score": 0.08112458433287915,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.07954490818565815,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.07867131518935475,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000199",
+                    "name": "oral squamous cell carcinoma",
+                    "score": 0.07454220346848942,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.06064584171387278,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000637",
+                    "name": "acute respiratory distress syndrome",
+                    "score": 0.058393617040182894,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005543",
+                    "name": "glioma",
+                    "score": 0.05745415301104518,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.05567677568023162,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.05251609586658607,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.05245886205357021,
+                    "matched": true
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "hematological measurement\neosinophil count\nmonocyte count",
+                "input_tokens": 333,
+                "output_tokens": 19
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.292729197230367,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant studies**\n\nI need to find studies that directly link E2F4 variants or expression to erythrocyte count (RBC #/volume) in blood.\n\n**Step 2: Review each article**\n\n- PMID 27753528: E2F4 functions in development, stem cells, regeneration, cancer - no mention of erythrocytes\n- PMID 36292945: E2F4DN in brain/neurodegeneration - no erythrocyte data\n- PMID 29662651: E2F4 regulates \u03b1-synuclein in neurons - no erythrocyte data\n- PMID 35421860: E2F4 in hydrocephalus - no erythrocyte data\n- PMID 35838496: E2F4 in breast cancer - no erythrocyte data\n- PMID 40764600: E2F4 in pancreatic cancer - no erythrocyte data\n- PMID 35840663: E2F4 in head/neck cancer - no erythrocyte data\n- PMID 34766258: E2F4DN in Alzheimer's disease - no erythrocyte data\n- PMID 39239750: E2F4 in hepatocellular carcinoma - no erythrocyte data\n- PMID 33767277: E2F4 in CADASIL (vascular disease) - no erythrocyte data\n- PMID 24646254: Glyoxalase system regulation - mentions E2F4 as regulatory element but no erythrocyte phenotype\n- PMID 38395384: USP24 interactions with E2F4 - no erythrocyte data\n- PMID 26885443: DREAM complex and HPV - no erythrocyte data\n- PMID 35254651: E2F4DN in Alzheimer's - no erythrocyte data\n- PMID 18504435: Rb/E2F4 and survivin in cancer - no erythrocyte data\n- PMID 40560737: KHDC4-TRAF2 axis with E2F4 regulation - no erythrocyte data\n- PMID 39341888: Chromatin landscape in ovarian cancer - mentions E2F4 but no erythrocyte data\n- PMID 35140308: E2F4 gene signature in breast cancer - no erythrocyte data\n- PMID 39896677: E2F4 in colon cancer resistance - no erythrocyte data\n- PMID 38575587: POLQ-E2F4 axis in gastric cancer - no erythrocyte data\n\n**Step 3: Assessment**\n\nNone of the provided articles establish, demonstrate, or even mention a relationship between E2F4 and erythrocyte count in blood. The articles focus exclusively on E2F4's roles in:\n- Cell cycle regulation\n- Transcriptional repression\n- Cancer progression\n- Neurodegeneration\n- Vascular disease\n\nThere is no evidence\u2014direct, indirect, mechanistic, or in animal models\u2014linking E2F4 to erythrocyte production or blood cell counts.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles establish or suggest a relationship between E2F4 and erythrocyte count in blood. While E2F4 is extensively studied as a transcription factor regulating cell cycle, proliferation, and tissue homeostasis across multiple disease contexts (cancer, neurodegeneration, vascular disease), there is no evidence\u2014mechanistic, functional, or clinical\u2014linking E2F4 variants or expression to erythrocyte number or volume. The gene and phenotype are not meaningfully connected in the literature provided.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "27753528",
+            "36292945",
+            "29662651",
+            "35421860",
+            "35838496",
+            "40764600",
+            "35840663",
+            "34766258",
+            "39239750",
+            "33767277",
+            "24646254",
+            "38395384",
+            "26885443",
+            "35254651",
+            "18504435",
+            "40560737",
+            "39341888",
+            "35140308",
+            "39896677",
+            "38575587"
+        ]
+    }
+}

@@ -1,0 +1,478 @@
+{
+    "gene_name": "PYGM",
+    "phenotype": "WHR",
+    "synonyms": [
+        "waist-to-hip ratio",
+        "waist hip ratio",
+        "abdominal obesity index",
+        "central adiposity measure",
+        "body shape index",
+        "W/H ratio",
+        "abdominal adiposity distribution",
+        "central obesity index"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "25914343",
+            "title": "McArdle Disease: Update of Reported Mutations and Polymorphisms in the PYGM Gene.",
+            "pubdate": "2015 Jul",
+            "abstract": "McArdle disease is an autosomal-recessive disorder caused by inherited deficiency of the muscle isoform of glycogen phosphorylase (or \"myophosphorylase\"), which catalyzes the first step of glycogen catabolism, releasing glucose-1-phosphate from glycogen deposits. As a result, muscle metabolism is impaired, leading to different degrees of exercise intolerance. Patients range from asymptomatic to severely affected, including in some cases, limitations in activities of daily living. The PYGM gene codifies myophosphoylase and to date 147 pathogenic mutations and 39 polymorphisms have been reported. Exon 1 and 17 are mutational hot-spots in PYGM and 50% of the described mutations are missense. However, c.148C>T (commonly known as p.R50X) is the most frequent mutation in the majority of the studied populations. No genotype-phenotype correlation has been reported and no mutations have been described in the myophosphorylase domains affecting the phosphorylated Ser-15, the 280's loop, the pyridoxal 5'-phosphate, and the nucleoside inhibitor binding sites. A newly generated knock-in mouse model is now available, which renders the main clinical and molecular features of the disease. Well-established methods for diagnosing patients in laboratories around the world will shorten the frequent \u223c20-year period stretching from first symptoms appearance to the genetic diagnosis."
+        },
+        {
+            "pmid": "32735634",
+            "title": "PYGM mRNA expression in McArdle disease: Demographic, clinical, morphological and genetic features.",
+            "pubdate": "2020",
+            "abstract": "McArdle disease presents clinical and genetic heterogeneity. There is no obvious association between genotype and phenotype. PYGM (muscle glycogen phosphorylase gene) mRNA expression and its association with clinical, morphological, and genetic aspects of the disease as a set have not been studied previously."
+        },
+        {
+            "pmid": "39649602",
+            "title": "Identification of disease-specific extracellular vesicle-associated plasma protein biomarkers for Duchenne Muscular Dystrophy and Facioscapulohumeral Muscular Dystrophy.",
+            "pubdate": "2024 Nov 30",
+            "abstract": "Reliable, circulating biomarkers for Duchenne, Becker and facioscapulohumeral muscular dystrophies (DBMD and FSHD) remain unvalidated. Here, we investigated the plasma extracellular vesicle (EV) proteome to identify disease-specific biomarkers that could accelerate therapy approvals."
+        },
+        {
+            "pmid": "33924466",
+            "title": "Muscle Glycogen Phosphorylase and Its Functional Partners in Health and Disease.",
+            "pubdate": "2021 Apr 13",
+            "abstract": "Glycogen phosphorylase (PG) is a key enzyme taking part in the first step of glycogenolysis. Muscle glycogen phosphorylase (PYGM) differs from other PG isoforms in expression pattern and biochemical properties. The main role of PYGM is providing sufficient energy for muscle contraction. However, it is expressed in tissues other than muscle, such as the brain, lymphoid tissues, and blood. PYGM is important not only in glycogen metabolism, but also in such diverse processes as the insulin and glucagon signaling pathway, insulin resistance, necroptosis, immune response, and phototransduction. PYGM is implicated in several pathological states, such as muscle glycogen phosphorylase deficiency (McArdle disease), schizophrenia, and cancer. Here we attempt to analyze the available data regarding the protein partners of PYGM to shed light on its possible interactions and functions. We also underline the potential for zebrafish to become a convenient and applicable model to study PYGM functions, especially because of its unique features that can complement data obtained from other approaches."
+        },
+        {
+            "pmid": "37296329",
+            "title": "[Rhabdomyolysis of rare etiology].",
+            "pubdate": "2023 Oct",
+            "abstract": "A\u00a040-year-old Syrian man presented to the emergency department with a\u00a05-day history of anuria. He had previously excreted dark urine. Major rhabdomyolysis and crush kidney were found, meaning that hemodialysis was immediately initiated. A\u00a0detailed patient history in the patient's mother tongue revealed indications of metabolic myopathy. The PYGM-associated glycogen storage disease type\u00a0V (McArdle disease) was confirmed by next generation sequencing panel diagnostics. The most important treatment approach is to avoid rhabdomyolysis through only moderate physical exertion."
+        },
+        {
+            "pmid": "26465709",
+            "title": "Genes and exercise intolerance: insights from McArdle disease.",
+            "pubdate": "2016 Feb",
+            "abstract": "McArdle disease (glycogen storage disease type V) is caused by inherited deficiency of a key enzyme in muscle metabolism, the skeletal muscle-specific isoform of glycogen phosphorylase, \"myophosphorylase,\" which is encoded by the PYGM gene. Here we review the main pathophysiological, genotypic, and phenotypic features of McArdle disease and their interactions. To date, moderate-intensity exercise (together with pre-exercise carbohydrate ingestion) is the only treatment option that has proven useful for these patients. Furthermore, regular physical activity attenuates the clinical severity of McArdle disease. This is quite remarkable for a monogenic disorder that consistently leads to the same metabolic defect at the muscle tissue level, that is, complete inability to use muscle glycogen stores. Further knowledge of this disorder would help patients and enhance understanding of exercise metabolism as well as exercise genomics. Indeed, McArdle disease is a paradigm of human exercise intolerance and PYGM genotyping should be included in the genetic analyses that might be applied in the coming personalized exercise medicine as well as in future research on genetics and exercise-related phenotypes."
+        },
+        {
+            "pmid": "20301518",
+            "title": "Glycogen Storage Disease Type V.",
+            "pubdate": "1993",
+            "abstract": ""
+        },
+        {
+            "pmid": "31324732",
+            "title": "Bioinformatics-based discovery of PYGM and TNNC2 as potential biomarkers of head and neck squamous cell carcinoma.",
+            "pubdate": "2019 Jul 31",
+            "abstract": "Head and neck squamous cell carcinoma (HNSCC) is an aggressive malignancy with high morbidity and mortality rates and ranks as the sixth most common cancer all over the world. Despite numerous advancements in therapeutic methods, the prognosis of HNSCC patients still remains poor. Therefore, there is an urgent need to have a better understanding of the molecular mechanisms underlying HNSCC progression and to identify essential genes that could serve as effective biomarkers and potential treatment targets. In the present study, original data of three independent datasets were downloaded from the Gene Expression Omnibus database (GEO) and R language was applied to screen out the differentially expressed genes (DEGs). PYGM and TNNC2 were finally selected from the overlapping DEGs of three datasets for further analyses. Transcriptional and survival data related to PYGM and TNNC2 was detected through multiple online databases such as Oncomine, Gene Expression Profiling Interactive Analysis (GEPIA), cBioportal, and UALCAN. Quantitative real-time polymerase chain reaction (qPCR) analysis was adopted for the validation of PYGM and TNNC2 mRNA level in HNSCC tissues and cell lines. Survival curves were plotted to evaluate the association of these two genes with HNSCC prognosis. It was demonstrated that PYGM and TNNC2 were significantly down-regulated in HNSCC and the aberrant expression of PYGM and TNNC2 were correlated with HNSCC prognosis, implying the potential of exploiting them as therapeutic targets for HNSCC treatment or potential biomarkers for diagnosis and prognosis."
+        },
+        {
+            "pmid": "17915571",
+            "title": "McArdle disease: molecular genetic update.",
+            "pubdate": "2007 Jul",
+            "abstract": "McArdle disease or Glycogenosis type V is an autosomal recessive metabolic disorder caused by a deficiency of the muscle isoform of glycogen phosphorylase (myophosphorylase, PYGM), the specific skeletal muscle enzyme that initiates glycogen breakdown. Since the first clinical description by Brian McArdle in 1951, several patients have been identified worldwide and significant advances have been made in the study of molecular genetics of the disease. Molecular heterogeneity has been demonstrated by the identification to date of more than 65 mutations in the PYGM gene."
+        },
+        {
+            "pmid": "31848135",
+            "title": "Absence of p.R50X Pygm read-through in McArdle disease cellular models.",
+            "pubdate": "2020 Jan 13",
+            "abstract": "McArdle disease is an autosomal recessive disorder caused by the absence of muscle glycogen phosphorylase, which leads to blocked muscle glycogen breakdown. We used three different cellular models to evaluate the efficiency of different read-through agents (including amlexanox, Ataluren, RTC13 and G418) in McArdle disease. The first model consisted of HeLa cells transfected with two different GFP-PYGM constructs presenting the Pygm p.R50X mutation (GFP-PYGM p.R50X and PYGM Ex1-GFP p.R50X). The second cellular model was based on the creation of HEK293T cell lines stably expressing the PYGM Ex1-GFP p.R50X construct. As these plasmids encode murine Pygm cDNA without any intron sequence, their transfection in cells would allow for analysis of the efficacy of read-through agents with no concomitant nonsense-mediated decay interference. The third model consisted of skeletal muscle cultures derived from the McArdle mouse model (knock-in for the p.R50X mutation in the Pygm gene). We found no evidence of read-through at detectable levels in any of the models evaluated. We performed a literature search and compared the premature termination codon context sequences with reported positive and negative read-through induction, identifying a potential role for nucleotide positions -9, -8, -3, -2, +13 and +14 (the first nucleotide of the stop codon is assigned as +1). The Pygm p.R50X mutation presents TGA as a stop codon, G nucleotides at positions -1 and -9, and a C nucleotide at -3, which potentially generate a good context for read-through induction, counteracted by the presence of C at -2 and its absence at +4."
+        },
+        {
+            "pmid": "34373715",
+            "title": "Molecular diagnosis of McArdle disease using whole-exome sequencing.",
+            "pubdate": "2021 Sep",
+            "abstract": "Whole-exome sequencing (WES) analysis has been used recently as a diagnostic tool for finding molecular defects. In the present study, researchers attempted to analyze molecular defects through WES in a 13-year-old female patient who had not been diagnosed through a conventional genetic approach. DNA was extracted and subjected to WES analysis to identify the genetic defect. A total of 106,728 exons and splicing variants were selected, and synonymous single nucleotide variants (SNVs) and general single nucleotide polymorphisms (SNPs) were filtered out. Finally, nonsynonymous SNVs (c.C415T and c.C389T) of the PYGM gene were identified in nine compound heterozygous mutations. PYGM encodes myophosphorylase and degrades glycogen in the muscle to supply energy to muscle cells. The present study revealed that the patient's father had a c.C389T mutation and the mother had a c.C415T mutation, resulting in A130V and R139W missense mutations, respectively. To the best of our knowledge, the A130V variant in PYGM has not been reported in the common variant databases. All variations of the patient's family detected using WES were verified by Sanger sequencing. Because the patient had compound heterozygous mutations in the PYGM gene, the patient was presumed to exhibit markedly decreased muscle phosphorylase activity. To assess the function of myophosphorylase, an ischemic forearm exercise test was performed. The blood ammonia level sharply increased and the lactate level maintained a flat curve shape similar to the typical pattern of McArdle disease. Therefore, the diagnosis of the patient was confirmed to be McArdle disease, a glycogen storage disease. Through WES analysis, accurate and early diagnosis could be made in the present study. This report describes a novel compound heterozygous mutation of the PYGM gene in a Korean patient."
+        },
+        {
+            "pmid": "31775340",
+            "title": "McArdle Disease: New Insights into Its Underlying Molecular Mechanisms.",
+            "pubdate": "2019 Nov 25",
+            "abstract": "McArdle disease, also known as glycogen storage disease type V (GSDV), is characterized by exercise intolerance, the second wind phenomenon, and high serum creatine kinase activity. Here, we recapitulate PYGM mutations in the population responsible for this disease. Traditionally, McArdle disease has been considered a metabolic myopathy caused by the lack of expression of the muscle isoform of the glycogen phosphorylase (PYGM). However, recent findings challenge this view, since it has been shown that PYGM is present in other tissues than the skeletal muscle. We review the latest studies about the molecular mechanism involved in glycogen phosphorylase activity regulation. Further, we summarize the expression and functional significance of PYGM in other tissues than skeletal muscle both in health and McArdle disease. Furthermore, we examine the different animal models that have served as the knowledge base for better understanding of McArdle disease. Finally, we give an overview of the latest state-of-the-art clinical trials currently being carried out and present an updated view of the current therapies."
+        },
+        {
+            "pmid": "40149400",
+            "title": "The Association Between Statin Drugs and Rhabdomyolysis: An Analysis of FDA Adverse Event Reporting System (FAERS) Data and Transcriptomic Profiles.",
+            "pubdate": "2025 Feb 21",
+            "abstract": "Rhabdomyolysis, a dangerous breakdown of skeletal muscle, has been reported as an adverse event in those prescribed a statin therapy for the treatment of hypercholesterolemia. Statin drugs are some of the most prescribed treatments for elevated cholesterol levels. The purpose of this comparative study was to determine the association between the statin drugs used and the risk of rhabdomyolysis using the FDA Adverse Event Reporting System (FAERS) and transcriptomic data."
+        },
+        {
+            "pmid": "39318660",
+            "title": "McArdle's Disease: A Differential Diagnosis of Metabolic Myopathies.",
+            "pubdate": "2024 Sep",
+            "abstract": "McArdle's disease, also known as glycogen storage disease type V or McArdle syndrome, is a pure muscle myopathy with an autosomal recessive inheritance pattern. It is caused by mutations in the gene that encodes muscle phosphorylase. Symptoms typically begin in late adolescence or early adulthood, presenting as exercise intolerance. This review focuses on the diagnosis of McArdle's disease, initially manifesting as a clinical picture of rhabdomyolysis in an 18-year-old male patient with a history of minor thalassemia who had been followed in pediatric consultation since age three for failure to thrive. After excluding common causes such as alcohol consumption, drug use, traumatic muscle compression, and other conditions, the diagnosis of McArdle's disease was considered. The diagnosis was supported by laboratory tests showing myoglobinuria and elevated creatine kinase levels, as well as the absence of increased serum lactate following ischemic exercise. Genetic testing confirmed the presence of mutations in the PYGM gene, corroborating the diagnosis. Treatment includes administering a diet rich in slow-absorbing carbohydrates, regular low-intensity physical exercise, and, in some cases, supplementation with vitamin B6 and creatine. The prognosis is generally favorable with proper disease management, although vigorous exercise should be avoided to prevent complications such as severe muscle injury and rhabdomyolysis. Although McArdle's disease is a rare condition, it is likely underdiagnosed. Ideally, it should be considered in the differential diagnosis of rhabdomyolysis in all patients with symptoms of exercise intolerance and/or recurrent myoglobinuria."
+        },
+        {
+            "pmid": "38661212",
+            "title": "The importance of muscle glycogen phosphorylase in glial cells function.",
+            "pubdate": "2024 Jun 26",
+            "abstract": "The three isoforms of glycogen phosphorylase - PYGM, PYGB, and PYGL - are expressed in glial cells. Unlike PYGB and PYGL, PYGM is the only isoform regulated by Rac1. This specific regulation may confer a differential functional role compared with the other glycogen phosphorylases-PYGB and PYGL. The involvement of muscle glycogen phosphorylase in glial cells and its association with post-translational modifications (PTMs) of proteins through O-glycosylation is indeed a fascinating and emerging area of research. The dual role it plays in metabolic processes and the regulation of PTMs within the brain presents intriguing implications for various neurological conditions. Disruptions in the O-GlcNAcylation cycle and neurodegenerative diseases like Alzheimer's disease (AD) is particularly noteworthy. The alterations in O-GlcNAcylation levels of specific proteins, such as APP, c-Fos, and tau protein, highlight the intricate relationship between PTMs and AD. Understanding these processes and the regulatory function of muscle glycogen phosphorylase sheds light on its impact on protein function, signaling pathways, cellular homeostasis, neurological health, and potential interventions for brain-related conditions."
+        },
+        {
+            "pmid": "34534370",
+            "title": "Phenotype and genotype of 197 British patients with McArdle disease: An observational single-centre study.",
+            "pubdate": "2021 Nov",
+            "abstract": "McArdle disease is caused by recessive mutations in PYGM gene. The condition is considered to cause a \"pure\" muscle phenotype with symptoms including exercise intolerance, inability to perform isometric activities, contracture, and acute rhabdomyolysis leading to acute renal failure. This is a retrospective observational study aiming to describe phenotypic and genotypic features of a large cohort of patients with McArdle disease between 2011 and 2019. Data relating to genotype and phenotype, including frequency of rhabdomyolysis, fixed muscle weakness, gout and comorbidities, inclusive of retinal disease (pattern retinal dystrophy) and thyroid disease, were collected. Data from 197 patients are presented. Seven previously unpublished PYGM mutations are described. Exercise intolerance (100%) and episodic rhabdomyolysis (75.6%) were the most common symptoms. Fixed muscle weakness was present in 82 (41.6%) subjects. Unexpectedly, ptosis was observed in 28 patients (14.2%). Hyperuricaemia was a common finding present in 88 subjects (44.7%), complicated by gout in 25% of cases. Thyroid dysfunction was described in 30 subjects (15.2%), and in 3 cases, papillary thyroid cancer was observed. Pattern retinal dystrophy was detected in 15 out of the 41 subjects that underwent an ophthalmic assessment (36.6%). In addition to fixed muscle weakness, ptosis was a relatively common finding. Surprisingly, dysfunction of thyroid and retinal abnormalities were relatively frequent comorbidities. Further studies are needed to better clarify this association, although our finding may have important implication for patient management."
+        },
+        {
+            "pmid": "35022222",
+            "title": "Whole-exome sequencing detects PYGM variants in two adults with McArdle disease.",
+            "pubdate": "2022 Feb",
+            "abstract": "McArdle disease is a debilitating glycogen storage disease with typical onset in childhood. Here, we describe a former competitive athlete with early adult-onset McArdle disease and a septuagenarian with a history of exercise intolerance since adolescence who was evaluated for proximal muscle weakness. Exome sequencing identified biallelic variants in the PYGM gene for both cases. The former athlete has the common, well-known pathogenic variant p.(Arg50Ter) in trans with a novel missense variant, p.(Asp694Glu). The second individual has a previously described homozygous missense variant, p.(Arg771Gln). Here, we describe the clinical course, enzyme-testing results using muscle tissue, and molecular findings for the individuals and add to the knowledge of the genotypic spectrum of this disorder."
+        },
+        {
+            "pmid": "31747538",
+            "title": "The effect of muscle glycogen phosphorylase (Pygm) knockdown on zebrafish morphology.",
+            "pubdate": "2020 Jan",
+            "abstract": "Muscle glycogen phosphorylase (PYGM) is a key enzyme in the first step of glycogenolysis. Mutation in the PYGM gene leads to autosomal recessive McArdle disease. Patients suffer from exercise intolerance with premature fatigue, muscle cramps and myalgia due to lack of available glucose in muscles. So far, no efficient treatment has been found. The zebrafish has many experimental advantages, and was successfully implemented as an animal model of human myopathies. Since zebrafish skeletal muscles share high similarity with human skeletal muscles, it is our animal of choice to investigate the impact of Pygm knockdown on skeletal muscle tissue. The two forms of the zebrafish enzyme, Pygma and Pygmb, share more than 80% amino acid sequence identity with human PYGM. We show that the Pygm level varies at both the mRNA and protein level in distinct stages of zebrafish development, which is correlated with glycogen level. The Pygm distribution in muscles varies from dispersed to highly organized at 72 hpf. The pygma and pygmb morpholino knockdown resulted in a reduced Pygm level in zebrafish morphants, which exhibited altered, disintegrated muscle structure and accumulation of glycogen granules in the subsarcolemmal region. Thus, lowering the Pygm level in zebrafish larvae leads to an elevated glycogen level and to morphological muscle changes mimicking the symptoms of human McArdle disease. The zebrafish model of this human disease might contribute to further understanding of its molecular mechanisms and to the development of appropriate treatment."
+        },
+        {
+            "pmid": "34160155",
+            "title": "[MCARDLE'S DISEASE AND PHYSICAL ACTIVITY - A MIXED BLESSING].",
+            "pubdate": "2021 Jun",
+            "abstract": "McArdle disease (Glycogen storage disease type V) is a myopathy caused by an inherited deficit of muscle glycogen phosphorylase (PYGM). Since glycogen is an important fuel for muscular activity, people with McArdle's disease experience exercise intolerance. Dynamic or static vigorous exercise may lead to rhabdomyolysis, myoglobinuria and renal failure. Although exercise intolerance appears early in childhood, most people with McArdle's disease are diagnosed in the second or third decade of life. People with McArdle's disease tend to avoid exercise, despite its clear beneficial effects on health. As with many chronic diseases, medically supervised exercise with proper nutrition is possible, important, and beneficial to people with McArdle's disease."
+        },
+        {
+            "pmid": "35052414",
+            "title": "Preclinical Research in McArdle Disease: A Review of Research Models and Therapeutic Strategies.",
+            "pubdate": "2021 Dec 28",
+            "abstract": "McArdle disease is an autosomal recessive disorder of muscle glycogen metabolism caused by pathogenic mutations in the PYGM gene, which encodes the skeletal muscle-specific isoform of glycogen phosphorylase. Clinical symptoms are mainly characterized by transient acute \"crises\" of early fatigue, myalgia and contractures, which can be accompanied by rhabdomyolysis. Owing to the difficulty of performing mechanistic studies in patients that often rely on invasive techniques, preclinical models have been used for decades, thereby contributing to gain insight into the pathophysiology and pathobiology of human diseases. In the present work, we describe the existing in vitro and in vivo preclinical models for McArdle disease and review the insights these models have provided. In addition, despite presenting some differences with the typical patient's phenotype, these models allow for a deep study of the different features of the disease while representing a necessary preclinical step to assess the efficacy and safety of possible treatments before they are tested in patients."
+        }
+    ],
+    "pubmed_pmids": [
+        "25914343",
+        "32735634",
+        "39649602",
+        "33924466",
+        "37296329",
+        "26465709",
+        "20301518",
+        "31324732",
+        "17915571",
+        "31848135",
+        "34373715",
+        "31775340",
+        "40149400",
+        "39318660",
+        "38661212",
+        "34534370",
+        "35022222",
+        "31747538",
+        "34160155",
+        "35052414"
+    ],
+    "llm_raw_response": "I'll analyze the provided literature to determine the genetic association between PYGM and WHR (waist-to-hip ratio).\n\n## Step-by-step analysis:\n\n1. **Identifying relevant papers**: I need to search for any mention of WHR (waist-to-hip ratio) in the abstracts and titles provided.\n\n2. **Scanning all abstracts**: \n   - All papers focus on PYGM in the context of McArdle disease, glycogen metabolism, muscle physiology, cancer biomarkers, and neurological function\n   - **No paper mentions WHR (waist-to-hip ratio)** or any anthropometric measure related to body fat distribution\n   - No paper discusses metabolic syndrome, obesity, or body composition in relation to PYGM variants\n\n3. **Checking for indirect relevance**:\n   - While PYGM is involved in glucose metabolism and muscle energy metabolism, none of the papers establish or suggest a link between PYGM variants and WHR\n   - The papers discuss exercise intolerance, muscle glycogen metabolism, and various disease states, but none connect these to WHR or body composition phenotypes\n\n4. **Conclusion**: There is no evidence in the provided literature\u2014neither direct genetic association studies in humans, nor mechanistic studies suggesting a biological pathway\u2014linking PYGM variants to WHR.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence of an association between PYGM variants and WHR. All papers focus on PYGM's role in McArdle disease, glycogen metabolism, muscle physiology, and other conditions, but none mention waist-to-hip ratio or body composition phenotypes. There are no human genetic studies, mechanistic studies, or even animal model studies suggesting a biological link between PYGM and WHR. The co-mention of PYGM and WHR would be purely incidental with no logical basis for a causal or associative relationship.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence of an association between PYGM variants and WHR. All papers focus on PYGM's role in McArdle disease, glycogen metabolism, muscle physiology, and other conditions, but none mention waist-to-hip ratio or body composition phenotypes. There are no human genetic studies, mechanistic studies, or even animal model studies suggesting a biological link between PYGM and WHR. The co-mention of PYGM and WHR would be purely incidental with no logical basis for a causal or associative relationship.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "PYGM",
+        "gene_aliases": [
+            "GSD5"
+        ],
+        "phenotype": "WHR",
+        "synonyms": [
+            "waist-to-hip ratio",
+            "waist hip ratio",
+            "abdominal obesity index",
+            "central adiposity measure",
+            "body shape index",
+            "W/H ratio",
+            "abdominal adiposity distribution",
+            "central obesity index"
+        ],
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence of an association between PYGM variants and WHR. All papers focus on PYGM's role in McArdle disease, glycogen metabolism, muscle physiology, and other conditions, but none mention waist-to-hip ratio or body composition phenotypes. There are no human genetic studies, mechanistic studies, or even animal model studies suggesting a biological link between PYGM and WHR. The co-mention of PYGM and WHR would be purely incidental with no logical basis for a causal or associative relationship.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            }
+        ],
+        "run_price_total": 0.0115,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000944,
+                "output_cost": 0.001615,
+                "total_cost": 0.0025589999999999996
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006244,
+                "output_cost": 0.00225,
+                "total_cost": 0.008494
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000407,
+                "output_cost": 3.9999999999999996e-05,
+                "total_cost": 0.000447
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000068976",
+            "traits_count": 35,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_PYGM_WHR.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0009293",
+                    "name": "glycogen storage disease V",
+                    "score": 0.8482727118252863,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0030051",
+                    "name": "Tip-toe gait",
+                    "score": 0.4987226524222831,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004531",
+                    "name": "urate measurement",
+                    "score": 0.4896426692286072,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.4701162483852197,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002412",
+                    "name": "disorder of glycogen metabolism",
+                    "score": 0.4094521201790045,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0031166",
+                    "name": "macular dystrophy, retinal",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009792",
+                    "name": "valine measurement",
+                    "score": 0.3521866199649353,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0700223",
+                    "name": "hereditary skeletal muscle disorder",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.3396334614109634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005134",
+                    "name": "amino acid measurement",
+                    "score": 0.33035020199657716,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007993",
+                    "name": "lymphocyte percentage of leukocytes",
+                    "score": 0.29785069688150545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003867",
+                    "name": "rhabdomyolysis",
+                    "score": 0.266929631501104,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001939",
+                    "name": "Abnormality of metabolism/homeostasis",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.2505468181994502,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_79161",
+                    "name": "Disorder of carbohydrate metabolism",
+                    "score": 0.24224269453571173,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004274",
+                    "name": "gout",
+                    "score": 0.2030222719600206,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.1945353805416618,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0037792",
+                    "name": "carbohydrate metabolism disease",
+                    "score": 0.19003581712695955,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0003236",
+                    "name": "Elevated circulating creatine kinase concentration",
+                    "score": 0.1480130360026762,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016103",
+                    "name": "isolated asymptomatic elevation of creatine phosphokinase",
+                    "score": 0.13859244550676317,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004145",
+                    "name": "myopathy",
+                    "score": 0.12240953643552366,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000545",
+                    "name": "Myopia",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004207",
+                    "name": "pathological myopia",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0003198",
+                    "name": "Myopathy",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007990",
+                    "name": "neutrophil percentage of leukocytes",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004343",
+                    "name": "waist-hip ratio",
+                    "score": 0.09239496367117545,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.07528136317785883,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010968",
+                    "name": "phosphate measurement",
+                    "score": 0.07140654063617168,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010972",
+                    "name": "blood phosphate measurement",
+                    "score": 0.06113797420678412,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006809",
+                    "name": "docosapentaenoic acid measurement",
+                    "score": 0.05777015863364464,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009770",
+                    "name": "leucine measurement",
+                    "score": 0.05722385848430799,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010362",
+                    "name": "glycogen storage disease IXd",
+                    "score": 0.05719617831100445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_602",
+                    "name": "Distal myopathy, Nonaka type",
+                    "score": 0.05467461709134732,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009704",
+                    "name": "carnitine palmitoyl transferase II deficiency, myopathic form",
+                    "score": 0.05186129310863078,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009865",
+                    "name": "glycogen storage disease due to phosphoglycerate mutase deficiency",
+                    "score": 0.05086897119880235,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "waist-hip ratio",
+                "input_tokens": 407,
+                "output_tokens": 8
+            }
+        },
+        "open_targets_verdict": "Hypothesized",
+        "open_targets_max_score": 0.09239496367117545,
+        "raw_response": "I'll analyze the provided literature to determine the genetic association between PYGM and WHR (waist-to-hip ratio).\n\n## Step-by-step analysis:\n\n1. **Identifying relevant papers**: I need to search for any mention of WHR (waist-to-hip ratio) in the abstracts and titles provided.\n\n2. **Scanning all abstracts**: \n   - All papers focus on PYGM in the context of McArdle disease, glycogen metabolism, muscle physiology, cancer biomarkers, and neurological function\n   - **No paper mentions WHR (waist-to-hip ratio)** or any anthropometric measure related to body fat distribution\n   - No paper discusses metabolic syndrome, obesity, or body composition in relation to PYGM variants\n\n3. **Checking for indirect relevance**:\n   - While PYGM is involved in glucose metabolism and muscle energy metabolism, none of the papers establish or suggest a link between PYGM variants and WHR\n   - The papers discuss exercise intolerance, muscle glycogen metabolism, and various disease states, but none connect these to WHR or body composition phenotypes\n\n4. **Conclusion**: There is no evidence in the provided literature\u2014neither direct genetic association studies in humans, nor mechanistic studies suggesting a biological pathway\u2014linking PYGM variants to WHR.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence of an association between PYGM variants and WHR. All papers focus on PYGM's role in McArdle disease, glycogen metabolism, muscle physiology, and other conditions, but none mention waist-to-hip ratio or body composition phenotypes. There are no human genetic studies, mechanistic studies, or even animal model studies suggesting a biological link between PYGM and WHR. The co-mention of PYGM and WHR would be purely incidental with no logical basis for a causal or associative relationship.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "25914343",
+            "32735634",
+            "39649602",
+            "33924466",
+            "37296329",
+            "26465709",
+            "20301518",
+            "31324732",
+            "17915571",
+            "31848135",
+            "34373715",
+            "31775340",
+            "40149400",
+            "39318660",
+            "38661212",
+            "34534370",
+            "35022222",
+            "31747538",
+            "34160155",
+            "35052414"
+        ]
+    }
+}

@@ -1,0 +1,510 @@
+{
+    "gene_name": "SP100",
+    "phenotype": "monocyte percentage",
+    "synonyms": [
+        "monocyte count percentage",
+        "percentage of monocytes",
+        "monocyte proportion",
+        "relative monocyte count",
+        "monocyte differential",
+        "MON%",
+        "absolute monocyte percentage",
+        "monocyte fraction",
+        "monocytes as percentage of white blood cells"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "37945165",
+            "title": "Autoimmune Markers in Primary Biliary Cholangitis.",
+            "pubdate": "2024 Feb",
+            "abstract": "Primary biliary cholangitis (PBC) is a chronic cholestatic liver disease. The most common antibody associated with PBC is the anti-mitochondrial antibody (AMA), present in 90% to 95% of patients. For patients who are AMA-negative, novel biomarkers, such as antinuclear antibody-specific antibodies Sp100 and gp210 and anti-kelch-like-12 and anti-hexokinase-1 antibodies, may further aid in the diagnosis of PBC. Several laboratory methods, including immunofluorescence, enzyme-linked immunosorbent assay, immunoblotting, and bead-based assays, exist to evaluate for the presence of antibodies. This article describes various methods used to evaluate antibodies as well as describe the antibodies present in PBC."
+        },
+        {
+            "pmid": "29526309",
+            "title": "Primary biliary cholangitis.",
+            "pubdate": "2018 Sep 21",
+            "abstract": "Primary cholangitis (cirrhosis) is a chronic cholestatic disease with an unquestionable female predominance. It is characterised by inflammation of the small and medium size bile ducts, and can eventually progress to cirrhosis. Most patients remain asymptomatic and are diagnosed by the casual finding of an anicteric biochemical cholestasis with increased alkaline phosphatase. The pathogenesis is unknown and of presumed autoimmune origin in genetic susceptible subjects. M2-type antimitochondrial antibodies, and specific antinuclear antibodies (gp210 and Sp100) are typical and specific of the disease. The positivity of these antibodies and a biochemical cholestasis are sufficient for diagnosis, without the need for liver biopsy. Ursodeoxycholic acid is the specific treatment with an excellent response in more than 60% of patients. When this optimal response is not observed, it can be combined with new agents, but those that have shown to be effective are those that improve cholestasis such as fibrates and obeticholic acid."
+        },
+        {
+            "pmid": "35353002",
+            "title": "PML Body Component Sp100A Restricts Wild-Type Herpes Simplex Virus 1 Infection.",
+            "pubdate": "2022 Apr 27",
+            "abstract": "Sp100 (speckled protein 100\u2009kDa) is a constituent component of nuclear structure PML (promyelocytic leukemia) bodies, playing important roles in mediating intrinsic and innate immunity. The Sp100 gene encodes four isoforms with distinct roles in the transcriptional regulation of both cellular and viral genes. Since Sp100 is a primary intranuclear target of infected-cell protein 0 (ICP0), an immediate early E3 ligase encoded by herpes simplex virus 1 (HSV-1), previous investigations attempting to analyze the functions of individual Sp100 variants during HSV-1 infection mostly avoided using a wild-type virus. Therefore, the role of Sp100 under natural infection by HSV-1 remains to be clarified. Here, we reappraised the antiviral capacity of four Sp100 isoforms during infection by a nonmutated HSV-1, examined the molecular behavior of the Sp100 protein in detail, and revealed the following intriguing observations. First, Sp100 isoform A (Sp100A) inhibited wild-type HSV-1 propagation in HEp-2, Sp100-/-, and PML-/- cells. Second, endogenous Sp100 is located in both the nucleus and the cytoplasm. During HSV-1 infection, the nuclear Sp100 level decreased drastically upon the detection of ICP0 in the same subcellular compartment, but cytosolic Sp100 remained stable. Third, transfected Sp100A showed subcellular localizations similar to those of endogenous Sp100 and matched the protein size of endogenous cytosolic Sp100. Fourth, HSV-1 infection induced increased secretion of endogenous Sp100 and ectopically expressed Sp100A, which copurified with extracellular vesicles (EVs) but not infectious virions. Fifth, the Sp100A level in secreting cells positively correlated with its level in EVs, and EV-associated Sp100A restricted HSV-1 in recipient cells. IMPORTANCE Previous studies show that the PML body component Sp100 protein is immediately targeted by ICP0 of HSV-1 in the nucleus during productive infection. Therefore, extensive studies investigating the interplay of Sp100 isoforms with HSV-1 were conducted using a mutant virus lacking ICP0 or in the absence of infection. The role of Sp100 variants during natural HSV-1 infection remains blurry. Here, we report that Sp100A potently and independently inhibited wild-type HSV-1 and that during HSV-1 infection, cytosolic Sp100 remained stable and was increasingly secreted into the extracellular space, in association with EVs. Furthermore, the Sp100A level in secreting cells positively correlated with its level in EVs and the anti-HSV-1 potency of these EVs in recipient cells. In summary, this study implies an active antiviral role of Sp100A during wild-type HSV-1 infection and reveals a novel mechanism of Sp100A to restrict HSV-1 through extracellular communications."
+        },
+        {
+            "pmid": "25010534",
+            "title": "Meta-analysis assessment of GP210 and SP100 for the diagnosis of primary biliary cirrhosis.",
+            "pubdate": "2014",
+            "abstract": "To conduct a systematic review of included studies assessing the association of GP210 and SP100 with the risk of primary biliary cirrhosis (PBC) using meta-analysis."
+        },
+        {
+            "pmid": "31272209",
+            "title": "Expression of Sp100 Protein in Human Papillomavirus-Associated Sinonasal Inverted Papilloma.",
+            "pubdate": "2021 Jan",
+            "abstract": "Sinonasal inverted papilloma (SNIP) is a benign tumor characterized by an aggressive growth, a tendency to recur, and an association with malignancy. However, the precise etiology of SNIP is still unknown. The objective of this study was to identify the expression pattern of speckled protein 100 (Sp100) in the malignant transformation (MT) of SNIP and its correlation with human papillomavirus (HPV)-16 and HPV-18 infections and other clinical features. This would further help in understanding the possible mechanisms for the development of SNIP."
+        },
+        {
+            "pmid": "26983392",
+            "title": "[Meta-analysis of anti-GP210 antibody and anti-SP100 antibody detection for diagnosis of primary biliary cirrhosis].",
+            "pubdate": "2016 Jan",
+            "abstract": "To conduct a systematic review of studies assessing the association of anti-GP210 antibody and anti-SP100 antibody with diagnosis of primary biliary cirrhosis (PBC) using meta-analysis."
+        },
+        {
+            "pmid": "9362351",
+            "title": "Prevalence, kinetics, and therapeutic modulation of autoantibodies against Sp100 and promyelocytic leukemia protein in a large cohort of patients with primary biliary cirrhosis.",
+            "pubdate": "1997 Nov",
+            "abstract": "Antinuclear antibodies (ANA) staining nuclear dot structures predominantly occur in primary biliary cirrhosis (PBC) patients and recognize the Sp100 and promyelocytic leukemia protein (PML). From retrospective analysis of sera from a clinically well-defined Canadian series of 170 PBC patients included into a 24-month therapeutic trial of ursodeoxycholic acid (UDCA), we report the prevalence of these ANA and their dynamics in the course of the disease. Using an enzyme-linked immunosorbent assay (ELISA), anti-Sp100 autoantibodies were shown in 35 (21%) patients. Thirty-three patients (19%) had autoantibodies against PML as determined by indirect immunostaining of cells overexpressing PML. Altogether, anti-nuclear dot autoantibodies were present in 25% of the 170 PBC patients. Their occurrence correlated with an unfavorable disease course, because these patients progressed significantly more frequently from early stages (I/II) to late stages (III/IV) within the 24-month observation period (P < .05). During the course of the disease, the autoantibody levels against the Sp100 full-length protein remained nearly constant in all 35 positive patients. However, 9 patients showed remarkable changes in Sp100 epitope recognition as revealed by ELISA and immunoblotting. When the occurrence of these changes and the treatment of the patients were compared retrospectively, it became evident that 8 of the 9 patients had received UDCA (42% of all Sp100-positive patients treated with UDCA). These findings indicate subtle changes of the Sp100 epitope recognition pattern during the natural course of the disease and its induction or acceleration by UDCA treatment. This implies that UDCA can modulate immunoglobulin (Ig) expression not only quantitatively, but also qualitatively."
+        },
+        {
+            "pmid": "28690845",
+            "title": "Diagnostic autoantibodies for autoimmune liver diseases.",
+            "pubdate": "2017 May",
+            "abstract": "Autoimmune liver diseases are conditions of low prevalence that comprise the triad of autoimmune hepatitis, primary biliary cholangitis (cirrhosis) and primary sclerosing cholangitis and their poorly characterised overlapping syndromes. Diagnostic autoantibodies are associated with autoimmune hepatitis and primary biliary cholangitis but not with primary sclerosing cholangitis. Autoantibodies are useful disease markers that facilitate early diagnosis of autoimmune hepatitis and primary biliary cholangitis and allow for therapeutic intervention to prevent progression to liver cirrhosis and associated complications. Adult onset type 1 autoimmune hepatitis is associated with F-actin reactive smooth muscle autoantibody, antinuclear autoantibody in 60% of patients, and autoantibody to SLA/LP in 15-20%. Juvenile onset type 2 autoimmune hepatitis is associated with LKM-1 and LC-1 autoantibodies. Primary biliary cholangitis is associated with a mitochondria-associated autoantibody designated M2 in >90% of patients and with disease-specific antinuclear autoantibodies in 50% that bind to antigens in the nuclear core complex and in multiple nuclear dots. Autoantibodies to the nuclear core complex target gp210, nucleoporin p62 and nuclear lamin B receptor. Autoantibodies to multiple nuclear dots target Sp100 and PML antigens. Liver autoantibodies in asymptomatic patients with normal liver function may precede the subsequent development of overt autoimmune liver disease. For routine diagnostic immunology laboratories, initial screening for liver autoantibodies by immunofluorescence remains the method of choice with confirmation for reactivity with their target antigen by enzyme-linked immunosorbent assay (ELISA) or line blot when required."
+        },
+        {
+            "pmid": "37738894",
+            "title": "Identification of urinary extracellular vesicles differentially expressed RNAs in diabetic nephropathy via whole-transcriptome integrated analysis.",
+            "pubdate": "2023 Nov",
+            "abstract": "Diabetic nephropathy (DN) is a common systemic microvascular complication of diabetes and a leading cause of chronic kidney disease worldwide. Urinary extracellular vesicles (uEVs), which are natural nanoscale vesicles that protect RNA from degradation, have the potential to serve as an invasive diagnostic biomarker for DN."
+        },
+        {
+            "pmid": "32386862",
+            "title": "The Speckled Protein (SP) Family: Immunity's Chromatin Readers.",
+            "pubdate": "2020 Jul",
+            "abstract": "Chromatin 'readers' are central interpreters of the epigenome that facilitate cell-specific transcriptional programs and are therapeutic targets in cancer and inflammation. The Speckled Protein (SP) family of chromatin 'readers' in humans consists of SP100, SP110, SP140, and SP140L. SPs possess functional domains (SAND, PHD, bromodomain) that dock to DNA or post-translationally modified histones and a caspase activation and recruitment domain (CARD) to promote multimerization. Mutations within immune expressed SPs associate with numerous immunological diseases including Crohn's disease, multiple sclerosis, chronic lymphocytic leukemia, veno-occlusive disease with immunodeficiency, as well as Mycobacterium tuberculosis infection, underscoring their importance in immune regulation. In this review, we posit that SPs are central chromatin regulators of gene silencing that establish immune cell identity and function."
+        },
+        {
+            "pmid": "37032725",
+            "title": "Role of autoantibodies in the clinical management of primary biliary cholangitis.",
+            "pubdate": "2023 Mar 28",
+            "abstract": "Primary biliary cholangitis (PBC) is a chronic cholestatic liver disease characterized by immune-driven destruction of small intrahepatic bile ducts leading a proportion of patients to hepatic failure over the years. Diagnosis at early stages in concert with ursodeoxycholic acid treatment has been linked with prevention of disease progression in the majority of cases. Diagnosis of PBC in a patient with cholestasis relies on the detection of disease-specific autoantibodies, including anti-mitochondrial antibodies, and disease-specific anti-nuclear antibodies targeting sp100 and gp210. These autoantibodies assist the diagnosis of the disease, and are amongst few autoantibodies the presence of which is included in the diagnostic criteria of the disease. They have also become important tools evaluating disease prognosis. Herein, we summarize existing data on detection of PBC-related autoantibodies and their clinical significance. Moreover, we provide insight on novel autoantibodies and their possible prognostic role in PBC patients."
+        },
+        {
+            "pmid": "40495948",
+            "title": "Anti-RPL30 as a novel biomarker for enhanced diagnosis of autoantibody-negative primary biliary cholangitis.",
+            "pubdate": "2025 May 28",
+            "abstract": "The diagnosis of primary biliary cholangitis (PBC) remains challenging, particularly in cases where anti-mitochondrial antibody (AMA), anti-mitochondrial E2 subunit antibody (AMA-M2), anti-glycoprotein 210 (anti-gp210), and anti-speckled protein 100 (anti-Sp100) are all negative. In such instances, the condition is often confirmed through a liver needle biopsy."
+        },
+        {
+            "pmid": "40125888",
+            "title": "Increased IgG Levels at Diagnosis Are Associated With Worse Prognosis of Patients With Primary Biliary Cholangitis.",
+            "pubdate": "2025 Apr",
+            "abstract": "A proportion of patients with primary biliary cholangitis (PBC) have increased IgG (I-IgG) levels at baseline, though not fulfilling the criteria of autoimmune hepatitis/PBC variant. Our aim was to evaluate whether I-IgG has prognostic significance in non-cirrhotic PBC patients."
+        },
+        {
+            "pmid": "7631159",
+            "title": "Two nuclear dot-associated proteins, PML and Sp100, are often co-autoimmunogenic in patients with primary biliary cirrhosis.",
+            "pubdate": "1995 Aug",
+            "abstract": "The nucleoproteins Sp100 and PML, the first an autoantigen predominant in patients with primary biliary cirrhosis (PBC) and the second a transformation and cell growth suppressing protein aberrantly expressed in promyelocytic leukaemia cells, were recently shown to colocalize in dot-like nuclear domains. Here we analysed whether PML, like Sp100, is also an autoantigen in patients with PBC and other autoimmune diseases, and wether both proteins interact directly. Testing sera from autoimmune patients using an immunoprecipitation assay with radiolabelled PML and an immunofluorescence assay based on a cell line overexpressing PML, autoantibodies (Aabs) against PML were found in the majority o anti-Sp100 Aab positive patients. Only very few patients with PBC or other autoimmune diseases contained anti-PML or anti-Sp100 Aabs exclusively. In contrast to Sp100, immunoreactivity of recombinant PML in immunoblots was only weak and was directed to one region. This suggests that anti-PML Aabs recognize fewer and preferentially conformation-dependent epitopes. In an immunoprecipitation assay using in vitro synthesized Sp100 and PML proteins and Abs to recombinant proteins, no direct interaction was observed. Taken together, these data indicate that Aabs against PML are as highly prevalent and specific for patients with PBC as those against Sp100. The colocalization of these autoantigens and the frequent co-occurrence of the corresponding Aabs might reflect an association of both proteins mediated by one or several other proteins."
+        },
+        {
+            "pmid": "18311042",
+            "title": "Primary biliary cirrhosis and autoantibodies.",
+            "pubdate": "2008 Feb",
+            "abstract": "Fifty years have passed since anti-mitochondrial antibodies were found in patients with primary biliary cirrhosis (PBC). PBC is an autoimmune hepatic disease in which 85-90% of patient antibodies bind to mitochondrial antigens that include pyruvate dehydrogenase complex (PDC)-E2 and other members of the oxaloacid dehydrogenase family. In addition, indirect immunofluorescence (IIF) assays utilizing HEp-2 cell substrates have been used to identify anti-centromere antibodies in 20-30% of PBC sera. These antibodies are generally easily recognized, however, anti-nuclear envelope and anti-multiple nuclear dot antibodies are occasionally more difficult to recognize with certainty by IIF. The use of enzyme linked immunosorbent assays that utilize recombinant gp210 (an autoantigen of the nuclear envelope) and/or sp100 (a protein target represented by multiple nuclear dots) should be particularly considered in anti-mitochondrial antibody negative PBC sera. Although the clinical significance of these antibodies still remains to be determined, there is evidence that the existence of anti-gp210 antibodies are related to poorer prognosis and more aggressive disease progression."
+        },
+        {
+            "pmid": "25057956",
+            "title": "Clinical significance of autoantibodies in primary biliary cirrhosis.",
+            "pubdate": "2014 Aug",
+            "abstract": "Antimitochondrial, anti-gp210, anti-sp100, and anticentromere antibodies are specifically detected in primary biliary cirrhosis (PBC). In clinical practice, they are useful for the diagnosis of PBC or for evaluating disease severity, clinical phenotype, and long-term outcome. In the typical or classical form of PBC which shows slow progressive loss of small bile ducts with a parallel increase in liver fibrosis, anti-gp210 antibodies are a strong risk factor for progression to jaundice and hepatic failure, whereas the presence of anticentromere antibodies is a risk factor for progression to cirrhosis and portal hypertension. Of note, the autoimmune repertoire, which is established during the early stage of the disease process, can influence the clinical phenotype and the long-term prognosis of PBC. Because the natural course of PBC is being altered by treatment with ursodeoxycholic acid, the clinical significance of these PBC-specific autoantibodies awaits re-evaluation in various ethnicities."
+        },
+        {
+            "pmid": "14674671",
+            "title": "Association between the primary biliary cirrhosis specific anti-sp100 antibodies and recurrent urinary tract infection.",
+            "pubdate": "2003 Nov",
+            "abstract": "Recurrent urinary tract infections (rUTI) have been suggested to be involved in the induction of anti-mitochondrial antibodies (AMA), the serological hallmark of primary biliary cirrhosis (PBC), in view of the presence of AMA in rUTI women without liver disease and conversely of a high prevalence of rUTI in women with PBC. This prompted us to investigate whether PBC-specific anti-nuclear antibodies (ANA) to sp100, gp210 and lamin B receptor (LBR) antigens may also be related to rUTI."
+        },
+        {
+            "pmid": "16143945",
+            "title": "Antinuclear antibodies in primary biliary cirrhosis.",
+            "pubdate": "2005 Aug",
+            "abstract": "Patients with primary biliary cirrhosis (PBC) generate a variety of autoantibodies, which are primarily directed against mitochondrial antigens (AMA). However, a subgroup of patient sera are also positive for antibodies to nuclear components (ANAs). At indirect immunofluorescence (IIF), PBC sera mostly produce homogeneous, nuclear dot, speckled, centromere, or rim-like patterns. During the last two decades, a number of nuclear structures have been recognized as specific targets of ANA in PBC. These include Sp100 and promyelocytic leukemia proteins, which generate a nuclear dot IIF pattern, and two components of the nuclear pore complex specifically associated with a perinuclear pattern (i.e., gp210 and p62). In recent years, the clinical significance of ANA in PBC has been widely investigated and data indicate that, unlike AMAs, PBC-specific ANAs correlate with disease severity and may therefore be a marker of poor prognosis."
+        },
+        {
+            "pmid": "30854688",
+            "title": "Genome-wide Association Studies of Specific Antinuclear Autoantibody Subphenotypes in Primary Biliary Cholangitis.",
+            "pubdate": "2019 Jul",
+            "abstract": "Anti-nuclear antibodies to speckled 100\u00a0kDa (sp100) and glycoprotein 210 (gp210) are specific serologic markers of primary biliary cholangitis (PBC) of uncertain/controversial clinical or prognostic significance. To study the genetic determinants associated with sp100 and gp210 autoantibody subphenotypes, we performed a genome-wide association analysis of 930 PBC cases based on their autoantibody status, followed by a replication study in 1,252 PBC cases. We confirmed single-nucleotide polymorphisms rs492899 (P\u00a0=\u00a03.27\u00a0\u00d7\u00a010-22 ; odds ratio [OR], 2.90; 95% confidence interval [CI], 2.34-3.66) and rs1794280 (P\u00a0=\u00a05.78\u00a0\u00d7\u00a010-28 ; OR, 3.89; 95% CI, 3.05-4.96) in the human major histocompatibility complex (MHC) region associated with the sp100 autoantibody. However, no genetic variant was identified as being associated with the gp210 autoantibody. To further define specific classical human leukocyte antigen (HLA) alleles or amino acids associated with the sp100 autoantibody, we imputed 922 PBC cases (211 anti-sp100-positive versus 711 negative cases) using a Han Chinese MHC reference database. Conditional analysis identified that HLA-DR\u03b21-Asn77/Arg74, DR\u03b21-Ser37, and DP\u03b21-Lys65 were major determinants for sp100 production. For the classical HLA alleles, the strongest association was with DRB1*03:01 (P\u00a0=\u00a01.51\u00a0\u00d7\u00a010-9 ; OR, 2.97; 95% CI, 2.06-4.29). Regression analysis with classical HLA alleles identified DRB1*03:01, DRB1*15:01, DRB1*01, and DPB1*03:01 alleles can explain most of the HLA association with sp100 autoantibody. Conclusion: This study indicated significant genetic predisposition to the sp100 autoantibody, but not the gp210 autoantibody, subphenotype in PBC patients. Additional studies will be necessary to determine if these findings have clinical significance to PBC pathogenesis and/or therapeutics."
+        },
+        {
+            "pmid": "11882049",
+            "title": "Anti-multiple nuclear dots (anti-MND) and anti-SP100 antibodies in hepatic and rheumatological disorders.",
+            "pubdate": "2002 Jan",
+            "abstract": "Multiple nuclear dots pattern has been described in primary biliary cirrhosis and, less often, in rheumatological disorders. Sp100 is the major antigen of multiple nuclear dots. We evaluated prevalence and diagnostic significance of multiple nuclear dots and anti-Sp100 reactivity both in hepatic and rheumatological diseases. A series of 283 consecutive liver patients (89 primary biliary cirrhosis, 12 primary sclerosing cholangitis, 85 autoimmune hepatitis, 97 hepatitis C virus-related chronic liver disease) and of 89 consecutive rheumatological cases were evaluated. Presence of multiple nuclear dots was assessed by indirect immunofluorescence on HEp-2 cells, anti-Sp100 reactivity by ELISA with recombinant protein. Multiple nuclear dots were detected in 20 patients (7%) with liver disease (of whom 15 with primary biliary cirrhosis), and in eight patients (9%) with rheumatological disorders. Anti-Sp100 was detected in 45 liver patients (16%), of whom 30 with primary biliary cirrhosis, but in only two with rheumatological disorders (2%) (P =0.0004). The concordance between multiple nuclear dots and anti-Sp100 in liver and rheumatological patients was 90% and 25% (P=0.0018), respectively. Among 89 consecutive patients with primary biliary cirrhosis, multiple nuclear dots and anti-Sp100 were present in 17% and 34%, respectively (P=0.0152). Anti-Sp100 positivity was associated with older age and higher gamma-globulin levels. Multiple nuclear dots are similarly observed in liver and rheumatological patients. In contrast, anti-Sp100 is more frequent in liver patients and is significantly more often detected in primary biliary cirrhosis, of which it can be regarded as a highly specific serological marker. The antigenic target of multiple nuclear dots in most rheumatological patients is other than Sp100."
+        }
+    ],
+    "pubmed_pmids": [
+        "37945165",
+        "29526309",
+        "35353002",
+        "25010534",
+        "31272209",
+        "26983392",
+        "9362351",
+        "28690845",
+        "37738894",
+        "32386862",
+        "37032725",
+        "40495948",
+        "40125888",
+        "7631159",
+        "18311042",
+        "25057956",
+        "14674671",
+        "16143945",
+        "30854688",
+        "11882049"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant articles**\n\nI need to find articles that discuss both SP100 (the gene) and monocyte percentage. Let me review each article:\n\n1. Articles about SP100 and Primary Biliary Cholangitis (PBC) - these discuss SP100 as an autoantigen/antibody target, not the SP100 gene's role in monocyte percentage\n2. \"PML Body Component Sp100A Restricts Wild-Type Herpes Simplex Virus 1 Infection\" - discusses SP100 protein function in viral infection, not monocyte percentage\n3. \"Expression of Sp100 Protein in Human Papillomavirus-Associated Sinonasal Inverted Papilloma\" - discusses SP100 protein expression in tumors, not monocyte percentage\n4. \"The Speckled Protein (SP) Family: Immunity's Chromatin Readers\" - discusses SP100 as a chromatin reader involved in immune regulation and mentions associations with immunological diseases (Crohn's disease, multiple sclerosis, chronic lymphocytic leukemia, tuberculosis), but does NOT mention monocyte percentage\n5. \"Identification of urinary extracellular vesicles differentially expressed RNAs in diabetic nephropathy\" - about diabetic nephropathy, not SP100 or monocyte percentage\n\n**Step 2: Assess for genetic association with monocyte percentage**\n\nNone of the articles:\n- Report genetic variants in SP100 associated with monocyte percentage\n- Measure monocyte percentage in relation to SP100 variants\n- Discuss SP100's role in monocyte development, differentiation, or regulation\n- Link SP100 biology to monocyte percentage changes\n\nThe articles discuss SP100 as:\n- An autoantigen in autoimmune disease\n- A viral restriction factor\n- A chromatin reader involved in immune regulation (general)\n- A protein expressed in various tissues\n\n**Step 3: Determine category**\n\nWhile SP100 is involved in immune regulation broadly (PMID: 32386862), there is no evidence\u2014direct or indirect\u2014that SP100 variants or expression influence monocyte percentage specifically. The mention of SP100 in immune-related diseases does not establish a link to monocyte percentage. The articles are about autoimmune responses to SP100 or SP100's antiviral function, not its role in monocyte biology.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles establish or suggest a relationship between SP100 genetic variants and monocyte percentage. While SP100 is recognized as a chromatin reader involved in immune regulation and is associated with various immunological diseases, no studies measure monocyte percentage in relation to SP100 variants or expression. The literature focuses on SP100 as an autoantigen in primary biliary cholangitis, a viral restriction factor, and a general immune regulator, but does not address monocyte-specific biology or phenotypes. The co-mention of SP100 in immune contexts is insufficient to establish a mechanistic or genetic link to monocyte percentage.</justification>\n  <pmids>\n    <pmid>32386862</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles establish or suggest a relationship between SP100 genetic variants and monocyte percentage. While SP100 is recognized as a chromatin reader involved in immune regulation and is associated with various immunological diseases, no studies measure monocyte percentage in relation to SP100 variants or expression. The literature focuses on SP100 as an autoantigen in primary biliary cholangitis, a viral restriction factor, and a general immune regulator, but does not address monocyte-specific biology or phenotypes. The co-mention of SP100 in immune contexts is insufficient to establish a mechanistic or genetic link to monocyte percentage.",
+        "pmids": [
+            "32386862"
+        ]
+    },
+    "api_response": {
+        "gene_name": "SP100",
+        "gene_aliases": [],
+        "phenotype": "monocyte percentage",
+        "synonyms": [
+            "monocyte count percentage",
+            "percentage of monocytes",
+            "monocyte proportion",
+            "relative monocyte count",
+            "monocyte differential",
+            "MON%",
+            "absolute monocyte percentage",
+            "monocyte fraction",
+            "monocytes as percentage of white blood cells"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles establish or suggest a relationship between SP100 genetic variants and monocyte percentage. While SP100 is recognized as a chromatin reader involved in immune regulation and is associated with various immunological diseases, no studies measure monocyte percentage in relation to SP100 variants or expression. The literature focuses on SP100 as an autoantigen in primary biliary cholangitis, a viral restriction factor, and a general immune regulator, but does not address monocyte-specific biology or phenotypes. The co-mention of SP100 in immune contexts is insufficient to establish a mechanistic or genetic link to monocyte percentage.",
+        "articles_found": 20,
+        "cited_articles": [
+            {
+                "pmid": "32386862",
+                "title": "The Speckled Protein (SP) Family: Immunity's Chromatin Readers.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/32386862/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.013825,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.002025,
+                "total_cost": 0.002977
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006731,
+                "output_cost": 0.0037350000000000005,
+                "total_cost": 0.010466
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000347,
+                "output_cost": 3.5e-05,
+                "total_cost": 0.00038199999999999996
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000067066",
+            "traits_count": 32,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_SP100_monocyte_percentage.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.5344903920194107,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.5134275059310789,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045206",
+                    "name": "level of serum globulin type protein",
+                    "score": 0.46654002651304843,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.4651935375832571,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.45574422424054617,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005128",
+                    "name": "albumin:globulin ratio measurement",
+                    "score": 0.42655284479411576,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004536",
+                    "name": "total blood protein measurement",
+                    "score": 0.4007501540137425,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.39864070998558104,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.379447980073235,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.3716454903283644,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100096",
+                    "name": "COVID-19",
+                    "score": 0.31783030941886303,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005763",
+                    "name": "pulse pressure measurement",
+                    "score": 0.3111749838107766,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.3092903465985316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001421",
+                    "name": "liver disease",
+                    "score": 0.30134638413773573,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000999",
+                    "name": "joint disease",
+                    "score": 0.30100573192911273,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050135",
+                    "name": "growth differentiation factor 15  level",
+                    "score": 0.29224922722414737,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001754",
+                    "name": "Abruptio Placentae",
+                    "score": 0.28845722884361796,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.28671739988634515,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004468",
+                    "name": "glucose measurement",
+                    "score": 0.28096847030946437,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.2725520622021857,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009578",
+                    "name": "placental retention",
+                    "score": 0.24061363216864512,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_145",
+                    "name": "Hereditary breast and ovarian cancer syndrome",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003582",
+                    "name": "hereditary breast ovarian cancer syndrome",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001486",
+                    "name": "primary biliary cirrhosis",
+                    "score": 0.0995968086221528,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.08398324187509881,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.08121218332516822,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001474",
+                    "name": "pneumococcal pneumonia",
+                    "score": 0.07668267460923289,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010967",
+                    "name": "urinary microalbumin measurement",
+                    "score": 0.07668267460923289,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000044",
+                    "name": "pancreatic adenocarcinoma",
+                    "score": 0.07444980850481825,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000544",
+                    "name": "infection",
+                    "score": 0.06700932426590013,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044177",
+                    "name": "level of AN1-type zinc finger protein 1 in blood serum",
+                    "score": 0.05820193720386221,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009449",
+                    "name": "keratitis",
+                    "score": 0.05820193720386221,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "monocyte count",
+                "input_tokens": 347,
+                "output_tokens": 7
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.5344903920194107,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant articles**\n\nI need to find articles that discuss both SP100 (the gene) and monocyte percentage. Let me review each article:\n\n1. Articles about SP100 and Primary Biliary Cholangitis (PBC) - these discuss SP100 as an autoantigen/antibody target, not the SP100 gene's role in monocyte percentage\n2. \"PML Body Component Sp100A Restricts Wild-Type Herpes Simplex Virus 1 Infection\" - discusses SP100 protein function in viral infection, not monocyte percentage\n3. \"Expression of Sp100 Protein in Human Papillomavirus-Associated Sinonasal Inverted Papilloma\" - discusses SP100 protein expression in tumors, not monocyte percentage\n4. \"The Speckled Protein (SP) Family: Immunity's Chromatin Readers\" - discusses SP100 as a chromatin reader involved in immune regulation and mentions associations with immunological diseases (Crohn's disease, multiple sclerosis, chronic lymphocytic leukemia, tuberculosis), but does NOT mention monocyte percentage\n5. \"Identification of urinary extracellular vesicles differentially expressed RNAs in diabetic nephropathy\" - about diabetic nephropathy, not SP100 or monocyte percentage\n\n**Step 2: Assess for genetic association with monocyte percentage**\n\nNone of the articles:\n- Report genetic variants in SP100 associated with monocyte percentage\n- Measure monocyte percentage in relation to SP100 variants\n- Discuss SP100's role in monocyte development, differentiation, or regulation\n- Link SP100 biology to monocyte percentage changes\n\nThe articles discuss SP100 as:\n- An autoantigen in autoimmune disease\n- A viral restriction factor\n- A chromatin reader involved in immune regulation (general)\n- A protein expressed in various tissues\n\n**Step 3: Determine category**\n\nWhile SP100 is involved in immune regulation broadly (PMID: 32386862), there is no evidence\u2014direct or indirect\u2014that SP100 variants or expression influence monocyte percentage specifically. The mention of SP100 in immune-related diseases does not establish a link to monocyte percentage. The articles are about autoimmune responses to SP100 or SP100's antiviral function, not its role in monocyte biology.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles establish or suggest a relationship between SP100 genetic variants and monocyte percentage. While SP100 is recognized as a chromatin reader involved in immune regulation and is associated with various immunological diseases, no studies measure monocyte percentage in relation to SP100 variants or expression. The literature focuses on SP100 as an autoantigen in primary biliary cholangitis, a viral restriction factor, and a general immune regulator, but does not address monocyte-specific biology or phenotypes. The co-mention of SP100 in immune contexts is insufficient to establish a mechanistic or genetic link to monocyte percentage.</justification>\n  <pmids>\n    <pmid>32386862</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "37945165",
+            "29526309",
+            "35353002",
+            "25010534",
+            "31272209",
+            "26983392",
+            "9362351",
+            "28690845",
+            "37738894",
+            "32386862",
+            "37032725",
+            "40495948",
+            "40125888",
+            "7631159",
+            "18311042",
+            "25057956",
+            "14674671",
+            "16143945",
+            "30854688",
+            "11882049"
+        ]
+    }
+}

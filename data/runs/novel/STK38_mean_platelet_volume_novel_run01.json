@@ -1,0 +1,637 @@
+{
+    "gene_name": "STK38",
+    "phenotype": "mean platelet volume",
+    "synonyms": [
+        "MPV",
+        "mean platelet size",
+        "average platelet volume",
+        "platelet volume mean",
+        "platelet mean volume"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "37626602",
+            "title": "The Value of White Cell Inflammatory Biomarkers as Potential Predictors for Diabetic Retinopathy in Type 2 Diabetes Mellitus (T2DM).",
+            "pubdate": "2023 Jul 26",
+            "abstract": "The pathogenesis of diabetic retinopathy is still challenging, with recent evidence proving the key role of inflammation in the damage of the retinal neurovascular unit. This study aims to investigate the predictive value of the neutrophil-to-lymphocyte ratio (NLR), platelet-to-lymphocyte (PLR), lymphocyte-to-monocyte ratio (LMR), and systemic inflammation index (SII) for diabetic retinopathy (DR) and its severity. We performed a retrospective study on 129 T2DM patients, divided into three groups: without retinopathy (NDR), non-proliferative DR (NPDR), and proliferative DR (PDR). NLR, MLR, and SII were significantly higher in the PDR group when compared to NDR and NPDR (3.2 \u00b1 1.6 vs. 2.4 \u00b1 0.9 and 2.4 \u00b1 1.1; p = 0.005; 0.376 \u00b1 0.216 vs. 0.269 \u00b1 0.083 and 0.275 \u00b1 0.111, p = 0.001; 754.4 \u00b1 514.4 vs. 551.5 \u00b1 215.1 and 560.3 \u00b1 248.6, p = 0.013, respectively). PDR was correlated with serum creatinine (OR: 2.551), NLR (OR: 1.645), MPV (OR: 1.41), and duration of diabetes (OR: 1.301). Logistic regression analysis identified three predictive models with very good discrimination power for PDR (AUC ROC of 0.803, 0.809, and 0.830, respectively): combining duration of diabetes with NLR, MLR, and, respectively, PLR, MPV, and serum creatinine. NLR, MPV, SII, and LMR were associated with PDR and could be useful when integrated into comprehensive risk prediction models."
+        },
+        {
+            "pmid": "31544310",
+            "title": "STK38 kinase acts as XPO1 gatekeeper regulating the nuclear export of autophagy proteins and other cargoes.",
+            "pubdate": "2019 Nov 5",
+            "abstract": "STK38 (also known as NDR1) is a Hippo pathway serine/threonine protein kinase with multifarious functions in normal and cancer cells. Using a context-dependent proximity-labeling assay, we identify more than 250 partners of STK38 and find that STK38 modulates its partnership depending on the cellular context by increasing its association with cytoplasmic proteins upon nutrient starvation-induced autophagy and with nuclear ones during ECM detachment. We show that STK38 shuttles between the nucleus and the cytoplasm and that its nuclear exit depends on both XPO1 (aka exportin-1, CRM1) and STK38 kinase activity. We further uncover that STK38 modulates XPO1 export activity by phosphorylating XPO1 on serine 1055, thus regulating its own nuclear exit. We expand our model to other cellular contexts by discovering that XPO1 phosphorylation by STK38 regulates also the nuclear exit of Beclin1 and YAP1, key regulator of autophagy and transcriptional effector, respectively. Collectively, our results reveal STK38 as an activator of XPO1, behaving as a gatekeeper of nuclear export. These observations establish a novel mechanism of XPO1-dependent cargo export regulation by phosphorylation of XPO1's C-terminal auto-inhibitory domain."
+        },
+        {
+            "pmid": "36551779",
+            "title": "A Genome-Wide Association Study into the Aetiology of Congenital Solitary Functioning Kidney.",
+            "pubdate": "2022 Nov 23",
+            "abstract": "Congenital solitary functioning kidney (CSFK) is a birth defect that occurs in 1:1500 children and predisposes them to kidney injury. Its aetiology is likely multifactorial. In addition to known monogenic causes and environmental risk factors, common genetic variation may contribute to susceptibility to CSFK. We performed a genome-wide association study among 452 patients with CSFK and two control groups of 669 healthy children and 5363 unaffected adults. Variants in two loci reached the genome-wide significance threshold of 5 \u00d7 10-8, and variants in 30 loci reached the suggestive significance threshold of 1 \u00d7 10-5. Of these, an identified locus with lead single nucleotide variant (SNV) rs140804918 (odds ratio 3.1, p-value = 1.4 \u00d7 10-8) on chromosome 7 was most promising due to its close proximity to HGF, a gene known to be involved in kidney development. Based on their known molecular functions, both KCTD20 and STK38 could explain the suggestive significant association with lead SNV rs148413365 on chromosome 6. Our findings need replication in an independent cohort of CSFK patients before they can be established definitively. However, our analysis suggests that common variants play a role in CSFK aetiology. Future research could enhance our understanding of the molecular mechanisms involved."
+        },
+        {
+            "pmid": "37028764",
+            "title": "Diet-induced induction of hepatic serine/threonine kinase STK38 triggers proinflammation and hepatic lipid accumulation.",
+            "pubdate": "2023 May",
+            "abstract": "Nonalcoholic fatty liver disease (NAFLD) is one of the most common liver diseases worldwide. Although the involvement of chronic overnutrition, systemic inflammation, and insulin resistance in the development of NAFLD is well-established, however, the associations among these remain to be elucidated. Several studies have reported that chronic overnutrition, such as excessive consumption of fats (high-fat diet, HFD), can cause insulin resistance and inflammation. However, the mechanisms by which HFD exerts inflammation and thereby promotes insulin resistance and intrahepatic fat accumulation remain poorly understood. Here, we show that HFD induces the expression of hepatic serine/threonine kinase 38 (STK38), which further induces systemic inflammation leading to insulin resistance. Notably, ectopic expression of STK38 in mouse liver leads to lean NAFLD phenotype with hepatic inflammation, insulin resistance, intrahepatic lipid accumulation, and hypertriglyceridemia in mice fed on a regular chow diet. Further, depletion of hepatic STK38 in HFD-fed mice remarkably reduces proinflammation, improves hepatic insulin sensitivity, and decreases hepatic fat accumulation. Mechanistically, two critical stimuli are elicited by STK38 action. For one stimulus, STK38 binds to Tank-Binding protein Kinase 1 and induces Tank-Binding protein Kinase 1 phosphorylation to promote NF-\u03ba\u03b2 nuclear translocation that mobilizes the release of proinflammatory cytokines and eventually leads to insulin resistance. The second, stimulus involves intrahepatic lipid accumulation by enhanced de novo lipogenesis via reducing the AMPK-ACC signaling axis. These findings identify STK38 as a novel nutrient-sensitive proinflammatory and lipogenic factor in maintaining hepatic energy homeostasis, and it provides a promising target for hepatic and immune health."
+        },
+        {
+            "pmid": "33482886",
+            "title": "Transcriptome-wide association study identifies susceptibility genes for rheumatoid arthritis.",
+            "pubdate": "2021 Jan 22",
+            "abstract": "To identify rheumatoid arthritis (RA)-associated susceptibility genes and pathways through integrating genome-wide association study (GWAS) and gene expression profile data."
+        },
+        {
+            "pmid": "26387716",
+            "title": "The Pro-apoptotic STK38 Kinase Is a New Beclin1 Partner Positively Regulating Autophagy.",
+            "pubdate": "2015 Oct 5",
+            "abstract": "Autophagy plays key roles in development, oncogenesis, cardiovascular, metabolic, and neurodegenerative diseases. Hence, understanding how autophagy is regulated can reveal opportunities to modify autophagy in a disease-relevant manner. Ideally, one would want to functionally define autophagy regulators whose enzymatic activity can potentially be modulated. Here, we describe the STK38 protein kinase (also termed NDR1) as a conserved regulator of autophagy. Using STK38 as bait in yeast-two-hybrid screens, we discovered STK38 as a novel binding partner of Beclin1, a key regulator of autophagy. By combining molecular, cell biological, and genetic approaches, we show that STK38 promotes autophagosome formation in human cells and in Drosophila. Upon autophagy induction, STK38-depleted cells display impaired LC3B-II conversion; reduced ATG14L, ATG12, and WIPI-1 puncta formation; and significantly decreased Vps34 activity, as judged by PI3P formation. Furthermore, we observed that STK38 supports the interaction of the exocyst component Exo84 with Beclin1 and RalB, which is required to initiate autophagosome formation. Upon studying the activation of STK38 during autophagy induction, we found that STK38 is stimulated in a MOB1- and exocyst-dependent manner. In contrast, RalB depletion triggers hyperactivation of STK38, resulting in STK38-dependent apoptosis under prolonged autophagy conditions. Together, our data establish STK38 as a conserved regulator of autophagy in human cells and flies. We also provide evidence demonstrating that STK38 and RalB assist the coordination between autophagic and apoptotic events upon autophagy induction, hence further proposing a role for STK38 in determining cellular fate in response to autophagic conditions."
+        },
+        {
+            "pmid": "38577970",
+            "title": "Chronically activated microglia in ALS gradually lose their immune functions and develop unconventional proteome.",
+            "pubdate": "2024 Jul",
+            "abstract": "Neuroinflammation and chronic activation of microglial cells are the prominent features of amyotrophic lateral sclerosis (ALS) pathology. While alterations in the mRNA profile of diseased microglia have been well documented, the actual microglia proteome remains poorly characterized. Here we performed a functional characterization together with proteome analyses of microglial cells at different stages of disease in the SOD1-G93A model of ALS. Functional analyses of microglia derived from the lumbar spinal cord of symptomatic mice revealed: (i) remarkably high mitotic index (close to 100% cells are Ki67+) (ii) significant decrease in phagocytic capacity when compared to age-matched control microglia, and (iii) diminished response to innate immune challenges in vitro and in vivo. Proteome analysis revealed a development of two distinct molecular signatures at early and advanced stages of disease. While at early stages of disease, we identified several proteins implicated in microglia immune functions such as GPNMB, HMBOX1, at advanced stages of disease microglia signature at protein level was characterized with a robust upregulation of several unconventional proteins including rootletin, major vaults proteins and STK38. Upregulation of GPNMB and rootletin has been also found in the spinal cord samples of sporadic ALS. Remarkably, the top biological functions of microglia, in particular in the advanced disease, were not related to immunity/immune response, but were highly enriched in terms linked to RNA metabolism. Together, our results suggest that, over the course of disease, chronically activated microglia develop unconventional protein signatures and gradually lose their immune identity ultimately turning into functionally inefficient immune cells."
+        },
+        {
+            "pmid": "37403014",
+            "title": "Role of necroptosis and immune infiltration in preeclampsia: novel insights from bioinformatics analyses.",
+            "pubdate": "2023 Jul 4",
+            "abstract": "Preeclampsia (PE) is a serious pregnancy complication that can adversely affect the mother and fetus. Necroptosis is a recently discovered new form of programmed cell death involved in the pathological process of various pregnancy complications. Our study aimed to identify the necroptosis-related differentially expressed genes (NRDEGs), create a diagnosis model and related disease subtypes model based on these genes, and further investigate their relationship with immune infiltration."
+        },
+        {
+            "pmid": "31185650",
+            "title": "MOB (Mps one Binder) Proteins in the Hippo Pathway and Cancer.",
+            "pubdate": "2019 Jun 10",
+            "abstract": "The family of MOBs (monopolar spindle-one-binder proteins) is highly conserved in the eukaryotic kingdom. MOBs represent globular scaffold proteins without any known enzymatic activities. They can act as signal transducers in essential intracellular pathways. MOBs have diverse cancer-associated cellular functions through regulatory interactions with members of the NDR/LATS kinase family. By forming additional complexes with serine/threonine protein kinases of the germinal centre kinase families, other enzymes and scaffolding factors, MOBs appear to be linked to an even broader disease spectrum. Here, we review our current understanding of this emerging protein family, with emphases on post-translational modifications, protein-protein interactions, and cellular processes that are possibly linked to cancer and other diseases. In particular, we summarise the roles of MOBs as core components of the Hippo tissue growth and regeneration pathway."
+        },
+        {
+            "pmid": "30734435",
+            "title": "Cocaine'omics: Genome-wide and transcriptome-wide analyses provide biological insight into cocaine use and dependence.",
+            "pubdate": "2020 Mar",
+            "abstract": "We investigated the genetic and molecular architecture of cocaine dependence (CD) and cocaine use by integrating genome-/transcriptome-wide analyses. To prioritize candidates for follow-up investigation, we also sought to translate gene expression findings across species. Using data from the largest genome-wide association study (GWAS) of CD to date (n\u00a0=\u00a03176, 74% with CD), we assessed genomic heritability, gene-based associations, and tissue enrichment. We detected a significant single-nucleotide polymorphism heritability of 28% for CD and identified three genes (two loci) underlying this predisposition: the C1qL2 (complement component C1 q like 2), KCTD20 (potassium channel tetramerization domain containing 20), and STK38 (serine/threonine kinase 38) genes. Tissue enrichment analyses indicated robust enrichment in numerous brain regions, including the hippocampus. We used postmortem human hippocampal RNA-sequencing data from previous study (n\u00a0=\u00a015, seven chronic cocaine users) to follow up genome-wide results and to identify differentially expressed genes/transcripts and gene networks underlying cocaine use. Cross-species analyses utilized hippocampal gene expression from a mouse model of cocaine use. Differentially expressed genes/transcripts in humans were enriched for the genes nominally associated with CD via GWAS (P\u00a0<\u00a00.05) and for differentially expressed genes in the hippocampus of cocaine-exposed mice. We identified KCTD20 as a central component of a hippocampal gene network strongly associated with human cocaine use, and this gene network was conserved in the mouse hippocampus. We outline a framework to map and translate genome-wide findings onto tissue-specific gene expression, which provided biological insight into cocaine use/dependence."
+        },
+        {
+            "pmid": "29969578",
+            "title": "SUMO-specific protease 2 (SENP2) suppresses keratinocyte migration by targeting NDR1 for de-SUMOylation.",
+            "pubdate": "2019 Jan",
+            "abstract": "A key member of the sentrin/small ubiquitin-like modifier (SUMO)-specific protease (SENP) family, SENP2 has been shown to implicate embryonic development, fatty acid metabolism, atherosclerosis, and neurodegenerative diseases. However, other biologic functions of SENP2 and its specific targets are incompletely understood. Here, we uncovered a novel role of SENP2 in negative regulation of keratinocyte migration, a process crucial to wound epithelialization. Defects in this function are often associated with the clinical phenotypes of chronic nonhealing wounds. Mechanistically, SENP2 as a specific de-SUMOylase targets NDR1 (nuclear Dbf2-related 1), also called STK38 (serine-threonine kinase 38), for de-SUMOylation and SUMO conjugation of NDR1 on Lys-465 attenuates its inhibition of p38/ERK1/2 activation by decreasing the association of NDR1 with MEK kinase 1/2. Significantly, low-level laser (LLL) irradiation increases NDR1 SUMOylation and subsequent p38/ERK1/2 activation via down-regulation of SENP2, leading to faster keratinocyte migration. Our findings fill the gaps that linger in the basic mechanisms underlying LLL therapy.-Xiao, N., Li, H., Yu, W., Gu, C., Fang, H., Peng, Y., Mao, H., Fang, Y., Ni, W., Yao, M. SUMO-specific protease 2 (SENP2) suppresses keratinocyte migration by targeting NDR1 for de-SUMOylation."
+        },
+        {
+            "pmid": "32659924",
+            "title": "New Insights on Genetic Diagnostics in Cardiomyopathy and Arrhythmia Patients Gained by Stepwise Exome Data Analysis.",
+            "pubdate": "2020 Jul 9",
+            "abstract": "Inherited cardiomyopathies are characterized by clinical and genetic heterogeneity that challenge genetic diagnostics. In this study, we examined the diagnostic benefit of exome data compared to targeted gene panel analyses, and we propose new candidate genes. We performed exome sequencing in a cohort of 61 consecutive patients with a diagnosis of cardiomyopathy or primary arrhythmia, and we analyzed the data following a stepwise approach. Overall, in 64% of patients, a variant of interest (VOI) was detected. The detection rate in the main sub-cohort consisting of patients with dilated cardiomyopathy (DCM) was much higher than previously reported (25/36; 69%). The majority of VOIs were found in disease-specific panels, while a further analysis of an extended panel and exome data led to an additional diagnostic yield of 13% and 5%, respectively. Exome data analysis also detected variants in candidate genes whose functional profile suggested a probable pathogenetic role, the strongest candidate being a truncating variant in STK38. In conclusion, although the diagnostic yield of gene panels is acceptable for routine diagnostics, the genetic heterogeneity of cardiomyopathies and the presence of still-unknown causes favor exome sequencing, which enables the detection of interesting phenotype-genotype correlations, as well as the identification of novel candidate genes."
+        },
+        {
+            "pmid": "24747552",
+            "title": "Constitutively active NDR1-PIF kinase functions independent of MST1 and hMOB1 signalling.",
+            "pubdate": "2014 Aug",
+            "abstract": "The human MST1/hMOB1/NDR1 tumour suppressor cascade regulates important cellular processes, such as centrosome duplication. hMOB1/NDR1 complex formation appears to be essential for NDR1 activation by autophosphorylation on Ser281 and hydrophobic motif (HM) phosphorylation at Thr444 by MST1. To dissect these mechanistic relationships in MST1/hMOB1/NDR signalling, we designed NDR1 variants carrying modifications that mimic HM phosphorylation and/or abolish hMOB1/NDR1 interactions. Significantly, the analyses of these variants revealed that NDR1-PIF, an NDR1 variant containing the PRK2 hydrophobic motif, remains hyperactive independent of hMOB1/NDR1-PIF complex formation. In contrast, as reported for the T444A phospho-acceptor mutant, NDR1 versions carrying single phospho-mimicking mutations at the HM phosphorylation site, namely T444D or T444E, do not display increased kinase activities. Collectively, these observations suggest that in cells Thr444 phosphorylation by MST1 depends on the hMOB1/NDR1 association, while Ser281 autophosphorylation of NDR1 can occur independently. By testing centrosome-targeted NDR1 variants in NDR1- or MST1-depleted cells, we further observed that centrosome-enriched NDR1-PIF requires neither hMOB1 binding nor MST1 signalling to function in centrosome overduplication. Taken together, our biochemical and cell biological characterisation of NDR1 versions provides novel unexpected insights into the regulatory mechanisms of NDR1 and NDR1's role in centrosome duplication."
+        },
+        {
+            "pmid": "18519667",
+            "title": "Molecular signature of MT1-MMP: transactivation of the downstream universal gene network in cancer.",
+            "pubdate": "2008 Jun 1",
+            "abstract": "Invasion-promoting MT1-MMP is directly linked to tumorigenesis and metastasis. Our studies led us to identify those genes, the expression of which is universally linked to MT1-MMP in multiple tumor types. Genome-wide expression profiling of MT1-MMP-overexpressing versus MT1-MMP-silenced cancer cells and a further data mining analysis of the preexisting expression database of 190 human tumors of 14 cancer types led us to identify 11 genes, the expression of which correlated firmly and universally with that of MT1-MMP (P < 0.00001). These genes included regulators of energy metabolism (NNT), trafficking and membrane fusion (SLCO2A1 and ANXA7), signaling and transcription (NR3C1, JAG1, PI3K delta, and CK2 alpha), chromatin rearrangement (SMARCA1), cell division (STK38/NDR1), apoptosis (DAPK1), and mRNA splicing (SNRPB2). Our subsequent extensive analysis of cultured cells, tumor xenografts, and cancer patient biopsies supported our data mining. Our results suggest that transcriptional reprogramming of the specific downstream genes, which themselves are associated with tumorigenesis, represents a distinctive \"molecular signature\" of the proteolytically active MT1-MMP. We suggest that the transactivation activity of MT1-MMP contributes to the promigratory cell phenotype, which is induced by this tumorigenic proteinase. The activated downstream gene network then begins functioning in unison with MT1-MMP to rework the signaling, transport, cell division, energy metabolism, and other critical cell functions and to commit the cell to migration, invasion, and, consequently, tumorigenesis."
+        },
+        {
+            "pmid": "9707643",
+            "title": "Different requirements for EDS1 and NDR1 by disease resistance genes define at least two R gene-mediated signaling pathways in Arabidopsis.",
+            "pubdate": "1998 Aug 18",
+            "abstract": "The Arabidopsis genes EDS1 and NDR1 were shown previously by mutational analysis to encode essential components of race-specific disease resistance. Here, we examined the relative requirements for EDS1 and NDR1 by a broad spectrum of Resistance (R) genes present in three Arabidopsis accessions (Columbia, Landsberg-erecta, and Wassilewskija). We show that there is a strong requirement for EDS1 by a subset of R loci (RPP2, RPP4, RPP5, RPP21, and RPS4), conferring resistance to the biotrophic oomycete Peronospora parasitica, and to Pseudomonas bacteria expressing the avirulence gene avrRps4. The requirement for NDR1 by these EDS1-dependent R loci is either weak or not measurable. Conversely, three NDR1-dependent R loci, RPS2, RPM1, and RPS5, operate independently of EDS1. Another RPP locus, RPP8, exhibits no strong exclusive requirement for EDS1 or NDR1 in isolate-specific resistance to P. parasitica, although resistance is compromised weakly by eds1. Similarly, resistance conditioned by two EDS1-dependent RPP genes, RPP4 and RPP5, is impaired partially by ndr1, implicating a degree of pathway cross-talk. Our results provide compelling evidence for the preferential utilization of either signaling component by particular R genes and thus define at least two disease resistance pathways. The data also suggest that strong dependence on EDS1 or NDR1 is governed by R protein structural type rather than pathogen class."
+        },
+        {
+            "pmid": "40255187",
+            "title": "Structure and Functions of NDR1/HIN1-Like (NHL) Proteins in Plant Development and Response to Environmental Stresses.",
+            "pubdate": "2025 Aug",
+            "abstract": "The NON-RACE-SPECIFIC DISEASE RESISTANCE 1/harpin-induced 1-LIKE (NHL) gene family plays pivotal roles, including pathogen resistance, abiotic stress tolerance, and developmental regulation, underscoring their functional versatility in developmental and physiological processes of plants. NHL proteins often localize to the plasma membrane and contain conserved motifs, including the LEA2 and transmembrane domains, enabling dynamic interactions with signalling molecules and transcription factors. The ability of NHL proteins to dimerize and oligomerize further enhances their regulatory potential in signalling pathways. This review explores the structural and functional diversity of NHL proteins including their localizations, interacting proteins, and responses to abiotic and biotic stresses, ion transportation, seed germination, and responses to phytohormones. Future research integrating phylogenetics, and advanced tools including artificial intelligence will unlock the full potential of this gene family for breeding climate-resilient crops and agricultural sustainability."
+        },
+        {
+            "pmid": "21758001",
+            "title": "The role of NDR1 in pathogen perception and plant defense signaling.",
+            "pubdate": "2011 Aug",
+            "abstract": "The biochemical and cellular function of NDR1 in plant immunity and defense signaling has long remained elusive. Herein, we describe a novel role for NDR1 in both pathogen perception and plant defense signaling, elucidated by exploring a broader, physiological role for NDR1 in general stress responses and cell wall adhesion. Based on our predictive homology modeling, coupled with a structure-function approach, we found that NDR1 shares a striking similarity to mammalian integrins, well-characterized for their role in mediating the interaction between the extracellular matrix and stress signaling. ndr1-1 mutant plants exhibit higher electrolyte leakage following pathogen infection, compared to wild type Col-0. In addition, we observed an altered plasmolysis phenotype, supporting a role for NDR1 in maintaining cell wall-plasma membrane adhesions through mediating fluid loss under stress.\u00a0"
+        },
+        {
+            "pmid": "39358604",
+            "title": "Jag1 insufficiency alters liver fibrosis via T cell and hepatocyte differentiation defects.",
+            "pubdate": "2024 Nov",
+            "abstract": "Fibrosis contributes to tissue repair, but excessive fibrosis disrupts organ function. Alagille syndrome (ALGS, caused by mutations in JAGGED1) results in liver disease and characteristic fibrosis. Here, we show that Jag1Ndr/Ndr mice, a model for ALGS, recapitulate ALGS-like fibrosis. Single-cell RNA-seq and multi-color flow cytometry of the liver revealed immature hepatocytes and paradoxically low intrahepatic T cell infiltration despite cholestasis in Jag1Ndr/Ndr mice. Thymic and splenic regulatory T cells (Tregs) were enriched and Jag1Ndr/Ndr lymphocyte immune and fibrotic capacity was tested with adoptive transfer into Rag1-/- mice, challenged with dextran sulfate sodium (DSS) or bile duct ligation (BDL). Transplanted Jag1Ndr/Ndr lymphocytes were less inflammatory with fewer activated T cells than Jag1+/+ lymphocytes in response to DSS. Cholestasis induced by BDL in Rag1-/- mice with Jag1Ndr/Ndr lymphocytes resulted in periportal Treg accumulation and three-fold less periportal fibrosis than in Rag1-/- mice with Jag1+/+ lymphocytes. Finally, the Jag1Ndr/Ndr hepatocyte expression profile and Treg overrepresentation were corroborated in patients' liver samples. Jag1-dependent hepatic and immune defects thus interact to determine the fibrotic process in ALGS."
+        },
+        {
+            "pmid": "20869909",
+            "title": "Tales of RAM and MOR: NDR kinase signaling in fungal morphogenesis.",
+            "pubdate": "2010 Dec",
+            "abstract": "NDR kinases are crucial for growth, differentiation, and pathogenicity in all analyzed fungal species. They require association with MOB co-activators and several scaffolding proteins for their function. Phosphorylation of two conserved residues in the activation segment and the hydrophobic motif controls the transition between an enzymatic inactive, basal active, and fully active state of the NDR kinase. Although cellular functions of NDR kinases are only beginning to emerge, regulation of small G-proteins of the Rho and Rab families and combinatorial transcriptional and translational regulation of gene expression are conserved signaling patterns among fungal and higher eukaryotic NDR kinase pathways."
+        },
+        {
+            "pmid": "36446521",
+            "title": "Loss of NDR1/2 kinases impairs endomembrane trafficking and autophagy leading to neurodegeneration.",
+            "pubdate": "2023 Feb",
+            "abstract": "Autophagy is essential for neuronal development and its deregulation contributes to neurodegenerative diseases. NDR1 and NDR2 are highly conserved kinases, implicated in neuronal development, mitochondrial health and autophagy, but how they affect mammalian brain development in vivo is not known. Using single and double Ndr1/2 knockout mouse models, we show that only dual loss of Ndr1/2 in neurons causes neurodegeneration. This phenotype was present when NDR kinases were deleted both during embryonic development, as well as in adult mice. Proteomic and phosphoproteomic comparisons between Ndr1/2 knockout and control brains revealed novel kinase substrates and indicated that endocytosis is significantly affected in the absence of NDR1/2. We validated the endocytic protein Raph1/Lpd1, as a novel NDR1/2 substrate, and showed that both NDR1/2 and Raph1 are critical for endocytosis and membrane recycling. In NDR1/2 knockout brains, we observed prominent accumulation of transferrin receptor, p62 and ubiquitinated proteins, indicative of a major impairment of protein homeostasis. Furthermore, the levels of LC3-positive autophagosomes were reduced in knockout neurons, implying that reduced autophagy efficiency mediates p62 accumulation and neurotoxicity. Mechanistically, pronounced mislocalisation of the transmembrane autophagy protein ATG9A at the neuronal periphery, impaired axonal ATG9A trafficking and increased ATG9A surface levels further confirm defects in membrane trafficking, and could underlie the impairment in autophagy. We provide novel insight into the roles of NDR1/2 kinases in maintaining neuronal health."
+        },
+        {
+            "pmid": "35488494",
+            "title": "Overexpression of NDR1 leads to pathogen resistance at elevated temperatures.",
+            "pubdate": "2022 Aug",
+            "abstract": "Abiotic and biotic environments influence a myriad of plant-related processes, including growth, development, and the establishment and maintenance of interaction(s) with microbes. In the case of the latter, elevated temperature has been shown to be a key factor that underpins host resistance and pathogen virulence. In this study, we elucidate a role for Arabidopsis NON-RACE-SPECIFIC DISEASE RESISTANCE1 (NDR1) by exploiting effector-triggered immunity to define the regulation of plant host immunity in response to both pathogen infection and elevated temperature. We generated time-series RNA sequencing data of WT Col-0, an NDR1 overexpression line, and ndr1 and ics1-2 mutant plants under elevated temperature. Not surprisingly, the NDR1-overexpression line showed genotype-specific gene expression changes related to defense response and immune system function. The results described herein support a role for NDR1 in maintaining cell signaling during simultaneous exposure to elevated temperature and avirulent pathogen stressors."
+        }
+    ],
+    "pubmed_pmids": [
+        "37626602",
+        "31544310",
+        "36551779",
+        "37028764",
+        "33482886",
+        "26387716",
+        "38577970",
+        "37403014",
+        "31185650",
+        "30734435",
+        "29969578",
+        "32659924",
+        "24747552",
+        "18519667",
+        "9707643",
+        "40255187",
+        "21758001",
+        "39358604",
+        "20869909",
+        "36446521",
+        "35488494"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nI need to find papers that discuss both STK38 (or its aliases NDR, NDR1) AND mean platelet volume (MPV).\n\nScanning through the abstracts:\n\n1. **PMID: 37626602** - \"The Value of White Cell Inflammatory Biomarkers...\" - Mentions MPV as a predictor for diabetic retinopathy, but does NOT mention STK38 or its aliases. This is about inflammatory biomarkers and MPV, not about STK38.\n\n2. **PMID: 31544310** - STK38/NDR1 kinase and XPO1 - No mention of MPV.\n\n3. **PMID: 36551779** - GWAS for congenital solitary functioning kidney - Mentions STK38 as a suggestive locus but does NOT mention MPV.\n\n4. **PMID: 37028764** - STK38 and hepatic inflammation - No mention of MPV.\n\n5. **PMID: 33482886** - TWAS for rheumatoid arthritis - No mention of STK38 or MPV.\n\n6. **PMID: 26387716** - STK38/NDR1 and autophagy - No mention of MPV.\n\n7. **PMID: 38577970** - Microglia in ALS - Mentions STK38 but not MPV.\n\n8. **PMID: 37403014** - Necroptosis in preeclampsia - No mention of STK38 or MPV.\n\n9. **PMID: 31185650** - MOB proteins and Hippo pathway - Discusses NDR kinases but not MPV.\n\n10. **PMID: 30734435** - \"Cocaine'omics\" - Mentions STK38 as a gene associated with cocaine dependence but does NOT mention MPV.\n\n11. **PMID: 29969578** - SENP2 and NDR1 - No mention of MPV.\n\n12. **PMID: 32659924** - Exome sequencing in cardiomyopathy - Mentions STK38 as a candidate gene but does NOT mention MPV.\n\n13. **PMID: 24747552** - NDR1-PIF kinase - No mention of MPV.\n\n14. **PMID: 18519667** - MT1-MMP molecular signature - Mentions STK38/NDR1 but not MPV.\n\n15. **PMID: 9707643** - Plant disease resistance (NDR1 in Arabidopsis) - Not human, not relevant to MPV.\n\n16. **PMID: 40255187** - NHL proteins in plants - Not human, not relevant.\n\n17. **PMID: 21758001** - NDR1 in plant defense - Not human, not relevant.\n\n18. **PMID: 39358604** - Jag1 insufficiency and liver fibrosis - No mention of STK38 or MPV.\n\n19. **PMID: 20869909** - NDR kinase signaling in fungi - Not human, not relevant.\n\n20. **PMID: 36446521** - Loss of NDR1/2 kinases and neurodegeneration - No mention of MPV.\n\n21. **PMID: 35488494** - NDR1 and pathogen resistance in plants - Not human, not relevant.\n\n**Step 2: Analysis**\n\nAfter careful review, **NO papers directly discuss both STK38 and mean platelet volume**. The only paper that mentions both concepts (PMID: 37626602) discusses MPV in the context of diabetic retinopathy but does not mention STK38 at all\u2014it only mentions NDR as an acronym for \"non-diabetic retinopathy,\" which is a homonym that should be dismissed per the instructions.\n\n**Step 3: Conclusion**\n\nThere is no credible evidence in the provided literature that STK38 variants are associated with or cause mean platelet volume. The papers discuss STK38's roles in autophagy, inflammation, kinase signaling, and various diseases, but none establish a connection to platelet volume.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>After systematic review of all provided abstracts, no papers establish or suggest a relationship between STK38 and mean platelet volume. While one paper (PMID: 37626602) discusses MPV as a biomarker in diabetic retinopathy, it does not mention STK38; the \"NDR\" acronym in that paper refers to \"non-diabetic retinopathy,\" a homonym that should be dismissed. The remaining STK38-focused papers discuss roles in autophagy, inflammation, kinase signaling, and various diseases, but none address platelet volume or platelet biology. There is no biological mechanism or genetic evidence linking STK38 to MPV in the literature provided.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "After systematic review of all provided abstracts, no papers establish or suggest a relationship between STK38 and mean platelet volume. While one paper (PMID: 37626602) discusses MPV as a biomarker in diabetic retinopathy, it does not mention STK38; the \"NDR\" acronym in that paper refers to \"non-diabetic retinopathy,\" a homonym that should be dismissed. The remaining STK38-focused papers discuss roles in autophagy, inflammation, kinase signaling, and various diseases, but none address platelet volume or platelet biology. There is no biological mechanism or genetic evidence linking STK38 to MPV in the literature provided.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "STK38",
+        "gene_aliases": [
+            "NDR",
+            "NDR1"
+        ],
+        "phenotype": "mean platelet volume",
+        "synonyms": [
+            "MPV",
+            "mean platelet size",
+            "average platelet volume",
+            "platelet volume mean",
+            "platelet mean volume"
+        ],
+        "verdict": "Novel",
+        "justification": "After systematic review of all provided abstracts, no papers establish or suggest a relationship between STK38 and mean platelet volume. While one paper (PMID: 37626602) discusses MPV as a biomarker in diabetic retinopathy, it does not mention STK38; the \"NDR\" acronym in that paper refers to \"non-diabetic retinopathy,\" a homonym that should be dismissed. The remaining STK38-focused papers discuss roles in autophagy, inflammation, kinase signaling, and various diseases, but none address platelet volume or platelet biology. There is no biological mechanism or genetic evidence linking STK38 to MPV in the literature provided.",
+        "articles_found": 21,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38064665",
+                "title": "Genetic basis of pregnancy-associated decreased platelet counts and gestational thrombocytopenia.",
+                "abstract": "",
+                "year": "2024 Apr 11",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37596262",
+                "title": "A genome-wide association study of blood cell morphology identifies cellular proteins implicated in disease aetiology.",
+                "abstract": "",
+                "year": "2023 Aug 18",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36329257",
+                "title": "Phenome-wide analysis of Taiwan Biobank reveals novel glycemia-related loci and genetic risks for diabetes.",
+                "abstract": "",
+                "year": "2022 Nov 3",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.017097,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.00124,
+                "total_cost": 0.002192
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.008428,
+                "output_cost": 0.00597,
+                "total_cost": 0.014398
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000422,
+                "output_cost": 8.5e-05,
+                "total_cost": 0.0005070000000000001
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000112079",
+            "traits_count": 40,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_STK38_mean_platelet_volume.txt",
+            "traits": [
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.5332841116369325,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.5118170982556283,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007984",
+                    "name": "platelet component distribution width",
+                    "score": 0.4060899672271789,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.36427776972581627,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001873",
+                    "name": "Thrombocytopenia",
+                    "score": 0.3566067103199988,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000729",
+                    "name": "ulcerative colitis",
+                    "score": 0.35012757451198995,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.3068417947619288,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050078",
+                    "name": "blood metabolite level",
+                    "score": 0.2971374964314811,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.2882151529699681,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000688",
+                    "name": "dyshidrosis",
+                    "score": 0.2764674170376843,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.2623186848448179,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.24590715489336032,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005140",
+                    "name": "autoimmune disease",
+                    "score": 0.22665574132726368,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010701",
+                    "name": "mean reticulocyte volume",
+                    "score": 0.22303944245197052,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.14600370851191116,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.1259597501985621,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.1194438430479983,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010805",
+                    "name": "bladder exstrophy",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000407",
+                    "name": "dilated cardiomyopathy",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.09961440875653273,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008315",
+                    "name": "prostate cancer",
+                    "score": 0.09786043285803973,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.09290737893864627,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018899",
+                    "name": "posterior cortical atrophy",
+                    "score": 0.0737722454378963,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010722",
+                    "name": "X-linked retinal dysplasia",
+                    "score": 0.07246819318674844,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0003179",
+                    "name": "platelet quantity",
+                    "score": 0.07171849659620604,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004532",
+                    "name": "serum gamma-glutamyl transferase measurement",
+                    "score": 0.07168918237166363,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001365",
+                    "name": "age-related macular degeneration",
+                    "score": 0.06977129109681496,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_891",
+                    "name": "Familial exudative vitreoretinopathy",
+                    "score": 0.0683043821412336,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019200",
+                    "name": "retinitis pigmentosa",
+                    "score": 0.06585282069158886,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000519",
+                    "name": "glioblastoma multiforme",
+                    "score": 0.061301594530127006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019353",
+                    "name": "Stargardt disease",
+                    "score": 0.05894798682220994,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009549",
+                    "name": "severe early-childhood-onset retinal dystrophy",
+                    "score": 0.05894798682220994,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000763",
+                    "name": "viral disease",
+                    "score": 0.05877859605547945,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.058245567205424155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_75376",
+                    "name": "Familial drusen",
+                    "score": 0.05558481014457914,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004190",
+                    "name": "open-angle glaucoma",
+                    "score": 0.0554380322748497,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.05332881408803957,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010725",
+                    "name": "X-linked retinoschisis",
+                    "score": 0.05299775116178623,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_59181",
+                    "name": "Sorsby's fundus dystrophy",
+                    "score": 0.05135312080843931,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007640",
+                    "name": "Sorsby fundus dystrophy",
+                    "score": 0.05135312080843931,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38064665",
+                    "title": "Genetic basis of pregnancy-associated decreased platelet counts and gestational thrombocytopenia.",
+                    "abstract": "",
+                    "year": "2024 Apr 11",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37596262",
+                    "title": "A genome-wide association study of blood cell morphology identifies cellular proteins implicated in disease aetiology.",
+                    "abstract": "",
+                    "year": "2023 Aug 18",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36329257",
+                    "title": "Phenome-wide analysis of Taiwan Biobank reveals novel glycemia-related loci and genetic risks for diabetes.",
+                    "abstract": "",
+                    "year": "2022 Nov 3",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "platelet volume\nplatelet quantity\nmean reticulocyte volume",
+                "input_tokens": 422,
+                "output_tokens": 17
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.5332841116369325,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nI need to find papers that discuss both STK38 (or its aliases NDR, NDR1) AND mean platelet volume (MPV).\n\nScanning through the abstracts:\n\n1. **PMID: 37626602** - \"The Value of White Cell Inflammatory Biomarkers...\" - Mentions MPV as a predictor for diabetic retinopathy, but does NOT mention STK38 or its aliases. This is about inflammatory biomarkers and MPV, not about STK38.\n\n2. **PMID: 31544310** - STK38/NDR1 kinase and XPO1 - No mention of MPV.\n\n3. **PMID: 36551779** - GWAS for congenital solitary functioning kidney - Mentions STK38 as a suggestive locus but does NOT mention MPV.\n\n4. **PMID: 37028764** - STK38 and hepatic inflammation - No mention of MPV.\n\n5. **PMID: 33482886** - TWAS for rheumatoid arthritis - No mention of STK38 or MPV.\n\n6. **PMID: 26387716** - STK38/NDR1 and autophagy - No mention of MPV.\n\n7. **PMID: 38577970** - Microglia in ALS - Mentions STK38 but not MPV.\n\n8. **PMID: 37403014** - Necroptosis in preeclampsia - No mention of STK38 or MPV.\n\n9. **PMID: 31185650** - MOB proteins and Hippo pathway - Discusses NDR kinases but not MPV.\n\n10. **PMID: 30734435** - \"Cocaine'omics\" - Mentions STK38 as a gene associated with cocaine dependence but does NOT mention MPV.\n\n11. **PMID: 29969578** - SENP2 and NDR1 - No mention of MPV.\n\n12. **PMID: 32659924** - Exome sequencing in cardiomyopathy - Mentions STK38 as a candidate gene but does NOT mention MPV.\n\n13. **PMID: 24747552** - NDR1-PIF kinase - No mention of MPV.\n\n14. **PMID: 18519667** - MT1-MMP molecular signature - Mentions STK38/NDR1 but not MPV.\n\n15. **PMID: 9707643** - Plant disease resistance (NDR1 in Arabidopsis) - Not human, not relevant to MPV.\n\n16. **PMID: 40255187** - NHL proteins in plants - Not human, not relevant.\n\n17. **PMID: 21758001** - NDR1 in plant defense - Not human, not relevant.\n\n18. **PMID: 39358604** - Jag1 insufficiency and liver fibrosis - No mention of STK38 or MPV.\n\n19. **PMID: 20869909** - NDR kinase signaling in fungi - Not human, not relevant.\n\n20. **PMID: 36446521** - Loss of NDR1/2 kinases and neurodegeneration - No mention of MPV.\n\n21. **PMID: 35488494** - NDR1 and pathogen resistance in plants - Not human, not relevant.\n\n**Step 2: Analysis**\n\nAfter careful review, **NO papers directly discuss both STK38 and mean platelet volume**. The only paper that mentions both concepts (PMID: 37626602) discusses MPV in the context of diabetic retinopathy but does not mention STK38 at all\u2014it only mentions NDR as an acronym for \"non-diabetic retinopathy,\" which is a homonym that should be dismissed per the instructions.\n\n**Step 3: Conclusion**\n\nThere is no credible evidence in the provided literature that STK38 variants are associated with or cause mean platelet volume. The papers discuss STK38's roles in autophagy, inflammation, kinase signaling, and various diseases, but none establish a connection to platelet volume.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>After systematic review of all provided abstracts, no papers establish or suggest a relationship between STK38 and mean platelet volume. While one paper (PMID: 37626602) discusses MPV as a biomarker in diabetic retinopathy, it does not mention STK38; the \"NDR\" acronym in that paper refers to \"non-diabetic retinopathy,\" a homonym that should be dismissed. The remaining STK38-focused papers discuss roles in autophagy, inflammation, kinase signaling, and various diseases, but none address platelet volume or platelet biology. There is no biological mechanism or genetic evidence linking STK38 to MPV in the literature provided.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "37626602",
+            "31544310",
+            "36551779",
+            "37028764",
+            "33482886",
+            "26387716",
+            "38577970",
+            "37403014",
+            "31185650",
+            "30734435",
+            "29969578",
+            "32659924",
+            "24747552",
+            "18519667",
+            "9707643",
+            "40255187",
+            "21758001",
+            "39358604",
+            "20869909",
+            "36446521",
+            "35488494"
+        ]
+    }
+}

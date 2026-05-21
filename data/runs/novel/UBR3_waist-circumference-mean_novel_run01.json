@@ -1,0 +1,511 @@
+{
+    "gene_name": "UBR3",
+    "phenotype": "waist-circumference-mean",
+    "synonyms": [
+        "mean waist circumference",
+        "average waist circumference",
+        "WC mean",
+        "waist girth mean",
+        "abdominal circumference mean",
+        "central obesity measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "39210047",
+            "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+            "pubdate": "2024 Sep",
+            "abstract": "Large-scale sequencing has enabled unparalleled opportunities to investigate the role of rare coding variation in human phenotypic variability. Here, we present a pan-ancestry analysis of sequencing data from three large biobanks, including the All of Us research program. Using mixed-effects models, we performed gene-based rare variant testing for 601 diseases across 748,879 individuals, including 155,236 with ancestry dissimilar to European. We identified 363 significant associations, which highlighted core genes for the human disease phenome and identified potential novel associations, including UBR3 for cardiometabolic disease and YLPM1 for psychiatric disease. Pan-ancestry burden testing represented an inclusive and useful approach for discovery in diverse datasets, although we also highlight the importance of ancestry-specific sensitivity analyses in this setting. Finally, we found that effect sizes for rare protein-disrupting variants were concordant between samples similar to European ancestry and other genetic ancestries (\u03b2Deming\u2009=\u20090.7-1.0). Our results have implications for multi-ancestry and cross-biobank approaches in sequencing association studies for human disease."
+        },
+        {
+            "pmid": "35468861",
+            "title": "Large-scale discovery of novel neurodevelopmental disorder-related genes through a unified analysis of single-nucleotide and copy number variants.",
+            "pubdate": "2022 Apr 26",
+            "abstract": "Previous large-scale studies of de novo variants identified a number of genes associated with neurodevelopmental disorders (NDDs); however, it was also predicted that many NDD-associated genes await discovery. Such genes can be discovered by integrating copy number variants (CNVs), which have not been fully considered in previous studies, and increasing the sample size."
+        },
+        {
+            "pmid": "41073786",
+            "title": "Population-scale gene-based analysis of whole-genome sequencing provides insights into metabolic health.",
+            "pubdate": "2025 Oct",
+            "abstract": "In addition to its coverage of the noncoding genome, whole-genome sequencing (WGS) may better capture the coding genome than exome sequencing. Here we sought to exploit this and identify new rare, protein-coding variants associated with metabolic health in WGS data (n\u2009=\u2009708,956) from the UK Biobank and All of Us studies. Identified genes highlight new biological mechanisms, including protein-truncating variants (PTVs) in the DNA double-strand break repair gene RIF1 that have a substantial effect on body mass index (2.66\u2009kg\u2009m-2, s.e. 0.43, P\u2009=\u20093.7\u2009\u00d7\u200910-10). UBR3 is an intriguing example where PTVs independently increase body mass index and type 2 diabetes risk. Furthermore, PTVs in IRS2 have a substantial effect on type 2 diabetes (odds ratio 6.4 (3.7-11.3), P\u2009=\u20099.9\u2009\u00d7\u200910-14, 34% case prevalence among carriers) and were also associated with chronic kidney disease independent of diabetes status, suggesting an important role for IRS2 in maintaining renal health. Our study demonstrates that large-scale WGS provides new mechanistic insights into human metabolic phenotypes through improved capture of coding sequences."
+        },
+        {
+            "pmid": "32344861",
+            "title": "Breakpoint Mapping of Symptomatic Balanced Translocations Links the EPHA6, KLF13 and UBR3 Genes to Novel Disease Phenotype.",
+            "pubdate": "2020 Apr 25",
+            "abstract": "De novo balanced chromosomal aberrations (BCAs), such as reciprocal translocations and inversions, are genomic aberrations that, in approximately 25% of cases, affect the human phenotype. Delineation of the exact structure of BCAs may provide a precise diagnosis and/or point to new disease loci. We report on six patients with de novo balanced chromosomal translocations (BCTs) and one patient with a de novo inversion, in whom we mapped breakpoints to a resolution of 1 bp, using shallow whole-genome mate pair sequencing. In all seven cases, a disruption of at least one gene was found. In two patients, the phenotypic impact of the disrupted genes is well known (NFIA, ATP7A). In five patients, the aberration damaged genes: PARD3, EPHA6, KLF13, STK24, UBR3, MLLT10 and TLE3, whose influence on the human phenotype is poorly understood. In particular, our results suggest novel candidate genes for retinal degeneration with anophthalmia (EPHA6), developmental delay with speech impairment (KLF13), and developmental delay with brain dysembryoplastic neuroepithelial tumor (UBR3). In conclusion, identification of the exact structure of symptomatic BCTs using next generation sequencing is a viable method for both diagnosis and finding novel disease candidate genes in humans."
+        },
+        {
+            "pmid": "27331610",
+            "title": "The E3 ligase Ubr3 regulates Usher syndrome and MYH9 disorder proteins in the auditory organs of Drosophila and mammals.",
+            "pubdate": "2016 Jun 22",
+            "abstract": "Myosins play essential roles in the development and function of auditory organs and multiple myosin genes are associated with hereditary forms of deafness. Using a forward genetic screen in Drosophila, we identified an E3 ligase, Ubr3, as an essential gene for auditory organ development. Ubr3 negatively regulates the mono-ubiquitination of non-muscle Myosin II, a protein associated with hearing loss in humans. The mono-ubiquitination of Myosin II promotes its physical interaction with Myosin VIIa, a protein responsible for Usher syndrome type IB. We show that ubr3 mutants phenocopy pathogenic variants of Myosin II and that Ubr3 interacts genetically and physically with three Usher syndrome proteins. The interactions between Myosin VIIa and Myosin IIa are conserved in the mammalian cochlea and in human retinal pigment epithelium cells. Our work reveals a novel mechanism that regulates protein complexes affected in two forms of syndromic deafness and suggests a molecular function for Myosin IIa in auditory organs."
+        },
+        {
+            "pmid": "27694960",
+            "title": "Association of host genome with intestinal microbial composition in a large healthy cohort.",
+            "pubdate": "2016 Nov",
+            "abstract": "Intestinal microbiota is known to be important in health and disease. Its composition is influenced by both environmental and host factors. Few large-scale studies have evaluated the association between host genetic variation and the composition of microbiota. We recruited a cohort of 1,561 healthy individuals, of whom 270 belong in 123 families, and found that almost one-third of fecal bacterial taxa were heritable. In addition, we identified 58 SNPs associated with the relative abundance of 33 taxa in 1,098 discovery subjects. Among these, four loci were replicated in a second cohort of 463 subjects: rs62171178 (nearest gene UBR3) associated with Rikenellaceae, rs1394174 (CNTN6) associated with Faecalibacterium, rs59846192 (DMRTB1) associated with Lachnospira, and rs28473221 (SALL3) associated with Eubacterium. After correction for multiple testing, 6 of the 58 associations remained significant, one of which replicated. These results identify associations between specific genetic variants and the gut microbiome."
+        },
+        {
+            "pmid": "37958966",
+            "title": "Candidate Genes for IgA Nephropathy in Pediatric Patients: Exome-Wide Association Study.",
+            "pubdate": "2023 Nov 5",
+            "abstract": "IgA nephropathy (IgAN) is an autoimmune disorder which is believed to be non-monogenic. We performed an exome-wide association study of 70 children with IgAN and 637 healthy donors. The HLA allele frequencies were compared between the patients and healthy donors from the bone marrow registry of the Pirogov University. We tested 78,020 gene markers for association and performed functional enrichment analysis and transcription factor binding preference detection. We identified 333 genetic variants, employing three inheritance models. The most significant association with the disorder was observed for rs143409664 (PRAG1) in the case of the additive and dominant models (PBONF = 1.808 \u00d7 10-15 and PBONF = 1.654 \u00d7 10-15, respectively), and for rs13028230 (UBR3) in the case of the recessive model (PBONF = 1.545 \u00d7 10-9). Enrichment analysis indicated the strongly overrepresented \"immune system\" and \"kidney development\" terms. The HLA-DQA1*01:01:01G allele (p = 0.0076; OR, 2.021 [95% CI, 1.322-3.048]) was significantly the most frequent among IgAN patients. Here, we characterized, for the first time, the genetic background of Russian IgAN patients, identifying the risk alleles typical of the population. The most important signals were detected in previously undescribed loci."
+        },
+        {
+            "pmid": "30121816",
+            "title": "Genetic Risk Factors for Intracranial Aneurysm in the Kazakh Population.",
+            "pubdate": "2018 Sep",
+            "abstract": "An intracranial aneurysm (IA) is a weak or thin area on a blood vessel in the brain that balloons as it fills with blood. Genetic factors can influence the risk of developing an aneurism. The purpose of this study was to explore the relationship between single nucleotide polymorphisms (SNPs) and IA in Kazakh population. The patients were genotyped for 60 single nucleotide polymorphisms. Genotyping was performed on the QuantStudio 12K Flex (Life Technologies). A linear regression analysis found 13 SNPs' significant association with development and rupture of IA: the rs1800956 polymorphism of the ENG gene, rs1756 46 polymorphism of the JDP2 gene, variant rs1800255 of the COL3A1, rs4667622 of the UBR3, rs2374513 of the c12orf75, rs3742321 polymorphism of the StAR, the rs3782356 polymorphism of MLL2 gene, rs3932338 to 214 kilobases downstream of PRDM9, rs7550260 polymorphism of the ARHGEF, rs1504749 polymorphism of the SOX17, the rs173686 polymorphism of CSPG2 gene, rs6460071 located on LIMK1 gene, and the rs4934 polymorphism of SERPINA3. A total of 13 SNPs were identified as potential genetic markers for the development and risk of rupture of aneurysms in the Kazakh population. Similar results were obtained after adjusting for the confounding factors of arterial hypertension and age."
+        },
+        {
+            "pmid": "26186006",
+            "title": "Genetic Variants Underlying Risk of Intracranial Aneurysms: Insights from a GWAS in Portugal.",
+            "pubdate": "2015",
+            "abstract": "Subarachnoid hemorrhage (SAH) is a life-threatening event that most frequently leads to severe disability and death. Its most frequent cause is the rupture of a saccular intracranial aneurysm (IA), which is a blood vessel dilation caused by disease or weakening of the vessel wall. Although the genetic contribution to IA is well established, to date no single gene has been unequivocally identified as responsible for IA formation or rupture. We aimed to identify IA susceptibility genes in the Portuguese population through a pool-based multistage genome-wide association study. Replicate pools were allelotyped in triplicate in a discovery dataset (100 IA cases and 92 gender-matched controls) using the Affymetrix Human SNP Array 6.0. Top SNPs (absolute value of the relative allele score difference between cases and controls |RASdiff|\u226513.0%) were selected for technical validation by individual genotyping in the discovery dataset. From the 101 SNPs successfully genotyped, 99 SNPs were nominally associated with IA. Replication of technically validated SNPs was conducted in an independent replication dataset (100 Portuguese IA cases and 407 controls). rs4667622 (between UBR3 and MYO3B), rs6599001 (between SCN11A and WDR48), rs3932338 (214 kilobases downstream of PRDM9), and rs10943471 (96 kilobases upstream of HTR1B) were associated with IA (unadjusted allelic chi-square tests) in the datasets tested (discovery: 6.84E-04\u2264P\u22641.92E-02, replication: 2.66E-04\u2264P\u22642.28E-02, and combined datasets: 6.05E-05\u2264P\u22645.50E-04). Additionally, we confirmed the known association with IA of rs1333040 at the 9p21.3 genomic region, thus validating our dataset. These novel findings in the Portuguese population warrant further replication in additional independent studies, and provide additional candidates to more comprehensively understand IA etiopathogenesis."
+        },
+        {
+            "pmid": "32743512",
+            "title": "Expression of BAFF, APRIL, and cognate receptor genes in lupus nephritis and potential use as urinary biomarkers.",
+            "pubdate": "2020",
+            "abstract": "B-cell activating factor (BAFF), a proliferation-inducing ligand (APRIL), and their receptors BAFF-R, BCMA, and TACI are crucial factors for the survival of B lymphocytes. Recent evidence has also demonstrated the importance of BAFF/APRIL signaling in lupus nephritis (LN). This study evaluated the relationships between LN clinical characteristics and the urinary expression levels of BAFF, APRIL, and cognate receptors to assess their potential value as disease biomarkers."
+        },
+        {
+            "pmid": "41325391",
+            "title": "Integrated single-cell RNA-seq and bulk RNA-seq analysis to investigate key adipogenesis genes in adipose-derived stem cells.",
+            "pubdate": "2025",
+            "abstract": "Adipogenic differentiation of adipose-derived stem cells (ADSCs) is fundamental to both adipose tissue homeostasis and clinical applications, particularly fat grafting. However, the global and stage-specific transcriptional regulatory networks underlying ADSC adipogenesis remain incompletely elucidated. In this study, we integrated bulk and single-cell RNA-seq datasets across multiple time points of ADSC adipogenesis to identify core regulators of differentiation and maturation. A total of 41 genes were consistently upregulated during early differentiation, among which eight hub genes (FABP4, FASN, FABP5, ADIPOQ, PLIN1, LPL, CIDEC, and ACSL1) formed a tightly connected protein-protein interaction (PPI) module associated with lipid metabolism, lipid droplet formation, and adipocyte maturation. Further integration of differentially expressed lncRNAs and miRNAs led to the construction of a ceRNA network involving 7 mRNAs, 9 miRNAs, and 4 lncRNAs, comprising 34 predicted lncRNA-miRNA-mRNA regulatory axes. To identify temporal transcriptional regulators, we defined five genes (TTC14, MBNL2, UBR3, ABCD2, and SORT1) as early-stage inducers of adipogenesis, and four genes (UQCR11, NDUFB4, S100A10, and PRDX3) as late-stage regulators involved in maintaining the mature phenotype. These stage-specific regulators showed distinct temporal expression patterns and were validated by qPCR. GeneMANIA network analysis further revealed that early-stage regulators were enriched in lipid transport and lipase activity regulation, while late-stage regulators were associated with mitochondrial electron transport and energy metabolism. These findings highlight the stage-dependent transcriptional landscape of ADSC adipogenesis and provide candidate regulatory targets for modulating adipocyte differentiation and stability."
+        },
+        {
+            "pmid": "35332432",
+            "title": "UBR3 promotes inflammation and apoptosis via DUSP1/p38 pathway in the nucleus pulposus cells of patients with intervertebral disc degeneration.",
+            "pubdate": "2022 May",
+            "abstract": "Intervertebral disc disease (IDD) is a primary cause of low back pain, affecting 5% of individuals. Previous study have shown that dual-specificity (Thr/Tyr) phosphatase 1 (DUSP1) regulates p38 MAPK activity and DUSP1 level is regulated by ubiquitination. As an E3 ubiquitin-protein ligase, UBR3 has been shown to regulate a variety of biological processes through ubiquitination. However, the role of UBR3/DUSP1/p38 in IDD remains to be elucidated. In the current study, we found that UBR3 was significantly increased in the nucleus pulposus tissues of IDD patients and was correlated with IDD severity. Silencing UBR3 promoted the growth, inhibited apoptosis, and inhibited inflammation in primary NPCs. Mechanism study suggested that UBR3 exerted its effects through p38. Co-immunoprecipitation assay indicated that UBR3 promoted DUSP1 ubiquitination. Overexpression of DUSP1 reversed the effect of UBR3 overexpression. Our data also supported that UBR3 was positively correlated with p-p38, but negatively correlated with DUSP1 in IDD. In summary, UBR3 promotes inflammation and apoptosis via inhibiting the p38 signaling pathway by DUSP1 ubiquitination in the NPCs of IDD patients. These findings highlight the importance of UBR3/DUSP1/p38 signaling pathway in IDD and provide new insights for the prevention and treatment of IDD."
+        },
+        {
+            "pmid": "19910543",
+            "title": "Confirmation of genomewide association signals in Chinese Han population reveals risk loci for ischemic stroke.",
+            "pubdate": "2010 Jan",
+            "abstract": "The first genomewide association study of ischemic stroke in whites has identified multiple susceptibility loci. We confirmed this study by examining associations with ischemic stroke in a Chinese Han population."
+        }
+    ],
+    "pubmed_pmids": [
+        "39210047",
+        "35468861",
+        "41073786",
+        "32344861",
+        "27331610",
+        "27694960",
+        "37958966",
+        "30121816",
+        "26186006",
+        "32743512",
+        "41325391",
+        "35332432",
+        "19910543"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically for evidence linking UBR3 to waist-circumference-mean.\n\n**Step 1: Identify relevant papers**\n\nPapers mentioning UBR3:\n1. PMID 39210047 - Rare coding variant analysis: mentions UBR3 for \"cardiometabolic disease\" (broad category)\n2. PMID 41073786 - Population-scale WGS analysis: **UBR3 PTVs increase body mass index (BMI)** - directly relevant metabolic phenotype\n3. PMID 32344861 - Breakpoint mapping: UBR3 disruption linked to developmental delay, not metabolic traits\n4. PMID 27331610 - E3 ligase Ubr3 in auditory organs (Drosophila/mammalian): hearing-related, not metabolic\n5. PMID 27694960 - Host genome and microbiota: rs62171178 near UBR3 associated with Rikenellaceae abundance\n6. PMID 37958966 - IgA Nephropathy: rs13028230 (UBR3) associated with kidney disease\n7. PMID 30121816 - Intracranial aneurysm: rs4667622 (UBR3) associated with aneurysm risk\n8. PMID 26186006 - Intracranial aneurysm in Portuguese population: rs4667622 (UBR3/MYO3B region) associated with IA\n9. PMID 41325391 - ADSC adipogenesis: UBR3 identified as early-stage inducer of adipogenesis\n10. PMID 35332432 - UBR3 in intervertebral disc degeneration: inflammation/apoptosis pathway\n\n**Step 2: Assess relevance to waist-circumference-mean**\n\n- **PMID 41073786**: Direct evidence in humans. PTVs in UBR3 \"independently increase body mass index\" (2.66 kg/m\u00b2). BMI is a well-recognized proxy and correlate of waist circumference in metabolic phenotyping.\n- **PMID 41325391**: UBR3 identified as early-stage regulator of adipogenesis in human ADSCs. Adipogenesis is mechanistically relevant to adipose tissue accumulation and body composition.\n- **PMID 39210047**: UBR3 associated with \"cardiometabolic disease\" broadly, but lacks specific waist-circumference data.\n- Other papers: Not directly relevant to waist circumference or body composition.\n\n**Step 3: Categorize**\n\nThe evidence shows:\n- One large-scale human WGS study (PMID 41073786) demonstrating that UBR3 protein-truncating variants increase BMI, a well-established correlate of waist circumference\n- One mechanistic study (PMID 41325391) showing UBR3 regulates adipogenesis in human cells\n- BMI and waist circumference are strongly linked metabolic phenotypes\n\nThis constitutes credible evidence of association in humans, though not specifically measuring waist circumference itself. The relationship is established through a recognized precursor/correlate (BMI).\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>One large-scale human whole-genome sequencing study (PMID 41073786) demonstrates that protein-truncating variants in UBR3 independently increase body mass index (BMI) by 2.66 kg/m\u00b2, a well-recognized correlate and precursor of waist circumference in metabolic phenotyping. Additionally, UBR3 is identified as an early-stage regulator of adipogenesis in human adipose-derived stem cells (PMID 41325391), providing mechanistic support for its role in adipose tissue accumulation. While direct waist-circumference measurements are not reported, the evidence of BMI association in humans combined with adipogenic function establishes a credible genetic contribution to body composition phenotypes closely related to waist circumference.</justification>\n  <pmids>\n    <pmid>41073786</pmid>\n    <pmid>41325391</pmid>\n    <pmid>39210047</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "One large-scale human whole-genome sequencing study (PMID 41073786) demonstrates that protein-truncating variants in UBR3 independently increase body mass index (BMI) by 2.66 kg/m\u00b2, a well-recognized correlate and precursor of waist circumference in metabolic phenotyping. Additionally, UBR3 is identified as an early-stage regulator of adipogenesis in human adipose-derived stem cells (PMID 41325391), providing mechanistic support for its role in adipose tissue accumulation. While direct waist-circumference measurements are not reported, the evidence of BMI association in humans combined with adipogenic function establishes a credible genetic contribution to body composition phenotypes closely related to waist circumference.",
+        "pmids": [
+            "41073786",
+            "41325391",
+            "39210047"
+        ]
+    },
+    "api_response": {
+        "gene_name": "UBR3",
+        "gene_aliases": [
+            "KIAA2024",
+            "ZNF650",
+            "DKFZP434P117",
+            "FLJ37422"
+        ],
+        "phenotype": "waist-circumference-mean",
+        "synonyms": [
+            "mean waist circumference",
+            "average waist circumference",
+            "WC mean",
+            "waist girth mean",
+            "abdominal circumference mean",
+            "central obesity measurement"
+        ],
+        "verdict": "Existing",
+        "justification": "One large-scale human whole-genome sequencing study (PMID 41073786) demonstrates that protein-truncating variants in UBR3 independently increase body mass index (BMI) by 2.66 kg/m\u00b2, a well-recognized correlate and precursor of waist circumference in metabolic phenotyping. Additionally, UBR3 is identified as an early-stage regulator of adipogenesis in human adipose-derived stem cells (PMID 41325391), providing mechanistic support for its role in adipose tissue accumulation. While direct waist-circumference measurements are not reported, the evidence of BMI association in humans combined with adipogenic function establishes a credible genetic contribution to body composition phenotypes closely related to waist circumference.",
+        "articles_found": 13,
+        "cited_articles": [
+            {
+                "pmid": "41073786",
+                "title": "Population-scale gene-based analysis of whole-genome sequencing provides insights into metabolic health.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/41073786/"
+            },
+            {
+                "pmid": "41325391",
+                "title": "Integrated single-cell RNA-seq and bulk RNA-seq analysis to investigate key adipogenesis genes in adipose-derived stem cells.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/41325391/"
+            },
+            {
+                "pmid": "39210047",
+                "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39210047/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "39210047",
+                "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "PPR858717",
+                "title": "",
+                "abstract": "",
+                "year": 2024,
+                "source": "europepmc"
+            },
+            {
+                "pmid": "34887591",
+                "title": "The power of genetic diversity in genome-wide association studies of lipids.",
+                "abstract": "",
+                "year": "2021 Dec",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40789849",
+                "title": "European and African ancestry-specific plasma protein-QTL and metabolite-QTL analyses identify ancestry-specific T2D effector proteins and metabolites.",
+                "abstract": "",
+                "year": "2025 Aug 11",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39210047",
+                "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "39210047",
+                "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gene_burden"
+            }
+        ],
+        "run_price_total": 0.01345,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000964,
+                "output_cost": 0.00178,
+                "total_cost": 0.002744
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.005033,
+                "output_cost": 0.00509,
+                "total_cost": 0.010123
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000433,
+                "output_cost": 0.00015000000000000001,
+                "total_cost": 0.000583
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000144357",
+            "traits_count": 35,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_UBR3_waist-circumference-mean.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.5030392466541774,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.43816538175926145,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.34802774710568196,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000400",
+                    "name": "diabetes mellitus",
+                    "score": 0.30034592646903,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.29863599711329425,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042163",
+                    "name": "level of cytosol aminopeptidase in blood serum",
+                    "score": 0.29313488601052623,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000668",
+                    "name": "preeclampsia",
+                    "score": 0.2846444174946881,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.2797279915091077,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007745",
+                    "name": "lactate measurement",
+                    "score": 0.2758764262120047,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006941",
+                    "name": "grip strength measurement",
+                    "score": 0.25564584643934757,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.2539502187852623,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007427",
+                    "name": "pericarditis",
+                    "score": 0.24692348205173517,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042692",
+                    "name": "level of teneurin-2 in blood serum",
+                    "score": 0.23335198928358372,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044252",
+                    "name": "level of Arf-GAP domain and FG repeat-containing protein 2 in blood serum",
+                    "score": 0.23027757915265282,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000537",
+                    "name": "hypertension",
+                    "score": 0.19569041771820722,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000822",
+                    "name": "Hypertension",
+                    "score": 0.19569041771820722,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004194",
+                    "name": "IGA glomerulonephritis",
+                    "score": 0.19382170651242192,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044020",
+                    "name": "level of ubiquitin recognition factor in ER-associated degradation protein 1 in blood serum",
+                    "score": 0.1886608024949184,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008111",
+                    "name": "diet measurement",
+                    "score": 0.18780302891451559,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001574",
+                    "name": "Abnormality of the integument",
+                    "score": 0.17878668358553523,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002970",
+                    "name": "Genu varum",
+                    "score": 0.1766159117709389,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002857",
+                    "name": "Genu valgum",
+                    "score": 0.1766159117709389,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.16197262283439073,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.13989955003754462,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0000819",
+                    "name": "Diabetes mellitus",
+                    "score": 0.13945375650502956,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022169",
+                    "name": "phospholipids in large VLDL measurement",
+                    "score": 0.12980686983349896,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022302",
+                    "name": "polyunsaturated fatty acids to monounsaturated fatty acids ratio ",
+                    "score": 0.12703615804361648,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050078",
+                    "name": "blood metabolite level",
+                    "score": 0.1100683170597953,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0001073",
+                    "name": "obesity",
+                    "score": 0.09239496367117545,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0001513",
+                    "name": "Obesity",
+                    "score": 0.09239496367117545,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0022159",
+                    "name": "cholesterol esters in large HDL measurement",
+                    "score": 0.08707351294232435,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.08637733518896143,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022295",
+                    "name": "phospholipids in medium HDL measurement ",
+                    "score": 0.08637733518896143,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021903",
+                    "name": "cholesterol in medium HDL measurement ",
+                    "score": 0.08637733518896143,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004536",
+                    "name": "total blood protein measurement",
+                    "score": 0.060915740663000414,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "39210047",
+                    "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "PPR858717",
+                    "title": "",
+                    "abstract": "",
+                    "year": 2024,
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "34887591",
+                    "title": "The power of genetic diversity in genome-wide association studies of lipids.",
+                    "abstract": "",
+                    "year": "2021 Dec",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40789849",
+                    "title": "European and African ancestry-specific plasma protein-QTL and metabolite-QTL analyses identify ancestry-specific T2D effector proteins and metabolites.",
+                    "abstract": "",
+                    "year": "2025 Aug 11",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39210047",
+                    "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "39210047",
+                    "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gene_burden"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "obesity\nObesity\ntype 2 diabetes mellitus\nhigh density lipoprotein cholesterol measurement\nblood metabolite level",
+                "input_tokens": 433,
+                "output_tokens": 30
+            }
+        },
+        "open_targets_verdict": "Hypothesized",
+        "open_targets_max_score": 0.16197262283439073,
+        "raw_response": "Let me analyze the provided literature systematically for evidence linking UBR3 to waist-circumference-mean.\n\n**Step 1: Identify relevant papers**\n\nPapers mentioning UBR3:\n1. PMID 39210047 - Rare coding variant analysis: mentions UBR3 for \"cardiometabolic disease\" (broad category)\n2. PMID 41073786 - Population-scale WGS analysis: **UBR3 PTVs increase body mass index (BMI)** - directly relevant metabolic phenotype\n3. PMID 32344861 - Breakpoint mapping: UBR3 disruption linked to developmental delay, not metabolic traits\n4. PMID 27331610 - E3 ligase Ubr3 in auditory organs (Drosophila/mammalian): hearing-related, not metabolic\n5. PMID 27694960 - Host genome and microbiota: rs62171178 near UBR3 associated with Rikenellaceae abundance\n6. PMID 37958966 - IgA Nephropathy: rs13028230 (UBR3) associated with kidney disease\n7. PMID 30121816 - Intracranial aneurysm: rs4667622 (UBR3) associated with aneurysm risk\n8. PMID 26186006 - Intracranial aneurysm in Portuguese population: rs4667622 (UBR3/MYO3B region) associated with IA\n9. PMID 41325391 - ADSC adipogenesis: UBR3 identified as early-stage inducer of adipogenesis\n10. PMID 35332432 - UBR3 in intervertebral disc degeneration: inflammation/apoptosis pathway\n\n**Step 2: Assess relevance to waist-circumference-mean**\n\n- **PMID 41073786**: Direct evidence in humans. PTVs in UBR3 \"independently increase body mass index\" (2.66 kg/m\u00b2). BMI is a well-recognized proxy and correlate of waist circumference in metabolic phenotyping.\n- **PMID 41325391**: UBR3 identified as early-stage regulator of adipogenesis in human ADSCs. Adipogenesis is mechanistically relevant to adipose tissue accumulation and body composition.\n- **PMID 39210047**: UBR3 associated with \"cardiometabolic disease\" broadly, but lacks specific waist-circumference data.\n- Other papers: Not directly relevant to waist circumference or body composition.\n\n**Step 3: Categorize**\n\nThe evidence shows:\n- One large-scale human WGS study (PMID 41073786) demonstrating that UBR3 protein-truncating variants increase BMI, a well-established correlate of waist circumference\n- One mechanistic study (PMID 41325391) showing UBR3 regulates adipogenesis in human cells\n- BMI and waist circumference are strongly linked metabolic phenotypes\n\nThis constitutes credible evidence of association in humans, though not specifically measuring waist circumference itself. The relationship is established through a recognized precursor/correlate (BMI).\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>One large-scale human whole-genome sequencing study (PMID 41073786) demonstrates that protein-truncating variants in UBR3 independently increase body mass index (BMI) by 2.66 kg/m\u00b2, a well-recognized correlate and precursor of waist circumference in metabolic phenotyping. Additionally, UBR3 is identified as an early-stage regulator of adipogenesis in human adipose-derived stem cells (PMID 41325391), providing mechanistic support for its role in adipose tissue accumulation. While direct waist-circumference measurements are not reported, the evidence of BMI association in humans combined with adipogenic function establishes a credible genetic contribution to body composition phenotypes closely related to waist circumference.</justification>\n  <pmids>\n    <pmid>41073786</pmid>\n    <pmid>41325391</pmid>\n    <pmid>39210047</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "39210047",
+            "35468861",
+            "41073786",
+            "32344861",
+            "27331610",
+            "27694960",
+            "37958966",
+            "30121816",
+            "26186006",
+            "32743512",
+            "41325391",
+            "35332432",
+            "19910543"
+        ]
+    }
+}

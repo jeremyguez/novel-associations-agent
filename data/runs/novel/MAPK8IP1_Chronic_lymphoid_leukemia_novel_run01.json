@@ -1,0 +1,541 @@
+{
+    "gene_name": "MAPK8IP1",
+    "phenotype": "Chronic lymphoid leukemia",
+    "synonyms": [
+        "CLL",
+        "chronic leukemia lymphoid",
+        "lymphoid chronic leukemia",
+        "chronic lymphocytic leukemia"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "40993321",
+            "title": "Malignancy in Adults with Inborn Errors of Immunity: A Retrospective Single-Center Study.",
+            "pubdate": "2025 Sep 25",
+            "abstract": "Inborn Errors of Immunity (IEI) often lead to recurrent infections, immune dysregulation, and an increased risk of malignancies. Due to the heterogeneity in IEI presentations, personalized monitoring is essential for early detection of non-infectious complications. This study aims to document the characteristics and prevalence of malignancies in IEI patients."
+        },
+        {
+            "pmid": "38830963",
+            "title": "Bioinformatics analysis of signature genes related to cell death in keratoconus.",
+            "pubdate": "2024 Jun 3",
+            "abstract": "Keratoconus is corneal disease in which the progression of conical dilation of cornea leads to reduced visual acuity and even corneal perforation. However, the etiology mechanism of keratoconus is still unclear. This study aims to identify the signature genes related to cell death in keratoconus and examine the function of these genes. A dataset of keratoconus from the GEO database was analysed to identify the differentially expressed genes (DEGs). A total of 3558 DEGs were screened from GSE151631. The results of Gene Ontology (GO) and Kyoto Encyclopedia of Genes and Genomes (KEGG) analysis showed that they mainly involved in response to hypoxia, cell-cell adhesion, and IL-17 signaling pathway. Then, the cell death-related genes datasets were intersected with the above 3558 DEGs to obtain 70 ferroptosis-related DEGs (FDEGs), 32 autophagy-related DEGs (ADEGs), six pyroptosis-related DEGs (PDEGs), four disulfidptosis-related DEGs (DDEGs), and one cuproptosis-related DEGs (CDEGs). After using Least absolute shrinkage and selection operator (LASSO), Random Forest analysis, and receiver operating characteristic (ROC) curve analysis, one ferroptosis-related gene (TNFAIP3) and five autophagy-related genes (CDKN1A, HSPA5, MAPK8IP1, PPP1R15A, and VEGFA) were screened out. The expressions of the above six genes were significantly decreased in keratoconus and the area under the curve (AUC) values of these genes was 0.944, 0.893, 0.797, 0.726, 0.882 and 0.779 respectively. GSEA analysis showed that the above six genes mainly play an important role in allograft rejection, asthma, and circadian rhythm etc. In conclusion, the results of this study suggested that focusing on these genes and autoimmune diseases will be a beneficial perspective for the keratoconus etiology research."
+        },
+        {
+            "pmid": "36837926",
+            "title": "Expression Silencing of Mitogen-Activated Protein Kinase 8 Interacting Protein-1 Conferred Its Role in Pancreatic \u03b2-Cell Physiology and Insulin Secretion.",
+            "pubdate": "2023 Feb 20",
+            "abstract": "Mitogen-activated protein kinase 8 interacting protein-1 (MAPK8IP1) gene has been recognized as a susceptibility gene for diabetes. However, its action in the physiology of pancreatic \u03b2-cells is not fully understood. Herein, bioinformatics and genetic analyses on the publicly available database were performed to map the expression of the MAPK8IP1 gene in human pancreatic islets and to explore whether this gene contains any genetic variants associated with type 2 diabetes (T2D). Moreover, a series of functional experiments were executed in a rat insulinoma cell line (INS-1 832/13) to investigate the role of the Mapk8ip1 gene in \u03b2-cell function. Metabolic engineering using RNA-sequencing (RNA-seq) data confirmed higher expression levels of MAPK8IP1 in human islets compared to other metabolic tissues. Additionally, comparable expression of MAPK8IP1 expression was detected in sorted human endocrine cells. However, \u03b2-cells exhibited higher expression of MAPK8IP1 than ductal and PSC cells. Notably, MAPK8IP1 expression was reduced in diabetic islets, and the expression was positively correlated with insulin and the \u03b2-cell transcription factor PDX1 and MAFA. Using the TIGER portal, we found that one genetic variant, \"rs7115753,\" in the proximity of MAPK8IP1, passes the genome-wide significance for the association with T2D. Expression silencing of Mapk8ip1 by small interfering RNA (siRNA) in INS-1 cells reduced insulin secretion, glucose uptake rate, and reactive oxygen species (ROS) production. In contrast, insulin content, cell viability, and apoptosis without cytokines were unaffected. However, silencing of Mapk8ip1 reduced cytokines-induced apoptosis and downregulated the expression of several pancreatic \u03b2-cell functional markers including, Ins1, Ins2, Pdx1, MafA, Glut2, Gck, Insr, Vamp2, Syt5, and Cacna1a at mRNA and/or protein levels. Finally, we reported that siRNA silencing of Pdx1 resulted in the downregulation of MAPK8IP1 expression in INS-1 cells. In conclusion, our findings confirmed that MAPK8IP1 is an important component of pancreatic \u03b2-cell physiology and insulin secretion."
+        },
+        {
+            "pmid": "10700186",
+            "title": "The gene MAPK8IP1, encoding islet-brain-1, is a candidate for type 2 diabetes.",
+            "pubdate": "2000 Mar",
+            "abstract": "Type 2 diabetes is a polygenic and genetically heterogeneous disease . The age of onset of the disease is usually late and environmental factors may be required to induce the complete diabetic phenotype. Susceptibility genes for diabetes have not yet been identified. Islet-brain-1 (IB1, encoded by MAPK8IP1), a novel DNA-binding transactivator of the glucose transporter GLUT2 (encoded by SLC2A2), is the homologue of the c-Jun amino-terminal kinase-interacting protein-1 (JIP-1; refs 2-5). We evaluated the role of IBi in beta-cells by expression of a MAPK8IP1 antisense RNA in a stable insulinoma beta-cell line. A 38% decrease in IB1 protein content resulted in a 49% and a 41% reduction in SLC2A2 and INS (encoding insulin) mRNA expression, respectively. In addition, we detected MAPK8IP1 transcripts and IBi protein in human pancreatic islets. These data establish MAPK8IP1 as a candidate gene for human diabetes. Sibpair analyses performed on i49 multiplex French families with type 2 diabetes excluded MAPK8IP1 as a major diabetogenic locus. We did, however, identify in one family a missense mutation located in the coding region of MAPK8IP1 (559N) that segregated with diabetes. In vitro, this mutation was associated with an inability of IB1 to prevent apoptosis induced by MAPK/ERK kinase kinase 1 (MEKK1) and a reduced ability to counteract the inhibitory action of the activated c-JUN amino-terminal kinase (JNK) pathway on INS transcriptional activity. Identification of this novel non-maturity onset diabetes of the young (MODY) form of diabetes demonstrates that IB1 is a key regulator of 3-cell function."
+        },
+        {
+            "pmid": "38742101",
+            "title": "Venous thromboembolism and severe COVID-19: a Mendelian randomization trial and transcriptomic analysis.",
+            "pubdate": "2024",
+            "abstract": "Venous thromboembolism (VTE) is known to be intricately linked to severe COVID-19 (sCOVID-19) occurrence. Herein, we employed univariable Mendelian randomization (MR) and transcriptome analysis to predict the causal association and associated signaling networks between VTE and sCOVID-19."
+        },
+        {
+            "pmid": "40694255",
+            "title": "Clinical and Genetic Characteristics of Patients with Early-Onset Diabetes Involving at Least Two Consecutive Generations: Whole-Exome Sequencing in Probands from 25 Pedigrees.",
+            "pubdate": "2025 Aug",
+            "abstract": "The molecular mechanisms of early-onset multigenerational diabetes remain unknown. This study aimed to investigate the clinical and genetic characteristics of early-onset diabetes involving at least two consecutive generations."
+        },
+        {
+            "pmid": "39030896",
+            "title": "Integrating Mendelian Randomization With Single-Cell Sequencing Data Reveals the Causal Effect and Related Mechanisms of Smoking on Parkinson's Disease.",
+            "pubdate": "2025 Apr 22",
+            "abstract": "Smoking (nicotine) has been reported to possibly be neuroprotective and conducive to patients with early Parkinson's disease (PD). However, the causal effect of smoking on PD and the molecular mechanisms of smoking-related genes (SRGs) are vague."
+        },
+        {
+            "pmid": "33836758",
+            "title": "11p11.12p12 duplication in a family with intellectual disability and craniofacial anomalies.",
+            "pubdate": "2021 Apr 9",
+            "abstract": "Potocki-Shaffer syndrome (PSS) is a rare contiguous gene deletion syndrome marked by haploinsufficiency of genes in chromosomal region 11p11.2p12. Approximately 50 cases of PSS have been reported; however, a syndrome with a PSS-like clinical phenotype caused by 11p11.12p12 duplication has not yet been reported."
+        },
+        {
+            "pmid": "17290930",
+            "title": "Proximal chromosome 11p contiguous gene deletion syndrome phenotype: case report and review of the literature.",
+            "pubdate": "2007 Jan-Feb",
+            "abstract": "The proximal chromosome 11p contiguous gene deletion syndrome (P11pDS), also known as Potocki-Shaffer syndrome (PSS) or DEFECT 11 (OMIM 601224), is a disorder associated with foramina parietalia permagna and multiple osteochondroma (exostoses). Additional features include mental retardation, craniofacial anomalies, seizures and genitourinary abnormalities. Here, clinico-pathological findings of a unique patient with all of these features and, additionally, enlarged ventricles, hypertrophic obstructive cardiomyopathy and adipositas are described. The brain showed malformative lesions with hallmarks of disturbed bulk growth including micrencephaly, periventricular nodular heterotopias and focal cortical dysplasia in the nodulus of the cerebellar vermis. In addition, symmetric foci with vacuolation of the underlying neuropil, intermingled macrophages and large bizarre, partially vacuolated, reactive astrocytes were found. The proximal short arm of chromosome 11 harbors several candidate genes that could explain the patient's signs and symptoms including ALX4 and EXT2, which are always present in the interstitial deletion of the short arm of chromosome 11 in PSS. In addition, MYBPC3 would be a good candidate for the hypertrophic cardiomyopathy. Furthermore, adipositas might be related to the MAPK8IP1 gene. To the best of our knowledge, the present patient is the oldest one so far described with PSS phenotype and the only case that has undergone detailed neuropathological investigation."
+        },
+        {
+            "pmid": "12740599",
+            "title": "Islet-brain1/C-Jun N-terminal kinase interacting protein-1 (IB1/JIP-1) promoter variant is associated with Alzheimer's disease.",
+            "pubdate": "2003 Apr",
+            "abstract": "Islet-brain1 (IB1) or c-Jun NH2 terminal kinase interacting protein-1 (JIP-1), the product of the MAPK8IP1 gene, functions as a neuronal scaffold protein to allow signalling specificity. IB1/JIP-1 interacts with many cellular components including the reelin receptor ApoER2, the low-density lipoprotein receptor-related protein (LRP), kinesin and the Alzheimer's amyloid precursor protein. Coexpression of IB1/JIP-1 with other components of the c-Jun NH2 terminal-kinase (JNK) pathway activates the JNK activity; conversely, selective disruption of IB1/JIP-1 in mice reduces the stress-induced apoptosis of neuronal cells. We therefore hypothesized that IB1/JIP-1 is a risk factor for Alzheimer's disease (AD). By immunocytochemistry, we first colocalized the presence of IB1/JIP-1 with JNK and phosphorylated tau in neurofibrillary tangles. We next identified a -499A>G polymorphism in the 5' regulatory region of the MAPK8IP1 gene. In two separate French populations the -499A>G polymorphism of MAPK8IP1 was not associated with an increased risk to AD. However, when stratified on the +766C>T polymorphism of exon 3 of the LRP gene, the IB1/JIP-1 polymorphism was strongly associated with AD in subjects bearing the CC genotype in the LRP gene. The functional consequences of the -499A>G polymorphism of MAPK8IP1 was investigated in vitro. In neuronal cells, the G allele increased transcriptional activity and was associated with an enhanced binding activity. Taken together, these data indicate that the increased transcriptional activity in the presence of the G allele of MAPK8IP1 is a risk factor to the onset of in patients bearing the CC genotype of the LRP gene."
+        },
+        {
+            "pmid": "17614163",
+            "title": "Low-density lipoprotein receptor-related protein 8 gene polymorphisms and dementia.",
+            "pubdate": "2009 Feb",
+            "abstract": "The sole known genetic risk factor for sporadic Alzheimer's disease (AD) is the gene encoding apolipoprotein E (APOE), but the underlying mechanism is still under debate. One hypothesis relies on an interaction between APOE and its receptors. Previous studies have shown association of LDL receptor-related protein (LRP1) with AD and we previously reported a modulation by LRP1 of the risk of AD conferred by the -499A>G promoter polymorphism of the MAPK8IP1, a gene encoding Islet-brain-1 (IB1), the human counterpart of c-Jun NH(2) terminal kinase interacting protein-1 (JIP-1). Here we tested in two independent population samples a possible impact of another receptor for APOE, namely the low-density lipoprotein receptor-related protein 8 (LRP8), on the risk of dementia. Our results did not reveal any direct impact of a LRP8 coding (Arg952Gln) mutation on the risk of AD. However, this polymorphism increased the risk of AD conferred by the MAPK8IP1 G allele."
+        },
+        {
+            "pmid": "34391409",
+            "title": "Areca catechu-(Betel-nut)-induced whole transcriptome changes in a human monocyte cell line that may have relevance to diabetes and obesity; a pilot study.",
+            "pubdate": "2021 Aug 14",
+            "abstract": "Betel-nut consumption is the fourth most common addictive habit globally and there is good evidence linking the habit to obesity, type 2 diabetes (T2D) and the metabolic syndrome. The aim of our pilot study was to identify gene expression relevant to obesity, T2D and the metabolic syndrome using a genome-wide transcriptomic approach in a human monocyte cell line incubated with arecoline and its nitrosated products."
+        },
+        {
+            "pmid": "19146923",
+            "title": "Post-transcriptional regulation of mRNA associated with DJ-1 in sporadic Parkinson disease.",
+            "pubdate": "2009 Mar 6",
+            "abstract": "Mutations in DJ-1 lead to a monogenic form of early onset recessive parkinsonism. DJ-1 can respond to oxidative stress, which has been proposed to be involved in the pathogenesis of sporadic Parkinson disease (PD). We have recently reported that DJ-1 interacts with mRNA in an oxidation-dependent manner. Here, we confirm interaction of DJ-1 and RNA in human brain using immunoprecipitation followed by quantitative real time PCR. We confirmed previous reports that DJ-1 is more oxidized in cortex from cases of sporadic PD compared to controls. In the same samples, protein and RNA expression was measured for four DJ-1 target genes GPx4, MAPK8IP1, ND2 and ND5. While no alterations in mRNA expression were observed, an increase in protein expression was observed in PD cases for GPx4 and MAPK8IP1. In the same patients, we saw decreased mRNA and protein levels of two mitochondrial targets, ND2 and ND5. These results suggest that these proteins undergo regulation at the post-transcriptional level that may involve translational regulation by DJ-1."
+        },
+        {
+            "pmid": "31636656",
+            "title": "Whole Genome Mapping Reveals Novel Genes and Pathways Involved in Milk Production Under Heat Stress in US Holstein Cows.",
+            "pubdate": "2019",
+            "abstract": "Heat stress represents a major environmental factor that negatively affects the health and performance of dairy cows, causing huge economic losses to the dairy industry. Identifying and selecting animals that are thermotolerant is an attractive alternative for reducing the negative effects of heat stress on dairy cattle performance. As such, the objectives of the present study were to estimate genetic components of milk yield, fat yield, and protein yield considering heat stress and to perform whole-genome scans and a subsequent gene-set analysis for identifying candidate genes and functional gene-sets implicated in milk production under heat stress conditions. Data consisted of about 254k test-day records from 17,522 Holstein cows. Multi-trait repeatability test day models with random regressions on a function of temperature-humidity index (THI) values were used for genetic analyses. The models included herd-test-day and DIM classes as fixed effects, and general and thermotolerance additive genetic and permanent environmental as random effects. Notably, thermotolerance additive genetic variances for all milk traits increased across parities suggesting that cows become more sensitive to heat stress as they age. In addition, our study revealed negative genetic correlations between general and thermotolerance additive effects, ranging between -0.18 to -0.68 indicating that high producing cows are more susceptible to heat stress. The association analysis identified at least three different genomic regions on BTA5, BTA14, and BTA15 strongly associated with milk production under heat stress conditions. These regions harbor candidate genes, such as HSF1, MAPK8IP1, and CDKN1B that are directly involved in the cellular response to heat stress. Moreover, the gene-set analysis revealed several functional terms related to heat shock proteins, apoptosis, immune response, and oxidative stress, among others. Overall, the genes and pathways identified in this study provide a better understanding of the genetic architecture underlying dairy cow performance under heat stress conditions. Our findings point out novel opportunities for improving thermotolerance in dairy cattle through marker-assisted breeding."
+        },
+        {
+            "pmid": "27267441",
+            "title": "CRY1 and CRY2 genetic variants in seasonality: A longitudinal and cross-sectional study.",
+            "pubdate": "2016 Aug 30",
+            "abstract": "Cryptochromes are key components of the circadian clocks that generate and maintain seasonal variations. The aim of our study was to analyze the associations of CRY1 and CRY2 genetic variants with the problematicity of seasonal variations, and whether the problematicity of seasonal variations changed during the follow-up of 11 years. Altogether 21 CRY1 and 16 CRY2 single-nucleotide polymorphisms (SNPs) were genotyped and analyzed in 5910 individuals from a Finnish nationwide population-based sample who had filled in the self-report on the seasonal variations in mood and behavior in the year 2000. In the year 2011, 3356 of these individuals filled in the same self-report on the seasonal variations in mood and behavior. Regression models were used to test whether any of the SNPs associated with the problematicity of seasonal variations or with a change in the problematicity from 2000 to 2011. In the longitudinal analysis, CRY2 SNP rs61884508 was protective from worsening of problematicity of seasonal variations. In the cross-sectional analysis, CRY2 SNP rs72902437 showed evidence of association with problematicity of seasonal variations, as did SNP rs1554338 (in the MAPK8IP1 and downstream of CRY2)."
+        },
+        {
+            "pmid": "34290737",
+            "title": "Integrated Analysis of lncRNAs, mRNAs, and TFs to Identify Regulatory Networks Underlying MAP Infection in Cattle.",
+            "pubdate": "2021",
+            "abstract": "Johne's disease is a chronic infection of ruminants that burdens dairy herds with a significant economic loss. The pathogenesis of the disease has not been revealed clearly due to its complex nature. In order to achieve deeper biological insights into molecular mechanisms involved in MAP infection resulting in Johne's disease, a system biology approach was used. As far as is known, this is the first study that considers lncRNAs, TFs, and mRNAs, simultaneously, to construct an integrated gene regulatory network involved in MAP infection. Weighted gene coexpression network analysis (WGCNA) and functional enrichment analysis were conducted to explore coexpression modules from which nonpreserved modules had altered connectivity patterns. After identification of hub and hub-hub genes as well as TFs and lncRNAs in the nonpreserved modules, integrated networks of lncRNA-mRNA-TF were constructed, and cis and trans targets of lncRNAs were identified. Both cis and trans targets of lncRNAs were found in eight nonpreserved modules. Twenty-one of 47 nonpreserved modules showed significant biological processes related to the immune system and MAP infection. Some of the MAP infection's related pathways in the most important nonpreserved modules comprise \"positive regulation of cytokine-mediated signaling pathway,\" \"negative regulation of leukocyte migration,\" \"T-cell differentiation,\" \"neutrophil activation,\" and \"defense response.\" Furthermore, several genes were identified in these modules, including SLC11A1, MAPK8IP1, HMGCR, IFNGR1, CMPK2, CORO1A, IRF1, LDLR, BOLA-DMB, and BOLA-DMA, which are potentially associated with MAP pathogenesis. This study not only enhanced our knowledge of molecular mechanisms behind MAP infection but also highlighted several promising hub and hub-hub genes involved in macrophage-pathogen interaction."
+        },
+        {
+            "pmid": "23360921",
+            "title": "Survival is associated with genetic variation in inflammatory pathway genes among patients with resected and unresected pancreatic cancer.",
+            "pubdate": "2013 Jun",
+            "abstract": "To test whether or not the association between inflammation and pancreatic ductal adenocarcinoma (PC) is facilitated by host susceptibility, specifically by genetic polymorphisms in inflammation-related genes."
+        },
+        {
+            "pmid": "30013340",
+            "title": "Codelivery of doxorubicin and JIP1 siRNA with novel EphA2-targeted PEGylated cationic nanoliposomes to overcome osteosarcoma multidrug resistance.",
+            "pubdate": "2018",
+            "abstract": "Osteosarcoma (OS) mostly affects children and young adults, and has only a 20%-30% 5-year survival rate when metastasized. We aimed to create dual-targeted (extracellular against EphA2 and intracellular against JNK-interacting protein 1 [JIP1]), doxorubicin (DOX)-loaded liposomes to treat OS metastatic disease."
+        },
+        {
+            "pmid": "31142229",
+            "title": "Axonal autophagosome maturation defect through failure of ATG9A sorting underpins pathology in AP-4 deficiency syndrome.",
+            "pubdate": "2020 Mar",
+            "abstract": "Adaptor protein (AP) complexes mediate key sorting decisions in the cell through selective incorporation of transmembrane proteins into vesicles. Little is known of the roles of AP-4, despite its loss of function leading to a severe early onset neurological disorder, AP-4 deficiency syndrome. Here we demonstrate an AP-4 epsilon subunit knockout mouse model that recapitulates characteristic neuroanatomical phenotypes of AP-4 deficiency patients. We show that ATG9A, critical for autophagosome biogenesis, is an AP-4 cargo, which is retained within the trans-Golgi network (TGN) in vivo and in culture when AP-4 function is lost. TGN retention results in depletion of axonal ATG9A, leading to defective autophagosome generation and aberrant expansions of the distal axon. The reduction in the capacity to generate axonal autophagosomes leads to defective axonal extension and de novo generation of distal axonal swellings containing accumulated ER, underlying the impaired axonal integrity in AP-4 deficiency syndrome.Abbreviations: AP: adaptor protein; AP4B1: adaptor-related protein complex AP-4, beta 1; AP4E1: adaptor-related protein complex AP-4, epsilon 1; ATG: autophagy-related; EBSS: Earle's balanced salt solution; ER: endoplasmic reticulum; GFAP: glial fibrillary acidic protein; GOLGA1/Golgin-97/GOLG97: golgi autoantigen, golgin subfamily a, 1; GOLGA2/GM130: golgi autoantigen, golgin subfamily a, 2; HSP: hereditary spastic paraplegia; LC3/MAP1LC3B: microtubule-associated protein 1 light chain 3 beta; MAP2: microtubule-associated protein 2; MAPK8IP1/JIP1: mitogen-acitvated protein kinase 8 interacting protein 1; NEFH/NF200: neurofilament, heavy polypeptide; RBFOX3/NeuN (RNA binding protein, fox-1 homolog [C. elegans] 3); SQSTM1/p62: sequestosome 1; TGN: trans-Golgi network; WIPI2: WD repeat domain, phosphoinositide\u00a0interacting protein 2."
+        },
+        {
+            "pmid": "23239541",
+            "title": "A 137-kb deletion within the Potocki-Shaffer syndrome interval on chromosome 11p11.2 associated with developmental delay and hypotonia.",
+            "pubdate": "2013 Jan",
+            "abstract": "Potocki-Shaffer syndrome (PSS) is a rare disorder caused by haploinsufficiency of genes located on the proximal short arm of chromosome 11 (11p11.2p12). Classic features include biparietal foramina, multiple exostoses, profound hypotonia, dysmorphic features, and developmental delay/intellectual disability. Fewer than 40 individuals with PSS have been reported, with variable clinical presentations due in part to disparity in deletion sizes. We report on a boy who presented for initial evaluation at age 13 months because of a history of developmental delay, hypotonia, subtle dysmorphic features, and neurobehavioral abnormalities. SNP microarray analysis identified a 137\u2009kb deletion at 11p11.2, which maps within the classically defined PSS interval. This deletion results in haploinsufficiency for all or portions of six OMIM genes: SLC35C1, CRY2, MAPK8IP1, PEX16, GYLTL1B, and PHF21A. Recently, translocations interrupting PHF21A have been associated with intellectual disability and craniofacial anomalies similar to those seen in PSS. The identification of this small deletion in a child with developmental delay and hypotonia provides further evidence for the genetic basis of developmental disability and identifies a critical region sufficient to cause hypotonia in this syndrome. Additionally, this case illustrates the utility of high resolution genomic approaches in correlating clinical phenotypes with specific genes in contiguous gene deletion syndromes."
+        }
+    ],
+    "pubmed_pmids": [
+        "40993321",
+        "38830963",
+        "36837926",
+        "10700186",
+        "38742101",
+        "40694255",
+        "39030896",
+        "33836758",
+        "17290930",
+        "12740599",
+        "17614163",
+        "34391409",
+        "19146923",
+        "31636656",
+        "27267441",
+        "34290737",
+        "23360921",
+        "30013340",
+        "31142229",
+        "23239541"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant articles**\n\nI need to find articles that discuss MAPK8IP1 and Chronic lymphoid leukemia (CLL).\n\nScanning through the abstracts:\n- Most articles focus on MAPK8IP1 in relation to diabetes, Alzheimer's disease, Parkinson's disease, keratoconus, heat stress in cattle, and other conditions\n- The first article (PMID: 40993321) mentions \"Malignancy in Adults with Inborn Errors of Immunity\" but the abstract does not specifically discuss MAPK8IP1 or CLL\n- None of the articles explicitly discuss MAPK8IP1 in the context of Chronic lymphoid leukemia\n\n**Step 2: Check for indirect relevance**\n\nCould any article establish a mechanistic link between MAPK8IP1 and CLL?\n- Articles discuss MAPK8IP1's role in cell death pathways (ferroptosis, autophagy), apoptosis, and immune function\n- One article (PMID: 34290737) discusses MAPK8IP1 in the context of immune response and macrophage-pathogen interaction in MAP infection\n- However, none of these discussions are specifically connected to lymphoid malignancies or CLL\n\n**Step 3: Assess homonym acronyms**\n\nThe instruction states to \"dismiss papers that mention acronyms that are not the gene.\" I should verify that MAPK8IP1 references are to the actual gene and not homonyms. All references appear to be to the actual MAPK8IP1 gene (also known as JIP1/IB1).\n\n**Step 4: Determine category**\n\n- **Established**: No human studies showing MAPK8IP1 variants cause CLL\n- **Existing**: No credible study reports association between MAPK8IP1 variation and CLL\n- **Hypothesized**: While MAPK8IP1 is involved in apoptosis and immune pathways that could theoretically be relevant to lymphoid malignancies, there is no direct biological evidence linking it to CLL specifically\n- **Novel**: The most appropriate classification, as there is no evidence (direct or indirect) connecting MAPK8IP1 to CLL in the provided literature\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles discuss or establish any relationship between MAPK8IP1 and Chronic lymphoid leukemia. While MAPK8IP1 is documented to play roles in apoptosis, autophagy, and immune function across various disease contexts (diabetes, Alzheimer's disease, immune responses), there is no evidence\u2014genetic, mechanistic, or clinical\u2014linking MAPK8IP1 variants or function to CLL specifically. The co-mention of MAPK8IP1 in the context of immune-related pathways does not constitute a logical basis for a gene-phenotype relationship with CLL.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles discuss or establish any relationship between MAPK8IP1 and Chronic lymphoid leukemia. While MAPK8IP1 is documented to play roles in apoptosis, autophagy, and immune function across various disease contexts (diabetes, Alzheimer's disease, immune responses), there is no evidence\u2014genetic, mechanistic, or clinical\u2014linking MAPK8IP1 variants or function to CLL specifically. The co-mention of MAPK8IP1 in the context of immune-related pathways does not constitute a logical basis for a gene-phenotype relationship with CLL.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "MAPK8IP1",
+        "gene_aliases": [
+            "JIP1",
+            "IB1",
+            "JIP-1",
+            "PRKM8IP"
+        ],
+        "phenotype": "Chronic lymphoid leukemia",
+        "synonyms": [
+            "CLL",
+            "chronic leukemia lymphoid",
+            "lymphoid chronic leukemia",
+            "chronic lymphocytic leukemia"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles discuss or establish any relationship between MAPK8IP1 and Chronic lymphoid leukemia. While MAPK8IP1 is documented to play roles in apoptosis, autophagy, and immune function across various disease contexts (diabetes, Alzheimer's disease, immune responses), there is no evidence\u2014genetic, mechanistic, or clinical\u2014linking MAPK8IP1 variants or function to CLL specifically. The co-mention of MAPK8IP1 in the context of immune-related pathways does not constitute a logical basis for a gene-phenotype relationship with CLL.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [],
+        "run_price_total": 0.013852,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000964,
+                "output_cost": 0.00138,
+                "total_cost": 0.0023439999999999997
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.007334,
+                "output_cost": 0.0035050000000000003,
+                "total_cost": 0.010839000000000001
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000649,
+                "output_cost": 1.9999999999999998e-05,
+                "total_cost": 0.0006689999999999999
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000121653",
+            "traits_count": 49,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_MAPK8IP1_Chronic_lymphoid_leukemia.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.47435889380956103,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022189",
+                    "name": "total lipids in large HDL",
+                    "score": 0.4425303781326421,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.4342880540847256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022188",
+                    "name": "concentration of large HDL particles measurement",
+                    "score": 0.40387387834791333,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007805",
+                    "name": "HDL cholesterol change measurement",
+                    "score": 0.40387387834791333,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022248",
+                    "name": "cholesteryl esters to total lipids in large HDL percentage ",
+                    "score": 0.40387387834791333,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022234",
+                    "name": "cholesterol to total lipids in large HDL percentage ",
+                    "score": 0.40387387834791333,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021900",
+                    "name": "cholesterol in large HDL measurement ",
+                    "score": 0.40387387834791333,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022159",
+                    "name": "cholesterol esters in large HDL measurement",
+                    "score": 0.40387387834791333,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022158",
+                    "name": "triglycerides in small HDL measurement",
+                    "score": 0.40387387834791333,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050115",
+                    "name": "HDL particle size",
+                    "score": 0.40387387834791333,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.3877056074053897,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022318",
+                    "name": "triglycerides in large HDL measurement ",
+                    "score": 0.3747457786779596,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022279",
+                    "name": "free cholesterol to total lipids in large HDL percentage ",
+                    "score": 0.37090458215624694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022237",
+                    "name": "cholesterol to total lipids in medium HDL percentage ",
+                    "score": 0.37090458215624694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022169",
+                    "name": "phospholipids in large VLDL measurement",
+                    "score": 0.37090458215624694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022312",
+                    "name": "total lipids in very large HDL measurement ",
+                    "score": 0.37090458215624694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022321",
+                    "name": "triglycerides in medium HDL measurement ",
+                    "score": 0.37090458215624694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004732",
+                    "name": "lipoprotein measurement",
+                    "score": 0.37090458215624694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022190",
+                    "name": "phospholipids in large HDL measurement",
+                    "score": 0.37090458215624694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000188",
+                    "name": "blood glucose amount",
+                    "score": 0.33608562447761203,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.31613685495485144,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.30641077597604266,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022333",
+                    "name": "triglycerides to total lipids in medium HDL percentage ",
+                    "score": 0.30558713418452965,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022330",
+                    "name": "triglycerides to total lipids in large HDL percentage ",
+                    "score": 0.30535997922036995,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021903",
+                    "name": "cholesterol in medium HDL measurement ",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020946",
+                    "name": "phospholipids:total lipids ratio",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022298",
+                    "name": "phospholipids in very large HDL measurement ",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022157",
+                    "name": "free cholesterol in large HDL measurement",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022339",
+                    "name": "triglycerides to total lipids in very large HDL percentage ",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022243",
+                    "name": "cholesterol to total lipids in very large HDL percentage ",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022324",
+                    "name": "triglycerides in very large HDL measurement ",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022229",
+                    "name": "cholesterol in very large HDL measurement ",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022336",
+                    "name": "triglycerides to total lipids in small HDL percentage ",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022251",
+                    "name": "cholesteryl esters to total lipids in medium HDL percentage ",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022257",
+                    "name": "cholesteryl esters to total lipids in very large HDL percentage ",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022267",
+                    "name": "free cholesterol in medium HDL measurement ",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022175",
+                    "name": "total lipids in large VLDL",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.29672366572499753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041130",
+                    "name": "level of DNA-directed RNA polymerase III subunit RPC9 in blood serum",
+                    "score": 0.2892614958027212,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.2724440344617114,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005265",
+                    "name": "blood urea nitrogen amount",
+                    "score": 0.2648432371952455,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004468",
+                    "name": "glucose measurement",
+                    "score": 0.1955389812142579,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.09306843804389417,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.07818176180454336,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.07491178332317414,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005543",
+                    "name": "glioma",
+                    "score": 0.06419396753731779,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.05985888464464798,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000637",
+                    "name": "osteosarcoma",
+                    "score": 0.058393617040182894,
+                    "matched": false
+                }
+            ],
+            "articles": [],
+            "ot_synonym_selection_usage": {
+                "text": "None",
+                "input_tokens": 649,
+                "output_tokens": 4
+            }
+        },
+        "open_targets_verdict": "Novel",
+        "open_targets_max_score": 0.0,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant articles**\n\nI need to find articles that discuss MAPK8IP1 and Chronic lymphoid leukemia (CLL).\n\nScanning through the abstracts:\n- Most articles focus on MAPK8IP1 in relation to diabetes, Alzheimer's disease, Parkinson's disease, keratoconus, heat stress in cattle, and other conditions\n- The first article (PMID: 40993321) mentions \"Malignancy in Adults with Inborn Errors of Immunity\" but the abstract does not specifically discuss MAPK8IP1 or CLL\n- None of the articles explicitly discuss MAPK8IP1 in the context of Chronic lymphoid leukemia\n\n**Step 2: Check for indirect relevance**\n\nCould any article establish a mechanistic link between MAPK8IP1 and CLL?\n- Articles discuss MAPK8IP1's role in cell death pathways (ferroptosis, autophagy), apoptosis, and immune function\n- One article (PMID: 34290737) discusses MAPK8IP1 in the context of immune response and macrophage-pathogen interaction in MAP infection\n- However, none of these discussions are specifically connected to lymphoid malignancies or CLL\n\n**Step 3: Assess homonym acronyms**\n\nThe instruction states to \"dismiss papers that mention acronyms that are not the gene.\" I should verify that MAPK8IP1 references are to the actual gene and not homonyms. All references appear to be to the actual MAPK8IP1 gene (also known as JIP1/IB1).\n\n**Step 4: Determine category**\n\n- **Established**: No human studies showing MAPK8IP1 variants cause CLL\n- **Existing**: No credible study reports association between MAPK8IP1 variation and CLL\n- **Hypothesized**: While MAPK8IP1 is involved in apoptosis and immune pathways that could theoretically be relevant to lymphoid malignancies, there is no direct biological evidence linking it to CLL specifically\n- **Novel**: The most appropriate classification, as there is no evidence (direct or indirect) connecting MAPK8IP1 to CLL in the provided literature\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles discuss or establish any relationship between MAPK8IP1 and Chronic lymphoid leukemia. While MAPK8IP1 is documented to play roles in apoptosis, autophagy, and immune function across various disease contexts (diabetes, Alzheimer's disease, immune responses), there is no evidence\u2014genetic, mechanistic, or clinical\u2014linking MAPK8IP1 variants or function to CLL specifically. The co-mention of MAPK8IP1 in the context of immune-related pathways does not constitute a logical basis for a gene-phenotype relationship with CLL.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "40993321",
+            "38830963",
+            "36837926",
+            "10700186",
+            "38742101",
+            "40694255",
+            "39030896",
+            "33836758",
+            "17290930",
+            "12740599",
+            "17614163",
+            "34391409",
+            "19146923",
+            "31636656",
+            "27267441",
+            "34290737",
+            "23360921",
+            "30013340",
+            "31142229",
+            "23239541"
+        ]
+    }
+}

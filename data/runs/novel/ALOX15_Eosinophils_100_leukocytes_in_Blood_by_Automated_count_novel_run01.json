@@ -1,0 +1,620 @@
+{
+    "gene_name": "ALOX15",
+    "phenotype": "Eosinophils/100 leukocytes in Blood by Automated count",
+    "synonyms": [
+        "Automated eosinophil count",
+        "Eosinophil percentage in blood",
+        "Blood eosinophil differential count",
+        "Eosinophils as percentage of white blood cells",
+        "Automated differential eosinophil count",
+        "Eosinophil relative count",
+        "Eosinophil proportion in leukocytes",
+        "Eosinophil count per 100 WBC",
+        "Relative eosinophil count"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "36138182",
+            "title": "Single-cell profiling identifies mechanisms of inflammatory heterogeneity in chronic rhinosinusitis.",
+            "pubdate": "2022 Oct",
+            "abstract": "The heterogeneous cellular microenvironment of human airway chronic inflammatory diseases, including chronic rhinosinusitis (CRS) and asthma, is still poorly understood. Here, we performed single-cell RNA sequencing (scRNA-seq) on the nasal mucosa of healthy individuals and patients with three subtypes of CRS and identified disease-specific cell subsets and molecules that specifically contribute to the pathogenesis of CRS subtypes. As such, ALOX15+ macrophages contributed to the type 2 immunity-driven pathogenesis of one subtype of CRS, eosinophilic CRS with nasal polyps (eCRSwNP), by secreting chemokines that recruited eosinophils, monocytes and T helper 2 (TH2) cells. An inhibitor of ALOX15 reduced the release of proinflammatory chemokines in human macrophages and inhibited the overactivation of type 2 immunity in a mouse model of eosinophilic rhinosinusitis. Our findings advance the understanding of the heterogeneous immune microenvironment and the pathogenesis of CRS subtypes and identify potential therapeutic approaches for the treatment of CRS and potentially other type 2 immunity-mediated diseases."
+        },
+        {
+            "pmid": "36323829",
+            "title": "Ferroptosis inhibitor liproxstatin-1 alleviates metabolic dysfunction-associated fatty liver disease in mice: potential involvement of PANoptosis.",
+            "pubdate": "2023 May",
+            "abstract": "Ferroptosis is a new form of regulated cell death characterized by excessive iron accumulation and uncontrollable lipid peroxidation. The role of ferroptosis in metabolic dysfunction-associated fatty liver disease (MAFLD) is not fully elucidated. In this study we compared the therapeutic effects of ferroptosis inhibitor liproxstatin-1 (LPT1) and iron chelator deferiprone (DFP) in MAFLD mouse models. This model was established in mice by feeding a high-fat diet with 30% fructose in water (HFHF) for 16 weeks. The mice then received LPT1 (10\u2009mg\u00b7kg-1\u00b7d-1, ip) or DFP (100\u2009mg\u00b7kg-1\u00b7d-1, ig) for another 2 weeks. We showed that both LPT1 and DFP treatment blocked the ferroptosis markers ACSL4 and ALOX15 in MAFLD mice. Furthermore, LPT1 treatment significantly reduced the liver levels of triglycerides and cholesterol, lipid peroxidation markers 4-hydroxynonenal (4-HNE) and malondialdehyde (MDA), and ameliorated the expression of lipid synthesis/oxidation genes (Ppar\u03b1, Scd1, Fasn, Hmgcr and Cpt1a), insulin resistance, mitochondrial ROS content and liver fibrosis. Importantly, LPT1 treatment potently inhibited hepatic apoptosis (Bax/Bcl-xL ratio and TUNEL+ cell number), pyroptosis (cleavages of Caspase-1 and GSDMD) and necroptosis (phosphorylation of MLKL). Moreover, LPT1 treatment markedly inhibited cleavages of PANoptosis-related caspase-8 and caspase-6 in MAFLD mouse liver. In an in vitro MAFLD model, treatment with LPT1 (100\u2009nM) prevented cultured hepatocyte against cell death induced by pro-PANoptosis molecules (TNF-\u03b1, LPS and nigericin) upon lipid stress. On the contrary, DFP treatment only mildly attenuated hepatic inflammation but failed to alleviate lipid deposition, insulin resistance, apoptosis, pyroptosis and necroptosis in MAFLD mice. We conclude that ferroptosis inhibitor LPT1 protects against steatosis and steatohepatitis in MAFLD mice, which may involve regulation of PANoptosis, a coordinated cell death pathway that involves apoptosis, pyroptosis and necroptosis. These results suggest a potential link between ferroptosis and PANoptosis."
+        },
+        {
+            "pmid": "35970840",
+            "title": "ALOX15-launched PUFA-phospholipids peroxidation increases the susceptibility of ferroptosis in ischemia-induced myocardial damage.",
+            "pubdate": "2022 Aug 15",
+            "abstract": "Myocardial ischemia/reperfusion (I/R) injury is a classic type of cardiovascular disease characterized by injury to cardiomyocytes leading to various forms of cell death. It is believed that irreversible myocardial damage resulted from I/R occurs due to oxidative stress evoked during the reperfusion phase. Here we demonstrate that ischemia triggers a specific redox reaction of polyunsaturated fatty acids (PUFA)-phospholipids in myocardial cells, which acts as a priming signaling that initiates the outbreak of robust oxidative damage in the reperfusion phase. Using animal and in vitro models, the crucial lipid species in I/R injury were identified to be oxidized PUFAs enriched phosphatidylethanolamines. Using multi-omics, arachidonic acid 15-lipoxygenase-1 (ALOX15) was identified as the primary mediator of ischemia-provoked phospholipid peroxidation, which was further confirmed using chemogenetic approaches. Collectively, our results reveal that ALOX15 induction in the ischemia phase acts as a \"burning point\" to ignite phospholipid oxidization into ferroptotic signals. This finding characterizes a novel molecular mechanism for myocardial ischemia injury and offers a potential therapeutic target for early intervention of I/R injury."
+        },
+        {
+            "pmid": "36423907",
+            "title": "Eosinophils protect against pulmonary hypertension through 14-HDHA and 17-HDHA.",
+            "pubdate": "2023 Mar",
+            "abstract": "Pulmonary hypertension (PH) is a life-threatening disease featuring pulmonary vessel remodelling and perivascular inflammation. The effect, if any, of eosinophils (EOS) on the development of PH remains unclear."
+        },
+        {
+            "pmid": "40223054",
+            "title": "Integrative eQTL and Mendelian randomization analysis reveals key genetic markers in mesothelioma.",
+            "pubdate": "2025 Apr 13",
+            "abstract": "Mesothelioma is a rare cancer that originates from the pleura and peritoneum, with its incidence increasing due to asbestos exposure. Patients are frequently diagnosed at advanced stages, resulting in poor survival rates. Therefore, the identification of molecular markers for early detection and diagnosis is essential."
+        },
+        {
+            "pmid": "37081162",
+            "title": "The combination of machine learning and untargeted metabolomics identifies the lipid metabolism -related gene CH25H as a potential biomarker in asthma.",
+            "pubdate": "2023 May",
+            "abstract": "Lipids, significant signaling molecules, regulate a multitude of cellular responses and biological pathways in asthma which are closely associated with disease onset and progression. However, the characteristic lipid genes and metabolites in asthma remain to be explored. It is also necessary to further investigate the role of lipid molecules in asthma based on high-throughput data."
+        },
+        {
+            "pmid": "38885833",
+            "title": "Targeting the regulation of iron homeostasis as a potential therapeutic strategy for nonalcoholic fatty liver disease.",
+            "pubdate": "2024 Aug",
+            "abstract": "With aging and the increasing incidence of obesity, nonalcoholic fatty liver disease (NAFLD) has become the most common chronic liver disease worldwide. NAFLD mainly includes simple hepatic steatosis, nonalcoholic steatohepatitis (NASH), liver fibrosis and hepatocellular carcinoma (HCC). An imbalance in hepatic iron homeostasis is usually associated with the progression of NAFLD and induces iron overload, reactive oxygen species (ROS) production, and lipid peroxide accumulation, which leads to ferroptosis. Ferroptosis is a unique type of programmed cell death (PCD) that is characterized by iron dependence, ROS production and lipid peroxidation. The ferroptosis inhibition systems involved in NAFLD include the solute carrier family 7 member 11 (SLC7A11)/glutathione (GSH)/glutathione peroxidase 4 (GPX4) and ferroptosis suppressor protein 1 (FSP1)/coenzyme Q10 (CoQ10)/nicotinamide adenine dinucleotide phosphate (NADPH) regulatory axes. The main promotion system involved is the acyl-CoA synthetase long-chain family (ACSL4)/arachidonic lipoxygenase 15 (ALOX15) axis. In recent years, an increasing number of studies have focused on the multiple roles of iron homeostasis imbalance and ferroptosis in the progression of NAFLD. This review highlights the latest studies about iron homeostasis imbalance- and ferroptosis-associated NAFLD, mainly including the physiology and pathophysiology of hepatic iron metabolism, hepatic iron homeostasis imbalance during the development of NAFLD, and key regulatory molecules and roles of hepatic ferroptosis in NAFLD. This review aims to provide innovative therapeutic strategies for NAFLD."
+        },
+        {
+            "pmid": "37353982",
+            "title": "Scutellarein alleviates chronic obstructive pulmonary disease through inhibition of ferroptosis by chelating iron and interacting with arachidonate 15-lipoxygenase.",
+            "pubdate": "2023 Oct",
+            "abstract": "Ferroptosis, an iron-dependent cell death characterized by lethal lipid peroxidation, is involved in chronic obstructive pulmonary disease (COPD) pathogenesis. Therefore, ferroptosis inhibition represents an attractive strategy for COPD therapy. Herein, we identified natural flavonoid scutellarein as a potent ferroptosis inhibitor for the first time, and characterized its underlying mechanisms for inhibition of ferroptosis and COPD. In vitro, the anti-ferroptotic activity of scutellarein was investigated through CCK8, real-time quantitative polymerase chain reaction (RT-qPCR), Western blotting, flow cytometry, and transmission electron microscope (TEM). In vivo, COPD was induced by lipopolysaccharide (LPS)/cigarette smoke (CS) and assessed by changes in histopathological, inflammatory, and ferroptotic markers. The mechanisms were investigated by RNA-sequencing (RNA-seq), electrospray ionization mass spectra (ESI-MS), local surface plasmon resonance (LSPR), drug affinity responsive target stability (DARTS), cellular thermal shift assay (CETSA), and molecular dynamics. Our results showed that scutellarein significantly inhibited Ras-selective lethal small molecule (RSL)-3-induced ferroptosis and mitochondria injury in BEAS-2B cells, and ameliorated LPS/CS-induced COPD in mice. Furthermore, scutellarein also repressed RSL-3- or LPS/CS-induced lipid peroxidation, GPX4 down-regulation, and overactivation of Nrf2/HO-1 and JNK/p38 pathways. Mechanistically, scutellarein inhibited RSL-3- or LPS/CS-induced Fe2+ elevation through directly chelating Fe2+ . Moreover, scutellarein bound to the lipid peroxidizing enzyme arachidonate 15-lipoxygenase (ALOX15), which resulted in an unstable state of the catalysis-related Fe2+ chelating cluster. Additionally, ALOX15 overexpression partially abolished scutellarein-mediated anti-ferroptotic activity. Our findings revealed that scutellarein alleviated COPD by inhibiting ferroptosis via directly chelating Fe2+ and interacting with ALOX15, and also highlighted scutellarein as a candidate for the treatment of COPD and other ferroptosis-related diseases."
+        },
+        {
+            "pmid": "39551798",
+            "title": "Identifying genetic targets in clinical subtypes of Parkinson's disease for optimizing pharmacological treatment strategies.",
+            "pubdate": "2024 Nov 18",
+            "abstract": "The heterogeneity of Parkinson's disease (PD) has been recognized in clinical, with patients categorized into distinct subsets based on motor phenotype, such as tremor-dominant PD (TD), postural instability and gait difficulty-dominant PD (PIGD) and mixed PD (Mix). Despite this categorization, the underlying mechanisms of this heterogeneity remain poorly understood, and there is no personalized effective treatment for each PD subtype. To address this, a rat model for PD subtypes was established by unilateral stereotaxic injection of 6-OHDA, followed by cluster analysis of behavioral data. The serum neurofilament light chain (NfL) and uric acid (UA) levels as well as alterations in brain autonomic activity in rats were consistent with clinical patients, and metabolomics results showed that more than 70% of the metabolites in the serum of different subtypes of PD rats and clinical patients appeared to be consistently altered. Further transcriptomic analysis by RNA-seq has elucidated that the development of PD subtypes is associated with altered gene expression in neurotransmitter, neuronal damage in the central or peripheral nervous system, and lipid metabolism. In addition, based on the subtype-specific differentially expressed genes, 25 potential drug candidates were identified. Notably, the Alox15 inhibitor baicalein showed a greater efficacy on Mix rats, highlighting the possibility of selecting targeted treatments for well-defined individuals."
+        },
+        {
+            "pmid": "39441934",
+            "title": "Compromised macrophages contribute to progression of MASH to hepatocellular carcinoma in FGF21KO mice.",
+            "pubdate": "2024 Oct 25",
+            "abstract": "Metabolic dysfunction-associated steatohepatitis is well accepted as a potential precursor of hepatocellular carcinoma. Previously, we reported that fibroblast growth factor 21 (FGF21) revealed a novel anti-inflammatory activity via inhibiting the TLR4-IL-17A signaling, which could be a potential anticarcinogenetic mechanism to prevent to MASH-HCC transition. Here, we set out to determine whether FGF21 has a major impact on Kupffer cells' (KCs) ability during MASH-HCC transition. We found aberrant hepatic FGF21 and KC pool in human MASH-HCC. Lack of FGF21 up-regulated ALOX15, which converted the oxidized fatty acids to induce excessive KC death and mobilization of monocyte-derived macrophages (MoMFs) for KC replacement. Lack of FGF21 oversupplied free fatty acids for sphingosine-1-phosphate (S1P) cascade synthesis to mediate MASH-HCC transition via S1P-YAP signaling and cross-talk between tumor cells and macrophages. In conclusion, lack of FGF21 accelerated MASH-HCC transition via the S1P-YAP signaling. Compromised MoMFs could present as tumor-associated macrophage phenotype rendering tumor immune microenvironment for MASH-HCC transition."
+        },
+        {
+            "pmid": "37849828",
+            "title": "A review on the relationship between Arachidonic acid 15-Lipoxygenase (ALOX15) and diabetes mellitus.",
+            "pubdate": "2023",
+            "abstract": "Arachidonic acid 15-lipoxygenase (ALOX15), as one of the lipoxygenase family, is mainly responsible for catalyzing the oxidation of various fatty acids to produce a variety of lipid components, contributing to the pathophysiological processes of various immune and inflammatory diseases. Studies have shown that ALOX15 and its related products are widely distributed in human tissues and related to multiple diseases such as liver, cardiovascular, cerebrovascular diseases, diabetes mellitus and other diseases. Diabetes mellitus (DM), the disease studied in this article, is a metabolic disease characterized by a chronic increase in blood glucose levels, which is significantly related to inflammation, oxidative stress, ferroptosis and other mechanisms, and it has a high incidence in the population, accompanied by a variety of complications. Figuring out how ALOX15 is involved in DM is critical to understanding its role in diseases. Therefore, ALOX15 inhibitors or combination therapy containing inhibitors may deliver a novel research direction for the treatment of DM and its complications. This article aims to review the biological effect and the possible function of ALOX15 in the pathogenesis of DM."
+        },
+        {
+            "pmid": "38653359",
+            "title": "Rhythm gene PER1 mediates ferroptosis and lipid metabolism through SREBF2/ALOX15 axis in polycystic ovary syndrome.",
+            "pubdate": "2024 Jun",
+            "abstract": "This work aimed to investigate the role of rhythm gene PER1 in mediating granulosa cell ferroptosis and lipid metabolism of polycystic ovary syndrome (PCOS)."
+        },
+        {
+            "pmid": "34486255",
+            "title": "Arachidonic Acid 15-Lipoxygenase: Effects of Its Expression, Metabolites, and Genetic and Epigenetic Variations on Airway Inflammation.",
+            "pubdate": "2021 Sep",
+            "abstract": "Arachidonic acid 15-lipoxygenase (ALOX15) is an enzyme that can oxidize polyunsaturated fatty acids. ALOX15 is strongly expressed in airway epithelial cells, where it catalyzes the conversion of arachidonic acid to 15-hydroxyeicosatetraenoic acid (15-HETE) involved in various airway inflammatory diseases. Interleukin (IL)-4 and IL-13 induce ALOX15 expression by activating Jak2 and Tyk2 kinases as well as signal transducers and activators of transcription (STATs) 1/3/5/6. ALOX15 up-regulation and subsequent association with phosphatidylethanolamine-binding protein 1 (PEBP1) activate the mitogen-activated extracellular signal-regulated kinase (MEK)-extracellular signal-regulated kinase (ERK) pathway, thus inducing eosinophil-mediated airway inflammation. In addition, ALOX15 plays a significant role in promoting the migration of immune cells, such as immature dendritic cells, activated T cells, and mast cells, and airway remodeling, including goblet cell differentiation. Genome-wide association studies have revealed multiple ALOX15 variants and their significant correlation with the risk of developing airway diseases. The epigenetic modifications of the ALOX15 gene, such as DNA methylation and histone modifications, have been shown to closely relate with airway inflammation. This review summarizes the role of ALOX15 in different phenotypes of asthma, chronic obstructive pulmonary disease, chronic rhinosinusitis, aspirin-exacerbated respiratory disease, and nasal polyps, suggesting new treatment strategies for these airway inflammatory diseases with complex etiology and poor treatment response."
+        },
+        {
+            "pmid": "26216303",
+            "title": "Structural and functional biology of arachidonic acid 15-lipoxygenase-1 (ALOX15).",
+            "pubdate": "2015 Nov 15",
+            "abstract": "Lipoxygenases (LOX) form a family of lipid peroxidizing enzymes, which have been implicated in a number of physiological processes and in the pathogenesis of inflammatory, hyperproliferative and neurodegenerative diseases. They occur in two of the three domains of terrestrial life (bacteria, eucarya) and the human genome involves six functional LOX genes, which encode for six different LOX isoforms. One of these isoforms is ALOX15, which has first been described in rabbits in 1974 as enzyme capable of oxidizing membrane phospholipids during the maturational breakdown of mitochondria in immature red blood cells. During the following decades ALOX15 has extensively been characterized and its biological functions have been studied in a number of cellular in vitro systems as well as in various whole animal disease models. This review is aimed at summarizing the current knowledge on the protein-chemical, molecular biological and enzymatic properties of ALOX15 in various species (human, mouse, rabbit, rat) as well as its implication in cellular physiology and in the pathogenesis of various diseases."
+        },
+        {
+            "pmid": "37768238",
+            "title": "Middle meatus microbiome in patients with eosinophilic chronic rhinosinusitis in a Japanese population.",
+            "pubdate": "2023 Dec",
+            "abstract": "Chronic rhinosinusitis (CRS) is a common chronic inflammatory disease and is subdivided into eosinophilic and noneosinophilic forms. There are few reports investigating the nasal microbiome and its pathological functions in patients with CRS."
+        },
+        {
+            "pmid": "37622525",
+            "title": "Membrane phospholipid peroxidation promotes loss of dopaminergic neurons in psychological stress-induced Parkinson's disease susceptibility.",
+            "pubdate": "2023 Oct",
+            "abstract": "Parkinson's disease (PD) is a neurodegenerative disorder associated with \u03b1-synuclein aggregation and dopaminergic neuron loss in the midbrain. There is evidence that psychological stress promotes PD progression by enhancing glucocorticoids-related oxidative damage, however, the mechanisms involved are unknown. The present study demonstrated that plasma membrane phospholipid peroxides, as determined by phospholipidomics, triggered ferroptosis in dopaminergic neurons, which in turn contributed to stress exacerbated PD-like motor disorder in mice overexpressing mutant human \u03b1-synuclein. Using hormonomics, we identified that stress stimulated corticosteroid release and promoted 15-lipoxygenase-1 (ALOX15)-mediated phospholipid peroxidation. ALOX15 was upregulated by \u03b1-synuclein overexpression and acted as a fundamental risk factor in the development of chronic stress-induced parkinsonism and neurodegeneration. Further, we demonstrated the mechanism by which corticosteroids activated the PKC pathway and induced phosphatidylethanolamine-binding protein-1 (PEBP1) to form a complex with ALOX15, thereby facilitating ALOX15 to locate on the plasma membrane phospholipids. A natural product isolated from herbs, leonurine, was screened with activities of inhibiting the ALOX15/PEBP1 interaction and thereby attenuating membrane phospholipid peroxidation. Collectively, our findings demonstrate that stress increases the susceptibility of PD by driving membrane lipid peroxidation of dopaminergic neurons and suggest the ALOX15/PEBP1 complex as a potential intervention target."
+        },
+        {
+            "pmid": "30743046",
+            "title": "13-HODE, 9-HODE and ALOX15 as potential players in Rett syndrome OxInflammation.",
+            "pubdate": "2019 Apr",
+            "abstract": "Mutations in the MECP2 gene are the main cause of Rett syndrome (RTT), a pervasive neurodevelopmental disorder, that shows also multisystem disturbances associated with a metabolic component. The aim of this study was to investigate whether an increased production of oxidized linoleic acid metabolites, specifically 9- and 13-hydroxyoctadecadienoic acids (HODEs), can contribute to the altered the redox and immune homeostasis, suggested to be involved in RTT. Serum levels of 9- and 13-HODEs were elevated in RTT and associated with the expression of arachidonate 15-Lipoxygenase (ALOX15) in peripheral blood mononuclear cells (PBMCs). Omega-3 polyunsaturated fatty acids supplementation has shown to lower HODEs levels in RTT. Statistically significant correlation was demonstrated between the increased plasma HODEs levels and the lipoprotein-associated phospholipase A2 (Lp-PLA2) activity. Collectively, these findings reinforce the concept of the key role played by lipid peroxidation in RTT, and the possible ability of omega-3 polyunsaturated fatty acids supplementation in improving the oxinflammation status in RTT."
+        },
+        {
+            "pmid": "39181279",
+            "title": "Sea buckthorn extract mitigates chronic obstructive pulmonary disease by suppression of ferroptosis via scavenging ROS and blocking p53/MAPK pathways.",
+            "pubdate": "2025 Jan 10",
+            "abstract": "Sea buckthorn (Hippophae rhamnoides), a traditional Tibetan medicinal herb, exhibits protective effects against cardiovascular and respiratory diseases. Although Sea buckthorn extract (SBE) has been confirmed to alleviate airway inflammation in mice, its therapeutic effect and underlying mechanism on chronic obstructive pulmonary disease (COPD) requires further clarification."
+        },
+        {
+            "pmid": "32527738",
+            "title": "Homeostatic and early-recruited CD101(-) eosinophils suppress endotoxin-induced acute lung injury.",
+            "pubdate": "2020 Nov",
+            "abstract": "Acute lung injury (ALI) is a fatal but undertreated condition with severe neutrophilic inflammation, although little is known about the functions of eosinophils in the pathogenesis of ALI. Our objectives were to investigate the roles and molecular mechanisms of eosinophils in ALI."
+        },
+        {
+            "pmid": "39436697",
+            "title": "Autosomal-dominant macular dystrophy linked to a chromosome 17 tandem duplication.",
+            "pubdate": "2024 Dec 6",
+            "abstract": "Hereditary macular dystrophies (HMDs) are a genetically diverse group of disorders that cause central vision loss due to photoreceptor and retinal pigment epithelium (RPE) damage. We investigated a family with a presumed novel autosomal-dominant HMD characterized by faint, hypopigmented RPE changes involving the central retina. Genome and RNA sequencing identified the disease-causing variant to be a 560 kb tandem duplication on chromosome 17 [NC_000017.10 (hg19): g.4012590_4573014dup], which led to the formation of a novel ZZEF1-ALOX15 fusion gene, which upregulates ALOX15. ALOX15 encodes a lipoxygenase involved in polyunsaturated fatty acid metabolism. Functional studies showed retinal disorganization and photoreceptor and RPE damage following electroporation of the chimera transcript in mouse retina. Photoreceptor damage also occurred following electroporation with a native ALOX15 transcript but not with a near-null ALOX15 transcript. Affected patients' lymphoblasts demonstrated lower levels of ALOX15 substrates and an accumulation of neutral lipids. We implicated the fusion gene as the cause of this family's HMD, due to mislocalization and overexpression of ALOX15, driven by the ZZEF1 promoter. To our knowledge, this is the first reported instance of a fusion gene leading to HMD or inherited retinal dystrophy, highlighting the need to prioritize duplication analysis in unsolved retinal dystrophies."
+        }
+    ],
+    "pubmed_pmids": [
+        "36138182",
+        "36323829",
+        "35970840",
+        "36423907",
+        "40223054",
+        "37081162",
+        "38885833",
+        "37353982",
+        "39551798",
+        "39441934",
+        "37849828",
+        "38653359",
+        "34486255",
+        "26216303",
+        "37768238",
+        "37622525",
+        "30743046",
+        "39181279",
+        "32527738",
+        "39436697"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant articles**\n\nThe key articles that mention both ALOX15 and eosinophils are:\n\n1. **PMID: 36138182** - \"Single-cell profiling identifies mechanisms of inflammatory heterogeneity in chronic rhinosinusitis\"\n   - Directly discusses ALOX15+ macrophages in eosinophilic CRS (eCRSwNP) recruiting eosinophils\n   - Human study (nasal mucosa from patients)\n\n2. **PMID: 34486255** - \"Arachidonic Acid 15-Lipoxygenase: Effects of Its Expression, Metabolites, and Genetic and Epigenetic Variations on Airway Inflammation\"\n   - Reviews ALOX15 role in airway inflammation and eosinophil-mediated inflammation\n   - Discusses ALOX15 activation of MEK-ERK pathway inducing eosinophil-mediated airway inflammation\n   - Human genetic and mechanistic evidence\n\n3. **PMID: 39551798** - \"Identifying genetic targets in clinical subtypes of Parkinson's disease\"\n   - Mentions Alox15 inhibitor baicalein but focuses on PD, not eosinophils\n   - Not directly relevant\n\nOther articles discuss ALOX15 in various contexts (ferroptosis, lipid metabolism, COPD, PCOS) but do not directly address eosinophil counts or their relationship to ALOX15 variants.\n\n**Step 2: Assess evidence quality**\n\n- **PMID 36138182**: Human study showing ALOX15+ macrophages recruit eosinophils in eosinophilic CRS. This is mechanistic evidence in human tissue but doesn't establish that ALOX15 *variants* cause changes in eosinophil counts.\n\n- **PMID 34486255**: Review article discussing ALOX15's role in eosinophil-mediated airway inflammation, including genetic variants and their correlation with airway disease risk. Mentions ALOX15 variants from GWAS studies but doesn't specifically link variants to eosinophil counts in blood.\n\n**Step 3: Determine category**\n\nThe evidence shows:\n- ALOX15 is biologically involved in eosinophil recruitment and eosinophil-mediated inflammation (mechanistic)\n- ALOX15 variants are associated with airway inflammatory diseases (genetic association)\n- However, there is NO direct evidence that ALOX15 variants are associated with eosinophil counts measured in blood by automated count\n\nThe relationship is **Hypothesized** rather than **Existing** because:\n- While ALOX15 clearly plays a role in eosinophil biology and recruitment, the evidence linking ALOX15 variants to actual eosinophil counts in blood is indirect\n- The studies show functional/mechanistic relationships but not direct genetic association with the specific phenotype (eosinophils/100 leukocytes in blood by automated count)\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>ALOX15 is biologically implicated in eosinophil recruitment and eosinophil-mediated airway inflammation through multiple mechanisms, including activation of the MEK-ERK pathway and chemokine secretion by macrophages. ALOX15 variants have been identified in genome-wide association studies and correlate with airway inflammatory disease risk. However, no direct evidence demonstrates that ALOX15 genetic variants are associated with eosinophil counts measured in blood by automated count. The relationship is mechanistically plausible but lacks direct genetic association evidence for this specific phenotype.</justification>\n  <pmids>\n    <pmid>36138182</pmid>\n    <pmid>34486255</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Hypothesized",
+        "justification": "ALOX15 is biologically implicated in eosinophil recruitment and eosinophil-mediated airway inflammation through multiple mechanisms, including activation of the MEK-ERK pathway and chemokine secretion by macrophages. ALOX15 variants have been identified in genome-wide association studies and correlate with airway inflammatory disease risk. However, no direct evidence demonstrates that ALOX15 genetic variants are associated with eosinophil counts measured in blood by automated count. The relationship is mechanistically plausible but lacks direct genetic association evidence for this specific phenotype.",
+        "pmids": [
+            "36138182",
+            "34486255"
+        ]
+    },
+    "api_response": {
+        "gene_name": "ALOX15",
+        "gene_aliases": [
+            "15-LOX-1"
+        ],
+        "phenotype": "Eosinophils/100 leukocytes in Blood by Automated count",
+        "synonyms": [
+            "Automated eosinophil count",
+            "Eosinophil percentage in blood",
+            "Blood eosinophil differential count",
+            "Eosinophils as percentage of white blood cells",
+            "Automated differential eosinophil count",
+            "Eosinophil relative count",
+            "Eosinophil proportion in leukocytes",
+            "Eosinophil count per 100 WBC",
+            "Relative eosinophil count"
+        ],
+        "verdict": "Hypothesized",
+        "justification": "ALOX15 is biologically implicated in eosinophil recruitment and eosinophil-mediated airway inflammation through multiple mechanisms, including activation of the MEK-ERK pathway and chemokine secretion by macrophages. ALOX15 variants have been identified in genome-wide association studies and correlate with airway inflammatory disease risk. However, no direct evidence demonstrates that ALOX15 genetic variants are associated with eosinophil counts measured in blood by automated count. The relationship is mechanistically plausible but lacks direct genetic association evidence for this specific phenotype.",
+        "articles_found": 20,
+        "cited_articles": [
+            {
+                "pmid": "36138182",
+                "title": "Single-cell profiling identifies mechanisms of inflammatory heterogeneity in chronic rhinosinusitis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36138182/"
+            },
+            {
+                "pmid": "34486255",
+                "title": "Arachidonic Acid 15-Lipoxygenase: Effects of Its Expression, Metabolites, and Genetic and Epigenetic Variations on Airway Inflammation.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34486255/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34662886",
+                "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                "abstract": "",
+                "year": "2021 Nov",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "27863252",
+                "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                "abstract": "",
+                "year": "2016 Nov 17",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.015867000000000003,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.001012,
+                "output_cost": 0.00261,
+                "total_cost": 0.0036220000000000002
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.007118,
+                "output_cost": 0.00456,
+                "total_cost": 0.011678000000000001
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000437,
+                "output_cost": 0.00013,
+                "total_cost": 0.000567
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000161905",
+            "traits_count": 35,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_ALOX15_Eosinophils_100_leukocytes_in_Blood_by_Automated_count.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.6428653372808004,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.6412797965588423,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_1000391",
+                    "name": "Nasal Cavity Polyp",
+                    "score": 0.3297848733853007,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005854",
+                    "name": "allergic rhinitis",
+                    "score": 0.32107530612116986,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004979",
+                    "name": "asthma",
+                    "score": 0.30356840635656046,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009389",
+                    "name": "sum of eosinophil and basophil counts",
+                    "score": 0.290570596510162,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005271",
+                    "name": "allergic disease",
+                    "score": 0.28635684373976844,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000964",
+                    "name": "Eczematoid dermatitis",
+                    "score": 0.28583070575219643,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007996",
+                    "name": "eosinophil percentage of granulocytes",
+                    "score": 0.27888512831147094,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0100582",
+                    "name": "Nasal polyposis",
+                    "score": 0.26517472369983325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007994",
+                    "name": "neutrophil percentage of granulocytes",
+                    "score": 0.24450286696056125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000024",
+                    "name": "chronic rhinosinusitis",
+                    "score": 0.21810387512649665,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000540",
+                    "name": "immune system disease",
+                    "score": 0.2170085841627102,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004503",
+                    "name": "hematological measurement",
+                    "score": 0.2170085841627102,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0003956",
+                    "name": "seasonal allergic rhinitis",
+                    "score": 0.2170085841627102,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004867",
+                    "name": "upper respiratory tract disorder",
+                    "score": 0.2170085841627102,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000684",
+                    "name": "respiratory system disease",
+                    "score": 0.16519292178165054,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008521",
+                    "name": "rhinitis",
+                    "score": 0.13307007417637254,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001977",
+                    "name": "Abnormal thrombosis",
+                    "score": 0.13112977993927785,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003907",
+                    "name": "deep vein thrombosis",
+                    "score": 0.13112977993927785,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.11553802628499,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009804",
+                    "name": "pulse wave reflection index measurement",
+                    "score": 0.11493008990033232,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.0909890836898518,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005922",
+                    "name": "esophageal squamous cell carcinoma",
+                    "score": 0.09074087592857658,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003884",
+                    "name": "chronic kidney disease",
+                    "score": 0.07444980850481825,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000571",
+                    "name": "lung adenocarcinoma",
+                    "score": 0.06453293937227615,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002974",
+                    "name": "cervical cancer",
+                    "score": 0.06197648840920958,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000218",
+                    "name": "acute erythroleukemia",
+                    "score": 0.059060708677888756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003872",
+                    "name": "colitis",
+                    "score": 0.052664933876206806,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_540",
+                    "name": "Familial hemophagocytic lymphohistiocytosis",
+                    "score": 0.05172824436094428,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1334",
+                    "name": "Chronic mucocutaneous candidosis",
+                    "score": 0.05124594265058075,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000339",
+                    "name": "chronic myelogenous leukemia",
+                    "score": 0.050885045598988106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005180",
+                    "name": "Parkinson disease",
+                    "score": 0.05047598461998762,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0033551",
+                    "name": "immunodeficiency 72 with autoinflammation",
+                    "score": 0.0503607988986109,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007573",
+                    "name": "erythroleukemia, familial, susceptibility to",
+                    "score": 0.05004850392140232,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34662886",
+                    "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2021 Nov",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "27863252",
+                    "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                    "abstract": "",
+                    "year": "2016 Nov 17",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "eosinophil percentage of leukocytes\neosinophil count\nhematological measurement",
+                "input_tokens": 437,
+                "output_tokens": 26
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.6428653372808004,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant articles**\n\nThe key articles that mention both ALOX15 and eosinophils are:\n\n1. **PMID: 36138182** - \"Single-cell profiling identifies mechanisms of inflammatory heterogeneity in chronic rhinosinusitis\"\n   - Directly discusses ALOX15+ macrophages in eosinophilic CRS (eCRSwNP) recruiting eosinophils\n   - Human study (nasal mucosa from patients)\n\n2. **PMID: 34486255** - \"Arachidonic Acid 15-Lipoxygenase: Effects of Its Expression, Metabolites, and Genetic and Epigenetic Variations on Airway Inflammation\"\n   - Reviews ALOX15 role in airway inflammation and eosinophil-mediated inflammation\n   - Discusses ALOX15 activation of MEK-ERK pathway inducing eosinophil-mediated airway inflammation\n   - Human genetic and mechanistic evidence\n\n3. **PMID: 39551798** - \"Identifying genetic targets in clinical subtypes of Parkinson's disease\"\n   - Mentions Alox15 inhibitor baicalein but focuses on PD, not eosinophils\n   - Not directly relevant\n\nOther articles discuss ALOX15 in various contexts (ferroptosis, lipid metabolism, COPD, PCOS) but do not directly address eosinophil counts or their relationship to ALOX15 variants.\n\n**Step 2: Assess evidence quality**\n\n- **PMID 36138182**: Human study showing ALOX15+ macrophages recruit eosinophils in eosinophilic CRS. This is mechanistic evidence in human tissue but doesn't establish that ALOX15 *variants* cause changes in eosinophil counts.\n\n- **PMID 34486255**: Review article discussing ALOX15's role in eosinophil-mediated airway inflammation, including genetic variants and their correlation with airway disease risk. Mentions ALOX15 variants from GWAS studies but doesn't specifically link variants to eosinophil counts in blood.\n\n**Step 3: Determine category**\n\nThe evidence shows:\n- ALOX15 is biologically involved in eosinophil recruitment and eosinophil-mediated inflammation (mechanistic)\n- ALOX15 variants are associated with airway inflammatory diseases (genetic association)\n- However, there is NO direct evidence that ALOX15 variants are associated with eosinophil counts measured in blood by automated count\n\nThe relationship is **Hypothesized** rather than **Existing** because:\n- While ALOX15 clearly plays a role in eosinophil biology and recruitment, the evidence linking ALOX15 variants to actual eosinophil counts in blood is indirect\n- The studies show functional/mechanistic relationships but not direct genetic association with the specific phenotype (eosinophils/100 leukocytes in blood by automated count)\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>ALOX15 is biologically implicated in eosinophil recruitment and eosinophil-mediated airway inflammation through multiple mechanisms, including activation of the MEK-ERK pathway and chemokine secretion by macrophages. ALOX15 variants have been identified in genome-wide association studies and correlate with airway inflammatory disease risk. However, no direct evidence demonstrates that ALOX15 genetic variants are associated with eosinophil counts measured in blood by automated count. The relationship is mechanistically plausible but lacks direct genetic association evidence for this specific phenotype.</justification>\n  <pmids>\n    <pmid>36138182</pmid>\n    <pmid>34486255</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "36138182",
+            "36323829",
+            "35970840",
+            "36423907",
+            "40223054",
+            "37081162",
+            "38885833",
+            "37353982",
+            "39551798",
+            "39441934",
+            "37849828",
+            "38653359",
+            "34486255",
+            "26216303",
+            "37768238",
+            "37622525",
+            "30743046",
+            "39181279",
+            "32527738",
+            "39436697"
+        ]
+    }
+}

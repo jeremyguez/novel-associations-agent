@@ -1,0 +1,2148 @@
+{
+    "gene_name": "FLNA",
+    "phenotype": "platelets",
+    "synonyms": [
+        "thrombocytes",
+        "blood platelets",
+        "platelet count",
+        "thrombocyte count"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "36239738",
+            "title": "Filamin A regulates caspase-3 cleavage in platelets in a protein kinase C (PKC)-dependent manner.",
+            "pubdate": "2022 Nov 30",
+            "abstract": "Apoptosis is a critical process for the maintenance of cell populations, and involves mitochondrial depolarization, the sequential cleavage of caspase-9 and -3, followed by the externalization of phosphatidylserine (PS) on the plasma membrane. The actin cytoskeleton and its accessory proteins are known regulators of apoptotic signaling in nucleated cells but their roles in platelet apoptosis are undefined. Filamin A (FLNA) is a ubiquitously expressed actin-crosslinking protein that also serves as an intracellular signaling scaffold. Here we used platelets from mice with a platelet-specific FLNA deficiency (Flnafl/Y, Pf4-cre/+, termed platelet-specific knockout) to test the role of FLNA in platelet apoptosis. Treatment with the BH3-mimetic drug ABT-737 induced caspase-3 cleavage and PS exposure in platelets from floxed mice (Flnafl/Y, termed control) but these effects were essentially abrogated in FLNA-null platelets (platelet-specific knockout). Protein kinase C (PKC), a known FLNA ligand, was also activated by ABT-737, and PKC's phosphorylation of its downstream substrates was attenuated in FLNA-null platelets. The PKC inhibitor bisindolylmaleimide (BIM) also reduced caspase-3 cleavage, thus essentially phenocopying the FLNA-null platelets. Notably, the caspase-3 cleavage defect in FLNA-null platelets was rescued by the PKC-activating phorbol ester PMA, suggesting that FLNA and PKC share a common pathway in regulating platelet apoptosis. Mitochondrial depolarization and caspase-9 cleavage were unaffected by BIM treatment, suggesting that PKC specifically controls the downstream caspase-3 point of the pro-apoptotic signaling pathway. These data point to a novel role for FLNA in the regulation of platelet apoptosis, thus providing an improved understanding of how circulating platelet counts are maintained."
+        },
+        {
+            "pmid": "37922495",
+            "title": "GPIb\u03b1-filamin A interaction regulates megakaryocyte localization and budding during platelet biogenesis.",
+            "pubdate": "2024 Jan 25",
+            "abstract": "Glycoprotein Ib\u03b1 (GPIb\u03b1) is expressed on the surface of platelets and megakaryocytes (MKs) and anchored to the membrane skeleton by filamin A (flnA). Although GPIb and flnA have fundamental roles in platelet biogenesis, the nature of this interaction in megakaryocyte biology remains ill-defined. We generated a mouse model expressing either human wild-type (WT) GPIb\u03b1 (hGPIb\u03b1WT) or a flnA-binding mutant (hGPIb\u03b1FW) and lacking endogenous mouse GPIb\u03b1. Mice expressing the mutant GPIb\u03b1 transgene exhibited macrothrombocytopenia with preserved GPIb surface expression. Platelet clearance was normal and differentiation of MKs to proplatelets was unimpaired in hGPIb\u03b1FW mice. The most striking abnormalities in hGPIb\u03b1FW MKs were the defective formation of the demarcation membrane system (DMS) and the redistribution of flnA from the cytoplasm to the peripheral margin of MKs. These abnormalities led to disorganized internal MK membranes and the generation of enlarged megakaryocyte membrane buds. The defective flnA-GPIb\u03b1 interaction also resulted in misdirected release of buds away from the vasculature into bone marrow interstitium. Restoring the linkage between flnA and GPIb\u03b1 corrected the flnA redistribution within MKs and DMS ultrastructural defects as well as restored normal bud size and release into sinusoids. These studies define a new mechanism of macrothrombocytopenia resulting from dysregulated MK budding. The link between flnA and GPIb\u03b1 is not essential for the MK budding process, however, it plays a major role in regulating the structure of the DMS, bud morphogenesis, and the localized release of buds into the circulation."
+        },
+        {
+            "pmid": "31471375",
+            "title": "Filamin A: key actor in platelet biology.",
+            "pubdate": "2019 Oct 17",
+            "abstract": "Filamins (FLNs) are large dimeric actin-binding proteins that regulate actin cytoskeleton remodeling. In addition, FLNs serve as scaffolds for signaling proteins, such as tyrosine kinases, GTPases, or phosphatases, as well as for adhesive receptors, such as integrins. Thus, they connect adhesive receptors to signaling pathways and to cytoskeleton. There are 3 isoforms of FLN (filamin a [FLNa], FLNb, FLNc) that originate from 3 homologous genes. FLNa has been the recent focus of attention because its mutations are responsible for a wide spectrum of defects called filaminopathies A, affecting brain (peri-ventricular nodular heterotopia), heart (valve defect), skeleton, gastrointestinal tract, and, more recently, the megakaryocytic lineage. This review will focus on the physiological and pathological roles of FLNa in platelets. Indeed, FLNa mutations alter platelet production from their bone marrow precursors, the megakaryocytes, yielding giant platelets in reduced numbers (macrothrombocytopenia). In platelets per se, FLNa mutations may lead to impaired \u03b1IIb\u03b23 integrin activation or in contrast, increased \u03b1IIb\u03b23 activation, potentially enhancing the risk of thrombosis. Experimental work delineating the interaction of FLNa with its platelet partners, including \u03b1IIb\u03b23, the von Willebrand factor receptor GPIb-IX-V, the tyrosine kinase Syk, and the signaling pathway of the collagen receptor GPVI, will also be reviewed."
+        },
+        {
+            "pmid": "22372530",
+            "title": "New insights into the versatile roles of platelet FlnA.",
+            "pubdate": "2013",
+            "abstract": "Recent findings have identified critical roles for the actin filament-crosslinking protein filamin A (FlnA) in platelets and megakaryocytes. This short review focuses on the structure of FlnA and its interaction with the Von Willebrand Factor receptor GPIb-IX-V complex and the fibrinogen receptor, the integrin \u03b1IIb\u03b23 in platelets."
+        },
+        {
+            "pmid": "37678551",
+            "title": "PACSIN2 regulates platelet integrin \u03b21 hemostatic function.",
+            "pubdate": "2023 Dec",
+            "abstract": "Upon vessel injury, platelets adhere to exposed matrix constituents via specific membrane receptors, including the von Willebrand factor receptor glycoprotein (GP)Ib-IX-V complex and integrins \u03b21 and \u03b23. In platelets, the Fes/CIP4-homology Bin-Amphiphysin-Rvs protein PACSIN2 associates with the cytoskeletal and scaffolding protein filamin A (FlnA), linking GPIb\u03b1 and integrins to the cytoskeleton."
+        },
+        {
+            "pmid": "20713593",
+            "title": "A novel interaction between FlnA and Syk regulates platelet ITAM-mediated receptor signaling and function.",
+            "pubdate": "2010 Aug 30",
+            "abstract": "Filamin A (FlnA) cross-links actin filaments and connects the Von Willebrand factor receptor GPIb-IX-V to the underlying cytoskeleton in platelets. Because FlnA deficiency is embryonic lethal, mice lacking FlnA in platelets were generated by breeding FlnA(loxP/loxP) females with GATA1-Cre males. FlnA(loxP/y) GATA1-Cre males have a macrothrombocytopenia and increased tail bleeding times. FlnA-null platelets have decreased expression and altered surface distribution of GPIbalpha because they lack the normal cytoskeletal linkage of GPIbalpha to underlying actin filaments. This results in approximately 70% less platelet coverage on collagen-coated surfaces at shear rates of 1,500/s, compared with wild-type platelets. Unexpectedly, however, immunoreceptor tyrosine-based activation motif (ITAM)- and ITAM-like-mediated signals are severely compromised in FlnA-null platelets. FlnA-null platelets fail to spread and have decreased alpha-granule secretion, integrin alphaIIbbeta3 activation, and protein tyrosine phosphorylation, particularly that of the protein tyrosine kinase Syk and phospholipase C-gamma2, in response to stimulation through the collagen receptor GPVI and the C-type lectin-like receptor 2. This signaling defect was traced to the loss of a novel FlnA-Syk interaction, as Syk binds to FlnA at immunoglobulin-like repeat 5. Our findings reveal that the interaction between FlnA and Syk regulates ITAM- and ITAM-like-containing receptor signaling and platelet function."
+        },
+        {
+            "pmid": "36605989",
+            "title": "Filamin A in platelets: Bridging the (signaling) gap between the plasma membrane and the actin cytoskeleton.",
+            "pubdate": "2022",
+            "abstract": "Platelets are anucleate cells that are essential for hemostasis and wound healing. Upon activation of the cell surface receptors by their corresponding extracellular ligands, platelets undergo rapid shape change driven by the actin cytoskeleton; this shape change reaction is modulated by a diverse array of actin-binding proteins. One actin-binding protein, filamin A (FLNA), cross-links and stabilizes subcortical actin filaments thus providing stability to the cell membrane. In addition, FLNA binds the intracellular portion of multiple cell surface receptors and acts as a critical intracellular signaling scaffold that integrates signals between the platelet's plasma membrane and the actin cytoskeleton. This mini-review summarizes how FLNA transduces critical cell signals to the platelet cytoskeleton."
+        },
+        {
+            "pmid": "40208200",
+            "title": "The FLNA Gene in Tumour-Educated Platelets Can Be Utilised to Identify High-Risk Populations for NSCLCs.",
+            "pubdate": "2025 Apr",
+            "abstract": "Selective screening of the population based on NSCLC risk is an effective technique for minimising overdiagnosis and overtreatment. Platelets and the components can be used as liquid-biopsy markers, potentially assessing the risk of NSCLC, which are easily deployed in clinical applications. Platelet RNA sequencing datasets were analysed to identify specific genes derived from NSCLC patients and healthy donors. Then, expressions of the selected gene were validated in a clinical trial. Not only the availability of the specific gene in differentiating NSCLC patients from healthy donors but also from patients with benign nodules was estimated respectively. Finally, the values of the specific TEP-gene in metastasis and survival prognosis were also evaluated. FLNA was selected based on the GSE datasets, of which mRNA expression levels were higher in platelets from NSCLC patients than in healthy donors and also higher than in benign patients. To discriminate the malignant patients from the healthy individuals, FLNA got an AUC for the ROC curve of 0.716. When discriminating from the benign individuals, FLNA got an AUC of 0.705. In addition, an AUC of 0.595 was found when the metastatic group was distinguished from the non-metastatic group using the relative quantitative results of FLNA, and it seemed that the high-FLNA-expression group had a poorer long-term survival rate than the low-expression group. These findings suggested that high expression of FLNA in TEPs may indicate the incidence and metastasis of NSCLC and serve as a biomarker for high-risk estimation for NSCLC."
+        },
+        {
+            "pmid": "21652675",
+            "title": "FlnA-null megakaryocytes prematurely release large and fragile platelets that circulate poorly.",
+            "pubdate": "2011 Aug 25",
+            "abstract": "Filamin A (FlnA) is a large cytoplasmic protein that crosslinks actin filaments and anchors membrane receptors and signaling intermediates. FlnA(loxP) PF4-Cre mice that lack FlnA in the megakaryocyte (MK) lineage have a severe macrothrombocytopenia because of accelerated platelet clearance. Macrophage ablation by injection of clodronate-encapsulated liposomes increases blood platelet counts in FlnA(loxP) PF4-Cre mice and reveals the desintegration of FlnA-null platelets into microvesicles, a process that occurs spontaneously during storage. FlnA(loxP) PF4-Cre bone marrows and spleens have a 2.5- to 5-fold increase in MK numbers, indicating increased thrombopoiesis in vivo. Analysis of platelet production in vitro reveals that FlnA-null MKs prematurely convert their cytoplasm into large CD61(+) platelet-sized particles, reminiscent of the large platelets observed in vivo. FlnA stabilizes the platelet von Willebrand factor receptor, as surface expression of von Willebrand factor receptor components is normal on FlnA-null MKs but decreased on FlnA-null platelets. Further, FlnA-null platelets contain multiple GPIb\u03b1 degradation products and have increased expression of the ADAM17 and MMP9 metalloproteinases. Together, the findings indicate that FlnA-null MKs prematurely release large and fragile platelets that are removed rapidly from the circulation by macrophages."
+        },
+        {
+            "pmid": "25838348",
+            "title": "FlnA binding to PACSIN2 F-BAR domain regulates membrane tubulation in megakaryocytes and platelets.",
+            "pubdate": "2015 Jul 2",
+            "abstract": "Bin-Amphiphysin-Rvs (BAR) and Fes-CIP4 homology BAR (F-BAR) proteins generate tubular membrane invaginations reminiscent of the megakaryocyte (MK) demarcation membrane system (DMS), which provides membranes necessary for future platelets. The F-BAR protein PACSIN2 is one of the most abundant BAR/F-BAR proteins in platelets and the only one reported to interact with the cytoskeletal and scaffold protein filamin A (FlnA), an essential regulator of platelet formation and function. The FlnA-PACSIN2 interaction was therefore investigated in MKs and platelets. PACSIN2 associated with FlnA in human platelets. The interaction required FlnA immunoglobulin-like repeat 20 and the tip of PACSIN2 F-BAR domain and enhanced PACSIN2 F-BAR domain membrane tubulation in vitro. Most human and wild-type mouse platelets had 1 to 2 distinct PACSIN2 foci associated with cell membrane GPIb\u03b1, whereas Flna-null platelets had 0 to 4 or more foci. Endogenous PACSIN2 and transfected enhanced green fluorescent protein-PACSIN2 were concentrated in midstage wild-type mouse MKs in a well-defined invagination of the plasma membrane reminiscent of the initiating DMS and dispersed in the absence of FlnA binding. The DMS appeared less well defined, and platelet territories were not readily visualized in Flna-null MKs. We conclude that the FlnA-PACSIN2 interaction regulates membrane tubulation in MKs and platelets and likely contributes to DMS formation."
+        },
+        {
+            "pmid": "35156755",
+            "title": "Platelet function and filamin A expression in two families with novel FLNA gene mutations associated with periventricular nodular heterotopia and panlobular emphysema.",
+            "pubdate": "2022 Jun",
+            "abstract": "Pathogenic variants of the X-linked FLNA gene encoding filamin A protein have been associated with a wide spectrum of symptoms, including the recently described pulmonary phenotype with childhood-onset panlobular emphysema. We describe three female patients from two families with novel heterozygous FLNA variants c.5837_2del and c.508C\u00a0>\u00a0T. Analysis of immunofluorescence of peripheral blood smears and platelet function was performed for all patients. FLNA-negative platelets were observed, suggesting that these variants result in the loss of a functional protein product. All three patients also had periventricular nodular heterotopia and panlobular emphysema. However, they had considerably milder symptoms and later age of onset than in the previously reported cases. Therefore, patients with pathogenic FLNA variants should be studied actively for lung involvement even in the absence of pronounced respiratory symptoms. Conversely, any patient with unexplained panlobular emphysema should be analyzed for pathogenic FLNA variants. We also suggest that immunofluorescence analysis is a useful tool for investigating the pathogenicity of novel FLNA variants."
+        },
+        {
+            "pmid": "36006037",
+            "title": "A gain-of-function filamin A mutation in mouse platelets induces thrombus instability.",
+            "pubdate": "2022 Nov",
+            "abstract": "Filaminopathies A are rare disorders affecting the brain, intestine, or skeleton, characterized by dominant X-linked filamin A (FLNA) gene mutations. Macrothrombocytopenia with functionally defective platelets is frequent. We have described a filaminopathy A male patient, exhibiting a C-terminal frame-shift FLNa mutation (Berrou et al., Arterioscler Thromb Vasc Biol. 2017;37:1087-1097). Contrasting with female patients, this male patient exhibited gain of platelet functions, including increased platelet aggregation, integrin \u03b1IIb\u03b23 activation, and secretion at low agonist concentration, raising the issue of thrombosis risk."
+        },
+        {
+            "pmid": "16293600",
+            "title": "The structure of the GPIb-filamin A complex.",
+            "pubdate": "2006 Mar 1",
+            "abstract": "Filamin A (FLNa), a dimeric actin cross-linking and scaffold protein with numerous intracellular binding partners, anchors the platelet adhesion glycoprotein (GP) Ib-IX-V receptor to actin cytoskeleton. We mapped the GPIbalpha binding site to a single domain of FLNa and resolved the structure of this domain and its interaction complex with the corresponding GPIbalpha cytoplasmic domain. This is the first atomic structure of this class of membrane glycoprotein-cytoskeleton connection. GPIbalpha binds in a groove formed between the C and D beta strands of FLNa domain 17. The interaction is strikingly similar to that between the beta7 integrin tail and a different FLNa domain, potentially defining a conserved motif for FLNa binding. Nevertheless, the structures also reveal specificity of the interfaces, which explains different regulatory mechanisms. To verify the topology of GPIb-FLNa interaction we also purified the native complex from platelets and showed that GPIb interacts with the C-terminus of FLNa, which is in accordance with our biochemical and structural data."
+        },
+        {
+            "pmid": "37538498",
+            "title": "A novel association between platelet filamin A and soluble N-ethylmaleimide sensitive factor attachment proteins regulates granule secretion.",
+            "pubdate": "2023 May",
+            "abstract": "The molecular mechanisms that underpin platelet granule secretion remain poorly defined. Filamin A (FLNA) is an actin-crosslinking and signaling scaffold protein whose role in granule exocytosis has not been explored despite evidence that FLNA gene mutations confer platelet defects in humans."
+        },
+        {
+            "pmid": "26133172",
+            "title": "Platelet functional alterations in a Bernard-Soulier syndrome patient with filamin A mutation.",
+            "pubdate": "2015 Jul 2",
+            "abstract": "Defects in filamin A (FLNA) gene could lead to low platelet counts and decreased surface expression of glycoprotein (GP) Ib\u03b1. Here, we report and investigate the FLNA genomic alteration of a case with Bernard-Soulier syndrome (BSS), a rare hereditary bleeding disorder caused by quantitative or qualitative abnormalities in the GP Ib-IX-V receptor. DNA sequencing analysis reveals the presence of a GP Ib\u03b1 c.987G > A mutation and a FLNA c.1582 G > A mutation in this patient. Transient transfection studies show that GP Ib\u03b1 c.987G > A mutation abolishes the surface expression of GP Ib\u03b1 on the transfected CHO cells. On the other hand, abnormal responses to collagen, including the platelet aggregation, secretion, and GP VI signaling pathways, are associated with FLNA c.1582G > A mutation. Our findings confirm a central role for FLNA in platelet-adhesive functions. The interaction between FLNA and GP Ib\u03b1 in platelets deserves to be investigated."
+        },
+        {
+            "pmid": "23117662",
+            "title": "Heterogeneity of platelet functional alterations in patients with filamin A mutations.",
+            "pubdate": "2013 Jan",
+            "abstract": "We examined platelet functions in 4 unrelated patients with filaminopathy A caused by dominant mutations of the X-linked filamin A (FLNA) gene."
+        },
+        {
+            "pmid": "39189664",
+            "title": "Filamin A regulates platelet shape change and contractile force generation via phosphorylation of the myosin light chain.",
+            "pubdate": "2024 Oct 17",
+            "abstract": "Platelets are critical mediators of hemostasis and thrombosis. Platelets circulate as discs in their resting form but change shape rapidly upon activation by vascular damage and/or soluble agonists such as thrombin. Platelet shape change is driven by a dynamic remodeling of the actin cytoskeleton. Actin filaments interact with the protein myosin, which is phosphorylated on the myosin light chain (MLC) upon platelet activation. Actin-myosin interactions trigger contraction of the actin cytoskeleton, which drives platelet spreading and contractile force generation. Filamin A (FLNA) is an actin cross-linking protein that stabilizes the attachment between subcortical actin filaments and the cell membrane. In addition, FLNA binds multiple proteins and serves as a critical intracellular signaling scaffold. Here, we used platelets from mice with a megakaryocyte/platelet-specific deletion of FLNA to investigate the role of FLNA in regulating platelet shape change. Relative to controls, FLNA-null platelets exhibited defects in stress fiber formation, contractile force generation, and MLC phosphorylation in response to thrombin stimulation. Blockade of Rho kinase (ROCK) and protein kinase C (PKC) with the inhibitors Y27632 and bisindolylmaleimide (BIM), respectively, also attenuated MLC phosphorylation; our data further indicate that ROCK and PKC promote MLC phosphorylation through independent pathways. Notably, the activity of both ROCK and PKC was diminished in the FLNA-deficient platelets. We conclude that FLNA regulates thrombin-induced MLC phosphorylation and platelet contraction, in a ROCK- and PKC-dependent manner."
+        },
+        {
+            "pmid": "17469336",
+            "title": "[Platelet filamin: a cytoskeletal protein involved in cell signal integration and function].",
+            "pubdate": "2006 Oct-Dec",
+            "abstract": "Activation of cellular receptors by diverse stimuli induces dramatic changes in shape and function to respond to the new circumstances of the cell. This modified behavior depends on the reorganization of the peripheral actin meshwork. An outstanding example of these processes can be found in platelets, from which much of the information available on cytoskeletal function has been obtained. Among the many actin-crosslinking proteins like spectrin, fimbrin or alpha actinin, filamin a (FLNa) emerges as the one with the highest potential in initiating the polimerization of actin filaments (F-actin) during the formation of tridimensional actin gels. FLNa also links actin filaments to the cytosolic domain of many membrane glycoproteins in platelets through its C-terminal region. In addition to participating in cell shape changes, FLNa is a scaffoldding protein that recruits numerous proteins involved in a completely different set of functions, including signal transduction, gene transcription regulation, and receptor translocation; however, the physiological role of FLNa in these processes has remained elusive. The purpose of the present communication is to briefly describe the characteristics of the macromolecules able to interact with FLNa and to discuss a possible role of FLNa during the transduction of signals from those molecular elements in platelets."
+        },
+        {
+            "pmid": "28428218",
+            "title": "Gain-of-Function Mutation in Filamin A Potentiates Platelet Integrin \u03b1(IIb)\u03b2(3) Activation.",
+            "pubdate": "2017 Jun",
+            "abstract": "Dominant mutations of the X-linked filamin A (FLNA) gene are responsible for filaminopathies A, which are rare disorders including brain periventricular nodular heterotopia, congenital intestinal pseudo-obstruction, cardiac valves or skeleton malformations, and often macrothrombocytopenia."
+        },
+        {
+            "pmid": "21960593",
+            "title": "Thrombocytopenia resulting from mutations in filamin A can be expressed as an isolated syndrome.",
+            "pubdate": "2011 Nov 24",
+            "abstract": "Filaminopathies A caused by mutations in the X-linked FLNA gene are responsible for a wide spectrum of rare diseases including 2 main phenotypes, the X-linked dominant form of periventricular nodular heterotopia (FLNA-PVNH) and the otopalatodigital syndrome spectrum of disorders. In platelets, filamin A (FLNa) tethers the principal receptors ensuring the platelet-vessel wall interaction, glycoprotein Ib\u03b1 and integrin \u03b1IIb\u03b23, to the underlying cytoskeleton. Hemorrhage, coagulopathy, and thrombocytopenia are mentioned in several reports on patients with FLNA-PVNH. Abnormal platelet morphology in 2 patients with FLNA-PVNH prompted us to examine a third patient with similar platelet morphology previously diagnosed with immunologic thrombocytopenic purpura. Her enlarged platelets showed signs of FLNa degradation in Western blotting, and a heterozygous missense mutation in FLNA was detected. An irregular distribution of FLNa within the total platelet population was shown by confocal microscopy for all 3 patients. In vitro megakaryocyte cultures showed an abnormal differentiation, including an irregular distribution of FLNa with a frayed aspect, the presence of enlarged \u03b1-granules, and an abnormal fragmentation of the cytoplasm. Mutations in FLNA may represent an unrecognized cause of macrothrombocytopenia with an altered platelet production and a modified platelet-vessel wall interaction."
+        },
+        {
+            "pmid": "29284605",
+            "title": "Filamin A Modulates Store-Operated Ca(2+) Entry by Regulating STIM1 (Stromal Interaction Molecule 1)-Orai1 Association in Human Platelets.",
+            "pubdate": "2018 Feb",
+            "abstract": "Here, we provide evidence for the role of FLNA (filamin A) in the modulation of store-operated calcium entry (SOCE)."
+        },
+        {
+            "pmid": "40663090",
+            "title": "Bioinformatics-Based Identification of Platelet-Related Genes and Analysis of Immune Infiltration Landscape in Endometriosis.",
+            "pubdate": "2025 Jul 1",
+            "abstract": "Endometriosis is an estrogen-dependent inflammatory disease that is the leading cause of dysmenorrhea, infertility, and pelvic pain in women. A growing body of evidence has demonstrated that platelets may play an important role in its pathophysiology. Therefore, using bioinformatics analysis, we sought to determine the possible role of platelet-related genes in endometriosis and immune infiltration."
+        },
+        {
+            "pmid": "29449050",
+            "title": "A novel truncating mutation in FLNA causes periventricular nodular heterotopia, Ehlers-Danlos-like collagenopathy and macrothrombocytopenia.",
+            "pubdate": "2018 Jun",
+            "abstract": "Filamin A (FLNA) is located in Xq28, and encodes the actin binding protein, filamin A. A mutation in FLNA is the most common cause of periventricular nodular heterotopia (PVNH), but a clear phenotype-genotype correlation has not been established. Indeed, some patients with a FLNA mutation have recently been shown to additionally have Ehlers-Danlos-like collagenopathy or macrothrombocytopenia. In an attempt to establish a clearer correlation between clinical symptoms and genotype, we have investigated a phenotype that involves thrombocytopenia in a patient with a truncation of the FLNA gene."
+        },
+        {
+            "pmid": "41226816",
+            "title": "Network Controllability Reveals Key Mitigation Points for Tumor-Promoting Signaling in Tumor-Educated Platelets.",
+            "pubdate": "2025 Nov 5",
+            "abstract": "Therapeutic strategies targeting \"tumor-educated platelets\" (TEPs) and platelet-tumor interactions by key signaling pathways (ITAM, P2Y12) may reduce metastasis and cancer. Using a TEP gene expression dataset originally created to study swarm intelligence-enhanced detection of lung cancer cells (GSE89843), we did perform extensive transcriptome analysis to integrate these data with directed protein-protein interactions and build a TEP-specific signaling network. We analyze network topology and controllability and identify critical and indispensable nodes, as well as high-weight, usually high-score nodes. We reconstruct (pharmacological) controllable subnetworks of TEP signaling, which we then explore for drugs targets. We found 111 upregulated and 108 downregulated genes compared to control platelets, enriched in pathways related to extracellular matrix interactions, cytoskeleton organization, immune signaling, and platelet activation. Ribosomal function, apoptosis, and immune signaling were among the downregulated processes, highlighting unique TEP profiles in non-small-cell lung cancer (NSCLC). Our integrative analysis of TEPs in NSCLC reveals key transcriptional and network-based alterations harmful for the cancer patient. Using four complementary strategies, we identified five high-confidence genes (Gene symbols always given throughout the paper), ITGA2B, FLNA, GRB2, FCGR2A, and APP, as central to TEP signaling. These can be targeted by FDA-approved drugs. Fostamatinib, an SYK inhibitor, emerged as the top candidate drug to disrupt ITAM-mediated platelet activation selectively; metastasis-promoting metalloprotease and cytoskeletal targets influencing adhesion were also identified. A low-dose combination therapy of fostamatinib, Aducanumab, and acetylsalicylic acid (aspirin) may control TEP effects. In conclusion, our preclinical in silico approach revealed FDA-approved drugs that allow therapeutic targeting of metastasis-promoting TEPs and target NSCLC at the same time."
+        },
+        {
+            "pmid": "38733546",
+            "title": "Label free quantitative proteomic profiling of serum samples of intellectually disabled young patients revealed dysregulation of complement coagulation and cholesterol cascade systems.",
+            "pubdate": "2024 Jun",
+            "abstract": "Intellectual disability is a heterogeneous disorder, diagnosed using intelligence quotient (IQ) score criteria. Currently, no specific clinical test is available to diagnose the disease and its subgroups due to inadequate understanding of the pathophysiology. Therefore, current study was designed to explore the molecular mechanisms involved in disease perturbation, and to identify potential biomarkers for disease diagnosis and prognosis. A total of 250 participants were enrolled in this study, including 200 intellectually disabled (ID) subjects from the subgroups (mild, moderate, and severe) with age and gender matched healthy controls (n\u2009=\u200950). Initially, IQ testing score and biochemical profile of each subject was generated, followed by label-free quantitative proteomics of subgroups of IQ and healthy control group through nano-LC/MS- mass spectrometry. A total of 310 proteins were identified, among them198 proteins were common among all groups. Statistical analysis (ANOVA) of the subgroups of ID showed 142 differentially expressed proteins, in comparison to healthy control group. From these, 120 proteins were found to be common among all subgroups. The remaining 22 proteins were categorized as exclusive proteins found only in disease subgroups. Furthermore, the hierarchical cluster analysis (HCL) of common significant proteins was also performed, followed by PANTHER protein classification and GO functional enrichment analysis. Results provides that the datasets of differentially expressed proteins, belong to the categories of immune / defense proteins, transfer carrier proteins, apolipoproteins, complement proteins, protease inhibitors, hemoglobin proteins etc., they are known to involvein immune system, and complement and coagulation pathway cascade and cholesterol metabolism pathway. Exclusively expressed 22 proteins were found to be disease stage specific and strong PPI network specifically those that have significant role in platelets activation and degranulation, such as Filamin A (FLNA). Furthermore, to validate the mass spectrometric findings, four highly significant proteins (APOA4, SAP, FLNA, and SERPING) were quantified by ELISA in all the study subjects. AUROC analysis showed a significant association of APOA4 (0.830), FLNA (0.958), SAP (0.754) and SERPING (0.600) with the disease. Apolipoprotein A4 (APOA4) has a significant role in cholesterol transport, and in modulation of glucose and lipid metabolism in the CNS. Similarly, FLNA has a crucial role in the nervous system, especially in the functioning of synaptic network. Therefore, both APOA4, and FLNA proteins represent good potential for candidate biomarkers for the diagnosis and prognosis of the intellectual disability. Overall, serum proteome of ID patients provides valuable information of proteins/pathways that are altered during ID progression."
+        },
+        {
+            "pmid": "20844545",
+            "title": "FLNA p.V528M substitution is neither associated with bilateral periventricular nodular heterotopia nor with macrothrombocytopenia.",
+            "pubdate": "2010 Dec",
+            "abstract": "Filamin A is encoded by the FLNA gene on chromosome Xq28 and functions in cross-linking actin filaments into orthogonal networks in the cortical cytoplasm. FLNA p.V528M was initially detected in a female autopsy case of X-linked bilateral periventricular nodular heterotopia (BPNH), a neuronal migration disorder characterized by subependymal nodules of gray matter. During our mutation analysis of FLNA in a boy with apparent X-linked thrombocytopenia, we detected the p.V528M variant. The patient, mother and sister, who were heterozygous for the substitution, did not have BPNH. We observed an allele frequency of 4.8% in healthy control Japanese, but did not observe the variant in Caucasian subjects. Hemizygous controls had a normal platelet count and size. We suggest that p.V528M is neither associated with BPNH nor with thrombocytopenia and giant platelets, and represents a functional polymorphism."
+        },
+        {
+            "pmid": "11321530",
+            "title": "Platelet GP Ib/IX/V complex: physiological role.",
+            "pubdate": "2000 Dec",
+            "abstract": "Platelets play an essential role in primary hemostasis and in thrombotic events, particularly in arterial vessels, as rheological conditions originate closer interactions between platelets and endothelium than lower shear rates. In response to vascular injury, platelets adhere to the subendothelial matrix by membrane receptors potentiating the generation of thrombin, become activated, and a series of biochemical processes induce platelet aggregation and liberation of intracellular metabolic products to the extracelular medium. Among platelet receptors, glycoprotein (GP) Ib/IX/V complex is peculiar, as it binds adhesive proteins, mainly von Willebrand factor (vWF), and thrombin, the main platelet agonist. Platelet adhesion and subsequent aggregation under conditions of high shear flow, essentially relies upon this receptor's capacity of binding to the subendothelial matrix, initiating signal transduction. Two proteins associated to GP Ib/IX/V, actin-binding protein (ABP) 280 and 14-3-3zeta, are potential mediators of signal transduction by the complex, but their specific contribution in this process is not yet fully understood. Additionally, two proteins implicated in signal transduction by immune stimuli, FcgammaRIIA and FcR gamma-chain, associate with GPIb/IX/V complex, and increasing data indicate a potential role in GPIbalpha mediated signal transduction."
+        },
+        {
+            "pmid": "9651345",
+            "title": "Human beta-filamin is a new protein that interacts with the cytoplasmic tail of glycoprotein Ibalpha.",
+            "pubdate": "1998 Jul 10",
+            "abstract": "We have cloned and sequenced a 9.4-kilobase cDNA specifying a new 280-kDa protein interacting with the cytoplasmic tail of glycoprotein (Gp) Ibalpha and showing considerable homology to actin-binding protein 280 (ABP-280) and chicken retinal filamin. We term this protein human beta-filamin. The gene for beta-filamin localizes to chromosome 3p14.3-p21.1. beta-Filamin mRNA expression was observed in many tissues and in cultured human umbilical vein endothelial cells (HUVECs); only minimal expression was detected in platelets and the megakaryocytic cell line CHRF-288. Like ABP-280, beta-filamin contains an NH2-terminal actin-binding domain, a backbone of 24 tandem repeats, and two \"hinge\" regions. A polyclonal antibody to the unique beta-filamin first hinge sequence identifies a strong 280-kDa band in HUVECs but only a weak band in platelets, and stains normal human endothelial cells in culture and in situ. We have confirmed the interaction of beta-filamin and GpIbalpha in platelet and HUVEC lysates. In addition, using two-hybrid analysis with deletion mutants, we have localized the binding domain for GpIbalpha in beta-filamin to residues 1862-2148, an area homologous to the GpIbalpha binding domain in ABP-280. beta-Filamin is a new member of the filamin family that may have significance for GpIbalpha function in endothelial cells and platelets."
+        },
+        {
+            "pmid": "9006936",
+            "title": "Identification of the region in actin-binding protein that binds to the cytoplasmic domain of glycoprotein IBalpha.",
+            "pubdate": "1997 Jan 31",
+            "abstract": "Actin-binding protein (ABP-280) is a component of the submembranous cytoskeleton and interacts with the glycoprotein (GP) Ibalpha subunit of the GP Ib-IX complex in platelets. In the present studies, we have identified the binding site for GP Ibalpha in ABP-280. A melanoma cell line lacking ABP-280 was stably transfected with the cDNAs coding for GP Ib-IX, then transiently transfected with cDNA coding for various carboxyl-truncates of ABP-280. Immunocapture assays and co-immunoprecipitation experiments from detergent-lysed cells showed that deletion of the carboxyl-terminal repeats 20-24 of ABP-280 had no effect on GP Ib-IX binding, but deletion of residues 2099 through 2136 within repeat 19 abolished binding. In the yeast two-hybrid system, an ABP-280 fragment comprising repeats 17-19 bound GP Ibalpha. Deletion from either end abolished binding. Individual or multiple repeats of ABP-280 were expressed as fusion protein in bacteria and purified; structural folding was evaluated, and binding to GP Ib-IX was assessed. Binding depended on the presence of repeats 17-19. None of the individual repeats were able to bind to GP Ib-IX. These findings demonstrate that residues 1850-2136 comprising repeats 17-19 contain the binding site for GP Ib-IX."
+        },
+        {
+            "pmid": "38612920",
+            "title": "X-Linked Epilepsies: A Narrative Review.",
+            "pubdate": "2024 Apr 8",
+            "abstract": "X-linked epilepsies are a heterogeneous group of epileptic conditions, which often overlap with X-linked intellectual disability. To date, various X-linked genes responsible for epilepsy syndromes and/or developmental and epileptic encephalopathies have been recognized. The electro-clinical phenotype is well described for some genes in which epilepsy represents the core symptom, while less phenotypic details have been reported for other recently identified genes. In this review, we comprehensively describe the main features of both X-linked epileptic syndromes thoroughly characterized to date (PCDH19-related DEE, CDKL5-related DEE, MECP2-related disorders), forms of epilepsy related to X-linked neuronal migration disorders (e.g., ARX, DCX, FLNA) and DEEs associated with recently recognized genes (e.g., SLC9A6, SLC35A2, SYN1, ARHGEF9, ATP6AP2, IQSEC2, NEXMIF, PIGA, ALG13, FGF13, GRIA3, SMC1A). It is often difficult to suspect an X-linked mode of transmission in an epilepsy syndrome. Indeed, different models of X-linked inheritance and modifying factors, including epigenetic regulation and X-chromosome inactivation in females, may further complicate genotype-phenotype correlations. The purpose of this work is to provide an extensive and updated narrative review of X-linked epilepsies. This review could support clinicians in the genetic diagnosis and treatment of patients with epilepsy featuring X-linked inheritance."
+        },
+        {
+            "pmid": "20301392",
+            "title": "FLNA Deficiency.",
+            "pubdate": "1993",
+            "abstract": ""
+        },
+        {
+            "pmid": "23934111",
+            "title": "De novo mutations in epileptic encephalopathies.",
+            "pubdate": "2013 Sep 12",
+            "abstract": "Epileptic encephalopathies are a devastating group of severe childhood epilepsy disorders for which the cause is often unknown. Here we report a screen for de novo mutations in patients with two classical epileptic encephalopathies: infantile spasms (n = 149) and Lennox-Gastaut syndrome (n = 115). We sequenced the exomes of 264 probands, and their parents, and confirmed 329 de novo mutations. A likelihood analysis showed a significant excess of de novo mutations in the \u223c4,000 genes that are the most intolerant to functional genetic variation in the human population (P = 2.9\u2009\u00d7\u200910(-3)). Among these are GABRB3, with de novo mutations in four patients, and ALG13, with the same de novo mutation in two patients; both genes show clear statistical evidence of association with epileptic encephalopathy. Given the relevant site-specific mutation rates, the probabilities of these outcomes occurring by chance are P = 4.1\u2009\u00d7\u200910(-10) and P = 7.8\u2009\u00d7\u200910(-12), respectively. Other genes with de novo mutations in this cohort include CACNA1A, CHD2, FLNA, GABRA1, GRIN1, GRIN2B, HNRNPU, IQSEC2, MTOR and NEDD4L. Finally, we show that the de novo mutations observed are enriched in specific gene sets including genes regulated by the fragile X protein (P\u2009<\u200910(-8)), as has been reported previously for autism spectrum disorders."
+        },
+        {
+            "pmid": "36170835",
+            "title": "FOXA1 regulates alternative splicing in prostate cancer.",
+            "pubdate": "2022 Sep 27",
+            "abstract": "Dysregulation of alternative splicing in prostate cancer is linked to transcriptional programs activated by AR, ERG, FOXA1, and MYC. Here, we show that FOXA1 functions as the primary orchestrator of alternative splicing dysregulation across 500 primary and metastatic prostate cancer transcriptomes. We demonstrate that FOXA1 binds to the regulatory regions of splicing-related genes, including HNRNPK and SRSF1. By controlling trans-acting factor expression, FOXA1 exploits an \"exon definition\" mechanism calibrating alternative splicing toward dominant isoform production. This regulation especially impacts splicing factors themselves and leads to a reduction of nonsense-mediated decay (NMD)-targeted isoforms. Inclusion of the NMD-determinant FLNA exon 30 by FOXA1-controlled oncogene SRSF1 promotes cell growth in\u00a0vitro and predicts disease recurrence. Overall, we report a role for FOXA1 in rewiring the alternative splicing landscape in prostate cancer through a cascade of events from chromatin access, to splicing factor regulation, and, finally, to alternative splicing of exons influencing patient survival."
+        },
+        {
+            "pmid": "20301299",
+            "title": "Heritable Thoracic Aortic Disease Overview.",
+            "pubdate": "1993",
+            "abstract": ""
+        },
+        {
+            "pmid": "20301567",
+            "title": "FLNA-Related Otopalatodigital Spectrum Disorders.",
+            "pubdate": "1993",
+            "abstract": ""
+        },
+        {
+            "pmid": "35345263",
+            "title": "Genetic background of mitral valve prolapse.",
+            "pubdate": "2022 Mar 12",
+            "abstract": "Mitral valve prolapse (MVP) has a prevalence of 2-3% among the population. It involves a heterogeneous group of patients with different expressions and according to the phenotype can be further divided into fibroelastic deficiency, which is mainly considered as a degeneration due to aging, and myxomatous disease, frequently associated with familiar clusters. Thus, MVP can be present in syndromic, when part of a well-defined syndrome, and non-syndromic forms. The latter occurs more often. To the second belong both familiar and isolated or sporadic forms. On one hand, among familial forms, although X-linked transmission related to FLNA gene was initially identified, further studies reported also autosomal dominant mode involving MVPP genes, including DCHS1. On the other hand, genome-wide association studies (GWAS), among unrelated patients, allowed the identification of new MVP-associated genes, such as LMCD1, GLIS, and TNS1. Moreover, single nucleotide polymorphisms (SNPs) on metalloproteinase genes have been related to MVP. Interestingly some genes such as DCHS1 and DZIP1 have been reported to be involved in both familiar and isolated forms. The present review aims to illustrate the updated genetic background of MVP."
+        },
+        {
+            "pmid": "36001550",
+            "title": "Multimodality imaging and transcriptomics to phenotype mitral valve dystrophy in a unique knock-in Filamin-A rat model.",
+            "pubdate": "2023 May 2",
+            "abstract": "Degenerative mitral valve dystrophy (MVD) leading to mitral valve prolapse is the most frequent form of MV disease, and there is currently no pharmacological treatment available. The limited understanding of the pathophysiological mechanisms leading to MVD limits our ability to identify therapeutic targets. This study aimed to reveal the main pathophysiological pathways involved in MVD via the multimodality imaging and transcriptomic analysis of the new and unique knock-in (KI) rat model for the FilaminA-P637Q (FlnA-P637Q) mutation associated-MVD."
+        },
+        {
+            "pmid": "37879141",
+            "title": "Pan-cancer genetic analysis of disulfidptosis-related gene set.",
+            "pubdate": "2023 Nov",
+            "abstract": "A recent study has identified a novel programmed cell death pathway, termed disulfidptosis, which is based on disulfide proteins. This discovery provides new insight into the mechanisms of cell death and may have implications for therapeutic strategies targeting cell death pathways. This study aimed to evaluate the pan-cancer genomics and clinical association of disulfidptosis and disulfidptosis-related cell death genes, including SLC7A11, INF2, CD2AP, PDLIM1, ACTN4, MYH9, MYH10, IQGAP1, FLNA, FLNB, TLN1, MYL6, ACTB, DSTN, and CAPZB."
+        },
+        {
+            "pmid": "36873395",
+            "title": "Genetics and pathophysiology of mitral valve prolapse.",
+            "pubdate": "2023",
+            "abstract": "Mitral valve prolapse (MVP) is a common condition affecting 2-3% of the general population, and the most complex form of valve pathology, with a complication rate up to 10-15% per year in advanced stages. Complications include mitral regurgitation which can lead to heart failure and atrial fibrillation, but also life-threatening ventricular arrhythmia and cardiovascular death. Sudden death has been recently brought to the forefront of MVP disease, increasing the complexity of management and suggesting that MVP condition is not properly understood. MVP can occur as part of syndromic conditions such as Marfan syndrome, but the most common form is non-syndromic, isolated or familial. Although a specific X-linked form of MVP was initially identified, autosomal dominant inheritance appears to be the primary mode of transmission. MVP can be stratified into myxomatous degeneration (Barlow), fibroelastic deficiency, and Filamin A-related MVP. While FED is still considered a degenerative disease associated with aging, myxomatous MVP and FlnA-MVP are recognized as familial pathologies. Deciphering genetic defects associated to MVP is still a work in progress; although FLNA, DCHS1, and DZIP1 have been identified as causative genes in myxomatous forms of MVP thanks to familial approaches, they explain only a small proportion of MVP. In addition, genome-wide association studies have revealed the important role of common variants in the development of MVP, in agreement with the high prevalence of this condition in the population. Furthermore, a potential genetic link between MVP and ventricular arrhythmia or a specific type of cardiomyopathy is considered. Animal models that allow to advance in the genetic and pathophysiological knowledge of MVP, and in particular those that can be easily manipulated to express a genetic defect identified in humans are detailed. Corroborated by genetic data and animal models, the main pathophysiological pathways of MVP are briefly addressed. Finally, genetic counseling is considered in the context of MVP."
+        },
+        {
+            "pmid": "32615329",
+            "title": "Poison exons in neurodevelopment and disease.",
+            "pubdate": "2020 Dec",
+            "abstract": "Poison exons are naturally occurring, highly conserved alternative exons that contain a premature termination codon. Inclusion of a poison exon in a transcript targets the transcript for nonsense mediated decay, decreasing the amount of protein produced. Poison exons are proposed to play an important role in tissue-specific expression, development and autoregulation of gene expression. Recently, several studies that performed systematic investigations of alternative splicing in the brain have highlighted the abundance of transcripts containing poison exons, some of which are spliced in a cell type-specific manner. Pathogenic variants in or near poison exons that result in aberrant splicing have been identified in several genes including FLNA, SCN1A and SNRPB. Improved understanding of the role of poison exons in development and disease may present opportunities to solve previously undiagnosed disease and to develop therapeutic approaches in the future."
+        },
+        {
+            "pmid": "40613361",
+            "title": "The Emerging Role of Filamin A and FLNA Gene in Central Nervous System Functions: Insights into Neurodevelopment and Disease.",
+            "pubdate": "2025 Jun 6",
+            "abstract": "Filamin A (FLNA) is a key protein that binds actin filaments to transmembrane integrins and plays an important role in maintaining cell shape and signaling. In the brain, FLNA is emerging as a critical regulator of neurodevelopment, neuronal migration, actin organization, and neuromodulation. Mutations and/or aberrant expression of the FLNA gene are associated with various brain diseases, such as periventricular heterotopia, Ehlers-Danlos syndrome, and other disorders with impaired cognitive function and brain maldevelopment. Here, we discuss the critical role of FLNA in brain function; its interactions with receptors, integrins, and signaling molecules, as well as the implications of its activity for brain health and disease."
+        },
+        {
+            "pmid": "37886851",
+            "title": "Upregulated Cytoskeletal Proteins Promote Pathological Angiogenesis in Moyamoya Disease.",
+            "pubdate": "2023 Dec",
+            "abstract": "Moyamoya disease (MMD) is a rare progressive vascular disease that leads to intracranial internal carotid artery stenosis and eventual occlusion. However, its pathogenesis remains unclear. The purpose of this study is to explore the role of abnormally expressed proteins in the pathogenesis of MMD."
+        },
+        {
+            "pmid": "40937850",
+            "title": "PRRSV promotes bacterial infection by remodeling actin cytoskeleton and cell membrane proteins.",
+            "pubdate": "2025 Oct 8",
+            "abstract": "Secondary infection is a worldwide problem in the prevention and control of viral infection. Secondary bacterial infection induced by porcine reproductive and respiratory syndrome virus (PRRSV) infection causes enormous economic losses, but the relevant mechanism remains unclear. We found that the infection of Klebsiella pneumoniae or Streptococcus suis type 2 in the lungs of PRRSV-challenged piglets was significantly higher than the controls, and the infection of PRRSV, influenza A virus H1N1 (H1N1), and porcine circovirus type 2 (PCV2) also significantly increased the infection of the bacteria in vitro. Transcriptomic analysis revealed that PRRSV infection significantly altered the expression of cytoskeleton-related proteins, among which the expression of actin-binding protein filamin A (FLNA) was significantly increased, and knockdown of FLNA could significantly reduce bacterial invasion. Mechanistic studies found that FLNA drives actin cytoskeleton rearrangement by promoting F-actin generation, thereby facilitating bacterial invasion. Further studies found that PRRSV promoted bacterial adhesion by upregulating the expression of integrin \u03b15 (ITG\u03b15). ITG\u03b15 could induce actin cytoskeleton rearrangement by promoting FLNA expression, thus aggravating bacterial invasion. Furthermore, we found that lentiviral shRNA-mediated knockdown of FLNA or ITG\u03b15 significantly reduced bacterial infection in the lungs of mice and protected mice from death. These results suggest that the regulation of actin cytoskeleton and cell membrane proteins may be a conserved mechanism of virus-induced secondary bacterial infection."
+        },
+        {
+            "pmid": "35414575",
+            "title": "Phenotypic manifestations in FLNA-related periventricular nodular heterotopia: a case report and review of the literature.",
+            "pubdate": "2022 Apr 12",
+            "abstract": "Periventricular nodular heterotopia (PVNH) is an X-linked disease caused by loss-of-function variants in the filamin A (FLNA) gene. FLNA-PVNH is a heterogeneous disorder, and the phenotype is associated with neurological and non-neurological features including cardiovascular, gastrointestinal, pulmonary, haematological, cutaneous and skeletal manifestations. No clear definition of the FLNA-PVNH phenotype has been established, but the patients are predominantly females with seizures, cardiovascular manifestations, and normal intelligence or mild intellectual disability. Herein, we describe a PVNH patient diagnosed with a novel heterozygous missense variant in FLNA after an atypical presentation of deep vein thrombosis and thrombocytopenia. Clinical evaluation found hypermobility, cardiovascular and skin manifestations. Moreover, we conducted a literature review of 186 FLNA-PVNH patients to describe the phenotypic spectrum. In conclusion, our patient highlights the importance of thorough clinical evaluation to identify manifestations in this very heterogeneous disorder. The phenotypic review may guide clinicians in the assessment and follow-up of FLNA-PVNH patients."
+        },
+        {
+            "pmid": "38404628",
+            "title": "Navigating the challenges of bicuspid aortic valve-aortopathy.",
+            "pubdate": "2023 Sep 30",
+            "abstract": "Bicuspid aortic valve (BAV) is a congenital heart defect that affects 0.5-2% of the general population with familial predominance. The modifications in hemodynamics and structure change at cellular level contribute to the dilation of aorta, resulting in bicuspid aortopathy, which can result in catastrophic aortic events. The American Heart Association recommends screening first-degree relatives of patients with bicuspid aortic valve and aortic root disease. BAV may or may not be associated with a syndrome, with the non-syndromic variety having a higher chance of predisposition to congenital and vascular abnormalities. Many genes have been implicated in the etiology of non-syndromic aortic aneurysm such as ACTA2, MYH11, FLNA, and SMAD3. Common diagnostic modalities include transthoracic echocardiography (TTE), transesophageal echocardiography (TEE), multi system computer tomography (MSCT), and cardiac MRI. Medical management reduces the rate of disease progression and surgical management is indicated based on the diameter of the ascending aorta, which differs in American and European guidelines. Our article aims to explore the current understanding of the pathophysiology, clinical aspects, and surgical management of bicuspid aortic valve disease. Additionally, we have included a discussion on the management of this condition in special populations, such as athletes and pregnant women, who require distinct treatment recommendations."
+        },
+        {
+            "pmid": "36372407",
+            "title": "Sinus of Valsalva Aneurysm in Females.",
+            "pubdate": "2022 Nov 30",
+            "abstract": "Sinus of Valsalva aneurysm (SVA) is a rare cardiovascular disease with male predominance. Recently, an association with aortic aneurysm and SVA has been revealed in periventricular nodular heterotopia patients with loss-of-function Filamin A (FLNA) mutations, which were located on chromosome X and almost exclusively affect females.Among patients hospitalized for aortic surgery with aortic root diameter over 4.0 cm, next-generation sequencing was performed to investigate 30 candidate genes related to inherited aortic aneurysm syndromes and familial thoracic aortic aneurysm and dissection. The present report reviewed an electronic case database and identified two female cases of unruptured SVA with heterozygous FLNA truncating mutations.Case 1 displaying a rare SVA phenotype involving left and noncoronary sinus harbored a nonsense variant p.Tyr1720Ter/c.5160C > G. Case 2 displayed right and noncoronary SVA with predominantly enlarged right coronary sinus, posterior mitral valve prolapse, and harbored a frameshift variant p.Val1724fs*68/c.5171_5172delTG. Both novel mutations resulted in the premature termination of filamin A with the loss of functional Rod 2 and dimerization region.The present report raised the possibility of the presence of a cardiovascular onset form in the spectrum of FLNA hereditary diseases. The association between SVA and loss-of-function FLNA mutations indicates a unique etiology and pathogenesis among female patients, which requires further investigation to establish the linkage between FLNA variants and a wide spectrum of phenotypes."
+        },
+        {
+            "pmid": "39510553",
+            "title": "Pulmonary hypertension in patients carrying FLNA loss-of-function variants.",
+            "pubdate": "2025 Mar",
+            "abstract": "Pulmonary hypertension (PH) is an unusual complication of X-linked disease caused by loss-of-function (LOF) variants in the filamin A (FLNA) gene. Patients with FLNA LOF may also present dysmorphic facial features, aortic dilation, thrombocytopenia and periventricular nodular heterotopia (PVNH)."
+        },
+        {
+            "pmid": "33143682",
+            "title": "Where the congenital heart disease meets the pulmonary arterial hypertension, FLNA matters: a case report and literature review.",
+            "pubdate": "2020 Nov 3",
+            "abstract": "Pediatric patients with genetic disorders have a higher incidence of pulmonary arterial hypertension (PAH) regardless of their heart defects. Filamin A (FLNA) mutation is recently recognized to be associated with pediatric pulmonary disorders, however, the clinical courses of PAH related to the mutation were reported in limited cases. Here, we presented a case and pooled data for better understanding of the correlation between FLNA mutation and pediatric PAH."
+        },
+        {
+            "pmid": "25873011",
+            "title": "Association of mutations in FLNA with craniosynostosis.",
+            "pubdate": "2015 Dec",
+            "abstract": "Mutations of FLNA, an X-linked gene that encodes the cytoskeletal protein filamin A, cause diverse and distinct phenotypes including periventricular nodular heterotopia and otopalatodigital spectrum disorders (OPDS). Craniofacial abnormalities associated with OPDS include supraorbital hyperostosis, down-slanting palpebral fissures and micrognathia; craniosynostosis was previously described in association with FLNA mutations in two individual case reports. Here we present four further OPDS subjects who have pathological FLNA variants and craniosynostosis, supporting a causal link. Together with the previously reported patients, frontometaphyseal dysplasia was the most common clinical diagnosis (four of six cases overall); five patients had multiple suture synostosis with the sagittal suture being the most frequently involved (also five patients). No genotype-phenotype correlation was evident in the distribution of FLNA mutations. This report highlights the need to consider a filaminopathy in the differential diagnosis of craniosynostosis, especially in the presence of atypical cranial or skeletal features."
+        }
+    ],
+    "pubmed_pmids": [
+        "36239738",
+        "37922495",
+        "31471375",
+        "22372530",
+        "37678551",
+        "20713593",
+        "36605989",
+        "40208200",
+        "21652675",
+        "25838348",
+        "35156755",
+        "36006037",
+        "16293600",
+        "37538498",
+        "26133172",
+        "23117662",
+        "39189664",
+        "17469336",
+        "28428218",
+        "21960593",
+        "29284605",
+        "40663090",
+        "29449050",
+        "41226816",
+        "38733546",
+        "20844545",
+        "11321530",
+        "9651345",
+        "9006936",
+        "38612920",
+        "20301392",
+        "23934111",
+        "36170835",
+        "20301299",
+        "20301567",
+        "35345263",
+        "36001550",
+        "37879141",
+        "36873395",
+        "32615329",
+        "40613361",
+        "37886851",
+        "40937850",
+        "35414575",
+        "38404628",
+        "36372407",
+        "39510553",
+        "33143682",
+        "25873011"
+    ],
+    "llm_raw_response": "# Analysis\n\n## Step-by-step evaluation:\n\n1. **Relevance check**: All papers mentioning FLNA and platelets are directly relevant. Papers about FLNA in other tissues (brain, heart, etc.) without platelet involvement are excluded unless they provide mechanistic insight.\n\n2. **Evidence type assessment**:\n   - Multiple human studies document FLNA mutations causing platelet abnormalities (macrothrombocytopenia, altered platelet function)\n   - Extensive mechanistic studies in human platelets and patient samples\n   - Animal models (mouse) provide functional validation\n   - Clinical case reports and functional analyses in human patients\n\n3. **Category determination**:\n   - **Human genetic evidence**: Multiple papers report FLNA mutations in patients with platelet phenotypes (macrothrombocytopenia, altered function, Bernard-Soulier-like syndrome)\n   - **Mechanistic evidence**: Numerous studies demonstrate FLNA's role in platelet biogenesis, apoptosis, integrin activation, and signaling\n   - **Replication**: Multiple independent studies confirm the association across different FLNA mutations and platelet functions\n   - **Causality**: Loss-of-function mutations consistently produce platelet defects; gain-of-function mutations alter platelet activation\n\n4. **Verdict**: This meets criteria for **Established** because:\n   - Multiple credible human studies document FLNA variants causing platelet phenotypes\n   - Clear mechanistic understanding of how FLNA regulates platelet production and function\n   - Consistent replication across different patient cohorts and functional assays\n   - Strong evidence of causality, not mere association\n\n<response>\n  <verdict>Established</verdict>\n  <justification>Multiple human genetic and functional studies demonstrate that FLNA variants cause platelet abnormalities, including macrothrombocytopenia, altered platelet morphology, and impaired platelet function. Loss-of-function FLNA mutations consistently produce defects in platelet biogenesis, integrin activation, and signaling, while gain-of-function mutations enhance platelet activation. Extensive mechanistic studies in human platelets and patient samples, combined with replicated clinical observations across independent cohorts, establish a clear causal relationship between FLNA variation and platelet phenotypes.</justification>\n  <pmids>\n    <pmid>37922495</pmid>\n    <pmid>31471375</pmid>\n    <pmid>20713593</pmid>\n    <pmid>21652675</pmid>\n    <pmid>36239738</pmid>\n    <pmid>36605989</pmid>\n    <pmid>23117662</pmid>\n    <pmid>28428218</pmid>\n    <pmid>26133172</pmid>\n    <pmid>39189664</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Established",
+        "justification": "Multiple human genetic and functional studies demonstrate that FLNA variants cause platelet abnormalities, including macrothrombocytopenia, altered platelet morphology, and impaired platelet function. Loss-of-function FLNA mutations consistently produce defects in platelet biogenesis, integrin activation, and signaling, while gain-of-function mutations enhance platelet activation. Extensive mechanistic studies in human platelets and patient samples, combined with replicated clinical observations across independent cohorts, establish a clear causal relationship between FLNA variation and platelet phenotypes.",
+        "pmids": [
+            "37922495",
+            "31471375",
+            "20713593",
+            "21652675",
+            "36239738",
+            "36605989",
+            "23117662",
+            "28428218",
+            "26133172",
+            "39189664"
+        ]
+    },
+    "api_response": {
+        "gene_name": "FLNA",
+        "gene_aliases": [
+            "OPD2",
+            "FLN",
+            "FLN1",
+            "ABP-280",
+            "OPD1"
+        ],
+        "phenotype": "platelets",
+        "synonyms": [
+            "thrombocytes",
+            "blood platelets",
+            "platelet count",
+            "thrombocyte count"
+        ],
+        "verdict": "Established",
+        "justification": "Multiple human genetic and functional studies demonstrate that FLNA variants cause platelet abnormalities, including macrothrombocytopenia, altered platelet morphology, and impaired platelet function. Loss-of-function FLNA mutations consistently produce defects in platelet biogenesis, integrin activation, and signaling, while gain-of-function mutations enhance platelet activation. Extensive mechanistic studies in human platelets and patient samples, combined with replicated clinical observations across independent cohorts, establish a clear causal relationship between FLNA variation and platelet phenotypes.",
+        "articles_found": 49,
+        "cited_articles": [
+            {
+                "pmid": "37922495",
+                "title": "GPIb\u03b1-filamin A interaction regulates megakaryocyte localization and budding during platelet biogenesis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37922495/"
+            },
+            {
+                "pmid": "31471375",
+                "title": "Filamin A: key actor in platelet biology.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/31471375/"
+            },
+            {
+                "pmid": "20713593",
+                "title": "A novel interaction between FlnA and Syk regulates platelet ITAM-mediated receptor signaling and function.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/20713593/"
+            },
+            {
+                "pmid": "21652675",
+                "title": "FlnA-null megakaryocytes prematurely release large and fragile platelets that circulate poorly.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/21652675/"
+            },
+            {
+                "pmid": "36239738",
+                "title": "Filamin A regulates caspase-3 cleavage in platelets in a protein kinase C (PKC)-dependent manner.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36239738/"
+            },
+            {
+                "pmid": "36605989",
+                "title": "Filamin A in platelets: Bridging the (signaling) gap between the plasma membrane and the actin cytoskeleton.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36605989/"
+            },
+            {
+                "pmid": "23117662",
+                "title": "Heterogeneity of platelet functional alterations in patients with filamin A mutations.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23117662/"
+            },
+            {
+                "pmid": "28428218",
+                "title": "Gain-of-Function Mutation in Filamin A Potentiates Platelet Integrin \u03b1(IIb)\u03b2(3) Activation.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28428218/"
+            },
+            {
+                "pmid": "26133172",
+                "title": "Platelet functional alterations in a Bernard-Soulier syndrome patient with filamin A mutation.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/26133172/"
+            },
+            {
+                "pmid": "39189664",
+                "title": "Filamin A regulates platelet shape change and contractile force generation via phosphorylation of the myosin light chain.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39189664/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "32299270",
+                "title": "FLNA variants associated with disorders of platelet number or function.",
+                "abstract": "",
+                "year": "2020 Nov 16",
+                "source": "genomics_england"
+            },
+            {
+                "pmid": "29449050",
+                "title": "A novel truncating mutation in FLNA causes periventricular nodular heterotopia, Ehlers-Danlos-like collagenopathy and macrothrombocytopenia.",
+                "abstract": "",
+                "year": "2018 Jun",
+                "source": "genomics_england"
+            },
+            {
+                "pmid": "21960593",
+                "title": "Thrombocytopenia resulting from mutations in filamin A can be expressed as an isolated syndrome.",
+                "abstract": "",
+                "year": "2011 Nov 24",
+                "source": "genomics_england"
+            },
+            {
+                "pmid": "30602618",
+                "title": "Disrupted filamin A/\u03b1(IIb)\u03b2(3) interaction induces macrothrombocytopenia by increasing RhoA activity.",
+                "abstract": "",
+                "year": "2019 Apr 18",
+                "source": "genomics_england"
+            },
+            {
+                "pmid": "16684786",
+                "title": "Periventricular heterotopia: phenotypic heterogeneity and correlation with Filamin A mutations.",
+                "abstract": "",
+                "year": "2006 Jul",
+                "source": "genomics_england"
+            },
+            {
+                "pmid": "31471375",
+                "title": "Filamin A: key actor in platelet biology.",
+                "abstract": "",
+                "year": "2019 Oct 17",
+                "source": "genomics_england"
+            },
+            {
+                "pmid": "21652675",
+                "title": "FlnA-null megakaryocytes prematurely release large and fragile platelets that circulate poorly.",
+                "abstract": "",
+                "year": "2011 Aug 25",
+                "source": "genomics_england"
+            },
+            {
+                "pmid": "37538498",
+                "title": "A novel association between platelet filamin A and soluble N-ethylmaleimide sensitive factor attachment proteins regulates granule secretion.",
+                "abstract": "",
+                "year": "2023 May",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "20844545",
+                "title": "FLNA p.V528M substitution is neither associated with bilateral periventricular nodular heterotopia nor with macrothrombocytopenia.",
+                "abstract": "",
+                "year": "2010 Dec",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "28134622",
+                "title": "Mutations in tropomyosin 4 underlie a rare form of human macrothrombocytopenia.",
+                "abstract": "",
+                "year": "2017 Mar 1",
+                "source": "europepmc"
+            }
+        ],
+        "run_price_total": 0.023596,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000944,
+                "output_cost": 0.00126,
+                "total_cost": 0.0022040000000000002
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.015429,
+                "output_cost": 0.0033100000000000004,
+                "total_cost": 0.018739
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.002553,
+                "output_cost": 0.0001,
+                "total_cost": 0.002653
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000196924",
+            "traits_count": 244,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_FLNA_platelets.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0010650",
+                    "name": "Melnick-Needles syndrome",
+                    "score": 0.8200439111308613,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010571",
+                    "name": "otopalatodigital syndrome type 2",
+                    "score": 0.8106534458828006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010704",
+                    "name": "otopalatodigital syndrome type 1",
+                    "score": 0.8049615589665932,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010233",
+                    "name": "heterotopia, periventricular, X-linked dominant",
+                    "score": 0.8022770248642624,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024550",
+                    "name": "frontometaphyseal dysplasia 1",
+                    "score": 0.7959858838457535,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010753",
+                    "name": "cardiac valvular dysplasia, X-linked",
+                    "score": 0.7630294054828133,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010279",
+                    "name": "terminal osseous dysplasia-pigmentary defects syndrome",
+                    "score": 0.7450433874585759,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_165655",
+                    "name": "Genetic intestinal disease",
+                    "score": 0.7398724197530671,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015942",
+                    "name": "frontometaphyseal dysplasia",
+                    "score": 0.7377409134226285,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_88630",
+                    "name": "Terminal osseous dysplasia - pigmentary defects",
+                    "score": 0.7330097350726626,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014097",
+                    "name": "congenital short bowel syndrome",
+                    "score": 0.7318778006327316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020341",
+                    "name": "periventricular nodular heterotopia",
+                    "score": 0.7154950552652921,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_2484",
+                    "name": "Osteodysplasty, Melnick-Needles type",
+                    "score": 0.697963812046832,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010297",
+                    "name": "FG syndrome 2",
+                    "score": 0.697175704433289,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_99811",
+                    "name": "Neuronal intestinal pseudoobstruction",
+                    "score": 0.6219068046721351,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0200134",
+                    "name": "Epileptic encephalopathy",
+                    "score": 0.554534039740246,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019625",
+                    "name": "familial thoracic aortic aneurysm and aortic dissection",
+                    "score": 0.5506163774851678,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0040185",
+                    "name": "Macrothrombocytopenia",
+                    "score": 0.5400644599272504,
+                    "matched": true
+                },
+                {
+                    "disease_id": "Orphanet_285014",
+                    "name": "Rare disease with thoracic aortic aneurysm and aortic dissection",
+                    "score": 0.5305595285049363,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018233",
+                    "name": "otopalatodigital syndrome spectrum disorder",
+                    "score": 0.41692457398587324,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001643",
+                    "name": "Patent ductus arteriosus",
+                    "score": 0.4075407361532873,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.3964061332393921,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.38487064801462684,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0007165",
+                    "name": "Periventricular heterotopia",
+                    "score": 0.37353140702035076,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017014",
+                    "name": "interstitial lung disease specific to childhood",
+                    "score": 0.3735015075871895,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019027",
+                    "name": "otopalatodigital syndrome",
+                    "score": 0.371086037950179,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100062",
+                    "name": "genetic developmental and epileptic encephalopathy",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010586",
+                    "name": "X-linked Ehlers-Danlos syndrome",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007032",
+                    "name": "prune belly syndrome",
+                    "score": 0.3519067513558208,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.35178713340825285,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010642",
+                    "name": "Neurodevelopmental disorder",
+                    "score": 0.34149178572866445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000175",
+                    "name": "Cleft palate",
+                    "score": 0.3408450209829662,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016064",
+                    "name": "cleft palate",
+                    "score": 0.3408450209829662,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0004322",
+                    "name": "Short stature",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000405",
+                    "name": "Conductive hearing impairment",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0006989",
+                    "name": "Dysplastic corpus callosum",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001655",
+                    "name": "Patent foramen ovale",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002060",
+                    "name": "Abnormal cerebral morphology",
+                    "score": 0.3326218692162316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0012758",
+                    "name": "Neurodevelopmental delay",
+                    "score": 0.3326218692162316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001626",
+                    "name": "Abnormality of the cardiovascular system",
+                    "score": 0.3161960978969115,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001250",
+                    "name": "Seizure",
+                    "score": 0.2956638837477614,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001866",
+                    "name": "ventral hernia",
+                    "score": 0.26734482738254617,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001263",
+                    "name": "Global developmental delay",
+                    "score": 0.2667853245469818,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0005116",
+                    "name": "Arterial tortuosity",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0004420",
+                    "name": "Arterial thrombosis",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002617",
+                    "name": "Vascular dilatation",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000271",
+                    "name": "Abnormality of the face",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000641",
+                    "name": "papillary thyroid carcinoma",
+                    "score": 0.20423906719513332,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000756",
+                    "name": "melanoma",
+                    "score": 0.19841246625266426,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.19502696655770477,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000222",
+                    "name": "acute myeloid leukemia",
+                    "score": 0.1925858015609208,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.1923428731279109,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006544",
+                    "name": "bladder transitional cell carcinoma",
+                    "score": 0.19042381291327154,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004986",
+                    "name": "urinary bladder carcinoma",
+                    "score": 0.19019074347472517,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.1892853357659176,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002272",
+                    "name": "reticulocyte amount",
+                    "score": 0.1892853357659176,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001071",
+                    "name": "lung carcinoma",
+                    "score": 0.18867954999076586,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000199",
+                    "name": "oral squamous cell carcinoma",
+                    "score": 0.18865290944290736,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000571",
+                    "name": "lung adenocarcinoma",
+                    "score": 0.18852905170358886,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000305",
+                    "name": "breast carcinoma",
+                    "score": 0.1884857258891979,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005543",
+                    "name": "glioma",
+                    "score": 0.18771833438537341,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000673",
+                    "name": "prostate adenocarcinoma",
+                    "score": 0.18745978247870024,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002529",
+                    "name": "skin squamous cell carcinoma",
+                    "score": 0.18682261654311674,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005184",
+                    "name": "pancreatic ductal adenocarcinoma",
+                    "score": 0.18677056096316427,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000365",
+                    "name": "colorectal adenocarcinoma",
+                    "score": 0.18676547157813686,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.18664809272284896,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001949",
+                    "name": "colon adenocarcinoma",
+                    "score": 0.1866378266157744,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000178",
+                    "name": "gastric carcinoma",
+                    "score": 0.18588443303174418,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000403",
+                    "name": "diffuse large B-cell lymphoma",
+                    "score": 0.1858473363710321,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005922",
+                    "name": "esophageal squamous cell carcinoma",
+                    "score": 0.1858062719427338,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000389",
+                    "name": "cutaneous melanoma",
+                    "score": 0.18571387697906264,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001469",
+                    "name": "Mantle cell lymphoma",
+                    "score": 0.18571387697906264,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001663",
+                    "name": "prostate carcinoma",
+                    "score": 0.18552908705172028,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000637",
+                    "name": "osteosarcoma",
+                    "score": 0.18529296658900507,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000095",
+                    "name": "chronic lymphocytic leukemia",
+                    "score": 0.18525190216070678,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000417",
+                    "name": "Ovarian Endometrioid Adenocarcinoma with Squamous Differentiation",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000233",
+                    "name": "Endometrial Endometrioid Adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003960",
+                    "name": "pulmonary large cell neuroendocrine carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006462",
+                    "name": "ovarian mucinous adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001642",
+                    "name": "lymphoid neoplasm",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003219",
+                    "name": "gastroesophageal junction adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000020",
+                    "name": "cecum adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001512",
+                    "name": "endometrial carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006318",
+                    "name": "breast ductal adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000171",
+                    "name": "Cervical Small Cell Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001972",
+                    "name": "undifferentiated pleomorphic sarcoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001471",
+                    "name": "Merkel cell skin cancer",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000702",
+                    "name": "small cell lung carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021123",
+                    "name": "Ewing sarcoma/peripheral primitive neuroectodermal tumor of bone",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002916",
+                    "name": "esophageal carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000349",
+                    "name": "clear cell renal carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002499",
+                    "name": "anaplastic astrocytoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000079",
+                    "name": "Ampulla of Vater Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000172",
+                    "name": "cervical squamous cell carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003193",
+                    "name": "bile duct adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002892",
+                    "name": "thyroid carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021047",
+                    "name": "breast phyllodes tumor",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006545",
+                    "name": "brain glioblastoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005631",
+                    "name": "rectal adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001968",
+                    "name": "soft tissue sarcoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000504",
+                    "name": "gastric intestinal type adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000058",
+                    "name": "nasopharyngeal squamous cell carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000098",
+                    "name": "Atypical Endometrial Hyperplasia",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000229",
+                    "name": "Eccrine Porocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001779",
+                    "name": "chronic myelomonocytic leukemia",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000238",
+                    "name": "Endometrial Serous Adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000157",
+                    "name": "Central Nervous System Lymphoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000268",
+                    "name": "Gastric Adenoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000592",
+                    "name": "Thyroid Gland Oncocytic Follicular Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000640",
+                    "name": "central nervous system primitive neuroectodermal neoplasm",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000503",
+                    "name": "gastric adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000143",
+                    "name": "Breast Carcinoma by Gene Expression Profile",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003032",
+                    "name": "anaplastic large cell lymphoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002917",
+                    "name": "ovarian serous adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004379",
+                    "name": "female breast carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000209",
+                    "name": "T-cell acute lymphoblastic leukemia",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000478",
+                    "name": "esophageal adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0045070",
+                    "name": "digestive system melanoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008550",
+                    "name": "Hepatobiliary Neoplasm",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000094",
+                    "name": "B-cell acute lymphoblastic leukemia",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000223",
+                    "name": "Duodenal Adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044925",
+                    "name": "oral cavity carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005540",
+                    "name": "bile duct carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018531",
+                    "name": "carcinoma of liver and intrahepatic biliary tract",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000439",
+                    "name": "Pancreatic Acinar Cell Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008515",
+                    "name": "nodular melanoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008509",
+                    "name": "lobular breast carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000183",
+                    "name": "Hodgkins lymphoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000129",
+                    "name": "Bladder Small Cell Neuroendocrine Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044785",
+                    "name": "desmoplastic melanoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003841",
+                    "name": "thyroid neoplasm",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005341",
+                    "name": "skin basal cell carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000708",
+                    "name": "squamous cell lung carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003453",
+                    "name": "conjunctival intraepithelial neoplasm",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003865",
+                    "name": "kidney neoplasm",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000262",
+                    "name": "Gallbladder Adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020638",
+                    "name": "superficial spreading melanoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000524",
+                    "name": "Signet Ring Cell Gastric Adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000294",
+                    "name": "HER2 Positive Breast Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001378",
+                    "name": "multiple myeloma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001249",
+                    "name": "Intellectual disability",
+                    "score": 0.18184405988459595,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001873",
+                    "name": "Thrombocytopenia",
+                    "score": 0.176323630772169,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0020066",
+                    "name": "Ehlers-Danlos syndrome",
+                    "score": 0.16476286781942318,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005207",
+                    "name": "congenital heart disease",
+                    "score": 0.1621481677117196,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001986",
+                    "name": "connective tissue disease",
+                    "score": 0.1514918498008029,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010701",
+                    "name": "mean reticulocyte volume",
+                    "score": 0.15142826861273406,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.15142826861273406,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.15142826861273406,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000252",
+                    "name": "Microcephaly",
+                    "score": 0.14003623629438505,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001149",
+                    "name": "microcephaly",
+                    "score": 0.13859244550676317,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019015",
+                    "name": "omphalocele",
+                    "score": 0.11937429306315869,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000202",
+                    "name": "Orofacial cleft",
+                    "score": 0.11881992328113164,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000365",
+                    "name": "Hearing impairment",
+                    "score": 0.11863513335378928,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_145",
+                    "name": "Hereditary breast and ovarian cancer syndrome",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001627",
+                    "name": "Abnormal heart morphology",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000062",
+                    "name": "Ambiguous genitalia",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001252",
+                    "name": "Hypotonia",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009709",
+                    "name": "myopathy, centronuclear, 2",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000358",
+                    "name": "orofacial cleft",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003582",
+                    "name": "hereditary breast ovarian cancer syndrome",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_1010117",
+                    "name": "sudden unexplained death in childhood",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001371",
+                    "name": "Flexion contracture",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002070",
+                    "name": "ventricular septal defect",
+                    "score": 0.1133038412888917,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002145",
+                    "name": "disorder of sexual differentiation",
+                    "score": 0.11299390751631028,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007947",
+                    "name": "Marfan syndrome",
+                    "score": 0.11287841381172131,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001666",
+                    "name": "aortic aneurysm",
+                    "score": 0.11196924736919694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004273",
+                    "name": "scoliosis",
+                    "score": 0.11124353626009523,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005562",
+                    "name": "hydronephrosis",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007522",
+                    "name": "Ehlers-Danlos syndrome, classic type",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010991",
+                    "name": "laterality defects, autosomal dominant",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000545",
+                    "name": "Myopia",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000164",
+                    "name": "Abnormality of the dentition",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003852",
+                    "name": "developmental disability",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_325706",
+                    "name": "Genetic 46,XY disorder of sex development",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0010864",
+                    "name": "Intellectual disability, severe",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001384",
+                    "name": "myopia",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001450",
+                    "name": "Wolff-Parkinson-White Syndrome",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000292",
+                    "name": "Hepatoblastoma",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000796",
+                    "name": "adrenal cortex carcinoma",
+                    "score": 0.10114979712330231,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006352",
+                    "name": "laryngeal squamous cell carcinoma",
+                    "score": 0.1007120144470628,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.09977314374993107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.09818776748988425,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000272",
+                    "name": "astrocytoma",
+                    "score": 0.09733809422758333,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000307",
+                    "name": "Invasive Breast Carcinoma",
+                    "score": 0.09465350722758195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002618",
+                    "name": "pancreatic carcinoma",
+                    "score": 0.09369812201906294,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000045",
+                    "name": "pancreatic neuroendocrine tumor",
+                    "score": 0.0933189133078872,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000254",
+                    "name": "Fibroadenoma",
+                    "score": 0.0933189133078872,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004288",
+                    "name": "colonic neoplasm",
+                    "score": 0.09285693848953132,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019471",
+                    "name": "adult T-cell leukemia/lymphoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003978",
+                    "name": "colon small cell neuroendocrine carcinoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000266",
+                    "name": "Gallbladder Small Cell Neuroendocrine Carcinoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000249",
+                    "name": "Extramammary Paget Disease",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0023283",
+                    "name": "ovarian granulosa cell tumor",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019465",
+                    "name": "nodal marginal zone B-cell lymphoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003050",
+                    "name": "large cell lung carcinoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019472",
+                    "name": "extranodal nasal NK/T cell lymphoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010795",
+                    "name": "oncocytic neoplasm",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000479",
+                    "name": "Placental Choriocarcinoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024662",
+                    "name": "colorectal tubulovillous adenoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002579",
+                    "name": "orbit embryonal rhabdomyosarcoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011719",
+                    "name": "gastrointestinal stromal tumor",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000542",
+                    "name": "Solid Pseudopapillary Neoplasm of the Pancreas",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000407",
+                    "name": "Olfactory Neuroblastoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019004",
+                    "name": "kidney Wilms tumor",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000607",
+                    "name": "Undifferentiated Pancreatic Carcinoma with Osteoclast-Like Giant Cells",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019469",
+                    "name": "T-cell large granular lymphocyte leukemia",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000265",
+                    "name": "Gallbladder Biliary Intraepithelial Neoplasia",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000233",
+                    "name": "adenosquamous lung carcinoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000220",
+                    "name": "acute lymphoblastic leukemia",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000544",
+                    "name": "mucosal melanoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000539",
+                    "name": "Small Intestinal Tubulovillous Adenoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000505",
+                    "name": "Rectal Tubulovillous Adenoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000597",
+                    "name": "Tonsillar Squamous Cell Carcinoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003438",
+                    "name": "combined small cell lung carcinoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000382",
+                    "name": "Mixed Lobular and Ductal Breast Carcinoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019460",
+                    "name": "acute leukemia of ambiguous lineage",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003175",
+                    "name": "salivary gland adenoid cystic carcinoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001192",
+                    "name": "esophageal melanoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008380",
+                    "name": "retinoblastoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044903",
+                    "name": "myelofibrosis",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000101",
+                    "name": "Atypical Meningioma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000504",
+                    "name": "Rectal Tubular Adenoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015686",
+                    "name": "primary peritoneal carcinoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000640",
+                    "name": "papillary renal cell carcinoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000437",
+                    "name": "embryonal rhabdomyosarcoma",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.08536862505895405,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008315",
+                    "name": "prostate cancer",
+                    "score": 0.08183903042946991,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009623",
+                    "name": "Nijmegen breakage syndrome",
+                    "score": 0.07299202130022861,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.06892193779508436,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005221",
+                    "name": "cholangiocarcinoma",
+                    "score": 0.06353693668454498,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008453",
+                    "name": "calf circumference measurement",
+                    "score": 0.06301336522374165,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004126",
+                    "name": "Adie syndrome",
+                    "score": 0.05795196911383468,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_860",
+                    "name": "Congenitally uncorrected transposition of the great arteries",
+                    "score": 0.0576137522162628,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859222",
+                    "name": "heterotaxy, visceral, 12, autosomal",
+                    "score": 0.05752530970381534,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_88632",
+                    "name": "Familial ocular anterior segment mesenchymal dysgenesis",
+                    "score": 0.056987571015249074,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007629",
+                    "name": "hemoglobin A1 measurement",
+                    "score": 0.05591883566340426,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010997",
+                    "name": "supranuclear palsy, progressive, 1",
+                    "score": 0.05541644598855612,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017574",
+                    "name": "chronic intestinal pseudoobstruction",
+                    "score": 0.05497253951865149,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009081",
+                    "name": "Heterotaxia",
+                    "score": 0.05338987909626458,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001267",
+                    "name": "Aortic Coarctation",
+                    "score": 0.053067971334176324,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013463",
+                    "name": "congenital heart defects, multiple types, 6",
+                    "score": 0.05248937353945328,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007443",
+                    "name": "congenital unilateral hypoplasia of depressor anguli oris",
+                    "score": 0.05188675305417573,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018923",
+                    "name": "22q11.2 deletion syndrome",
+                    "score": 0.05188675305417573,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014344",
+                    "name": "congenital heart defects, multiple types, 4",
+                    "score": 0.05016307367635457,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "32299270",
+                    "title": "FLNA variants associated with disorders of platelet number or function.",
+                    "abstract": "",
+                    "year": "2020 Nov 16",
+                    "source": "genomics_england"
+                },
+                {
+                    "pmid": "29449050",
+                    "title": "A novel truncating mutation in FLNA causes periventricular nodular heterotopia, Ehlers-Danlos-like collagenopathy and macrothrombocytopenia.",
+                    "abstract": "",
+                    "year": "2018 Jun",
+                    "source": "genomics_england"
+                },
+                {
+                    "pmid": "21960593",
+                    "title": "Thrombocytopenia resulting from mutations in filamin A can be expressed as an isolated syndrome.",
+                    "abstract": "",
+                    "year": "2011 Nov 24",
+                    "source": "genomics_england"
+                },
+                {
+                    "pmid": "30602618",
+                    "title": "Disrupted filamin A/\u03b1(IIb)\u03b2(3) interaction induces macrothrombocytopenia by increasing RhoA activity.",
+                    "abstract": "",
+                    "year": "2019 Apr 18",
+                    "source": "genomics_england"
+                },
+                {
+                    "pmid": "16684786",
+                    "title": "Periventricular heterotopia: phenotypic heterogeneity and correlation with Filamin A mutations.",
+                    "abstract": "",
+                    "year": "2006 Jul",
+                    "source": "genomics_england"
+                },
+                {
+                    "pmid": "31471375",
+                    "title": "Filamin A: key actor in platelet biology.",
+                    "abstract": "",
+                    "year": "2019 Oct 17",
+                    "source": "genomics_england"
+                },
+                {
+                    "pmid": "21652675",
+                    "title": "FlnA-null megakaryocytes prematurely release large and fragile platelets that circulate poorly.",
+                    "abstract": "",
+                    "year": "2011 Aug 25",
+                    "source": "genomics_england"
+                },
+                {
+                    "pmid": "37538498",
+                    "title": "A novel association between platelet filamin A and soluble N-ethylmaleimide sensitive factor attachment proteins regulates granule secretion.",
+                    "abstract": "",
+                    "year": "2023 May",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "20844545",
+                    "title": "FLNA p.V528M substitution is neither associated with bilateral periventricular nodular heterotopia nor with macrothrombocytopenia.",
+                    "abstract": "",
+                    "year": "2010 Dec",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "28134622",
+                    "title": "Mutations in tropomyosin 4 underlie a rare form of human macrothrombocytopenia.",
+                    "abstract": "",
+                    "year": "2017 Mar 1",
+                    "source": "europepmc"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "Macrothrombocytopenia\nThrombocytopenia",
+                "input_tokens": 2553,
+                "output_tokens": 20
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.5400644599272504,
+        "raw_response": "# Analysis\n\n## Step-by-step evaluation:\n\n1. **Relevance check**: All papers mentioning FLNA and platelets are directly relevant. Papers about FLNA in other tissues (brain, heart, etc.) without platelet involvement are excluded unless they provide mechanistic insight.\n\n2. **Evidence type assessment**:\n   - Multiple human studies document FLNA mutations causing platelet abnormalities (macrothrombocytopenia, altered platelet function)\n   - Extensive mechanistic studies in human platelets and patient samples\n   - Animal models (mouse) provide functional validation\n   - Clinical case reports and functional analyses in human patients\n\n3. **Category determination**:\n   - **Human genetic evidence**: Multiple papers report FLNA mutations in patients with platelet phenotypes (macrothrombocytopenia, altered function, Bernard-Soulier-like syndrome)\n   - **Mechanistic evidence**: Numerous studies demonstrate FLNA's role in platelet biogenesis, apoptosis, integrin activation, and signaling\n   - **Replication**: Multiple independent studies confirm the association across different FLNA mutations and platelet functions\n   - **Causality**: Loss-of-function mutations consistently produce platelet defects; gain-of-function mutations alter platelet activation\n\n4. **Verdict**: This meets criteria for **Established** because:\n   - Multiple credible human studies document FLNA variants causing platelet phenotypes\n   - Clear mechanistic understanding of how FLNA regulates platelet production and function\n   - Consistent replication across different patient cohorts and functional assays\n   - Strong evidence of causality, not mere association\n\n<response>\n  <verdict>Established</verdict>\n  <justification>Multiple human genetic and functional studies demonstrate that FLNA variants cause platelet abnormalities, including macrothrombocytopenia, altered platelet morphology, and impaired platelet function. Loss-of-function FLNA mutations consistently produce defects in platelet biogenesis, integrin activation, and signaling, while gain-of-function mutations enhance platelet activation. Extensive mechanistic studies in human platelets and patient samples, combined with replicated clinical observations across independent cohorts, establish a clear causal relationship between FLNA variation and platelet phenotypes.</justification>\n  <pmids>\n    <pmid>37922495</pmid>\n    <pmid>31471375</pmid>\n    <pmid>20713593</pmid>\n    <pmid>21652675</pmid>\n    <pmid>36239738</pmid>\n    <pmid>36605989</pmid>\n    <pmid>23117662</pmid>\n    <pmid>28428218</pmid>\n    <pmid>26133172</pmid>\n    <pmid>39189664</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "36239738",
+            "37922495",
+            "31471375",
+            "22372530",
+            "37678551",
+            "20713593",
+            "36605989",
+            "40208200",
+            "21652675",
+            "25838348",
+            "35156755",
+            "36006037",
+            "16293600",
+            "37538498",
+            "26133172",
+            "23117662",
+            "39189664",
+            "17469336",
+            "28428218",
+            "21960593",
+            "29284605",
+            "40663090",
+            "29449050",
+            "41226816",
+            "38733546",
+            "20844545",
+            "11321530",
+            "9651345",
+            "9006936",
+            "38612920",
+            "20301392",
+            "23934111",
+            "36170835",
+            "20301299",
+            "20301567",
+            "35345263",
+            "36001550",
+            "37879141",
+            "36873395",
+            "32615329",
+            "40613361",
+            "37886851",
+            "40937850",
+            "35414575",
+            "38404628",
+            "36372407",
+            "39510553",
+            "33143682",
+            "25873011"
+        ]
+    }
+}

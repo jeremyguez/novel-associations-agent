@@ -1,0 +1,919 @@
+{
+    "gene_name": "TAOK1",
+    "phenotype": "mean platelet volume",
+    "synonyms": [
+        "MPV",
+        "mean platelet size",
+        "average platelet volume",
+        "platelet volume mean",
+        "platelet mean volume"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "19110211",
+            "title": "A genome-wide association study identifies three loci associated with mean platelet volume.",
+            "pubdate": "2009 Jan",
+            "abstract": "Mean platelet volume (MPV) is increased in myocardial and cerebral infarction and is an independent and strong predictor for postevent morbidity and mortality. We conducted a genome-wide association study (GWAS), the KORA (Kooperative Gesundheitsforschung in der Region Augsburg) F3 500K study, and found MPV to be strongly associated with three common single-nucleotide polymorphisms (SNPs): rs7961894 located within intron 3 of WDR66 on chromosome 12q24.31, rs12485738 upstream of the ARHGEF3 on chromosome 3p13-p21, and rs2138852 located upstream of TAOK1 on chromosome 17q11.2. We replicated all three SNPs in another GWAS from the UK and in two population-based samples from Germany. In a combined analysis including 10,048 subjects, the SNPs had p values of 7.24 x 10(-48) for rs7961894, 3.81 x 10(-27) for rs12485738, and 7.19 x 10(-28) for rs2138852. These three quantitative trait loci together accounted for 4%-5% of the variance in MPV. In-depth sequence analysis of WDR66 in 382 samples from the extremes revealed 20 new variants and a haplotype with three coding SNPs and one SNP at the transcription start site associated with MPV (p = 6.8 x 10(-5)). In addition, expression analysis indicated a direct correlation of WDR66 transcripts and MPV. These findings may not only enhance our understanding of platelet activation and function, but may also provide a focus for several novel research avenues."
+        },
+        {
+            "pmid": "39737487",
+            "title": "Expanding the phenotype and genotype spectrum of TAOK1 neurodevelopmental disorder and delineating TAOK2 neurodevelopmental disorder.",
+            "pubdate": "2025 Mar",
+            "abstract": "The thousand and one kinase (TAOK) proteins are a group of serine/threonine-protein kinases involved in signaling pathways, cytoskeleton regulation, and neuronal development. TAOK1 variants are associated with a neurodevelopmental disorder (NDD) characterized by distinctive facial features, hypotonia, and feeding difficulties. TAOK2 variants have been reported to be associated with autism and early-onset obesity. However, a distinct TAOK2-NDD has not yet been delineated."
+        },
+        {
+            "pmid": "38296634",
+            "title": "ZNF142 mutation causes sex-dependent neurologic disorder.",
+            "pubdate": "2024 May 21",
+            "abstract": "Sex-specific predilection in neurological diseases caused by mutations in autosomal genes is a phenomenon whose molecular basis is poorly understood. We studied females of consanguineous Bedouin kindred presenting with severe global developmental delay and epilepsy."
+        },
+        {
+            "pmid": "40552535",
+            "title": "Ciliary biology intersects autism and congenital heart disease.",
+            "pubdate": "2025 Jun 15",
+            "abstract": "Autism spectrum disorder (ASD) and congenital heart disease (CHD) frequently co-occur, yet the underlying molecular mechanisms of this comorbidity remain unknown. Given that children with CHD are identified as newborns, understanding which CHD variants are associated with autism could help select individuals for early intervention. Autism gene perturbations commonly dysregulate neural progenitor cell (NPC) biology, so we hypothesized that CHD genes disrupting neurogenesis are more likely to increase ASD risk. Therefore, we performed an in vitro pooled CRISPR interference screen to identify CHD genes disrupting NPC biology and identified 45 CHD genes. A cluster of ASD and CHD genes are enriched for ciliary biology, and perturbing any one of seven such genes (CEP290, CHD4, KMT2E, NSD1, OFD1, RFX3 and TAOK1) impairs primary cilia formation in vitro. In vivo investigation of TAOK1 in Xenopus tropicalis reveals a role in motile cilia formation and heart development, supporting its prediction as a CHD gene. Together, our findings highlight a set of CHD genes that may carry risk for ASD and underscore the role of cilia in shared ASD and CHD biology."
+        },
+        {
+            "pmid": "36595571",
+            "title": "Neurodevelopmental disorder-associated mutations in TAOK1 reveal its function as a plasma membrane remodeling kinase.",
+            "pubdate": "2023 Jan 3",
+            "abstract": "Mutations in TAOK1, which encodes a serine-threonine kinase, are associated with both autism spectrum disorder (ASD) and neurodevelopmental delay (NDD). Here, we investigated the molecular function of this evolutionarily conserved kinase and the mechanisms through which TAOK1 mutations may lead to neuropathology. We found that TAOK1 was abundant in neurons in the mammalian brain and remodeled the neuronal plasma membrane through direct association with phosphoinositides. Our characterization of four NDD-associated TAOK1 mutations revealed that these mutants were catalytically inactive and were aberrantly trapped in a membrane-bound state, which induced abnormal membrane protrusions. Expression of these TAOK1 mutants in cultured mouse hippocampal neurons led to abnormal growth of the dendritic arbor. The coiled-coil region carboxyl-terminal to the kinase domain was predicted to fold into a triple helix, and this region directly bound phospholipids and was required for both membrane association and induction of aberrant protrusions. Autophosphorylation of threonine-440 and threonine-443 in the triple-helical region by the kinase domain blocked the plasma membrane association of TAOK1. These findings define TAOK1 as a plasma membrane remodeling kinase and reveal the underlying mechanisms through which TAOK1 dysfunction may lead to neurodevelopmental disorders."
+        },
+        {
+            "pmid": "35091509",
+            "title": "Inherited and de novo variants extend the etiology of TAOK1-associated neurodevelopmental disorder.",
+            "pubdate": "2022 Feb",
+            "abstract": "Alterations in the TAOK1 gene have recently emerged as the cause of developmental delay with or without intellectual impairment or behavioral abnormalities (MIM # 619575). The 32 cases currently described in the literature have predominantly de novo alterations in TAOK1 and a wide spectrum of neurodevelopmental abnormalities. Here, we report four patients with novel pathogenic TAOK1 variants identified by research genome sequencing, clinical exome sequencing, and international matchmaking. The overlapping clinical features of our patients are consistent with the emerging core phenotype of TAOK1-associated syndrome: facial dysmorphism, feeding difficulties, global developmental delay, joint laxity, and hypotonia. However, behavioral abnormalities and gastrointestinal issues are more common in our cohort than previously reported. Two patients have de novo TAOK1 variants (one missense, one splice site) consistent with most known alterations in this gene. However, we also report the first sibling pair who both inherited a TAOK1 frameshift variant from a mildly affected mother. Our findings suggest that incomplete penetrance and variable expressivity are relatively common in TAOK1-associated syndrome, which holds important implications for clinical genetic testing."
+        },
+        {
+            "pmid": "29400705",
+            "title": "TAOK1 negatively regulates IL-17-mediated signaling and inflammation.",
+            "pubdate": "2018 Aug",
+            "abstract": "Interleukin 17 (IL-17) is an important cytokine that can induce tissue inflammation and is involved in the pathogenesis of numerous autoimmune diseases. However, the regulation of its signaling transduction has not been well described. In this study, we report that thousand and one kinase 1 (TAOK1) functions as a negative regulator of IL-17-mediated signal transduction and inflammation. TAOK1 knockdown promotes IL-17-induced cytokine and chemokine expression and the activation of mitogen-activated protein kinases and nuclear factor-\u03baB. We further demonstrate that TAOK1 interacts with IL-17 receptor A (IL-17RA) independent of its kinase activity, and TAOK1 dose-dependently prevents the formation of the IL-17R-Act1 (nuclear factor activator 1, also known as tumor necrosis factor receptor-associated factor 3 interacting protein 2) complex. Consistent with this, TAOK1 deficiency exacerbates colitis in the 2,4,6-trinitrobenzenesulfonic acid)-induced experimental model of inflammatory bowel disease, likely by its promotion of the IL-17-mediated signaling pathway. TAOK1 expression is decreased in the colons of ulcerative colitis patients. In conclusion, these findings suggest that TAOK1 is involved in the development of IL-17-related autoimmune disorders."
+        },
+        {
+            "pmid": "36158126",
+            "title": "TAOK1 Promotes Proliferation and Invasion of Non-Small-Cell Lung Cancer Cells by Inhibition of WWC1.",
+            "pubdate": "2022",
+            "abstract": "For patients with advanced non-small-cell lung cancer (NSCLC), targeted therapy significantly improves the therapeutic effect of NSCLC patients. With the development of molecular targeted therapy, more and more NSCLC-related genes have been found. Thousand and one amino-acid kinase 1 (TAOK1) has been identified as a potential target for drug research in various cancers. The main objective of this study was to explore the expression and function of TAOK1 in NSCLC."
+        },
+        {
+            "pmid": "36930872",
+            "title": "Silencing of STE20-type kinase TAOK1 confers protection against hepatocellular lipotoxicity through metabolic rewiring.",
+            "pubdate": "2023 Apr 1",
+            "abstract": "NAFLD has become the leading cause of chronic liver disease worldwide afflicting about one quarter of the adult population. NASH is a severe subtype of NAFLD, which in addition to hepatic steatosis connotes liver inflammation and hepatocyte ballooning. In light of the exponentially increasing prevalence of NAFLD, it is imperative to gain a better understanding of its molecular pathogenesis. The aim of this study was to examine the potential role of STE20-type kinase TAOK1 -a hepatocellular lipid droplet-associated protein-in the regulation of liver lipotoxicity and NAFLD etiology."
+        },
+        {
+            "pmid": "40339965",
+            "title": "The potential of TAOK1 as a new therapeutic target for the treatment of cancer cachexia-associated muscle atrophy.",
+            "pubdate": "2025 Jun",
+            "abstract": "Cancer cachexia, a multifactorial metabolic syndrome impacts 50-80\u202f% cancer patients, is mainly characterized by skeletal muscle atrophy. In this study, we demonstrated that the thousand-and-one amino acid kinase 1 (TAOK1) was activated in both C2C12 myotubes treated with simulated cancer cachexia injuries as well as in muscle tissues of mice inoculated with various types of tumor cells. Results of phosphoproteomic analysis also showed the increase in phosphorylation of TAOK1 in myotubes induced by simulated cancer cachexia injuries. Knockdown of TAOK1 in C2C12 myoblasts resulted in resistance to cancer cachexia-associated myotube atrophy. Comparing the protein expression profiles of C2C12-TAOK1-KO myotubes and that of control myotubes using proteomic analysis found that, TAOK1 knockout resulted in increased expression of muscle-related proteins and decreased expression of proteins related to MAPK pathway and ubiquitin-proteasome system (UPS). Results of Western blotting analysis confirmed the involvement of TAOK1/MAPK/FoxO3/UPS pathway in cancer cachexia-associated myotube atrophy, and suggested that TAOK1 knockout could ameliorate increased protein degradation but not decreased protein synthesis under cancer cachexia. CP43, a synthesized TAOK1 inhibitor, could ameliorate both in vitro myotube atrophy of C2C12 myotubes under simulated cancer cachexia injuries as well as in vivo muscle atrophy of cancer cachexia mice inoculating with C26 colon tumor cells. In conclusion, our study provides evidence that TAOK1 plays critical roles in activation of protein degradation under cancer cachexia thus targeting TAOK1 might be a potential therapy strategy for treatment of cancer cachexia-associated muscle atrophy."
+        },
+        {
+            "pmid": "37230852",
+            "title": "Activity-dependent membrane sculpting deficits in TAOK1-linked neurodevelopmental disease.",
+            "pubdate": "2023 Aug",
+            "abstract": "A recent study by Beeman et al. exploring disease-related missense mutations in TAOK1 revealed a self-regulating association of the kinase with the plasma membrane that is critical for neuronal morphogenesis. Using a combination of in vitro approaches and elegant in silico modeling, the authors describe an aberrant membrane protrusions phenotype in kinase-deficient mutants reminiscent of TAOK2's indirect regulation of neuronal morphology, thus providing a converging patho-mechanism across several neurodevelopmental disorders."
+        },
+        {
+            "pmid": "38318288",
+            "title": "The value of genome-wide analysis in craniosynostosis.",
+            "pubdate": "2023",
+            "abstract": "Background: This study assessed the diagnostic yield of high-throughput sequencing methods in a cohort of craniosynostosis (CS) patients not presenting causal variants identified through previous targeted analysis. Methods: Whole-genome or whole-exome sequencing (WGS/WES) was performed in a cohort of 59 patients (from 57 families) assessed by retrospective phenotyping as having syndromic or nonsyndromic CS. Results: A syndromic form was identified in 51% of the unrelated cases. A genetic cause was identified in 38% of syndromic cases, with novel variants detected in FGFR2 (a rare Alu insertion), TWIST1, TCF12, KIAA0586, HDAC9, FOXP1, and NSD2. Additionally, we report two patients with rare recurrent variants in KAT6A and YY1 as well as two patients with structural genomic aberrations: one with a 22q13 duplication and one with a complex rearrangement involving chromosome 2 (2p25 duplication including SOX11 and deletion of 2q22). Moreover, we identified potentially relevant variants in 87% of the remaining families with no previously detected causal variants, including novel variants in ADAMTSL4, ASH1L, ATRX, C2CD3, CHD5, ERF, H4C5, IFT122, IFT140, KDM6B, KMT2D, LTBP1, MAP3K7, NOTCH2, NSD1, SOS1, SPRY1, POLR2A, PRRX1, RECQL4, TAB2, TAOK1, TET3, TGFBR1, TCF20, and ZBTB20. Conclusion: These results confirm WGS/WES as a powerful diagnostic tool capable of either targeted in silico or broad genomic analysis depending on phenotypic presentation (e.g., classical or unusual forms of syndromic CS)."
+        },
+        {
+            "pmid": "39726311",
+            "title": "Protective Role of TAOK1-CDC20 Axis in Atherosclerosis: Modulation of Endothelial Apoptosis and Senescence.",
+            "pubdate": "2024 Dec",
+            "abstract": "Atherosclerosis, a chronic inflammatory condition characterized by the accumulation of lipid and fibrous elements in the arterial wall, is a major contributor to cardiovascular disease. This study aimed to investigate the regulation of apoptosis and cellular aging in human umbilical vein endothelial cells by Thousand and One Amino Acid Kinase 1 (TAOK1) via Cell division cycle 20 (CDC20) in the context of atherosclerosis."
+        },
+        {
+            "pmid": "40281224",
+            "title": "Epigenetic markers of disease risk and psychotherapy response in anxiety disorders -\u00a0a longitudinal analysis of the DNA methylome.",
+            "pubdate": "2025 Oct",
+            "abstract": "Epigenetic mechanisms such as DNA methylation are hypothesized to play a pivotal role in the pathogenesis of anxiety disorders and to predict as well as relate to treatment response. An epigenome-wide association study (EWAS) (Illumina MethylationEPIC BeadChip) was performed at baseline (BL), post-treatment (POST) and 6-month follow-up (FU) in the so far largest longitudinal sample of patients with anxiety disorders (N\u2009=\u2009415) treated with exposure-based cognitive behavioral therapy (CBT), and in 315 healthy controls. Independent of comorbidity with depression, anxiety disorders were significantly (p\u2009\u2264\u20096.409E-08) associated with altered DNA methylation at 148 CpGs partly mapping to genes previously implicated in processes related to anxiety, brain disorders, learning or plasticity (e.g., GABBR2, GABRD, GAST, IL12RB2, LINC00293, LOC101928626, MFGE8, NOTCH4, PTPRN2, RIMBP2, SPTBN1) or in a recent cross-anxiety disorders EWAS (TAOK1) after pre-processing and quality control (N\u2009=\u2009378 vs. N\u2009=\u2009295). Furthermore, BL DNA methylation at seven and three CpGs, respectively, was suggestively (p\u2009<\u20091E-5) associated with treatment response at POST (ABCA7, ADRA2C, LTBR, RPSAP52, SH3RF3, SLC47A2, ZNF251) and FU (ADGRD1, PRSS58, USP47). Finally, suggestive evidence for dynamic epigenome-wide DNA methylation changes along with CBT response emerged at four CpGs from BL to FU (ADIPOR2, EIF3B, OCA2, TMCC1). The identification of epigenetic biomarkers may eventually aid in developing environment-based preventive strategies aimed at increasing resilience by providing deeper molecular insights into the mechanisms underlying anxiety disorders. Defining epigenetic signatures as predictors or key mechanisms in exposure-based interventions could pave the way for more targeted and personalized treatments for anxiety disorders."
+        },
+        {
+            "pmid": "31230721",
+            "title": "De Novo Variants in TAOK1 Cause Neurodevelopmental Disorders.",
+            "pubdate": "2019 Jul 3",
+            "abstract": "De novo variants represent a significant cause of neurodevelopmental delay and intellectual disability. A genetic basis can be identified in only half of individuals who have neurodevelopmental disorders (NDDs); this indicates that additional causes need to be elucidated. We compared the frequency of de novo variants in patient-parent trios with (n = 2,030) versus without (n = 2,755) NDDs. We identified de novo variants in TAOK1 (thousand and one [TAO] amino acid kinase 1), which encodes the serine/threonine-protein kinase TAO1, in three individuals with NDDs but not in persons who did not have NDDs. Through further screening and the use of GeneMatcher, five additional individuals with NDDs were found to have de novo variants. All eight variants were absent from gnomAD (Genome Aggregation Database). The variant carriers shared a non-specific phenotype of developmental delay, and six individuals had additional muscular hypotonia. We established a fibroblast line of one mutation carrier, and we demonstrated that reduced mRNA levels of TAOK1 could be increased upon cycloheximide treatment. These results indicate nonsense-mediated mRNA decay. Further, there was neither detectable phosphorylated TAO1 kinase nor phosphorylated tau in these cells, and mitochondrial morphology was altered. Knockdown of the ortholog gene Tao1 (Tao, CG14217) in Drosophila resulted in delayed early development. The majority of the Tao1-knockdown flies did not survive beyond the third instar larval stage. When compared to control flies, Tao1 knockdown flies revealed changed morphology of the ventral nerve cord and the neuromuscular junctions as well as a decreased number of endings (boutons). Furthermore, mitochondria in mutant flies showed altered distribution and decreased size in axons of motor neurons. Thus, we provide compelling evidence that de novo variants in TAOK1 cause NDDs."
+        },
+        {
+            "pmid": "35928450",
+            "title": "Paternal De Novo Variant of TAOK1 in a Fetus With Structural Brain Abnormalities.",
+            "pubdate": "2022",
+            "abstract": "A dilated lateral ventricle is a relatively common finding on prenatal ultrasound, and the causes are complex. We aimed to explore the etiology of a fetus with a dilated lateral ventricle. Trio whole-exome sequencing was performed to detect causative variants. A de novo variant of TAOK1 (NM_020791.2: c.227A>G) was detected in the proband and evaluated for potential functional impacts using a variety of prediction tools. Droplet digital polymerase chain reaction was used to exclude the parental mosaicism and to verify the phasing of the de novo variant. Based on peripheral blood analysis, the parents did not exhibit mosaicism at this site, and the de novo variant was paternally derived. Here, we describe a fetus with a de novo likely pathogenic variant of TAOK1 who had a dilated lateral ventricle and a series of particular phenotypes. This case expands the clinical spectrum of TAOK1-associated disorders. We propose a method for solving genetic disorders in which the responsible genes have not yet gone through ClinGen curation, particularly for prenatal cases."
+        },
+        {
+            "pmid": "35035705",
+            "title": "MiR-200c-3p affects cochlear hair cells damaged by oxidative stress via modulating Taok1 expression.",
+            "pubdate": "2021",
+            "abstract": "The aim of this study was to elucidate the role of miR-200c-3p in cochlear hair cells injured by oxidative stress (OS) and the underlying mechanisms."
+        },
+        {
+            "pmid": "39072584",
+            "title": "Appraising non-linear association between pre-diagnostic platelet counts and cancer survival outcomes: observational and genetic analysis.",
+            "pubdate": "2024 Dec",
+            "abstract": "Previous studies have reported inconsistent associations between platelet count (PLT) and cancer survival. However, whether there is linear causal effect merits in-depth investigations. We conducted a cohort study using the UK Biobank and a two-sample Mendelian randomization (MR) analysis. PLT levels were measured prior to cancer diagnosis. We adopted overall survival (OS) as the primary outcome. Cox models were utilized to estimate the effects of PLTs on survival outcomes at multiple lag times for cancer diagnosis. We employed 34 genetic variants as PLT proxies for MR analysis. Linear and non-linear effects were modeled. Prognostic effects of gene expression harboring the instrumental variants were also investigated. A total of 65\u2009471 cancer patients were included. We identified a significant association between elevated PLTs (per 100\u2009\u00d7\u2009109/L) and inferior OS (HR: 1.07; 95% CI: 1.04-1.10; p\u2009<\u2009.001). Similar significant associations were observed for several cancer types. We further observed a U-shaped relationship between PLTs and cancer survival (p\u2009<\u2009.001). Our MR analysis found null evidence to support a causal association between PLTs and overall cancer survival (HR: 1.000; 95% CI: 0.998-1.001; p\u2009=\u2009.678), although non-linear MR analysis unveiled a potential greater detrimental effect at lower PLT range. Expression of eleven PLT-related genes were associated with cancer survival. Early detection of escalated PLTs indicated possible occult cancer development and inferior subsequent survival outcomes. The observed associations could potentially be non-linear. However, PLT is less likely to be a promising therapeutic target."
+        },
+        {
+            "pmid": "35012443",
+            "title": "Genome-wide association studies for immunoglobulin concentrations in colostrum and serum in Chinese Holstein.",
+            "pubdate": "2022 Jan 10",
+            "abstract": "The early death and health problems of calves caused substantial economic losses in the dairy industry. As the immune system of neonates has not been fully developed, the absorption of maternal immunoglobulin (Ig) from colostrum is essential in protecting newborn calves against common disease organisms in their early life. The overwhelming majority of Ig in bovine whey is transported from the serum. Therefore, Ig concentration in the colostrum and serum of dairy cows are critical traits when estimating the potential disease resistance of its offspring."
+        },
+        {
+            "pmid": "31877307",
+            "title": "Human artificial chromosome (HAC) for measuring chromosome instability (CIN) and identification of genes required for proper chromosome transmission.",
+            "pubdate": "2020 Feb 15",
+            "abstract": "Chromosomal instability (CIN) is one of the characteristics of cancer inherent for tumor initiation and progression, which is defined as a persistent, high rate of gain/loss of whole chromosomes. In the vast majority of human tumors the molecular basis of CIN remains unknown. The development of a conceptually simple colony color sectoring assay that measures yeast artificial chromosome (YAC) loss provided a powerful genetic tool to assess the rate of chromosome mis-segregation and also identified 937 yeast genes involved in this process. Similarly, a human artificial chromosome (HAC)-based assay has been recently developed and applied to quantify chromosome mis-segregation events in human cells. This assay allowed identification of novel human CIN genes in the library of protein kinases. Among them are PINK1, TRIO, IRAK1, PNCK, and TAOK1. The HAC-based assay may be applied to screen siRNA, shRNA and CRISPR-based libraries to identify the complete spectrum of CIN genes. This will reveal new insights into mechanisms of chromosome segregation and may expedite the development of novel therapeutic strategies to target the CIN phenotype in cancer cells."
+        }
+    ],
+    "pubmed_pmids": [
+        "19110211",
+        "39737487",
+        "38296634",
+        "40552535",
+        "36595571",
+        "35091509",
+        "29400705",
+        "36158126",
+        "36930872",
+        "40339965",
+        "37230852",
+        "38318288",
+        "39726311",
+        "40281224",
+        "31230721",
+        "35928450",
+        "35035705",
+        "39072584",
+        "35012443",
+        "31877307"
+    ],
+    "llm_raw_response": "Let me analyze the evidence for a genetic association between TAOK1 and mean platelet volume (MPV).\n\n## Step-by-step analysis:\n\n1. **Direct evidence for TAOK1-MPV association:**\n   - PMID 19110211: A genome-wide association study (GWAS) in humans identifies rs2138852 located upstream of TAOK1 on chromosome 17q11.2 as significantly associated with MPV (p = 7.19 \u00d7 10\u207b\u00b2\u2078). This SNP was replicated in multiple cohorts with combined analysis of 10,048 subjects. The three loci together accounted for 4-5% of variance in MPV.\n\n2. **Nature of the evidence:**\n   - This is a human GWAS study with strong statistical significance and replication across multiple independent populations\n   - The association is well-established and quantified\n   - However, the paper does not provide mechanistic evidence that TAOK1 variants directly cause MPV changes\n\n3. **Other TAOK1 papers:**\n   - The remaining papers focus on TAOK1's roles in neurodevelopmental disorders, inflammation, cancer, muscle atrophy, and other conditions\n   - None of these papers mention or investigate mean platelet volume\n   - While some papers discuss TAOK1's biological functions, they do not connect to platelet biology or MPV\n\n4. **Classification decision:**\n   - The GWAS evidence (PMID 19110211) is strong, replicated, and in humans\n   - However, it shows genetic association (SNP near TAOK1) rather than definitive proof that TAOK1 variants cause MPV\n   - The association is credible and published in a major study, but lacks functional validation showing TAOK1 directly influences platelet volume\n   - This fits the \"Existing\" category: credible association reported but not definitively causal\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>A large genome-wide association study (PMID 19110211) identified a SNP (rs2138852) located upstream of TAOK1 on chromosome 17q11.2 as significantly associated with mean platelet volume (p = 7.19 \u00d7 10\u207b\u00b2\u2078) in a combined analysis of 10,048 subjects, with successful replication across multiple independent populations. This represents credible genetic evidence of association in humans. However, the evidence is limited to genetic association without mechanistic studies demonstrating that TAOK1 variants directly cause changes in platelet volume, and no other studies in the provided literature investigate or confirm this relationship.</justification>\n  <pmids>\n    <pmid>19110211</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "A large genome-wide association study (PMID 19110211) identified a SNP (rs2138852) located upstream of TAOK1 on chromosome 17q11.2 as significantly associated with mean platelet volume (p = 7.19 \u00d7 10\u207b\u00b2\u2078) in a combined analysis of 10,048 subjects, with successful replication across multiple independent populations. This represents credible genetic evidence of association in humans. However, the evidence is limited to genetic association without mechanistic studies demonstrating that TAOK1 variants directly cause changes in platelet volume, and no other studies in the provided literature investigate or confirm this relationship.",
+        "pmids": [
+            "19110211"
+        ]
+    },
+    "api_response": {
+        "gene_name": "TAOK1",
+        "gene_aliases": [
+            "FLJ14314",
+            "KIAA1361",
+            "TAO1",
+            "HKFC-B",
+            "PSK2",
+            "MAP3K16",
+            "MARKK",
+            "HTAOK1"
+        ],
+        "phenotype": "mean platelet volume",
+        "synonyms": [
+            "MPV",
+            "mean platelet size",
+            "average platelet volume",
+            "platelet volume mean",
+            "platelet mean volume"
+        ],
+        "verdict": "Existing",
+        "justification": "A large genome-wide association study (PMID 19110211) identified a SNP (rs2138852) located upstream of TAOK1 on chromosome 17q11.2 as significantly associated with mean platelet volume (p = 7.19 \u00d7 10\u207b\u00b2\u2078) in a combined analysis of 10,048 subjects, with successful replication across multiple independent populations. This represents credible genetic evidence of association in humans. However, the evidence is limited to genetic association without mechanistic studies demonstrating that TAOK1 variants directly cause changes in platelet volume, and no other studies in the provided literature investigate or confirm this relationship.",
+        "articles_found": 20,
+        "cited_articles": [
+            {
+                "pmid": "19110211",
+                "title": "A genome-wide association study identifies three loci associated with mean platelet volume.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19110211/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "27863252",
+                "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                "abstract": "",
+                "year": "2016 Nov 17",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38064665",
+                "title": "Genetic basis of pregnancy-associated decreased platelet counts and gestational thrombocytopenia.",
+                "abstract": "",
+                "year": "2024 Apr 11",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "22139419",
+                "title": "New gene functions in megakaryopoiesis and platelet formation.",
+                "abstract": "",
+                "year": "2011 Nov 30",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.013048999999999998,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.00124,
+                "total_cost": 0.002192
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006728,
+                "output_cost": 0.003165,
+                "total_cost": 0.009892999999999999
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000789,
+                "output_cost": 0.00017499999999999997,
+                "total_cost": 0.000964
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000160551",
+            "traits_count": 86,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_TAOK1_mean_platelet_volume.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0859199",
+                    "name": "developmental delay with or without intellectual impairment or behavioral abnormalities",
+                    "score": 0.7762772077542528,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.5559336480209734,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.5240953208954497,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010642",
+                    "name": "Neurodevelopmental disorder",
+                    "score": 0.5157197254419632,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001249",
+                    "name": "Intellectual disability",
+                    "score": 0.4628554222071629,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002561",
+                    "name": "lysosomal storage disease",
+                    "score": 0.46174003518143997,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020092",
+                    "name": "neuroinflammatory disorder",
+                    "score": 0.4503643362668068,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.44920577608523926,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.4483204068100044,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005180",
+                    "name": "Parkinson disease",
+                    "score": 0.44234733916007035,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005301",
+                    "name": "multiple sclerosis",
+                    "score": 0.4417929693780433,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.39566788302118816,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0015802",
+                    "name": "autosomal dominant non-syndromic intellectual disability",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000508",
+                    "name": "syndromic intellectual disability",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014699",
+                    "name": "intellectual disability, autosomal dominant 40",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.3640888266318988,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0012758",
+                    "name": "Neurodevelopmental delay",
+                    "score": 0.34664076562053037,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010260",
+                    "name": "global developmental delay with or without impaired intellectual development",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001263",
+                    "name": "Global developmental delay",
+                    "score": 0.3364813095098473,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.336426569055958,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004468",
+                    "name": "glucose measurement",
+                    "score": 0.3224458767487518,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.2978924411851219,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.29063210949518153,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.2846410113106686,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.2840442573183095,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004533",
+                    "name": "alkaline phosphatase measurement",
+                    "score": 0.2780456955454599,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.2712140904733948,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015496",
+                    "name": "macroglossia",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000271",
+                    "name": "Abnormality of the face",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0009237",
+                    "name": "Short 5th finger",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.24429043847223111,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045231",
+                    "name": "height growth attribute",
+                    "score": 0.24343462991856304,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007777",
+                    "name": "base metabolic rate measurement",
+                    "score": 0.24343462991856304,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009805",
+                    "name": "whole body water mass",
+                    "score": 0.23879537424101263,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000110",
+                    "name": "bone tissue density",
+                    "score": 0.23745780680497044,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004503",
+                    "name": "hematological measurement",
+                    "score": 0.23618437861255465,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0010576",
+                    "name": "liver fibrosis measurement",
+                    "score": 0.23201801665209887,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002272",
+                    "name": "reticulocyte amount",
+                    "score": 0.22799822799427616,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000941",
+                    "name": "frozen shoulder",
+                    "score": 0.22797450311027304,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007788",
+                    "name": "BMI-adjusted waist-hip ratio",
+                    "score": 0.22485811458372615,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.22448643850226627,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041143",
+                    "name": "level of cysteine-rich PDZ-binding protein in blood serum",
+                    "score": 0.22448643850226627,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008121",
+                    "name": "endothelin-converting enzyme 1 measurement",
+                    "score": 0.22448643850226627,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010701",
+                    "name": "mean reticulocyte volume",
+                    "score": 0.22202297304705312,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007789",
+                    "name": "BMI-adjusted waist circumference",
+                    "score": 0.2196012794686189,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022153",
+                    "name": "total lipids in medium VLDL",
+                    "score": 0.21337383060152162,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022154",
+                    "name": "phospholipids in medium VLDL measurement",
+                    "score": 0.21337383060152162,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0003179",
+                    "name": "platelet quantity",
+                    "score": 0.2090839580220795,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004302",
+                    "name": "anthropometric measurement",
+                    "score": 0.20685457612480693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004615",
+                    "name": "apolipoprotein B measurement",
+                    "score": 0.20627451599697563,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004784",
+                    "name": "self reported educational attainment",
+                    "score": 0.206055001273682,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008446",
+                    "name": "platelet-to-lymphocyte ratio",
+                    "score": 0.2008042901304902,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.19920906153256024,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004611",
+                    "name": "low density lipoprotein cholesterol measurement",
+                    "score": 0.19907482943454619,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004872",
+                    "name": "inflammatory biomarker measurement",
+                    "score": 0.1886261331451445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008111",
+                    "name": "diet measurement",
+                    "score": 0.1886261331451445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050036",
+                    "name": "entorhinal cortex volume",
+                    "score": 0.1886245470804758,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.18645667035555116,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006312",
+                    "name": "mitochondrial DNA measurement",
+                    "score": 0.18551781537475048,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004980",
+                    "name": "appendicular lean mass",
+                    "score": 0.18413173253350276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004517",
+                    "name": "arterial stiffness measurement",
+                    "score": 0.18413173253350276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803316",
+                    "name": "abdominal adipose tissue measurement",
+                    "score": 0.1743238170235225,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001022",
+                    "name": "low tension glaucoma",
+                    "score": 0.16526815876871664,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050151",
+                    "name": "proheparin-binding EGF-like growth factor  level",
+                    "score": 0.16294790035909226,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0800036",
+                    "name": "N6-acetyllysine measurement",
+                    "score": 0.15150054469854118,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004574",
+                    "name": "total cholesterol measurement",
+                    "score": 0.15087006329953243,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.14061356551126178,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005035",
+                    "name": "hippocampal volume",
+                    "score": 0.1344391589422787,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.1253776052630705,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016459",
+                    "name": "2q23.1 microdeletion syndrome",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003756",
+                    "name": "autism spectrum disorder",
+                    "score": 0.11656950157968156,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803544",
+                    "name": "immature platelet count",
+                    "score": 0.11035901848203047,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803541",
+                    "name": "immature platelet measurement",
+                    "score": 0.11035901848203047,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.10184388886346117,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.0947719899787349,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.09018483404274825,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.08512290040051525,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007984",
+                    "name": "platelet component distribution width",
+                    "score": 0.08479323657955759,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.08219772960432745,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005922",
+                    "name": "esophageal squamous cell carcinoma",
+                    "score": 0.07966499089870241,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.07509657325051648,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000763",
+                    "name": "viral disease",
+                    "score": 0.06490232892546345,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019200",
+                    "name": "retinitis pigmentosa",
+                    "score": 0.06193842646105952,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007629",
+                    "name": "hemoglobin A1 measurement",
+                    "score": 0.05675181149444539,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011060",
+                    "name": "early-onset non-syndromic cataract",
+                    "score": 0.05555316178968965,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_891",
+                    "name": "Familial exudative vitreoretinopathy",
+                    "score": 0.05390511692912973,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "27863252",
+                    "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                    "abstract": "",
+                    "year": "2016 Nov 17",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38064665",
+                    "title": "Genetic basis of pregnancy-associated decreased platelet counts and gestational thrombocytopenia.",
+                    "abstract": "",
+                    "year": "2024 Apr 11",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "22139419",
+                    "title": "New gene functions in megakaryopoiesis and platelet formation.",
+                    "abstract": "",
+                    "year": "2011 Nov 30",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "platelet volume\nRed cell distribution width\nhematological measurement\nmean reticulocyte volume\nimmature platelet measurement\nplatelet component distribution width",
+                "input_tokens": 789,
+                "output_tokens": 35
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.44920577608523926,
+        "raw_response": "Let me analyze the evidence for a genetic association between TAOK1 and mean platelet volume (MPV).\n\n## Step-by-step analysis:\n\n1. **Direct evidence for TAOK1-MPV association:**\n   - PMID 19110211: A genome-wide association study (GWAS) in humans identifies rs2138852 located upstream of TAOK1 on chromosome 17q11.2 as significantly associated with MPV (p = 7.19 \u00d7 10\u207b\u00b2\u2078). This SNP was replicated in multiple cohorts with combined analysis of 10,048 subjects. The three loci together accounted for 4-5% of variance in MPV.\n\n2. **Nature of the evidence:**\n   - This is a human GWAS study with strong statistical significance and replication across multiple independent populations\n   - The association is well-established and quantified\n   - However, the paper does not provide mechanistic evidence that TAOK1 variants directly cause MPV changes\n\n3. **Other TAOK1 papers:**\n   - The remaining papers focus on TAOK1's roles in neurodevelopmental disorders, inflammation, cancer, muscle atrophy, and other conditions\n   - None of these papers mention or investigate mean platelet volume\n   - While some papers discuss TAOK1's biological functions, they do not connect to platelet biology or MPV\n\n4. **Classification decision:**\n   - The GWAS evidence (PMID 19110211) is strong, replicated, and in humans\n   - However, it shows genetic association (SNP near TAOK1) rather than definitive proof that TAOK1 variants cause MPV\n   - The association is credible and published in a major study, but lacks functional validation showing TAOK1 directly influences platelet volume\n   - This fits the \"Existing\" category: credible association reported but not definitively causal\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>A large genome-wide association study (PMID 19110211) identified a SNP (rs2138852) located upstream of TAOK1 on chromosome 17q11.2 as significantly associated with mean platelet volume (p = 7.19 \u00d7 10\u207b\u00b2\u2078) in a combined analysis of 10,048 subjects, with successful replication across multiple independent populations. This represents credible genetic evidence of association in humans. However, the evidence is limited to genetic association without mechanistic studies demonstrating that TAOK1 variants directly cause changes in platelet volume, and no other studies in the provided literature investigate or confirm this relationship.</justification>\n  <pmids>\n    <pmid>19110211</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "19110211",
+            "39737487",
+            "38296634",
+            "40552535",
+            "36595571",
+            "35091509",
+            "29400705",
+            "36158126",
+            "36930872",
+            "40339965",
+            "37230852",
+            "38318288",
+            "39726311",
+            "40281224",
+            "31230721",
+            "35928450",
+            "35035705",
+            "39072584",
+            "35012443",
+            "31877307"
+        ]
+    }
+}

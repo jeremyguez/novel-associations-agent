@@ -1,0 +1,1468 @@
+{
+    "gene_name": "BAG3",
+    "phenotype": "Heart failure",
+    "synonyms": [
+        "HF",
+        "cardiac failure",
+        "congestive heart failure",
+        "CHF",
+        "myocardial failure",
+        "ventricular dysfunction",
+        "pump failure",
+        "cardiac insufficiency",
+        "ventricular failure",
+        "heart decompensation"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "34263412",
+            "title": "Dilated cardiomyopathy in the era of precision medicine: latest concepts and developments.",
+            "pubdate": "2022 Jul",
+            "abstract": "Dilated cardiomyopathy (DCM) is an umbrella term entailing a wide variety of genetic and non-genetic etiologies, leading to left ventricular systolic dysfunction and dilatation, not explained by abnormal loading conditions or coronary artery disease. The clinical presentation can vary from asymptomatic to heart failure symptoms or sudden cardiac death (SCD) even in previously asymptomatic individuals. In the last 2 decades, there has been striking progress in the understanding of the complex genetic basis of DCM, with the discovery of additional genes and genotype-phenotype correlation studies. Rigorous clinical work-up of DCM patients, meticulous family screening, and the implementation of advanced imaging techniques pave the way for a more efficient and earlier diagnosis as well as more precise indications for implantable cardioverter defibrillator implantation and prevention of SCD. In the era of precision medicine, genotype-directed therapies have started to emerge. In this review, we focus on updates of the genetic background of DCM, characteristic phenotypes caused by recently described pathogenic variants, specific indications for prevention of SCD in those individuals and genotype-directed treatments under development. Finally, the latest developments in distinguishing athletic heart syndrome from subclinical DCM are described."
+        },
+        {
+            "pmid": "31919418",
+            "title": "Genome-wide association and Mendelian randomisation analysis provide insights into the pathogenesis of heart failure.",
+            "pubdate": "2020 Jan 9",
+            "abstract": "Heart failure (HF) is a leading cause of morbidity and mortality worldwide. A small proportion of HF cases are attributable to monogenic cardiomyopathies and existing genome-wide association studies (GWAS) have yielded only limited insights, leaving the observed heritability of HF largely unexplained. We report results from a GWAS meta-analysis of HF comprising 47,309 cases and 930,014 controls. Twelve independent variants at 11 genomic loci are associated with HF, all of which demonstrate one or more associations with coronary artery disease (CAD), atrial fibrillation, or reduced left ventricular function, suggesting shared genetic aetiology. Functional analysis of non-CAD-associated loci implicate genes involved in cardiac development (MYOZ1, SYNPO2L), protein homoeostasis (BAG3), and cellular senescence (CDKN1A). Mendelian randomisation analysis supports causal roles for several HF risk factors, and demonstrates CAD-independent effects for atrial fibrillation, body mass index, and\u00a0hypertension. These findings extend our knowledge of the pathways underlying HF and may inform new therapeutic strategies."
+        },
+        {
+            "pmid": "33874732",
+            "title": "Genetic and Phenotypic Landscape of Peripartum Cardiomyopathy.",
+            "pubdate": "2021 May 11",
+            "abstract": "Peripartum cardiomyopathy (PPCM) occurs in \u22481:2000 deliveries in the United States and worldwide. The genetic underpinnings of PPCM remain poorly defined. Approximately 10% of women with PPCM harbor truncating variants in TTN (TTNtvs). Whether mutations in other genes can predispose to PPCM is not known. It is also not known if the presence of TTNtvs predicts clinical presentation or outcomes. Nor is it known if the prevalence of TTNtvs differs in women with PPCM and preeclampsia, the strongest risk factor for PPCM."
+        },
+        {
+            "pmid": "40195560",
+            "title": "Common-variant and rare-variant genetic architecture of heart failure across the allele-frequency spectrum.",
+            "pubdate": "2025 Apr",
+            "abstract": "Heart failure is a complex trait, influenced by environmental and genetic factors, affecting over 30 million individuals worldwide. Here we report common-variant and rare-variant association studies of all-cause heart failure and examine how different classes of genetic variation impact its heritability. We identify 176 common-variant risk loci at genome-wide significance in 2,358,556 individuals and cluster these signals into five broad modules based on pleiotropic associations with anthropomorphic traits/obesity, blood pressure/renal function, atherosclerosis/lipids, immune activity and arrhythmias. In parallel, we uncover exome-wide significant associations for heart failure and rare predicted loss-of-function variants in TTN, MYBPC3, FLNC and BAG3 using exome sequencing of 376,334 individuals. We find that total burden heritability of rare coding variants is highly concentrated in a small set of Mendelian cardiomyopathy genes, while common-variant heritability is diffusely spread throughout the genome. Finally, we show that common-variant background modifies heart failure risk among carriers of rare pathogenic truncating variants in TTN. Together, these findings discern genetic links between dysregulated metabolism and heart failure and highlight a polygenic component to heart failure not captured by current clinical genetic testing."
+        },
+        {
+            "pmid": "30384889",
+            "title": "Genetic Basis of Severe Childhood-Onset\u00a0Cardiomyopathies.",
+            "pubdate": "2018 Nov 6",
+            "abstract": "Childhood cardiomyopathies are progressive and often lethal disorders, forming the most common cause of heart failure in children. Despite severe outcomes, their genetic background is still poorly characterized."
+        },
+        {
+            "pmid": "35857625",
+            "title": "Phenotypic screening with deep learning identifies HDAC6 inhibitors as cardioprotective in a BAG3 mouse model of dilated cardiomyopathy.",
+            "pubdate": "2022 Jul 6",
+            "abstract": "Dilated cardiomyopathy (DCM) is characterized by reduced cardiac output, as well as thinning and enlargement of left ventricular chambers. These characteristics eventually lead to heart failure. Current standards of care do not target the underlying molecular mechanisms associated with genetic forms of heart failure, driving a need to develop novel therapeutics for DCM. To identify candidate therapeutics, we developed an in vitro DCM model using induced pluripotent stem cell-derived cardiomyocytes (iPSC-CMs) deficient in B-cell lymphoma 2 (BCL2)-associated athanogene 3 (BAG3). With these BAG3-deficient iPSC-CMs, we identified cardioprotective drugs using a phenotypic screen and deep learning. From a library of 5500 bioactive compounds and siRNA validation, we found that inhibiting histone deacetylase 6 (HDAC6) was cardioprotective at the sarcomere level. We translated this finding to a BAG3 cardiomyocyte-knockout (BAG3cKO) mouse model of DCM, showing that inhibiting HDAC6 with two isoform-selective inhibitors (tubastatin A and a novel inhibitor TYA-018) protected heart function. In BAG3cKO and BAG3E455K mice, HDAC6 inhibitors improved left ventricular ejection fraction and reduced left ventricular diameter at diastole and systole. In BAG3cKO mice, TYA-018 protected against sarcomere damage and reduced Nppb expression. Based on integrated transcriptomics and proteomics and mitochondrial function analysis, TYA-018 also enhanced energetics in these mice by increasing expression of targets associated with fatty acid metabolism, protein metabolism, and oxidative phosphorylation. Our results demonstrate the power of combining iPSC-CMs with phenotypic screening and deep learning to accelerate drug discovery, and they support developing novel therapies that address underlying mechanisms associated with heart disease."
+        },
+        {
+            "pmid": "38488519",
+            "title": "BAG3 localizes to mitochondria in cardiac fibroblasts and regulates mitophagy.",
+            "pubdate": "2024 May 1",
+            "abstract": "The co-chaperone Bcl2-associated athanogene 3 (BAG3) is a central node in protein quality control in the heart. In humans and animal models, decreased BAG3 expression is associated with cardiac dysfunction and dilated cardiomyopathy. Although previous studies focused on BAG3 in cardiomyocytes, cardiac fibroblasts are also critical drivers of pathologic remodeling. Yet, the role of BAG3 in cardiac fibroblasts is almost completely unexplored. Here, we show that BAG3 is expressed in primary rat neonatal cardiac fibroblasts and preferentially localizes to mitochondria. Knockdown of BAG3 reduces mitophagy and enhances fibroblast activation, which is associated with fibrotic remodeling. Heat shock protein 70 (Hsp70) is a critical binding partner for BAG3 and inhibiting this interaction in fibroblasts using the drug JG-98 decreased autophagy, decreased mitofusin-2 expression, and disrupted mitochondrial morphology. Together, these data indicate that BAG3 is expressed in cardiac fibroblasts, where it facilitates mitophagy and promotes fibroblast quiescence. This suggests that depressed BAG3 levels in heart failure may exacerbate fibrotic pathology, thus contributing to myocardial dysfunction through sarcomere-independent pathways.NEW & NOTEWORTHY We report BAG3's localization to mitochondria and its role in mitophagy for the first time in primary ventricular cardiac fibroblasts. We have also collected the first evidence showing that loss of BAG3 increases cardiac fibroblast activation into myofibroblasts, which are major drivers of cardiac fibrosis and pathological remodeling during heart disease."
+        },
+        {
+            "pmid": "39535783",
+            "title": "Bidirectional Risk Modulator and Modifier Variant of Dilated and Hypertrophic Cardiomyopathy in BAG3.",
+            "pubdate": "2024 Dec 1",
+            "abstract": "The genetic factors that modulate the reduced penetrance and variable expressivity of heritable dilated cardiomyopathy (DCM) are largely unknown. BAG3 genetic variants have been implicated in both DCM and hypertrophic cardiomyopathy (HCM), nominating BAG3 as a gene that harbors potential modifier variants in DCM."
+        },
+        {
+            "pmid": "36382946",
+            "title": "Genetics of BAG3: A Paradigm for Developing Precision Therapies for Dilated Cardiomyopathies.",
+            "pubdate": "2022 Dec 6",
+            "abstract": "Nonischemic dilated cardiomyopathy is a common form of heart muscle disease in which genetic factors play a critical etiological role. In this regard, both rare disease-causing mutations and common disease-susceptible variants, in the Bcl-2-associated athanogene 3 (BAG3) gene have been reported, highlighting the critical role of BAG3 in cardiomyocytes and in the development of dilated cardiomyopathy. The phenotypic effects of the BAG3 mutations help investigators understand the structure and function of the BAG3 gene. Indeed, we report herein that all of the known pathogenic/likely pathogenic variants affect at least 1 of 3 protein functional domains, ie, the WW domain, the second IPV (Ile-Pro-Val) domain, or the BAG domain, whereas none of the missense nontruncating pathogenic/likely pathogenic variants affect the proline-rich repeat (PXXP) domain. A common variant, p.Cys151Arg, associated with reduced susceptibility to dilated cardiomyopathy demonstrated a significant difference in allele frequencies among diverse human populations, suggesting evolutionary selective pressure. As BAG3-related therapies for heart failure move from the laboratory to the clinic, the ability to provide precision medicine will depend in large part on having a thorough understanding of the potential effects of both common and uncommon genetic variants on these target proteins. The current review article provides a roadmap that investigators can utilize to determine the potential interactions between a patient's genotype, their phenotype, and their response to therapeutic interventions with both gene delivery and small molecules."
+        },
+        {
+            "pmid": "30442290",
+            "title": "Dilated Cardiomyopathy Due\u00a0to\u00a0BLC2-Associated Athanogene\u00a03\u00a0(BAG3)\u00a0Mutations.",
+            "pubdate": "2018 Nov 13",
+            "abstract": "The BAG3 (BLC2-associated athanogene 3) gene codes for an antiapoptotic protein located on the sarcomere Z-disc. Mutations in BAG3 are associated with dilated cardiomyopathy (DCM), but only a small number of cases have been reported to date, and the natural history of BAG3 cardiomyopathy is poorly understood."
+        },
+        {
+            "pmid": "37671549",
+            "title": "DMD-Associated Dilated Cardiomyopathy: Genotypes, Phenotypes, and Phenocopies.",
+            "pubdate": "2023 Oct",
+            "abstract": "Variants in the DMD gene, that encodes the cytoskeletal protein, dystrophin, cause a severe form of dilated cardiomyopathy (DCM) associated with high rates of heart failure, heart transplantation, and ventricular arrhythmias. Improved early detection of individuals at risk is needed."
+        },
+        {
+            "pmid": "36749382",
+            "title": "Transcriptome studies of inherited dilated cardiomyopathies.",
+            "pubdate": "2023 Jun",
+            "abstract": "Dilated cardiomyopathy (DCM) is a group of heart muscle diseases that often lead to heart failure, with more than 50 causative genes have being linked to DCM. The heterogenous nature of the inherited DCMs suggest the need of precision medicine. Consistent with this emerging concept, transcriptome studies in human patients with DCM indicated distinct molecular signature for DCMs of different genetic etiology. To facilitate this line of research, we reviewed the status of transcriptome studies of inherited DCMs by focusing on three predominant DCM causative genes, TTN, LMNA, and BAG3. Besides studies in human patients, we summarized transcriptomic analysis of these inherited DCMs in a variety of model systems ranging from iPSCs to rodents and zebrafish. We concluded that the RNA-seq technology is a powerful genomic tool that has already led to the discovery of new modifying genes, signaling pathways, and related therapeutic avenues. We also pointed out that both temporal (different pathological stages) and spatial (different cell types) information need to be considered for future transcriptome studies. While an important bottle neck is the low throughput in experimentally testing differentially expressed genes, new technologies in efficient animal models such as zebrafish starts to be developed. It is anticipated that the RNA-seq technology will continue to uncover both unique and common pathological events, aiding the development of precision medicine for inherited DCMs."
+        },
+        {
+            "pmid": "40493734",
+            "title": "Disease spectrum and long-term prognosis of patients with BAG3-associated neuromuscular diseases in Europe.",
+            "pubdate": "2025 Dec 4",
+            "abstract": "De novo or autosomal dominant BAG3 gene variants cause a wide range of skeletal and cardiac muscle diseases encompassing Charcot-Marie-Tooth disease, myofibrillar myopathy, cardiomyopathy or a combination of them. Given the severity and rarity of BAG3-neuromuscular diseases (NMDs), series of patients are lacking. Our aim was to characterize the clinical and genetic spectrum, in addition to the natural history of BAG3-NMDs in Europe. In this multicentre retrospective study, we collected clinical, ancillary and genetic data of patients with NMD and BAG3 variants, identified from European paediatric and adult neuromuscular reference centres from May to December 2023 following a call circulated through the European Reference Network EURO-NMD and other partners. Responses were received from 35 centres in 17 countries. Twenty-six patients (65.4% males, 34.6% females) with BAG3-NMD from 18 different families were included in the study. The c.626C>T p.(Pro209Leu) variant, carried by 16 patients, was the only recurrent variant and was associated with a homogeneous and severe phenotype, with predominantly lower limb motor weakness (n = 13, 81.25%) or heart failure (n = 3, 18.75%) as the presenting feature and with a mean age at symptom onset of 7.8 \u00b1 3.4 years. Where available (n = 13), electroneuromyography showed a polyneuropathy with demyelinating features and a frequently associated myopathy. Eleven (68.8%) patients had restrictive cardiomyopathy on initial assessment. Orthopaedic manifestations were common, with contractures (n = 15, 93.8%), foot deformities (n = 11, 84.6%) and scoliosis and/or rigid spine (n = 12, 80%). At last follow-up (age 21.5 \u00b1 8.6 years) of the patients carrying the p.(Pro209Leu) variant, 10 (62.5%) had lost ambulation, 14 (93.3%) had respiratory insufficiency (11 requiring ventilation) and 12 (75%) had a restrictive cardiomyopathy, leading to heart failure and heart transplantation in five and four patients, respectively. Eight (50%) patients died prematurely at a mean age of 22.5 \u00b1 9.6 years, most frequently from sudden death (n = 5). The other 10 patients carried three other BAG3 variants and showed a milder disease course, with all patients remaining ambulatory, without cardiorespiratory manifestations at last follow-up. The p.(Arg309*) nonsense variant, known to cause isolated dilated cardiomyopathy, and the p.(Val505Glyfs*6) frameshift variant, resulting in a premature stop codon, caused distal hereditary motor neuropathy. This is the largest study of patients with BAG3-NMD, delineating the frequency, specific presentation and natural history in patients with the recurrent BAG3 p.(Pro209Leu) missense variant, crucial for informing patient management in the context of a rapidly progressive disease. All other BAG3 variants were rare and caused milder clinical presentations."
+        },
+        {
+            "pmid": "38960317",
+            "title": "Targeting calpain-2-mediated junctophilin-2 cleavage delays heart failure progression following myocardial infarction.",
+            "pubdate": "2024 Sep",
+            "abstract": "Coronary heart disease (CHD) is a prevalent cardiac disease that causes over 370,000 deaths annually in the USA. In CHD, occlusion of a coronary artery causes ischemia of the cardiac muscle, which results in myocardial infarction (MI). Junctophilin-2 (JPH2) is a membrane protein that ensures efficient calcium handling and proper excitation-contraction coupling. Studies have identified loss of JPH2 due to calpain-mediated proteolysis as a key pathogenic event in ischemia-induced heart failure (HF). Our findings show that calpain-2-mediated JPH2 cleavage yields increased levels of a C-terminal cleaved peptide (JPH2-CTP) in patients with ischemic cardiomyopathy and mice with experimental MI. We created a novel knock-in mouse model by removing residues 479-SPAGTPPQ-486 to prevent calpain-2-mediated cleavage at this site. Functional and molecular assessment of cardiac function post-MI in cleavage site deletion (CSD) mice showed preserved cardiac contractility and reduced dilation, reduced JPH2-CTP levels, attenuated adverse remodeling, improved T-tubular structure, and normalized SR Ca2+-handling. Adenovirus mediated calpain-2 knockdown in mice exhibited similar findings. Pulldown of CTP followed by proteomic analysis revealed valosin-containing protein (VCP) and BAG family molecular chaperone regulator 3 (BAG3) as novel binding partners of JPH2. Together, our findings suggest that blocking calpain-2-mediated JPH2 cleavage may be a promising new strategy for delaying the development of HF following MI."
+        },
+        {
+            "pmid": "33578031",
+            "title": "Different roles of BAG3 in cardiac physiological hypertrophy and pathological remodeling.",
+            "pubdate": "2021 Jul",
+            "abstract": "Heart failure is one of the leading causes of death worldwide. A stimulated heart undergoes either adaptive physiological hypertrophy, which can maintain a normal heart function, or maladaptive pathological remodeling, which can deteriorate heart function. These 2 kinds of remodeling often co-occur at the early stages of many heart diseases and have important effects on cardiac function. The Bcl2-associated athanogene 3 (BAG3) protein is highly expressed in the heart and has many functions. However, it is unknown how BAG3 is regulated and what its function is during physiological hypertrophy and pathological remodeling. We generated tamoxifen-induced, heart-specific heterozygous and homozygous BAG3 knockout mouse models (BAG3 protein level decreased by approximately 40% and 80% in the hearts after tamoxifen administration). BAG3 knockout models were subjected to swimming training or phenylephrine (PE) infusion to induce cardiac physiological hypertrophy and pathological remodeling. Neonatal rat ventricular cardiomyocytes (NRVCs) were used to study BAG3 functions and mechanisms in vitro. We found that BAG3 was upregulated in physiological hypertrophy and in pathological remodeling both in vivo and in vitro. Heterozygous or homozygous knockout BAG3 in mouse hearts and knockdown of BAG3 in the NRVCs blunted physiological hypertrophy and aggravated pathological remodeling, while overexpression of BAG3 promoted physiological hypertrophy and inhibited pathological remodeling in NRVCs. Mechanistically, BAG3 overexpression in NRVCs promoted physiological hypertrophy by activating the protein kinase B (AKT)/mammalian (or mechanistic) target of rapamycin (mTOR) pathway. BAG3 knockdown in NRVCs aggravated pathological remodeling through activation of the calcineurin/nuclear factor of activated T cells 2 (NFATc2) pathway. Because BAG3 has a dual role in cardiac remodeling, heart-specific regulation of BAG3 may be an effective therapeutic strategy to protect against deterioration of heart function and heart failure caused by many heart diseases."
+        },
+        {
+            "pmid": "25925243",
+            "title": "BAG3: a new player in the heart failure paradigm.",
+            "pubdate": "2015 Jul",
+            "abstract": "BAG3 is a cellular protein that is expressed predominantly in skeletal and cardiac muscle but can also be found in the brain and in the peripheral nervous system. BAG3 functions in the cell include: serving as a co-chaperone with members of the heat-shock protein family of proteins to facilitate the removal of misfolded and degraded proteins, inhibiting apoptosis by interacting with Bcl2 and maintaining the structural integrity of the Z-disk in muscle by binding with CapZ. The importance of BAG3 in the homeostasis of myocytes and its role in the development of heart failure was evidenced by the finding that single allelic mutations in BAG3 were associated with familial dilated cardiomyopathy. Furthermore, significant decreases in the level of BAG3 have been found in end-stage failing human heart and in animal models of heart failure including mice with heart failure secondary to trans-aortic banding and in pigs after myocardial infarction. Thus, it becomes relevant to understand the cellular biology and molecular regulation of BAG3 expression in order to design new therapies for the treatment of patients with both hereditary and non-hereditary forms of dilated cardiomyopathy."
+        },
+        {
+            "pmid": "40938777",
+            "title": "Impact of genotype-phenotype associations on prognosis in dilated cardiomyopathy.",
+            "pubdate": "2025 Sep 12",
+            "abstract": "Dilated cardiomyopathy (DCM) has a monogenic aetiology in up to 40% of patients. Understanding the spectrum of genotype-phenotype associations in DCM is crucial for risk stratification and personalized treatment. We aimed to (i) characterize genotype-specific features, (ii) evaluate whether phenotype-based clustering reflects underlying genotype, and (iii) compare the prognostic value of genotype- versus phenotype-based approaches."
+        },
+        {
+            "pmid": "34011988",
+            "title": "Cardiomyocyte contractile impairment in heart failure results from reduced BAG3-mediated sarcomeric protein turnover.",
+            "pubdate": "2021 May 19",
+            "abstract": "The association between reduced myofilament force-generating capacity (Fmax) and heart failure (HF) is clear, however the underlying molecular mechanisms are poorly understood. Here, we show impaired Fmax arises from reduced BAG3-mediated sarcomere turnover. Myofilament BAG3 expression decreases in human HF and positively correlates with Fmax. We confirm this relationship using BAG3 haploinsufficient mice, which display reduced Fmax and increased myofilament ubiquitination, suggesting impaired protein turnover. We show cardiac BAG3 operates via chaperone-assisted selective autophagy (CASA), conserved from skeletal muscle, and confirm sarcomeric CASA complex localization is BAG3/proteotoxic stress-dependent. Using mass spectrometry, we characterize the myofilament CASA interactome in the human heart and identify eight clients of BAG3-mediated turnover. To determine if increasing BAG3 expression in HF can restore sarcomere proteostasis/Fmax, HF mice were treated with rAAV9-BAG3. Gene therapy fully rescued Fmax and CASA protein turnover after four weeks. Our findings indicate BAG3-mediated sarcomere turnover is fundamental for myofilament functional maintenance."
+        },
+        {
+            "pmid": "39181128",
+            "title": "Force-induced dephosphorylation activates the cochaperone BAG3 to coordinate protein homeostasis and membrane traffic.",
+            "pubdate": "2024 Sep 23",
+            "abstract": "Proteome maintenance in contracting skeletal and cardiac muscles depends on the chaperone-regulating protein BAG3. Reduced BAG3 activity leads to muscle weakness and heart failure in animal models and patients. BAG3 and its chaperone partners recognize mechanically damaged muscle proteins and initiate their disposal through chaperone-assisted selective autophagy (CASA). However, molecular details of the force-dependent regulation of BAG3 have remained elusive so far. Here, we demonstrate that mechanical stress triggers the dephosphorylation of BAG3 in human muscle and in isolated cells. We identify force-regulated phospho-switches in BAG3 that control CASA complex assembly and CASA activity. Differential proteomics reveal RAB GTPases, which organize membrane traffic and fusion, as dephosphorylation-dependent interactors of BAG3. In fact, RAB7A and RAB11B are shown here to be essential for CASA in skeletal muscle cells. Moreover, BAG3 dephosphorylation is also observed upon induction of mitophagy, suggesting an involvement of the cochaperone in the RAB7A-dependent autophagic engulfment of damaged mitochondria in exercised muscle. Cooperation of BAG3 with RAB7A relies on a direct interaction of both proteins, which is regulated by the nucleotide state of the GTPase and by association with the autophagosome membrane protein LC3B. Finally, we provide evidence that BAG3 and RAB7A also cooperate in non-muscle cells and propose that overactivation of CASA in RAB7A-L129F patients contributes to the loss of peripheral neurons in Charcot-Marie-Tooth neuropathy."
+        },
+        {
+            "pmid": "39195919",
+            "title": "Functional analysis of a common BAG3 allele associated with protection from heart failure.",
+            "pubdate": "2023 Jul",
+            "abstract": "Multiple genetic association studies have correlated a common allelic block linked to the BAG3 gene with a decreased incidence of heart failure, but the molecular mechanism remains elusive. In this study, we used induced pluripotent stem cells to test if the only coding variant in this allele block, BAG3C151R, alters protein and cellular function in human cardiomyocytes. Quantitative protein interaction analysis identified changes in BAG3C151R protein partners specific to cardiomyocytes. Knockdown of genes encoding for BAG3-interacting factors in cardiomyocytes followed by myofibrillar analysis revealed that BAG3C151R associates more strongly with proteins involved in the maintenance of myofibrillar integrity. Finally, we demonstrate that cardiomyocytes expressing the BAG3C151R variant have improved response to proteotoxic stress in a dose-dependent manner. This study suggests that BAG3C151R could be responsible for the cardioprotective effect of the haplotype block, by increasing cardiomyocyte protection from stress. Preferential binding partners of BAG3C151R may reveal potential targets for cardioprotective therapies."
+        },
+        {
+            "pmid": "33137814",
+            "title": "Genetic compensation prevents myopathy and heart failure in an in vivo model of Bag3 deficiency.",
+            "pubdate": "2020 Nov",
+            "abstract": "Mutations in the molecular co-chaperone Bcl2-associated athanogene 3 (BAG3) are found to cause dilated cardiomyopathy (DCM), resulting in systolic dysfunction and heart failure, as well as myofibrillar myopathy (MFM), which is characterized by protein aggregation and myofibrillar disintegration in skeletal muscle cells. Here, we generated a CRISPR/Cas9-induced Bag3 knockout zebrafish line and found the complete preservation of heart and skeletal muscle structure and function during embryonic development, in contrast to morpholino-mediated knockdown of Bag3. Intriguingly, genetic compensation, a process of transcriptional adaptation which acts independent of protein feedback loops, was found to prevent heart and skeletal muscle damage in our Bag3 knockout model. Proteomic profiling and quantitative real-time PCR analyses identified Bag2, another member of the Bag protein family, significantly upregulated on a transcript and protein level in bag3-/- mutants. This implied that the decay of bag3 mutant mRNA in homozygous bag3-/- embryos caused the transcriptional upregulation of bag2 expression. We further demonstrated that morpholino-mediated knockdown of Bag2 in bag3-/- embryos evoked severe functional and structural heart and skeletal muscle defects, which are similar to Bag3 morphants. However, Bag2 knockdown in bag3+/+ or bag3+/- embryos did not result in (cardio-)myopathy. Finally, we found that inhibition of the nonsense-mediated mRNA decay (NMD) machinery by knockdown of upf1, an essential NMD factor, caused severe heart and skeletal muscle defects in bag3-/- mutants due to the blockade of transcriptional adaptation of bag2 expression. Our findings provide evidence that genetic compensation might vitally influence the penetrance of disease-causing bag3 mutations in vivo."
+        },
+        {
+            "pmid": "29203715",
+            "title": "The role of heat shock proteins and co-chaperones in heart failure.",
+            "pubdate": "2018 Jan 19",
+            "abstract": "The ongoing contractile and metabolic demands of the heart require a tight control over protein quality control, including the maintenance of protein folding, turnover and synthesis. In heart disease, increases in mechanical and oxidative stresses, post-translational modifications (e.g., phosphorylation), for example, decrease protein stability to favour misfolding in myocardial infarction, heart failure or ageing. These misfolded proteins are toxic to cardiomyocytes, directly contributing to the common accumulation found in human heart failure. One of the critical class of proteins involved in protecting the heart against these threats are molecular chaperones, including the heat shock protein70 (HSP70), HSP90 and co-chaperones CHIP (carboxy terminus of Hsp70-interacting protein, encoded by the Stub1 gene) and BAG-3 (BCL2-associated athanogene 3). Here, we review their emerging roles in the maintenance of cardiomyocytes in human and experimental models of heart failure, including their roles in facilitating the removal of misfolded and degraded proteins, inhibiting apoptosis and maintaining the structural integrity of the sarcomere and regulation of nuclear receptors. Furthermore, we discuss emerging evidence of increased expression of extracellular HSP70, HSP90 and BAG-3 in heart failure, with complementary independent roles from intracellular functions with important therapeutic and diagnostic considerations. While our understanding of these major HSPs in heart failure is incomplete, there is a clear potential role for therapeutic modulation of HSPs in heart failure with important contextual considerations to counteract the imbalance of protein damage and endogenous protein quality control systems.This article is part of the theme issue 'Heat shock proteins as modulators and therapeutic targets of chronic disease: an integrated perspective'."
+        },
+        {
+            "pmid": "30417391",
+            "title": "Mitochondrial quality control in cardiac cells: Mechanisms and role in cardiac cell injury and disease.",
+            "pubdate": "2019 Jun",
+            "abstract": "Mitochondria play an important role in maintaining cardiac homeostasis by supplying the major energy required for cardiac excitation-contraction coupling as well as controlling the key intracellular survival and death pathways. Healthy mitochondria generate ATP molecules through an aerobic process known as oxidative phosphorylation (OXPHOS). Mitochondrial injury during myocardial infarction (MI) impairs OXPHOS and results in the excessive production of reactive oxygen species (ROS), bioenergetic insufficiency, and contributes to the development of cardiovascular diseases. Therefore, mitochondrial biogenesis along with proper mitochondrial quality control machinery, which removes unhealthy mitochondria is pivotal for mitochondrial homeostasis and cardiac health. Upon damage to the mitochondrial network, mitochondrial quality control components are recruited to segregate the unhealthy mitochondria and target aberrant mitochondrial proteins for degradation and elimination. Impairment of mitochondrial quality control and accumulation of abnormal mitochondria have been reported in the pathogenesis of various cardiac disorders and heart failure. Here, we provide an overview of the recent studies describing various mechanistic pathways underlying mitochondrial homeostasis with the main focus on cardiac cells. In addition, this review demonstrates the potential effects of mitochondrial quality control dysregulation in the development of cardiovascular disease."
+        },
+        {
+            "pmid": "38108245",
+            "title": "Dysregulated Autophagy and Sarcomere Dysfunction in Patients With Heart Failure With Co-Occurrence of P63A and P380S BAG3 Variants.",
+            "pubdate": "2023 Dec 19",
+            "abstract": "Mutations to the co-chaperone protein BAG3 (B-cell lymphoma-2-associated athanogene-3) are a leading cause of dilated cardiomyopathy (DCM). These mutations often impact the C-terminal BAG domain (residues 420-499), which regulates heat shock protein 70-dependent protein turnover via autophagy. While mutations in other regions are less common, previous studies in patients with DCM found that co-occurrence of 2 BAG3 variants (P63A, P380S) led to worse prognosis. However, the underlying mechanism for dysfunction is not fully understood."
+        },
+        {
+            "pmid": "25262365",
+            "title": "BAG3 protein in advanced-stage heart failure.",
+            "pubdate": "2014 Dec",
+            "abstract": ""
+        },
+        {
+            "pmid": "39059779",
+            "title": "Dilated cardiomyopathy due to a novel combination of TTN and BAG3 genetic variants: From acute heart failure to subclinical phenotypes.",
+            "pubdate": "2024 Nov-Dec",
+            "abstract": "Dilated cardiomyopathy (DCM) is defined as left ventricular enlargement accompanied by systolic dysfunction not explained by abnormal loading conditions or coronary heart disease. The DCM clinical spectrum is broad, ranging from subclinical to severe presentation with progression to end stage heart failure. To date, different genetic loci have been found to have moderate/definitive evidence for causality in DCM and pathogenic variants in the TTN gene represent the main genetic determinant. Here, we describe a family in which the co-occurrence of two genetic hits, one in the TTN and one in the BAG3 gene, was associated with heterogeneous clinical presentation ranging from subclinical phenotypes to acute cardiogenic shock mimicking fulminant myocarditis. We hypothesize that at least some specific BAG3 genotypes could be related to DCM presenting with acute heart failure and suggest that patients and relatives carrying BAG3 pathogenic variants should be addressed to a tertiary-level heart care center."
+        },
+        {
+            "pmid": "33677556",
+            "title": "Genome-wide association analysis in dilated cardiomyopathy reveals two new players in systolic heart failure on chromosomes 3p25.1 and 22q11.23.",
+            "pubdate": "2021 May 21",
+            "abstract": "Our objective was to better understand the genetic bases of dilated cardiomyopathy (DCM), a leading cause of systolic heart failure."
+        },
+        {
+            "pmid": "39706847",
+            "title": "Four cardiomyopathy patients with a heterozygous DSG2 p.Arg119Ter variant.",
+            "pubdate": "2024 Dec 20",
+            "abstract": "DSG2, encoding desmoglein-2, is one of the causative genes of arrhythmogenic cardiomyopathy. We previously identified a homozygous DSG2 p.Arg119Ter stop-gain variant in a patient with juvenile-onset cardiomyopathy and advanced biventricular heart failure. However, the pathological significance and prevalence of the heterozygous DSG2 p.Arg119Ter variant remains uncertain. Here, we identified four unrelated patients with cardiomyopathy with heterozygous DSG2 p.Arg119Ter variants among 808 patients with nonischemic cardiomyopathy; the allele frequency was 0.0037, which is more than 50-fold greater than that reported in the general Japanese population. These patients were clinically diagnosed with arrhythmogenic right ventricular cardiomyopathy (Pt-1), dilated cardiomyopathy (DCM) after ventricular septum defect closure surgery (Pt-2), DCM (Pt-3), and end-stage hypertrophic cardiomyopathy (Pt-4). The patients also exhibited reduced left ventricular contractile function and varying clinical courses. Genetic analysis identified additional possible causative variants, DSG2 p.Arg292Cys in Pt-1 and BAG3 p.His166SerfsTer6 in Pt-3. Immunohistochemical analysis of endomyocardial biopsy samples revealed that the expression of not only desmoglein-2 but also desmoplakin was markedly reduced. Transmission electron microscopy revealed pale and fragmented desmosomes and widened gaps between intercalated discs in the myocardium. A microforce test using human cardiomyocytes differentiated from induced pluripotent stem cells (iPSC-CMs) demonstrated reduced contractility in iPSC-CMs carrying a heterozygous truncating variant in DSG2. These data suggest that the DSG2 p.Arg119Ter variant is concealed in patients with cardiomyopathy with heart failure, and desmosome impairment may be a latent exacerbating factor of contractile dysfunction and disease progression."
+        },
+        {
+            "pmid": "34908187",
+            "title": "Detection of sieric BAG3 in patients affected by cardiovascular diseases: State of art and perspectives.",
+            "pubdate": "2022 Jan",
+            "abstract": "BAG3 is highly expressed in the heart and its functions are essential in maintaining cardiac muscle cells homeostasis. In the past, BAG3 was detected in serum from advanced heart failure patients and its higher levels were correlated to an increased death risk. Moreover, it has also been reported that BAG3 levels in serum are increased in patients with hypertension, a known cardiovascular risk marker. Evidence from different laboratories suggested the possibility to use BAG3-based strategies to improve the clinical outcome of cardiovascular disease patients. This review aims to highlight the biological roles of intracellular or secreted BAG3 in myocardiocytes and propose additional new data on the levels of sieric BAG3 in patients with acute myocardial infarction (AMI), never assessed before. We evaluated BAG3 serum levels in relation to cardiovascular risk parameters in 64 AMI patients aged \u226518 years of either sex. We observed significant (p\u2009<\u2009.01) correlations of BAG3 positivity with dyslipidemic status and diabetic disease. We did not observe any significant correlations of BAG3 levels with smoking habit, hypertension or familiarity for AMI, although BAG3-positive seemed to be more numerous than BAG3-negative patients among hypertensives and among patients with familiarity for AMI. Furthermore, a significant (p\u2009<\u2009.001) correlation of BAG3 positivity with diuretics assumption was also noted. In conclusion, 32.8% of the patients were BAG3-positive and were characterized by some particular features as comorbidity presence or concomitant therapies. The significance of these observations needs to be verified by more extensive studies and could help in the validation of the use of BAG3 as a biomarker in heart attack risk stratification."
+        },
+        {
+            "pmid": "41054850",
+            "title": "Circulating Cardiovascular Proteomic Associations With Genetics and Disease.",
+            "pubdate": "2025 Oct 7",
+            "abstract": "The analysis of the circulating proteome can identify translational modifiers and biomarkers of disease expressivity and severity at a given time point. Here, we explore the relationships between protein measures implicated in cardiovascular disease and whether they mediate causal relationships between cardiovascular risk factors and disease development."
+        },
+        {
+            "pmid": "31983221",
+            "title": "Reevaluating the Genetic Contribution of Monogenic Dilated Cardiomyopathy.",
+            "pubdate": "2020 Feb 4",
+            "abstract": "Dilated cardiomyopathy (DCM) is genetically heterogeneous, with >100 purported disease genes tested in clinical laboratories. However, many genes were originally identified based on candidate-gene studies that did not adequately account for background population variation. Here we define the frequency of rare variation in 2538 patients with DCM across protein-coding regions of 56 commonly tested genes and compare this to both 912 confirmed healthy controls and a reference population of 60\u2009706 individuals to identify clinically interpretable genes robustly associated with dominant monogenic DCM."
+        },
+        {
+            "pmid": "39979637",
+            "title": "Large-scale proteomic analyses of incident Parkinson's disease reveal new pathophysiological insights and potential biomarkers.",
+            "pubdate": "2025 Apr",
+            "abstract": "The early pathophysiology of Parkinson's disease (PD) is poorly understood. We analyzed 2,920 Olink-measured plasma proteins in 51,804 UK Biobank participants, identifying 859 incident PD cases after 14.45 years. We found 38 PD-related proteins, with six of the top ten validated in the Parkinson's Progression Markers Initiative (PPMI) cohort. ITGAV, HNMT and ITGAM showed consistent significant association (hazard ratio: 0.11-0.57, P = 6.90 \u00d7 10-24 to 2.10 \u00d7 10-11). Lipid metabolism dysfunction was evident 15 years before PD onset, and levels of BAG3, HPGDS, ITGAV and PEPD continuously decreased before diagnosis. These proteins were linked to prodromal symptoms and brain measures. Mendelian randomization suggested ITGAM and EGFR as potential causes of PD. A predictive model using machine learning combined the top 16 proteins and demographics, achieving high accuracy for 5-year (area under the curve (AUC)\u2009=\u20090.887) and over-5-year PD prediction (AUC\u2009=\u20090.816), outperforming demographic-only models. It was externally validated in PPMI (AUC\u2009=\u20090.802). Our findings reveal early peripheral pathophysiological changes in PD crucial for developing early biomarkers and precision therapies."
+        },
+        {
+            "pmid": "33947203",
+            "title": "Evidence-Based Assessment of Genes in Dilated Cardiomyopathy.",
+            "pubdate": "2021 Jul 6",
+            "abstract": "Each of the cardiomyopathies, classically categorized as hypertrophic cardiomyopathy, dilated cardiomyopathy (DCM), and arrhythmogenic right ventricular cardiomyopathy, has a signature genetic theme. Hypertrophic cardiomyopathy and arrhythmogenic right ventricular cardiomyopathy are largely understood as genetic diseases of sarcomere or desmosome proteins, respectively. In contrast, >250 genes spanning >10 gene ontologies have been implicated in DCM, representing a complex and diverse genetic architecture. To clarify this, a systematic curation of evidence to establish the relationship of genes with DCM was conducted."
+        },
+        {
+            "pmid": "37315555",
+            "title": "An astrocyte BMAL1-BAG3 axis protects against alpha-synuclein and tau pathology.",
+            "pubdate": "2023 Aug 2",
+            "abstract": "The circadian clock protein BMAL1 modulates glial activation and amyloid-beta deposition in mice. However, the effects of BMAL1 on other aspects of neurodegenerative pathology are unknown. Here, we show that global post-natal deletion of Bmal1 in mouse tauopathy or alpha-synucleinopathy models unexpectedly suppresses both tau and alpha-synuclein (\u03b1Syn) aggregation and related pathology. Astrocyte-specific Bmal1 deletion is sufficient to prevent both \u03b1Syn and tau pathology in\u00a0vivo and induces astrocyte activation and the expression of Bag3, a chaperone critical for macroautophagy. Astrocyte Bmal1 deletion enhances phagocytosis of \u03b1Syn and tau in a Bag3-dependent manner, and astrocyte Bag3 overexpression is sufficient to mitigate \u03b1Syn spreading in\u00a0vivo. In humans, BAG3 is increased in patients with AD and is highly expressed in disease-associated astrocytes (DAAs). Our results suggest that early activation of astrocytes via Bmal1 deletion induces Bag3 to protect against tau and \u03b1Syn pathologies, providing new insights into astrocyte-specific therapies for neurodegeneration."
+        },
+        {
+            "pmid": "30335591",
+            "title": "Trehalose induces autophagy via lysosomal-mediated TFEB activation in models of motoneuron degeneration.",
+            "pubdate": "2019 Apr",
+            "abstract": "Macroautophagy/autophagy, a defense mechanism against aberrant stresses, in neurons counteracts aggregate-prone misfolded protein toxicity. Autophagy induction might be beneficial in neurodegenerative diseases (NDs). The natural compound trehalose promotes autophagy via TFEB (transcription factor EB), ameliorating disease phenotype in multiple ND models, but its mechanism is still obscure. We demonstrated that trehalose regulates autophagy by inducing rapid and transient lysosomal enlargement and membrane permeabilization (LMP). This effect correlated with the calcium-dependent phosphatase PPP3/calcineurin activation, TFEB dephosphorylation and nuclear translocation. Trehalose upregulated genes for the TFEB target and regulator Ppargc1a, lysosomal hydrolases and membrane proteins (Ctsb, Gla, Lamp2a, Mcoln1, Tpp1) and several autophagy-related components (Becn1, Atg10, Atg12, Sqstm1/p62, Map1lc3b, Hspb8 and Bag3) mostly in a PPP3- and TFEB-dependent manner. TFEB silencing counteracted the trehalose pro-degradative activity on misfolded protein causative of motoneuron diseases. Similar effects were exerted by trehalase-resistant trehalose analogs, melibiose and lactulose. Thus, limited lysosomal damage might induce autophagy, perhaps as a compensatory mechanism, a process that is beneficial to counteract neurodegeneration. Abbreviations: ALS: amyotrophic lateral sclerosis; AR: androgen receptor; ATG: autophagy related; AV: autophagic vacuole; BAG3: BCL2-associated athanogene 3; BECN1: beclin 1, autophagy related; CASA: chaperone-assisted selective autophagy; CTSB: cathepsin b; DAPI: 4',6-diamidino-2-phenylindole; DMEM: Dulbecco's modified Eagle's medium; EGFP: enhanced green fluorescent protein; fALS, familial amyotrophic lateral sclerosis; FRA: filter retardation assay; GAPDH: glyceraldehyde-3-phosphate dehydrogenase; GLA: galactosidase, alpha; HD: Huntington disease; hIPSCs: human induced pluripotent stem cells; HSPA8: heat shock protein A8; HSPB8: heat shock protein B8; IF: immunofluorescence analysis; LAMP1: lysosomal-associated membrane protein 1; LAMP2A: lysosomal-associated membrane protein 2A; LGALS3: lectin, galactose binding, soluble 3; LLOMe: L-leucyl-L-leucine methyl ester; LMP: lysosomal membrane permeabilization; Lys: lysosomes; MAP1LC3B: microtubule-associated protein 1 light chain 3 beta; MCOLN1: mucolipin 1; mRNA: messenger RNA; MTOR: mechanistic target of rapamycin kinase; NDs: neurodegenerative diseases; NSC34: neuroblastoma x spinal cord 34; PBS: phosphate-buffered saline; PD: Parkinson disease; polyQ: polyglutamine; PPARGC1A: peroxisome proliferative activated receptor, gamma, coactivator 1 alpha; PPP3CB: protein phosphatase 3, catalytic subunit, beta isoform; RT-qPCR: real-time quantitative polymerase chain reaction; SBMA: spinal and bulbar muscular atrophy; SCAs: spinocerebellar ataxias; siRNA: small interfering RNA; SLC2A8: solute carrier family 2, (facilitated glucose transporter), member 8; smNPCs: small molecules neural progenitors cells; SOD1: superoxide dismutase 1; SQSTM1/p62: sequestosome 1; STED: stimulated emission depletion; STUB1: STIP1 homology and U-box containing protein 1; TARDBP/TDP-43: TAR DNA binding protein; TFEB: transcription factor EB; TPP1: tripeptidyl peptidase I; TREH: trehalase (brush-border membrane glycoprotein); WB: western blotting; ZKSCAN3: zinc finger with KRAB and SCAN domains 3."
+        },
+        {
+            "pmid": "36594740",
+            "title": "The chaperone-assisted selective autophagy complex dynamics and dysfunctions.",
+            "pubdate": "2023 Jun",
+            "abstract": "Each protein must be synthesized with the correct amino acid sequence, folded into its native structure, and transported to a relevant subcellular location and protein complex. If any of these steps fail, the cell has the capacity to break down aberrant proteins to maintain protein homeostasis (also called proteostasis). All cells possess a set of well-characterized protein quality control systems to minimize protein misfolding and the damage it might cause. Autophagy, a conserved pathway for the degradation of long-lived proteins, aggregates, and damaged organelles, was initially characterized as a bulk degradation pathway. However, it is now clear that autophagy also contributes to intracellular homeostasis by selectively degrading cargo material. One of the pathways involved in the selective removal of damaged and misfolded proteins is chaperone-assisted selective autophagy (CASA). The CASA complex is composed of three main proteins (HSPA, HSPB8 and BAG3), essential to maintain protein homeostasis in muscle and neuronal cells. A failure in the CASA complex, caused by mutations in the respective coding genes, can lead to (cardio)myopathies and neurodegenerative diseases. Here, we summarize our current understanding of the CASA complex and its dynamics. We also briefly discuss how CASA complex proteins are involved in disease and may represent an interesting therapeutic target.Abbreviation ALP: autophagy lysosomal pathway; ALS: amyotrophic lateral sclerosis; AMOTL1: angiomotin like 1; ARP2/3: actin related protein 2/3; BAG: BAG cochaperone; BAG3: BAG cochaperone 3; CASA: chaperone-assisted selective autophagy; CMA: chaperone-mediated autophagy; DNAJ/HSP40: DnaJ heat shock protein family (Hsp40); DRiPs: defective ribosomal products; EIF2A/eIF2\u03b1: eukaryotic translation initiation factor 2A; EIF2AK1/HRI: eukaryotic translation initiation factor 2 alpha kinase 1; GABARAP: GABA type A receptor-associated protein; HDAC6: histone deacetylase 6; HSP: heat shock protein; HSPA/HSP70: heat shock protein family A (Hsp70); HSP90: heat shock protein 90; HSPB8: heat shock protein family B (small) member 8; IPV: isoleucine-proline-valine; ISR: integrated stress response; KEAP1: kelch like ECH associated protein 1; LAMP2A: lysosomal associated membrane protein 2A; LATS1: large tumor suppressor kinase 1; LIR: LC3-interacting region; MAP1LC3/LC3: microtubule associated protein 1 light chain 3; MTOC: microtubule organizing center; MTOR: mechanistic target of rapamycin kinase; NFKB/NF-\u03baB: nuclear factor kappa B; NFE2L2: NFE2 like bZIP transcription factor 2; PLCG/PLC\u03b3: phospholipase C gamma; polyQ: polyglutamine; PQC: protein quality control; PxxP: proline-rich; RAN translation: repeat-associated non-AUG translation; SG: stress granule; SOD1: superoxide dismutase 1; SQSTM1/p62: sequestosome 1; STUB1/CHIP: STIP1 homology and U-box containing protein 1; STK: serine/threonine kinase; SYNPO: synaptopodin; TBP: TATA-box binding protein; TARDBP/TDP-43: TAR DNA binding protein; TFEB: transcription factor EB; TPR: tetratricopeptide repeats; TSC1: TSC complex subunit 1; UBA: ubiquitin associated; UPS: ubiquitin-proteasome system; WW: tryptophan-tryptophan; WWTR1: WW domain containing transcription regulator 1; YAP1: Yes1 associated transcriptional regulator."
+        },
+        {
+            "pmid": "33987872",
+            "title": "The role of BAG3 in health and disease: A \"Magic BAG of Tricks\".",
+            "pubdate": "2022 Jan",
+            "abstract": "The multi-domain structure of Bcl-2-associated athanogene 3 (BAG3) facilitates its interaction with many different proteins that participate in regulating a variety of biological pathways. After revisiting the BAG3 literature published over the past ten years with Citespace software, we classified the BAG3 research into several clusters, including cancer, cardiomyopathy, neurodegeneration, and viral propagation. We then highlighted recent key findings in each cluster. To gain greater insight into the roles of BAG3, we analyzed five different published mass spectrometry data sets of proteins that co-immunoprecipitate with BAG3. These data gave us insight into universal, as well as cell-type-specific BAG3 interactors in cancer cells, cardiomyocytes, and neurons. Finally, we mapped variable BAG3 SNPs and also mutation data from previous publications to further explore the link between the domains and function of BAG3. We believe this review will provide a better understanding of BAG3 and direct future studies towards understanding BAG3 function in physiological and pathological conditions."
+        },
+        {
+            "pmid": "37865667",
+            "title": "Expanding causal genes for Parkinson's disease via multi-omics analysis.",
+            "pubdate": "2023 Oct 21",
+            "abstract": "Genome\u2011wide association studies (GWASs) have revealed numerous loci associated with Parkinson's disease (PD). However, some potential causal/risk genes were still not revealed and no etiological therapies are available. To find potential causal genes and explore genetically supported drug targets for PD is urgent. By integrating the expression quantitative trait loci (eQTL) and protein quantitative trait loci (pQTL) datasets from multiple tissues (blood, cerebrospinal fluid (CSF) and brain) and PD GWAS summary statistics, a pipeline combing Mendelian randomization (MR), Steiger filtering analysis, Bayesian colocalization, fine mapping, Protein-protein network and enrichment analysis were applied to identify potential causal genes for PD. As a result, GPNMB displayed a robust causal role for PD at the protein level in the blood, CSF and brain, and transcriptional level in the brain, while the protective role of CD38 (in brain pQTL and eQTL) was also identified. We also found inconsistent roles of DGKQ on PD between protein and mRNA levels. Another 9 proteins (CTSB, ARSA, SEC23IP, CD84, ENTPD1, FCGR2B, BAG3, SNCA, FCGR2A) were associated with the risk for PD based on only a single pQTL after multiple corrections. We also identified some proteins' interactions with known PD causative genes and therapeutic targets. In conclusion, this study suggested GPNMB, CD38, and DGKQ may act in the pathogenesis of PD, but whether the other proteins involved in PD needs more evidence. These findings would help to uncover the genes underlying PD and prioritize targets for future therapeutic interventions."
+        },
+        {
+            "pmid": "32096028",
+            "title": "Tau Clearance Mechanisms.",
+            "pubdate": "2019",
+            "abstract": "Efficient quality control mechanisms are essential for a healthy, functional neuron. Recognition and degradation of misfolded, damaged, or potentially toxic proteins, is a crucial aspect of protein quality control. Tau is a protein that is highly expressed in neurons, and plays an important role in modulating a number of physiological processes. Maintaining appropriate levels of tau is key for neuronal health; hence perturbations in tau clearance mechanisms are likely significant contributors to neurodegenerative diseases such as Alzheimer's disease and frontotemporal lobar degeneration. In this chapter we will first briefly review the two primary degradative mechanisms that mediate tau clearance: the proteasome system and the autophagy-lysosome pathway. This will be followed by a discussion about what is known about the contribution of each of these pathways to tau clearance. We will also present recent findings on tau degradation through the endolysosomal system. Further, how deficits in these degradative systems may contribute to the accumulation of dysfunctional or toxic forms of tau in neurodegenerative conditions is considered."
+        },
+        {
+            "pmid": "35037515",
+            "title": "MicroRNA regulation of BAG3.",
+            "pubdate": "2022 Apr",
+            "abstract": "B-cell lymphoma 2 (Bcl-2)-associated athanogene 3 (BAG3) protein is a member of BAG family of co-chaperones that modulates major biological processes, including apoptosis, autophagy, and development to promote cellular adaptive responses to stress stimuli. Although BAG3 is constitutively expressed in several cell types, its expression is also inducible and is regulated by microRNAs (miRNAs). miRNAs are small non-coding RNAs that mostly bind to the 3'-UTR (untranslated region) of mRNAs to inhibit their translation or to promote their degradation. miRNAs can potentially regulate over 50% of the protein-coding genes in a cell and therefore are involved in the regulation of all major functions, including cell differentiation, growth, proliferation, apoptosis, and autophagy. Dysregulation of miRNA expression is associated with pathogenesis of numerous diseases, including peripheral artery disease (PAD). BAG3 plays a critical role in regulating the response of skeletal muscle cells to ischemia by its ability to regulate autophagy. However, the biological role of miRNAs in the regulation of BAG3 in biological processes has only been elucidated recently. In this review, we discuss how miRNA may play a key role in regulating BAG3 expression under normal and pathological conditions."
+        },
+        {
+            "pmid": "39744939",
+            "title": "Cardiac fibroblast BAG3 regulates TGFBR2 signaling and fibrosis in dilated cardiomyopathy.",
+            "pubdate": "2025 Jan 2",
+            "abstract": "Loss of Bcl2-associated athanogene 3 (BAG3) is associated with dilated cardiomyopathy (DCM). BAG3 regulates sarcomere protein turnover in cardiomyocytes; however, the function of BAG3 in other cardiac cell types is understudied. In this study, we used an isogenic pair of BAG3-knockout and wild-type human induced pluripotent stem cells (hiPSCs) to interrogate the role of BAG3 in hiPSC-derived cardiac fibroblasts (CFs). Analysis of cell type-specific conditional knockout engineered heart tissues revealed an essential contribution of CF BAG3 to contractility and cardiac fibrosis, recapitulating the phenotype of DCM. In BAG3-/- CFs, we observed an increased sensitivity to TGF-\u03b2 signaling and activation of a fibrogenic response when cultured at physiological stiffness (8 kPa). Mechanistically, we showed that loss of BAG3 increased transforming growth factor-\u03b2 receptor 2 (TGFBR2) levels by directly binding TGFBR2 and mediating its ubiquitination and proteasomal degradation. To further validate these results, we performed single-nucleus RNA sequencing of cardiac tissue from DCM patients carrying pathogenic BAG3 variants. BAG3 pathogenic variants increased fibrotic gene expression in CFs. Together, these results extend our understanding of the roles of BAG3 in heart disease beyond the cardiomyocyte-centric view and highlight the ability of tissue-engineered hiPSC models to elucidate cell type-specific aspects of cardiac disease."
+        },
+        {
+            "pmid": "34396980",
+            "title": "Therapeutic targeting of BAG3: considering its complexity in cancer and heart disease.",
+            "pubdate": "2021 Aug 16",
+            "abstract": "Bcl2-associated athanogene-3 (BAG3) is expressed ubiquitously in humans, but its levels are highest in the heart, the skeletal muscle, and the central nervous system; it is also elevated in many cancers. BAG3's diverse functions are supported by its multiple protein-protein binding domains, which couple with small and large heat shock proteins, members of the Bcl2 family, other antiapoptotic proteins, and various sarcomere proteins. In the heart, BAG3 inhibits apoptosis, promotes autophagy, couples the \u03b2-adrenergic receptor with the L-type Ca2+ channel, and maintains the structure of the sarcomere. In cancer cells, BAG3 binds to and supports an identical array of prosurvival proteins, and it may represent a therapeutic target. However, the development of strategies to block BAG3 function in cancer cells may be challenging, as they are likely to interfere with the essential roles of BAG3 in the heart. In this Review, we present the current knowledge regarding the biology of this complex protein in the heart and in cancer and suggest several therapeutic options."
+        },
+        {
+            "pmid": "35832504",
+            "title": "The role of BAG3 in dilated cardiomyopathy and its association with Charcot-Marie-Tooth disease type 2.",
+            "pubdate": "2022 Jun",
+            "abstract": "Bcl2-associated athanogene 3 (BAG3) is a multifunctional cochaperone responsible for protein quality control within cells. BAG3 interacts with chaperones HSPB8 and Hsp70 to transport misfolded proteins to the Microtubule Organizing Center (MTOC) and degrade them in autophagosomes in a process known as Chaperone Assisted Selective Autophagy (CASA). Mutations in the second conserved IPV motif of BAG3 are known to cause Dilated Cardiomyopathy (DCM) by inhibiting adequate removal of non-native proteins. The proline 209 to leucine (P209L) BAG3 mutant in particular causes the aggregation of BAG3 and misfolded proteins as well as the sequestration of essential chaperones. The exact mechanisms of protein aggregation in DCM are unknown. However, the similar presence of insoluble protein aggregates in Charcot-Marie-Tooth disease type 2 (CMT2) induced by the proline 182 to leucine (P182L) HSPB1 mutant points to a possible avenue for future research: IPV motif. In this review, we summarize the molecular mechanisms of CASA and the currently known pathological effects of mutated BAG3 in DCM. Additionally, we will provide insight on the importance of the IPV motif in protein aggregation by analyzing a potential association between DCM and CMT2."
+        },
+        {
+            "pmid": "37562008",
+            "title": "Late gadolinium enhancement distribution patterns in non-ischaemic dilated cardiomyopathy: genotype-phenotype correlation.",
+            "pubdate": "2023 Dec 21",
+            "abstract": "Late gadolinium enhancement (LGE) is frequently found in patients with dilated cardiomyopathy (DCM); there is little information about its frequency and distribution pattern according to the underlying genetic substrate. We sought to describe LGE patterns according to genotypes and to analyse the risk of major ventricular arrhythmias (MVA) according to patterns."
+        },
+        {
+            "pmid": "39394356",
+            "title": "Neuronal BAG3 attenuates tau hyperphosphorylation, synaptic dysfunction, and cognitive deficits induced by traumatic brain injury via the regulation of autophagy-lysosome pathway.",
+            "pubdate": "2024 Oct 11",
+            "abstract": "Growing evidence supports that early- or middle-life traumatic brain injury (TBI) is a risk factor for developing Alzheimer's disease (AD) and AD-related dementia (ADRD). Nevertheless, the molecular mechanisms underlying TBI-induced AD-like pathology and cognitive deficits remain unclear. In this study, we found that a single TBI (induced by controlled cortical impact) reduced the expression of BCL2-associated athanogene 3 (BAG3) in neurons and oligodendrocytes, which is associated with decreased proteins related to the autophagy-lysosome pathway (ALP) and increased hyperphosphorylated tau (ptau) accumulation in excitatory neurons and oligodendrocytes, gliosis, synaptic dysfunction, and cognitive deficits in wild-type (WT) and human tau knock-in (hTKI) mice. These pathological changes were also found in human cases with a TBI history and exaggerated in human AD cases with TBI. The knockdown of BAG3 significantly inhibited autophagic flux, while overexpression of BAG3 significantly increased it in vitro. Specific overexpression of neuronal BAG3 in the hippocampus attenuated AD-like pathology and cognitive deficits induced by TBI in hTKI mice, which is associated with increased ALP-related proteins. Our data suggest that targeting neuronal BAG3 may be a therapeutic strategy for preventing or reducing AD-like pathology and cognitive deficits induced by TBI."
+        }
+    ],
+    "pubmed_pmids": [
+        "34263412",
+        "31919418",
+        "33874732",
+        "40195560",
+        "30384889",
+        "35857625",
+        "38488519",
+        "39535783",
+        "36382946",
+        "30442290",
+        "37671549",
+        "36749382",
+        "40493734",
+        "38960317",
+        "33578031",
+        "25925243",
+        "40938777",
+        "34011988",
+        "39181128",
+        "39195919",
+        "33137814",
+        "29203715",
+        "30417391",
+        "38108245",
+        "25262365",
+        "39059779",
+        "33677556",
+        "39706847",
+        "34908187",
+        "41054850",
+        "31983221",
+        "39979637",
+        "33947203",
+        "37315555",
+        "30335591",
+        "36594740",
+        "33987872",
+        "37865667",
+        "32096028",
+        "35037515",
+        "39744939",
+        "34396980",
+        "35832504",
+        "37562008",
+        "39394356"
+    ],
+    "llm_raw_response": "# Analysis\n\nLet me systematically evaluate the evidence for BAG3 and heart failure:\n\n## Key Findings from the Literature:\n\n**Human Genetic Evidence:**\n- PMID 31919418: GWAS meta-analysis (47,309 HF cases) identifies BAG3 as a gene involved in protein homeostasis associated with heart failure\n- PMID 40195560: Exome-wide significant associations for heart failure with rare loss-of-function variants in BAG3 (376,334 individuals)\n- PMID 30442290: BAG3 mutations associated with dilated cardiomyopathy (DCM)\n- PMID 36382946: Comprehensive review of BAG3 genetics in dilated cardiomyopathy, discussing both rare pathogenic variants and common disease-susceptible variants\n- PMID 39535783: BAG3 variants as bidirectional risk modifiers in DCM and HCM\n- PMID 38108245: Dysregulated autophagy and sarcomere dysfunction in heart failure patients with BAG3 variants (P63A and P380S)\n- PMID 39059779: Family with co-occurrence of TTN and BAG3 variants presenting with acute heart failure\n\n**Mechanistic Human Studies:**\n- PMID 34011988: BAG3-mediated sarcomeric protein turnover impaired in human heart failure; BAG3 expression decreases in human HF and correlates with myofilament force\n- PMID 39195919: Functional analysis of common BAG3 allele (C151R) associated with protection from heart failure in human cardiomyocytes\n\n**Animal/In Vitro Models (supporting mechanism):**\n- PMID 35857625: BAG3-deficient iPSC-CMs and BAG3cKO mouse model showing DCM phenotype\n- PMID 38488519: BAG3 in cardiac fibroblasts regulates mitophagy and fibrosis\n- PMID 33578031: BAG3 knockout mouse models showing blunted physiological hypertrophy and aggravated pathological remodeling\n\n## Classification Decision:\n\nThe evidence meets the **Established** category because:\n\n1. **Multiple human genetic studies** demonstrate that BAG3 variants (both rare pathogenic and common variants) are associated with heart failure and dilated cardiomyopathy in large cohorts\n2. **Mechanistic human studies** show BAG3 expression is reduced in human heart failure and correlates with contractile dysfunction\n3. **Replicated findings** across multiple independent studies and populations\n4. **Clear causal pathway** established through protein quality control and sarcomere maintenance\n5. The relationship is not merely associational but supported by functional evidence in human tissue/cells\n\n<response>\n  <verdict>Established</verdict>\n  <justification>Multiple large-scale human genetic studies (GWAS meta-analysis of 47,309 HF cases and exome sequencing of 376,334 individuals) identify BAG3 variants as significantly associated with heart failure and dilated cardiomyopathy. Human mechanistic studies demonstrate that BAG3 expression is reduced in failing hearts and directly correlates with impaired myofilament contractility. Rare pathogenic BAG3 variants cause familial DCM, and common variants modulate heart failure risk. The evidence is replicated across independent cohorts and supported by functional studies in human cardiomyocytes, establishing a clear causal relationship between BAG3 dysfunction and heart failure pathogenesis.</justification>\n  <pmids>\n    <pmid>31919418</pmid>\n    <pmid>40195560</pmid>\n    <pmid>34011988</pmid>\n    <pmid>36382946</pmid>\n    <pmid>39195919</pmid>\n    <pmid>30442290</pmid>\n    <pmid>38108245</pmid>\n    <pmid>39059779</pmid>\n    <pmid>39535783</pmid>\n    <pmid>38488519</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Established",
+        "justification": "Multiple large-scale human genetic studies (GWAS meta-analysis of 47,309 HF cases and exome sequencing of 376,334 individuals) identify BAG3 variants as significantly associated with heart failure and dilated cardiomyopathy. Human mechanistic studies demonstrate that BAG3 expression is reduced in failing hearts and directly correlates with impaired myofilament contractility. Rare pathogenic BAG3 variants cause familial DCM, and common variants modulate heart failure risk. The evidence is replicated across independent cohorts and supported by functional studies in human cardiomyocytes, establishing a clear causal relationship between BAG3 dysfunction and heart failure pathogenesis.",
+        "pmids": [
+            "31919418",
+            "40195560",
+            "34011988",
+            "36382946",
+            "39195919",
+            "30442290",
+            "38108245",
+            "39059779",
+            "39535783",
+            "38488519"
+        ]
+    },
+    "api_response": {
+        "gene_name": "BAG3",
+        "gene_aliases": [],
+        "phenotype": "Heart failure",
+        "synonyms": [
+            "HF",
+            "cardiac failure",
+            "congestive heart failure",
+            "CHF",
+            "myocardial failure",
+            "ventricular dysfunction",
+            "pump failure",
+            "cardiac insufficiency",
+            "ventricular failure",
+            "heart decompensation"
+        ],
+        "verdict": "Established",
+        "justification": "Multiple large-scale human genetic studies (GWAS meta-analysis of 47,309 HF cases and exome sequencing of 376,334 individuals) identify BAG3 variants as significantly associated with heart failure and dilated cardiomyopathy. Human mechanistic studies demonstrate that BAG3 expression is reduced in failing hearts and directly correlates with impaired myofilament contractility. Rare pathogenic BAG3 variants cause familial DCM, and common variants modulate heart failure risk. The evidence is replicated across independent cohorts and supported by functional studies in human cardiomyocytes, establishing a clear causal relationship between BAG3 dysfunction and heart failure pathogenesis.",
+        "articles_found": 45,
+        "cited_articles": [
+            {
+                "pmid": "31919418",
+                "title": "Genome-wide association and Mendelian randomisation analysis provide insights into the pathogenesis of heart failure.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/31919418/"
+            },
+            {
+                "pmid": "40195560",
+                "title": "Common-variant and rare-variant genetic architecture of heart failure across the allele-frequency spectrum.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40195560/"
+            },
+            {
+                "pmid": "34011988",
+                "title": "Cardiomyocyte contractile impairment in heart failure results from reduced BAG3-mediated sarcomeric protein turnover.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34011988/"
+            },
+            {
+                "pmid": "36382946",
+                "title": "Genetics of BAG3: A Paradigm for Developing Precision Therapies for Dilated Cardiomyopathies.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36382946/"
+            },
+            {
+                "pmid": "39195919",
+                "title": "Functional analysis of a common BAG3 allele associated with protection from heart failure.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39195919/"
+            },
+            {
+                "pmid": "30442290",
+                "title": "Dilated Cardiomyopathy Due\u00a0to\u00a0BLC2-Associated Athanogene\u00a03\u00a0(BAG3)\u00a0Mutations.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/30442290/"
+            },
+            {
+                "pmid": "38108245",
+                "title": "Dysregulated Autophagy and Sarcomere Dysfunction in Patients With Heart Failure With Co-Occurrence of P63A and P380S BAG3 Variants.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38108245/"
+            },
+            {
+                "pmid": "39059779",
+                "title": "Dilated cardiomyopathy due to a novel combination of TTN and BAG3 genetic variants: From acute heart failure to subclinical phenotypes.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39059779/"
+            },
+            {
+                "pmid": "39535783",
+                "title": "Bidirectional Risk Modulator and Modifier Variant of Dilated and Hypertrophic Cardiomyopathy in BAG3.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39535783/"
+            },
+            {
+                "pmid": "38488519",
+                "title": "BAG3 localizes to mitochondria in cardiac fibroblasts and regulates mitophagy.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38488519/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "20884878",
+                "title": "BAG3 and Hsc70 interact with actin capping protein CapZ to maintain myofibrillar integrity under mechanical stress.",
+                "abstract": "",
+                "year": "2010 Nov 12",
+                "source": "gene2phenotype"
+            },
+            {
+                "pmid": "21353195",
+                "title": "Genome-wide studies of copy number variation and exome sequencing identify rare variants in BAG3 as a cause of dilated cardiomyopathy.",
+                "abstract": "",
+                "year": "2011 Mar 11",
+                "source": "gene2phenotype"
+            },
+            {
+                "pmid": "21898660",
+                "title": "Dilated cardiomyopathy-associated BAG3 mutations impair Z-disc assembly and enhance sensitivity to apoptosis in cardiomyocytes.",
+                "abstract": "",
+                "year": "2011 Dec",
+                "source": "gene2phenotype"
+            },
+            {
+                "pmid": "23518596",
+                "title": "Tension-induced autophagy: may the chaperone be with you.",
+                "abstract": "",
+                "year": "2013 Jun 1",
+                "source": "gene2phenotype"
+            },
+            {
+                "pmid": "25008357",
+                "title": "The BAG3 gene variants in Polish patients with dilated cardiomyopathy: four novel mutations and a genotype-phenotype correlation.",
+                "abstract": "",
+                "year": "2014 Jul 9",
+                "source": "gene2phenotype"
+            },
+            {
+                "pmid": "26796036",
+                "title": "BAG3 regulates contractility and Ca(2+) homeostasis in adult mouse ventricular myocytes.",
+                "abstract": "",
+                "year": "2016 Mar",
+                "source": "gene2phenotype"
+            },
+            {
+                "pmid": "27391596",
+                "title": "Familial Dilated Cardiomyopathy Caused by a Novel Frameshift in the BAG3 Gene.",
+                "abstract": "",
+                "year": "2016",
+                "source": "gene2phenotype"
+            },
+            {
+                "pmid": "28737513",
+                "title": "Loss-of-function mutations in co-chaperone BAG3 destabilize small HSPs and cause cardiomyopathy.",
+                "abstract": "",
+                "year": "2017 Aug 1",
+                "source": "gene2phenotype"
+            },
+            {
+                "pmid": "30442290",
+                "title": "Dilated Cardiomyopathy Due\u00a0to\u00a0BLC2-Associated Athanogene\u00a03\u00a0(BAG3)\u00a0Mutations.",
+                "abstract": "",
+                "year": "2018 Nov 13",
+                "source": "gene2phenotype"
+            },
+            {
+                "pmid": "31808029",
+                "title": "Advances in the role and mechanism of BAG3 in dilated cardiomyopathy.",
+                "abstract": "",
+                "year": "2021 Jan",
+                "source": "gene2phenotype"
+            }
+        ],
+        "run_price_total": 0.026137,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000944,
+                "output_cost": 0.00184,
+                "total_cost": 0.002784
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.016788,
+                "output_cost": 0.00485,
+                "total_cost": 0.021638
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.001345,
+                "output_cost": 0.00037,
+                "total_cost": 0.001715
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000151929",
+            "traits_count": 135,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_BAG3_Heart_failure.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0013479",
+                    "name": "dilated cardiomyopathy 1HH",
+                    "score": 0.8109876596160965,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013061",
+                    "name": "myofibrillar myopathy 6",
+                    "score": 0.790767551287701,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000407",
+                    "name": "dilated cardiomyopathy",
+                    "score": 0.7338434063374123,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000318",
+                    "name": "cardiomyopathy",
+                    "score": 0.5968712781523658,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.5801950238068464,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000538",
+                    "name": "hypertrophic cardiomyopathy",
+                    "score": 0.5788099352838195,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0001626",
+                    "name": "Abnormality of the cardiovascular system",
+                    "score": 0.5638304777755115,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004534",
+                    "name": "creatine kinase measurement",
+                    "score": 0.5589850727159791,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003144",
+                    "name": "heart failure",
+                    "score": 0.5528484595773867,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004736",
+                    "name": "aspartate aminotransferase measurement",
+                    "score": 0.5503849948568963,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003777",
+                    "name": "heart disease",
+                    "score": 0.5489819047305143,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0010934",
+                    "name": "aspartate aminotransferase to alanine aminotransferase ratio",
+                    "score": 0.5377269651680183,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008373",
+                    "name": "left ventricular ejection fraction measurement",
+                    "score": 0.5370107316942292,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0022189",
+                    "name": "total lipids in large HDL",
+                    "score": 0.5280304946388444,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004327",
+                    "name": "electrocardiography",
+                    "score": 0.5273931804937417,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.5272109189003391,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.527039724660594,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.5199324170198175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006340",
+                    "name": "mean arterial pressure",
+                    "score": 0.5187559070201797,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008204",
+                    "name": "left ventricular diastolic function measurement",
+                    "score": 0.5129519377369129,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021816",
+                    "name": "right ventricular ejection fraction measurement",
+                    "score": 0.5129196117257879,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022293",
+                    "name": "phospholipids in HDL measurement ",
+                    "score": 0.5127945989897454,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.512764700569306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022298",
+                    "name": "phospholipids in very large HDL measurement ",
+                    "score": 0.5127565706110866,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050115",
+                    "name": "HDL particle size",
+                    "score": 0.5126407863604999,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001087",
+                    "name": "heart rate",
+                    "score": 0.5126184590736046,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021815",
+                    "name": "right ventricular systolic volume measurement",
+                    "score": 0.5125749524385941,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008206",
+                    "name": "left ventricular systolic function measurement",
+                    "score": 0.5113982478789415,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.4956045659188849,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020946",
+                    "name": "phospholipids:total lipids ratio",
+                    "score": 0.4905199480858295,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007805",
+                    "name": "HDL cholesterol change measurement",
+                    "score": 0.49049004966539006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022312",
+                    "name": "total lipids in very large HDL measurement ",
+                    "score": 0.49049004966539006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022264",
+                    "name": "free cholesterol in HDL measurement ",
+                    "score": 0.49049004966539006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022234",
+                    "name": "cholesterol to total lipids in large HDL percentage ",
+                    "score": 0.49049004966539006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022267",
+                    "name": "free cholesterol in medium HDL measurement ",
+                    "score": 0.49049004966539006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022188",
+                    "name": "concentration of large HDL particles measurement",
+                    "score": 0.4904878100833347,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004732",
+                    "name": "lipoprotein measurement",
+                    "score": 0.4902583300230234,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022307",
+                    "name": "total lipids in HDL measurement ",
+                    "score": 0.4902583300230234,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000465",
+                    "name": "atrioventricular block",
+                    "score": 0.4891920178895637,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018943",
+                    "name": "myofibrillar myopathy",
+                    "score": 0.4755724094637194,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001644",
+                    "name": "Dilated cardiomyopathy",
+                    "score": 0.4736093167150222,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0016333",
+                    "name": "familial dilated cardiomyopathy",
+                    "score": 0.4542834509356056,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001207",
+                    "name": "systolic heart failure",
+                    "score": 0.45076078492386856,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0022248",
+                    "name": "cholesteryl esters to total lipids in large HDL percentage ",
+                    "score": 0.45047872424977653,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022273",
+                    "name": "free cholesterol in very large HDL measurement ",
+                    "score": 0.45047872424977653,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022257",
+                    "name": "cholesteryl esters to total lipids in very large HDL percentage ",
+                    "score": 0.45047872424977653,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006945",
+                    "name": "diastolic blood pressure change measurement",
+                    "score": 0.4504761744305348,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022279",
+                    "name": "free cholesterol to total lipids in large HDL percentage ",
+                    "score": 0.45047368519015196,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022611",
+                    "name": "magnetic resonance imaging of the heart",
+                    "score": 0.4504102205747267,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007741",
+                    "name": "R wave amplitude",
+                    "score": 0.4502477260465474,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022243",
+                    "name": "cholesterol to total lipids in very large HDL percentage ",
+                    "score": 0.45024700460740985,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022282",
+                    "name": "free cholesterol to total lipids in medium HDL percentage ",
+                    "score": 0.4501248611064105,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022288",
+                    "name": "free cholesterol to total lipids in very large HDL percentage ",
+                    "score": 0.4500208196698768,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010674",
+                    "name": "cardioverter defibrillator",
+                    "score": 0.44876613237352936,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.42891491148902516,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005180",
+                    "name": "Parkinson disease",
+                    "score": 0.4220317141223513,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009609",
+                    "name": "myocarditis",
+                    "score": 0.4074335579954287,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.39296146583042896,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0700036",
+                    "name": "familial isolated dilated cardiomyopathy",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.36465125823760963,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022157",
+                    "name": "free cholesterol in large HDL measurement",
+                    "score": 0.360879034342173,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022190",
+                    "name": "phospholipids in large HDL measurement",
+                    "score": 0.360879034342173,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003892",
+                    "name": "pulmonary function measurement",
+                    "score": 0.3604532420646461,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000373",
+                    "name": "congestive heart failure",
+                    "score": 0.3604135913290748,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0021900",
+                    "name": "cholesterol in large HDL measurement ",
+                    "score": 0.36010192874052177,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022229",
+                    "name": "cholesterol in very large HDL measurement ",
+                    "score": 0.36010192874052177,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022159",
+                    "name": "cholesterol esters in large HDL measurement",
+                    "score": 0.36010192874052177,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.36010192874052177,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008205",
+                    "name": "left ventricular structural measurement",
+                    "score": 0.36010192874052177,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0004299",
+                    "name": "Hernia of the abdominal wall",
+                    "score": 0.36010192874052177,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004980",
+                    "name": "appendicular lean mass",
+                    "score": 0.36010192874052177,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004713",
+                    "name": "FEV/FVC ratio",
+                    "score": 0.3600917294635548,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009881",
+                    "name": "nonischemic cardiomyopathy",
+                    "score": 0.3600917294635548,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_2045275",
+                    "name": "heart function attribute",
+                    "score": 0.35997345750235443,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009885",
+                    "name": "frailty measurement",
+                    "score": 0.35979740432412505,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005043",
+                    "name": "cardiac troponin T measurement",
+                    "score": 0.35979740432412505,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010071",
+                    "name": "cardiac troponin I measurement",
+                    "score": 0.35979740432412505,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020945",
+                    "name": "free cholesterol:total lipids ratio",
+                    "score": 0.3596755637174201,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020096",
+                    "name": "mitral valve annular diameter",
+                    "score": 0.35344158059431774,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0006699",
+                    "name": "Premature atrial contractions",
+                    "score": 0.35264964969374907,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003100",
+                    "name": "peripheral neuropathy",
+                    "score": 0.3440044154351667,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001086",
+                    "name": "QRS duration",
+                    "score": 0.3424000372022027,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0009830",
+                    "name": "Peripheral neuropathy",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0976226",
+                    "name": "neuronopathy, distal hereditary motor, autosomal dominant 15",
+                    "score": 0.3326218692162316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009927",
+                    "name": "Antihypertensive use measurement",
+                    "score": 0.32781943281724596,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001634",
+                    "name": "Mitral valve prolapse",
+                    "score": 0.3272756329226302,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.31771003284815075,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000537",
+                    "name": "hypertension",
+                    "score": 0.31585931566649916,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007874",
+                    "name": "gut microbiome measurement",
+                    "score": 0.3158065163722166,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007944",
+                    "name": "allergen exposure measurement",
+                    "score": 0.30971247798547324,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000999",
+                    "name": "joint disease",
+                    "score": 0.29933567191896493,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001134",
+                    "name": "essential hypertension",
+                    "score": 0.28602991106885406,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001421",
+                    "name": "liver disease",
+                    "score": 0.28109533345428706,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0003011",
+                    "name": "Abnormality of the musculature",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005670",
+                    "name": "smoking initiation",
+                    "score": 0.2486495830135115,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.18751418891539856,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009142",
+                    "name": "autosomal dominant dilated cardiomyopathy",
+                    "score": 0.1631027132935943,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022610",
+                    "name": "myofibrillar myopathy, dominant",
+                    "score": 0.16208636869321136,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024573",
+                    "name": "familial hypertrophic cardiomyopathy",
+                    "score": 0.1601512703633708,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001657",
+                    "name": "Prolonged QT interval",
+                    "score": 0.1486532304398467,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016342",
+                    "name": "familial isolated arrhythmogenic right ventricular dysplasia",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018901",
+                    "name": "left ventricular noncompaction",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0006682",
+                    "name": "Premature ventricular contraction",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004570",
+                    "name": "bilirubin measurement",
+                    "score": 0.11456918308782978,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0003236",
+                    "name": "Elevated circulating creatine kinase concentration",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016103",
+                    "name": "isolated asymptomatic elevation of creatine phosphokinase",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.10427946614922289,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.09919045943666825,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.09746557933145905,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.09700327152489416,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.09690351146655557,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000756",
+                    "name": "melanoma",
+                    "score": 0.08600402345546881,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005537",
+                    "name": "triple-negative breast cancer",
+                    "score": 0.07949117852306017,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005575",
+                    "name": "colorectal cancer",
+                    "score": 0.0784003377959558,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000519",
+                    "name": "glioblastoma multiforme",
+                    "score": 0.07821525967827199,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000768",
+                    "name": "idiopathic pulmonary fibrosis",
+                    "score": 0.07687260977441797,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.07441798357288709,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000333",
+                    "name": "chondrosarcoma",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001961",
+                    "name": "intrahepatic cholangiocarcinoma",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010554",
+                    "name": "retinal vasculature measurement",
+                    "score": 0.07141653788570386,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0004751",
+                    "name": "Paroxysmal ventricular tachycardia",
+                    "score": 0.06824152279168821,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002974",
+                    "name": "cervical cancer",
+                    "score": 0.06811332530102336,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000305",
+                    "name": "breast carcinoma",
+                    "score": 0.06669807637494812,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002108",
+                    "name": "thyroid cancer",
+                    "score": 0.06640211501727579,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003914",
+                    "name": "atherosclerosis",
+                    "score": 0.062458995441714606,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000702",
+                    "name": "small cell lung carcinoma",
+                    "score": 0.06165823908989775,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000095",
+                    "name": "chronic lymphocytic leukemia",
+                    "score": 0.06115832894444561,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000556",
+                    "name": "ischemia",
+                    "score": 0.06096671411735437,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008453",
+                    "name": "calf circumference measurement",
+                    "score": 0.059101978428328567,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015760",
+                    "name": "T-cell non-Hodgkin lymphoma",
+                    "score": 0.055436978202705274,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022318",
+                    "name": "triglycerides in large HDL measurement ",
+                    "score": 0.05500319171867444,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021903",
+                    "name": "cholesterol in medium HDL measurement ",
+                    "score": 0.054074347089878814,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022158",
+                    "name": "triglycerides in small HDL measurement",
+                    "score": 0.054074347089878814,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009093",
+                    "name": "choroidal melanoma",
+                    "score": 0.053958658783966454,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000222",
+                    "name": "acute myeloid leukemia",
+                    "score": 0.051351772746278286,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "20884878",
+                    "title": "BAG3 and Hsc70 interact with actin capping protein CapZ to maintain myofibrillar integrity under mechanical stress.",
+                    "abstract": "",
+                    "year": "2010 Nov 12",
+                    "source": "gene2phenotype"
+                },
+                {
+                    "pmid": "21353195",
+                    "title": "Genome-wide studies of copy number variation and exome sequencing identify rare variants in BAG3 as a cause of dilated cardiomyopathy.",
+                    "abstract": "",
+                    "year": "2011 Mar 11",
+                    "source": "gene2phenotype"
+                },
+                {
+                    "pmid": "21898660",
+                    "title": "Dilated cardiomyopathy-associated BAG3 mutations impair Z-disc assembly and enhance sensitivity to apoptosis in cardiomyocytes.",
+                    "abstract": "",
+                    "year": "2011 Dec",
+                    "source": "gene2phenotype"
+                },
+                {
+                    "pmid": "23518596",
+                    "title": "Tension-induced autophagy: may the chaperone be with you.",
+                    "abstract": "",
+                    "year": "2013 Jun 1",
+                    "source": "gene2phenotype"
+                },
+                {
+                    "pmid": "25008357",
+                    "title": "The BAG3 gene variants in Polish patients with dilated cardiomyopathy: four novel mutations and a genotype-phenotype correlation.",
+                    "abstract": "",
+                    "year": "2014 Jul 9",
+                    "source": "gene2phenotype"
+                },
+                {
+                    "pmid": "26796036",
+                    "title": "BAG3 regulates contractility and Ca(2+) homeostasis in adult mouse ventricular myocytes.",
+                    "abstract": "",
+                    "year": "2016 Mar",
+                    "source": "gene2phenotype"
+                },
+                {
+                    "pmid": "27391596",
+                    "title": "Familial Dilated Cardiomyopathy Caused by a Novel Frameshift in the BAG3 Gene.",
+                    "abstract": "",
+                    "year": "2016",
+                    "source": "gene2phenotype"
+                },
+                {
+                    "pmid": "28737513",
+                    "title": "Loss-of-function mutations in co-chaperone BAG3 destabilize small HSPs and cause cardiomyopathy.",
+                    "abstract": "",
+                    "year": "2017 Aug 1",
+                    "source": "gene2phenotype"
+                },
+                {
+                    "pmid": "30442290",
+                    "title": "Dilated Cardiomyopathy Due\u00a0to\u00a0BLC2-Associated Athanogene\u00a03\u00a0(BAG3)\u00a0Mutations.",
+                    "abstract": "",
+                    "year": "2018 Nov 13",
+                    "source": "gene2phenotype"
+                },
+                {
+                    "pmid": "31808029",
+                    "title": "Advances in the role and mechanism of BAG3 in dilated cardiomyopathy.",
+                    "abstract": "",
+                    "year": "2021 Jan",
+                    "source": "gene2phenotype"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "heart failure\ncongestive heart failure\ncardiomyopathy\ndilated cardiomyopathy\nsystolic heart failure\nheart disease\nhypertrophic cardiomyopathy\nnonischemic cardiomyopathy\nleft ventricular ejection fraction measurement\nleft ventricular systolic function measurement",
+                "input_tokens": 1345,
+                "output_tokens": 74
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.7338434063374123,
+        "raw_response": "# Analysis\n\nLet me systematically evaluate the evidence for BAG3 and heart failure:\n\n## Key Findings from the Literature:\n\n**Human Genetic Evidence:**\n- PMID 31919418: GWAS meta-analysis (47,309 HF cases) identifies BAG3 as a gene involved in protein homeostasis associated with heart failure\n- PMID 40195560: Exome-wide significant associations for heart failure with rare loss-of-function variants in BAG3 (376,334 individuals)\n- PMID 30442290: BAG3 mutations associated with dilated cardiomyopathy (DCM)\n- PMID 36382946: Comprehensive review of BAG3 genetics in dilated cardiomyopathy, discussing both rare pathogenic variants and common disease-susceptible variants\n- PMID 39535783: BAG3 variants as bidirectional risk modifiers in DCM and HCM\n- PMID 38108245: Dysregulated autophagy and sarcomere dysfunction in heart failure patients with BAG3 variants (P63A and P380S)\n- PMID 39059779: Family with co-occurrence of TTN and BAG3 variants presenting with acute heart failure\n\n**Mechanistic Human Studies:**\n- PMID 34011988: BAG3-mediated sarcomeric protein turnover impaired in human heart failure; BAG3 expression decreases in human HF and correlates with myofilament force\n- PMID 39195919: Functional analysis of common BAG3 allele (C151R) associated with protection from heart failure in human cardiomyocytes\n\n**Animal/In Vitro Models (supporting mechanism):**\n- PMID 35857625: BAG3-deficient iPSC-CMs and BAG3cKO mouse model showing DCM phenotype\n- PMID 38488519: BAG3 in cardiac fibroblasts regulates mitophagy and fibrosis\n- PMID 33578031: BAG3 knockout mouse models showing blunted physiological hypertrophy and aggravated pathological remodeling\n\n## Classification Decision:\n\nThe evidence meets the **Established** category because:\n\n1. **Multiple human genetic studies** demonstrate that BAG3 variants (both rare pathogenic and common variants) are associated with heart failure and dilated cardiomyopathy in large cohorts\n2. **Mechanistic human studies** show BAG3 expression is reduced in human heart failure and correlates with contractile dysfunction\n3. **Replicated findings** across multiple independent studies and populations\n4. **Clear causal pathway** established through protein quality control and sarcomere maintenance\n5. The relationship is not merely associational but supported by functional evidence in human tissue/cells\n\n<response>\n  <verdict>Established</verdict>\n  <justification>Multiple large-scale human genetic studies (GWAS meta-analysis of 47,309 HF cases and exome sequencing of 376,334 individuals) identify BAG3 variants as significantly associated with heart failure and dilated cardiomyopathy. Human mechanistic studies demonstrate that BAG3 expression is reduced in failing hearts and directly correlates with impaired myofilament contractility. Rare pathogenic BAG3 variants cause familial DCM, and common variants modulate heart failure risk. The evidence is replicated across independent cohorts and supported by functional studies in human cardiomyocytes, establishing a clear causal relationship between BAG3 dysfunction and heart failure pathogenesis.</justification>\n  <pmids>\n    <pmid>31919418</pmid>\n    <pmid>40195560</pmid>\n    <pmid>34011988</pmid>\n    <pmid>36382946</pmid>\n    <pmid>39195919</pmid>\n    <pmid>30442290</pmid>\n    <pmid>38108245</pmid>\n    <pmid>39059779</pmid>\n    <pmid>39535783</pmid>\n    <pmid>38488519</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "34263412",
+            "31919418",
+            "33874732",
+            "40195560",
+            "30384889",
+            "35857625",
+            "38488519",
+            "39535783",
+            "36382946",
+            "30442290",
+            "37671549",
+            "36749382",
+            "40493734",
+            "38960317",
+            "33578031",
+            "25925243",
+            "40938777",
+            "34011988",
+            "39181128",
+            "39195919",
+            "33137814",
+            "29203715",
+            "30417391",
+            "38108245",
+            "25262365",
+            "39059779",
+            "33677556",
+            "39706847",
+            "34908187",
+            "41054850",
+            "31983221",
+            "39979637",
+            "33947203",
+            "37315555",
+            "30335591",
+            "36594740",
+            "33987872",
+            "37865667",
+            "32096028",
+            "35037515",
+            "39744939",
+            "34396980",
+            "35832504",
+            "37562008",
+            "39394356"
+        ]
+    }
+}

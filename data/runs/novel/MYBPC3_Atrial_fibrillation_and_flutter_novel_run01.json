@@ -1,0 +1,2480 @@
+{
+    "gene_name": "MYBPC3",
+    "phenotype": "Atrial fibrillation and flutter",
+    "synonyms": [
+        "AF",
+        "AFib",
+        "Atrial fibrillation/flutter",
+        "Auricular fibrillation",
+        "Atrial arrhythmia",
+        "Supraventricular arrhythmia",
+        "Atrial flutter",
+        "Atrial fibrillation",
+        "Auricular flutter"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "28912181",
+            "title": "Hypertrophic Cardiomyopathy: Genetics, Pathogenesis, Clinical Manifestations, Diagnosis, and Therapy.",
+            "pubdate": "2017 Sep 15",
+            "abstract": "Hypertrophic cardiomyopathy (HCM) is a genetic disorder that is characterized by left ventricular hypertrophy unexplained by secondary causes and a nondilated left ventricle with preserved or increased ejection fraction. It is commonly asymmetrical with the most severe hypertrophy involving the basal interventricular septum. Left ventricular outflow tract obstruction is present at rest in about one third of the patients and can be provoked in another third. The histological features of HCM include myocyte hypertrophy and disarray, as well as interstitial fibrosis. The hypertrophy is also frequently associated with left ventricular diastolic dysfunction. In the majority of patients, HCM has a relatively benign course. However, HCM is also an important cause of sudden cardiac death, particularly in adolescents and young adults. Nonsustained ventricular tachycardia, syncope, a family history of sudden cardiac death, and severe cardiac hypertrophy are major risk factors for sudden cardiac death. This complication can usually be averted by implantation of a cardioverter-defibrillator in appropriate high-risk patients. Atrial fibrillation is also a common complication and is not well tolerated. Mutations in over a dozen genes encoding sarcomere-associated proteins cause HCM. MYH7 and MYBPC3, encoding \u03b2-myosin heavy chain and myosin-binding protein C, respectively, are the 2 most common genes involved, together accounting for \u224850% of the HCM families. In \u224840% of HCM patients, the causal genes remain to be identified. Mutations in genes responsible for storage diseases also cause a phenotype resembling HCM (genocopy or phenocopy). The routine applications of genetic testing and preclinical identification of family members represents an important advance. The genetic discoveries have enhanced understanding of the molecular pathogenesis of HCM and have stimulated efforts designed to identify new therapeutic agents."
+        },
+        {
+            "pmid": "32841044",
+            "title": "Spatial and Functional Distribution of MYBPC3 Pathogenic Variants and Clinical Outcomes in Patients With Hypertrophic Cardiomyopathy.",
+            "pubdate": "2020 Oct",
+            "abstract": "Pathogenic variants in MYBPC3, encoding cardiac MyBP-C (myosin binding protein C), are the most common cause of familial hypertrophic cardiomyopathy. A large number of unique MYBPC3 variants and relatively small genotyped hypertrophic cardiomyopathy cohorts have precluded detailed genotype-phenotype correlations."
+        },
+        {
+            "pmid": "33782553",
+            "title": "Computational prediction of protein subdomain stability in MYBPC3 enables clinical risk stratification in hypertrophic cardiomyopathy and enhances variant interpretation.",
+            "pubdate": "2021 Jul",
+            "abstract": "Variants in MYBPC3 causing loss of function are the most common cause of hypertrophic cardiomyopathy (HCM). However, a substantial number of patients carry missense variants of uncertain significance (VUS) in MYBPC3. We hypothesize that a structural-based algorithm, STRUM, which estimates the effect of missense variants on protein folding, will identify a subgroup of HCM patients with a MYBPC3 VUS associated with increased clinical risk."
+        },
+        {
+            "pmid": "38819352",
+            "title": "Atrial Fibrillation Substrate and Catheter\u00a0Ablation Outcomes in MYBPC3-\u00a0and MYH7-Mediated Hypertrophic Cardiomyopathy.",
+            "pubdate": "2024 Jul",
+            "abstract": "The effects of disease-causing MYBPC3 or MYH7 genetic variants on atrial myopathy, atrial fibrillation (AF) clinical course, and catheter ablation efficacy remain unclear."
+        },
+        {
+            "pmid": "37409452",
+            "title": "Long-Term Prevalence of Systolic Dysfunction in MYBPC3 Versus MYH7-Related Hypertrophic Cardiomyopathy.",
+            "pubdate": "2023 Aug",
+            "abstract": "The 2 sarcomere genes most commonly associated with hypertrophic cardiomyopathy (HCM), MYBPC3 (myosin-binding protein C3) and MYH7 (\u03b2-myosin heavy chain), are indistinguishable at presentation, and genotype-phenotype correlations have been elusive. Based on molecular and pathophysiological differences, however, it is plausible to hypothesize a different behavior in myocardial performance, impacting lifetime changes in left ventricular (LV) function."
+        },
+        {
+            "pmid": "40050430",
+            "title": "Sequencing in over 50,000 cases identifies coding and structural variation underlying atrial fibrillation risk.",
+            "pubdate": "2025 Mar",
+            "abstract": "Atrial fibrillation (AF) is a prevalent and morbid abnormality of the heart rhythm with a strong genetic component. Here, we meta-analyzed genome and exome sequencing data from 36 studies that included 52,416 AF cases and 277,762 controls. In burden tests of rare coding variation, we identified novel associations between AF and the genes MYBPC3, LMNA, PKP2, FAM189A2 and KDM5B. We further identified associations between AF and rare structural variants owing to deletions in CTNNA3 and duplications of GATA4. We broadly replicated our findings in independent samples from MyCode, deCODE and UK Biobank. Finally, we found that CRISPR knockout of KDM5B in stem-cell-derived atrial cardiomyocytes led to a shortening of the action potential duration and widespread transcriptomic dysregulation of genes relevant to atrial homeostasis and conduction. Our results highlight the contribution of rare coding and structural variants to AF, including genetic links between AF and cardiomyopathies, and expand our understanding of the rare variant architecture for this common arrhythmia."
+        },
+        {
+            "pmid": "40194828",
+            "title": "Genotype and arrhythmic risk in patients with apical hypertrophic cardiomyopathy.",
+            "pubdate": "2025 Aug 26",
+            "abstract": "Apical hypertrophic cardiomyopathy (HCM) is a rare variant of HCM, often considered to have a benign prognosis. This study aimed to compare the clinical characteristics and genetic predisposition of apical HCM with non-apical HCM."
+        },
+        {
+            "pmid": "35544052",
+            "title": "Association of Pathogenic DNA Variants Predisposing to Cardiomyopathy With Cardiovascular Disease Outcomes and All-Cause Mortality.",
+            "pubdate": "2022 Jul 1",
+            "abstract": "Pathogenic variants associated with inherited cardiomyopathy are recognized as important and clinically actionable when identified, leading some clinicians to recommend population-wide genomic screening."
+        },
+        {
+            "pmid": "39708028",
+            "title": "Endpoint Selection in Randomized Clinical Trials for Hypertrophic Cardiomyopathy.",
+            "pubdate": "2025 Feb",
+            "abstract": "Randomized clinical trials (RCTs) for hypertrophic cardiomyopathy (HCM) have long been challenging caused by the condition's rarity, low event rates, and diverse clinical presentations. However, recent advances in targeted therapies have sparked increased interest in HCM research. Despite this, designing effective RCTs remains complex, particularly in identifying clinically meaningful endpoints. HCM, often linked to sequence variation in sarcomeric protein genes like MYH7 and MYBPC3, exhibits varied phenotypic expressions that influence disease progression and treatment responses. This genetic variability underscores the need for personalized approaches in clinical trials. Emerging gene therapies, such as CRISPR/Cas9, show promise in addressing these genetic factors. A major challenge in HCM RCTs is ensuring that endpoints are both statistically and clinically significant, given issues like test-retest variability and missing data. Primary endpoints often focus on symptom relief and functional improvement, while secondary and exploratory endpoints provide broader insights into treatment effects. Regulatory authorities are increasingly open to a wider range of endpoints, including patient-reported outcomes and functional measures, although the cost-risk balance is crucial, especially for high-risk interventions. Future HCM RCTs may incorporate hard clinical endpoints such as heart failure hospitalization, atrial fibrillation recurrence, and all-cause mortality, offering a more comprehensive evaluation of treatment efficacy. Integrating genetic insights and advanced technologies will be essential to improving trial design and enhancing patient outcomes in HCM."
+        },
+        {
+            "pmid": "36403865",
+            "title": "Current and emerging perspectives on pathophysiology, diagnosis, and management of hypertrophic cardiomyopathy.",
+            "pubdate": "2023 Mar-Apr",
+            "abstract": "Hypertrophic cardiomyopathy (HCM) is the most common genetically inherited cardiomyopathy with an autosomal dominant inheritance pattern. A disease-causing gene is found between 34% and >60% of the times and the two most frequently mutated genes, which encode sarcomeric proteins, are MYBPC3 and MYH7. HCM is a diagnosis of exclusion since secondary causes of left ventricular hypertrophy should first be ruled out. These include hypertension, aortic stenosis, infiltrative disease, metabolic and endocrine disorders, mitochondrial cardiomyopathies, neuromuscular disorders, malformation syndromes and some chronic drug use. The disease is characterized by great heterogeneity of its clinical manifestations, however diastolic dysfunction and increased ventricular arrhythmogenesis are commonly seen. Current HCM therapies focus on symptom management and prevention of sudden cardiac death. Symptom management includes the use of pharmacological agents, elimination of medication promoting outflow track obstruction, control of comorbid conditions and invasive procedures, whereas in the prevention of sudden cardiac death, implantable cardiac defibrillators and antiarrhythmic drugs are used. A targeted therapy for LVOTO represented by allosteric cardiac myosin inhibitors has been developed. In terms of sport participation, a more liberal approach is recently recommended, after careful evaluation and common-shared decision. The application of the current therapies has lowered HCM mortality rates to <1.0%/year, however it appears to have shifted focus to heart failure and atrial fibrillation, as the predominant causes of disease-related morbidity and mortality and, therefore, unmet treatment need. With improved understanding of the genetic and molecular basis of HCM, the present decade will witness novel treatments for disease prevention and modification."
+        },
+        {
+            "pmid": "40056366",
+            "title": "Impact of catheter ablation on atrial fibrillation outcomes in various cardiomyopathies: findings from LGE-MRI quantified atrial fibrosis analysis.",
+            "pubdate": "2025 Oct",
+            "abstract": "Cardiomyopathy (CM) is associated with atrial remodeling and atrial fibrillation (AF), often complicating rhythm management. Ventricular dysfunction contributes to AF through pressure and volume overload, while AF worsens ventricular function via tachycardia and irregular activation. Evidence suggests catheter ablation improves outcomes in CM patients, though success is influenced by the extent of atrial and ventricular remodeling."
+        },
+        {
+            "pmid": "33041871",
+            "title": "Proteomic Analysis of Atrial Appendages Revealed the Pathophysiological Changes of Atrial Fibrillation.",
+            "pubdate": "2020",
+            "abstract": "Atrial fibrillation (AF), known as the most common arrhythmia in the developed world, affects 1.5-2.0% of the population. Numerous basic studies have been carried out to identify the roles of electric and structural remodeling in the pathophysiological changes of AF, but more explorations are required to further understand the mechanisms of AF development. Proteomics enables researchers to identify protein alterations responsible for the pathological developing progresses of diseases. Compared to the genome, the proteome is closely related to the disease phenotype and can better manifest the progression of diseases. In this study, AF patients proteomically analyzed to identify possible mechanisms. Totally 20 patients undergoing cardiac surgery (10 with paroxysmal AF and 10 with persistent AF) and 10 healthy subjects were recruited. The differentially expressed proteins identified here included AKR1A1, LYZ, H2AFY, DDAH1, FGA, FGB, LAMB1, LAMC1, MYL2, MYBPC3, MYL5, MYH10, HNRNPU, DKK3, COPS7A, YWHAQ, and PAICS. These proteins were mainly involved in the development of structural remodeling. The differently expressed proteins may provide a new perspective for the pathological process of AF, and may enable useful targets for drug interference. Nevertheless, more research in terms of multi-omics is required to investigate possible implicated molecular pathways of AF development."
+        },
+        {
+            "pmid": "30354366",
+            "title": "Incident Atrial Fibrillation Is Associated With MYH7 Sarcomeric Gene Variation in Hypertrophic Cardiomyopathy.",
+            "pubdate": "2018 Sep",
+            "abstract": "Background Although atrial fibrillation (AF) is common in hypertrophic cardiomyopathy (HCM) patients, the relationship between genetic variation and AF has been poorly defined. Characterizing genetic subtypes of HCM and their associations with AF may help to improve personalized medical care. We aimed to investigate the link between sarcomeric gene variation and incident AF in HCM patients. Methods and Results Patients from the multinational Sarcomeric Human Cardiomyopathy Registry were followed for incident AF. Those with likely pathogenic or pathogenic variants in sarcomeric genes were included. The AF incidence was ascertained by review of medical records and electrocardiograms at each investigative site. One thousand forty adult HCM patients, without baseline AF and with likely pathogenic or pathogenic variation in either MYH7 (n=296), MYBPC3 (n=659), or thin filament genes (n=85), were included. Compared with patients with variation in other sarcomeric genes, those with MYH7 variants were younger on first clinical encounter at the Sarcomeric Human Cardiomyopathy Registry site and more likely to be probands than the MYBPC3 variants. During an average follow-up of 7.2 years, 198 incident AF events occurred. Patients with likely pathogenic or pathogenic mutations in MYH7 had the highest incidence of AF after adjusting for age, sex, proband status, left atrial size, maximal wall thickness, and peak pressure gradient (hazard ratio, 1.7; 95% CI, 1.1-2.6; P=0.009). Conclusions During a mean follow-up of 7.2 years, new-onset AF developed in 19% of HCM patients with sarcomeric mutations. Compared with other sarcomeric genes, patients with likely pathogenic or pathogenic variation in MYH7 had a higher rate of incident AF independent of clinical and echocardiographic factors."
+        },
+        {
+            "pmid": "39851041",
+            "title": "Sex-Specific Clinical and Genetic Factors Associated With Adverse Outcomes in Hypertrophic Cardiomyopathy.",
+            "pubdate": "2025 Feb",
+            "abstract": "Females with hypertrophic cardiomyopathy present at a more advanced stage of the disease and have a higher risk of heart failure and death. The factors behind these differences are unclear. We aimed to investigate sex-related differences in clinical and genetic factors affecting adverse outcomes in the Sarcomeric Human Cardiomyopathy Registry."
+        },
+        {
+            "pmid": "33297970",
+            "title": "Genetic determinants of clinical phenotype in hypertrophic cardiomyopathy.",
+            "pubdate": "2020 Dec 9",
+            "abstract": "Hypertrophic cardiomyopathy (HCM) is the most common inherited cardiovascular disease that affects approximately one in 500 people. HCM is a recognized genetic disorder most often caused by mutations involving myosin-binding protein C (MYBPC3) and \u03b2-myosin heavy chain (MYH7) which are responsible for approximately three-quarters of the identified mutations."
+        },
+        {
+            "pmid": "37271167",
+            "title": "A pathogenic nonsense mutation (c.1522C>T) of the MYBPC3 gene is implicated with hypertrophic cardiomyopathy.",
+            "pubdate": "2023 Aug",
+            "abstract": "Hypertrophic cardiomyopathy (HCM), a genetically and clinically heterogeneous cardiomyopathy, is commonly caused by mutations in the MYBPC3 gene or other various sarcomeric genes. HCM patients carrying sarcomeric gene mutations may experience an asymptomatic period at early stage but still possess an escalating risk of developing adverse cardiac events including sudden cardiac death. It is crucial to determine the phenotypic and pathogenic effects of mutations in sarcomeric genes. In this study, a 65-year-old male was admitted with a history of chest pain, dyspnoea, and syncope and with a family history of HCM and sudden cardiac death. On admission, electrocardiogram indicated atrial fibrillation and myocardial infarction. Transthoracic echocardiography revealed left ventricular concentric hypertrophy and systolic dysfunction (48%), which were ascertained by cardiovascular magnetic resonance. With late gadolinium-enhancement imaging, cardiovascular magnetic resonance found myocardial fibrosis on left ventricular wall. The exercise stress echocardiography test showed non-obstructive myocardial changes. Whole-exome sequencing analysis identified a MYBPC3 gene heterozygous nonsense variant (c.1522C>T) in the patient and one of his healthy grandnieces (18-year-old). The patient was diagnosed with non-obstructive HCM, heart failure, atrial fibrillation, and so on. Medications, ICD implantation, and catheter ablation were chosen to maintain heart function. Our study provides the clinical evidence regarding the HCM pathogenicity of MYBPC3 c.1522C>T variant and highlights the significance of family genetic testing in the diagnosis and management of HCM."
+        },
+        {
+            "pmid": "26869393",
+            "title": "Impact of Genotype on the Occurrence of Atrial Fibrillation in Patients With Hypertrophic Cardiomyopathy.",
+            "pubdate": "2016 Apr 1",
+            "abstract": "Genes associated with hypertrophic cardiomyopathy (HC) are not uniformly expressed in the atrial myocardium. Whether this may impact susceptibility to atrial fibrillation (AF) is unresolved. To analyze the prevalence and clinical correlates of AF in relation to genotype in a large HC cohort, prevalence and clinical profile of AF were assessed in 237 patients with HC, followed for 14 \u00b1 10 years. Patients were divided into 3 genetic subgroups: (1) MYBPC3 (58%), (2) MYH7 (28%), and (3) \"other genotypes\" (14%; comprising TNNT2, TNNI3, TPM1, MYL2, complex genotypes, Z-line, and E-C coupling genes). Left atrial size was similar in the 3 subsets. AF occurred in 74 patients with HC (31%), with no difference among groups (31% in MYBPC3, 37% in MYH7 and 18% in other genotypes, p = 0.15), paroxysmal/persistent AF (12%, 18%, and 12%, respectively; p = 0.53), paroxysmal/persistent evolved to permanent (12%, 12%, and 3%, p = 0.36) or permanent AF (7%, 7%, and 3%, p = 0.82). Age at AF onset was younger in the group with other genotypes (37 \u00b1 10 years) compared to the first 2 groups (53 \u00b1 14 and 51 \u00b1 17, respectively; p = 0.05) because of early onset associated with complex genotypes and a specific JPH2 mutation associated with abnormal intracellular calcium handling. At multivariate analysis, independent predictors of AF were atrial diameter (p \u22640.05) and age at diagnosis (p = 0.09), but not genetic subtype (p = 0.35). In conclusion, in patients with HC, genetic testing cannot be used in clinical decision making with regard to management strategies for AF. Genotype is not predictive of onset or severity of AF, which appears rather driven by hemodynamic determinants of atrial dilatation. Exceptions are represented by rare genes suggesting specific molecular pathways for AF in genetic cardiomyopathies."
+        },
+        {
+            "pmid": "20173211",
+            "title": "Efficacy of catheter ablation for atrial fibrillation in hypertrophic cardiomyopathy: impact of age, atrial remodelling, and disease progression.",
+            "pubdate": "2010 Mar",
+            "abstract": "In patients with hypertrophic cardiomyopathy (HCM) and atrial fibrillation (AF), radiofrequency catheter ablation (RFCA) represents a promising option. However, the predictors of RFCA efficacy remain largely unknown. We assessed the outcome of a multicentre HCM cohort following RFCA for symptomatic AF refractory to medical therapy."
+        },
+        {
+            "pmid": "41313109",
+            "title": "[Hypertrophic cardiomyopathy: new insights into diagnosis and therapy].",
+            "pubdate": "2025",
+            "abstract": "Hypertrophic cardiomyopathy (HCM) is a genetic heart disease characterized by left ventricular hypertrophy (LVH =15 mm) in the absence of other causes. It affects 1 in 500 individuals, with an autosomal dominant inheritance pattern involving MYH7 and MYBPC3, the most commonly affected genes. Diagnosis relies on echocardiography, with cardiac magnetic resonance providing additional insights, including late gadolinium enhancement, aneurysms, and microvascular dysfunction linked to adverse outcomes. Risk stratification for sudden cardiac death includes the HCM Risk-SCD (adults) and HCM Risk-Kids (pediatrics) models, guiding implantable cardioverter defibrillator therapy. Management depends on phenotype: 1. Obstructive HCM: First-line therapy includes beta-blockers or non-dihydropyridine calcium channel blockers. Myosin inhibitors offer new options for symptom control. In refractory cases, surgical myectomy or alcohol septal ablation is recommended. 2. Non-Obstructive HCM: Treatment focuses on diastolic dysfunction and arrhythmia management, with emerging pharmacologic options under investigation. 3. Atrial fibrillation: Common in HCM, requiring anticoagulation, rate control, or ablation. Advances in genetic testing, imaging, and targeted therapies have significantly reduced HCM-related mortality to 0.5% per year, transforming it into a manageable condition. Future research will enhance precision medicine, surgical expertise, and equitable access to care."
+        },
+        {
+            "pmid": "33724884",
+            "title": "Clinical Profile and Health Disparities in a Multiethnic Cohort of Patients With Hypertrophic Cardiomyopathy.",
+            "pubdate": "2021 Mar",
+            "abstract": "Clinical studies of hypertrophic cardiomyopathy are over-represented by individuals of European ethnicity, with less known about other ethnic groups. We investigated differences between patients in a multiethnic Australian hypertrophic cardiomyopathy population."
+        },
+        {
+            "pmid": "24093860",
+            "title": "Screening of MYH7, MYBPC3, and TNNT2 genes in Brazilian patients with hypertrophic cardiomyopathy.",
+            "pubdate": "2013 Oct",
+            "abstract": "Hypertrophic cardiomyopathy (HC) is the most prevalent genetic cardiac disease caused by a mutation in sarcomeres, Z-disks, or calcium-handling genes and is characterized by unexplained left ventricular hypertrophy. The aim of this study was to determine the genetic profile of Brazilian patients with HC and correlate the genotype with the phenotype."
+        },
+        {
+            "pmid": "35583889",
+            "title": "Rare and Common Genetic Variation Underlying the Risk of Hypertrophic Cardiomyopathy in a National Biobank.",
+            "pubdate": "2022 Jul 1",
+            "abstract": "Hypertrophic cardiomyopathy (HCM) is a leading cause of sudden cardiac death in young people. Although rare genetic variants are well-established contributors to HCM risk, common genetic variants have recently been implicated in disease pathogenesis."
+        },
+        {
+            "pmid": "32565061",
+            "title": "Identification of a novel titin-cap/telethonin mutation in a Portuguese family with hypertrophic cardiomyopathy.",
+            "pubdate": "2020 Jun",
+            "abstract": "Hypertrophic cardiomyopathy (HCM) is a genetically and phenotypically heterogeneous disease; there is still a large proportion of patients with no identified disease-causing mutation. Although the majority of mutations are found in the MYH7 and MYBPC3 genes, mutations in Z-disk-associated proteins have also been linked to HCM."
+        },
+        {
+            "pmid": "20641121",
+            "title": "Long-term outcome of 4 Korean families with hypertrophic cardiomyopathy caused by 4 different mutations.",
+            "pubdate": "2010 Jul",
+            "abstract": "We sought to describe the long-term outcome of individuals in 4 Korean families with hypertrophic cardiomyopathy (HCM) with known mutations."
+        },
+        {
+            "pmid": "20350521",
+            "title": "A novel cardiac myosin-binding protein C S297X mutation in hypertrophic cardiomyopathy.",
+            "pubdate": "2010 Jul",
+            "abstract": "Mutations in the cardiac myosin-binding protein C gene (MYBPC3) have been reported to be associated with delayed expression of hypertrophic cardiomyopathy (HCM) and a relatively good prognosis."
+        },
+        {
+            "pmid": "18488914",
+            "title": "Familial and sporadic hypertrophic myopathy: differences and similarities in a genotyped population. A long follow-up study.",
+            "pubdate": "2008 Feb",
+            "abstract": "Hypertrophic cardiomyopathy (HCM) is a genetic disease associated with mutations in genes encoding cardiac sarcomere proteins. A mutation is identified in two-thirds of cases, and more frequently in familial forms. Doubts remain concerning the true identity of the sporadic form."
+        },
+        {
+            "pmid": "41258892",
+            "title": "Myosin-binding protein H-like nonsense variants exhibit impaired sarcomere incorporation and alter contractility.",
+            "pubdate": "2026 Jan 5",
+            "abstract": "Heart function depends on cardiomyocyte contractile apparatus and proper sarcomere protein expression. Variants in sarcomere genes cause inherited forms of cardiomyopathy and arrhythmias, including atrial fibrillation. Recently, a sarcomere component, myosin-binding protein-H like (MyBP-HL), was identified. MyBP-HL is mainly expressed in cardiac atria and is homologous to the last three C-terminal domains of cardiac myosin-binding protein-C (cMyBP-C). The MYBPHL R255X nonsense variant has been linked to atrial enlargement, dilated cardiomyopathy, and arrhythmias. Similar nonsense mutations in MYBPC3 are linked to hypertrophic cardiomyopathy, with these mutations preventing myofilament incorporation and the degradation of the truncated protein. However, the allele frequency of the MYBPHL R255X variant is too high in the human population to be pathogenic. We sought to determine whether MYBPHL nonsense variants impact on MyBP-HL sarcomere integration and degradation of the truncated protein, and whether the MyBPHL nonsense variants lead to changes in cardiomyocyte calcium dynamics and contractility. We mimicked human MYBPHL nonsense variants in the mouse Mybphl cDNA sequence and tested their sarcomere incorporation. We demonstrated that full-length MyBP-HL overexpression showed the expected C-zone sarcomere incorporation. Nonsense variants showed defective sarcomere incorporation. We demonstrated that full-length MyBP-HL and MyBP-HL nonsense variants were degraded by both proteasome and calpain mechanisms. We did not observe changes in calcium transients. In addition, we observed changes in contraction kinetics, including sarcomere shortening. Together, these data support the hypothesis that MYBPHL nonsense variants are functionally similar."
+        },
+        {
+            "pmid": "20542340",
+            "title": "The R820W mutation in the MYBPC3 gene, associated with hypertrophic cardiomyopathy in cats, causes hypertrophic cardiomyopathy and left ventricular non-compaction in humans.",
+            "pubdate": "2010 Nov 19",
+            "abstract": "The R820W mutation in the MYBPC3 gene has been associated with the development of hypertrophic cardiomyopathy (HCM) in rag-doll cats, but had not been described in humans."
+        },
+        {
+            "pmid": "37961455",
+            "title": "Proteolytic degradation of atrial sarcomere proteins underlies contractile defects in atrial fibrillation.",
+            "pubdate": "2023 Nov 5",
+            "abstract": "Atrial fibrillation (AFib) is the most common cardiac rhythm disturbance. Treatment of AFib involves restoration of the atrial electrical rhythm. Following rhythm restoration, a period of depressed mechanical function known as atrial stunning occurs that involves decreased blood flow velocity and reduced atrial contractility. This suggests that defects in contractility occur in AFib and are revealed upon restoration of rhythm. The aim of this project is to define the contractile remodeling that occurs in AFib."
+        },
+        {
+            "pmid": "24051368",
+            "title": "Function and regulation of serine/threonine phosphatases in the healthy and diseased heart.",
+            "pubdate": "2013 Nov",
+            "abstract": "Protein phosphorylation is a major control mechanism of a wide range of physiological processes and plays an important role in cardiac pathophysiology. Serine/threonine protein phosphatases control the dephosphorylation of a variety of cardiac proteins, thereby fine-tuning cardiac electrophysiology and function. Specificity of protein phosphatases type-1 and type-2A is achieved by multiprotein complexes that target the catalytic subunits to specific subcellular domains. Here, we describe the composition, regulation and target substrates of serine/threonine phosphatases in the heart. In addition, we provide an overview of pharmacological tools and genetic models to study the role of cardiac phosphatases. Finally, we review the role of protein phosphatases in the diseased heart, particularly in ventricular arrhythmias and atrial fibrillation and discuss their role as potential therapeutic targets."
+        },
+        {
+            "pmid": "37445689",
+            "title": "An Update on MYBPC3 Gene Mutation in Hypertrophic Cardiomyopathy.",
+            "pubdate": "2023 Jun 22",
+            "abstract": "Hypertrophic cardiomyopathy (HCM) is the most prevalent genetically inherited cardiomyopathy that follows an autosomal dominant inheritance pattern. The majority of HCM cases can be attributed to mutation of the MYBPC3 gene, which encodes cMyBP-C, a crucial structural protein of the cardiac muscle. The manifestation of HCM's morphological, histological, and clinical symptoms is subject to the complex interplay of various determinants, including genetic mutation and environmental factors. Approximately half of MYBPC3 mutations give rise to truncated protein products, while the remaining mutations cause insertion/deletion, frameshift, or missense mutations of single amino acids. In addition, the onset of HCM may be attributed to disturbances in the protein and transcript quality control systems, namely, the ubiquitin-proteasome system and nonsense-mediated RNA dysfunctions. The aforementioned genetic modifications, which appear to be associated with unfavorable lifelong outcomes and are largely influenced by the type of mutation, exhibit a unique array of clinical manifestations ranging from asymptomatic to arrhythmic syncope and even sudden cardiac death. Although the current understanding of the MYBPC3 mutation does not comprehensively explain the varied phenotypic manifestations witnessed in patients with HCM, patients with pathogenic MYBPC3 mutations can exhibit an array of clinical manifestations ranging from asymptomatic to advanced heart failure and sudden cardiac death, leading to a higher rate of adverse clinical outcomes. This review focuses on MYBPC3 mutation and its characteristics as a prognostic determinant for disease onset and related clinical consequences in HCM."
+        },
+        {
+            "pmid": "34542152",
+            "title": "A genome-first approach to rare variants in hypertrophic cardiomyopathy genes MYBPC3 and MYH7 in a medical biobank.",
+            "pubdate": "2022 Mar 3",
+            "abstract": "'Genome-first' approaches to analyzing rare variants can reveal new insights into human biology and disease. Because pathogenic variants are often rare, new discovery requires aggregating rare coding variants into 'gene burdens' for sufficient power. However, a major challenge is deciding which variants to include in gene burden tests. Pathogenic variants in MYBPC3 and MYH7 are well-known causes of hypertrophic cardiomyopathy (HCM), and focusing on these 'positive control' genes in a genome-first approach could help inform variant selection methods and gene burdening strategies for other genes and diseases. Integrating exome sequences with electronic health records among 41\u2009759 participants in the Penn Medicine BioBank, we evaluated the performance of aggregating predicted loss-of-function (pLOF) and/or predicted deleterious missense (pDM) variants in MYBPC3 and MYH7 for gene burden phenome-wide association studies (PheWAS). The approach to grouping rare variants for these two genes produced very different results: pLOFs but not pDM variants in MYBPC3 were strongly associated with HCM, whereas the opposite was true for MYH7. Detailed review of clinical charts revealed that only 38.5% of patients with HCM diagnoses carrying an HCM-associated variant in MYBPC3 or MYH7 had a clinical genetic test result. Additionally, 26.7% of MYBPC3 pLOF carriers without HCM diagnoses had clear evidence of left atrial enlargement and/or septal/LV hypertrophy on echocardiography. Our study shows the importance of evaluating both pLOF and pDM variants for gene burden testing in future studies to uncover novel gene-disease relationships and identify new pathogenic loss-of-function variants across the human genome through genome-first analyses of healthcare-based populations."
+        },
+        {
+            "pmid": "30681346",
+            "title": "Evaluating the Clinical Validity of Hypertrophic Cardiomyopathy Genes.",
+            "pubdate": "2019 Feb",
+            "abstract": "Genetic testing for families with hypertrophic cardiomyopathy (HCM) provides a significant opportunity to improve care. Recent trends to increase gene panel sizes often mean variants in genes with questionable association are reported to patients. Classification of HCM genes and variants is critical, as misclassification can lead to genetic misdiagnosis. We show the validity of previously reported HCM genes using an established method for evaluating gene-disease associations."
+        },
+        {
+            "pmid": "30700234",
+            "title": "SarcTrack.",
+            "pubdate": "2019 Apr 12",
+            "abstract": "Human induced pluripotent stem cell-derived cardiomyocytes (hiPSC-CMs) in combination with CRISPR/Cas9 genome editing provide unparalleled opportunities to study cardiac biology and disease. However, sarcomeres, the fundamental units of myocyte contraction, are immature and nonlinear in hiPSC-CMs, which technically challenge accurate functional interrogation of contractile parameters in beating cells. Furthermore, existing analysis methods are relatively low-throughput, indirectly assess contractility, or only assess well-aligned sarcomeres found in mature cardiac tissues."
+        },
+        {
+            "pmid": "35177841",
+            "title": "Analysis of rare genetic variation underlying cardiometabolic diseases and traits among 200,000 individuals in the UK Biobank.",
+            "pubdate": "2022 Mar",
+            "abstract": "Cardiometabolic diseases are the leading cause of death worldwide. Despite a known genetic component, our understanding of these diseases remains incomplete. Here, we analyzed the contribution of rare variants to 57 diseases and 26 cardiometabolic traits, using data from 200,337 UK Biobank participants with whole-exome sequencing. We identified 57 gene-based associations, with broad replication of novel signals in Geisinger MyCode. There was a striking risk associated with mutations in known Mendelian disease genes, including MYBPC3, LDLR, GCK, PKD1 and TTN. Many genes showed independent convergence of rare and common variant evidence, including an association between GIGYF1 and type 2 diabetes. We identified several large effect associations for height and 18 unique genes associated with blood lipid or glucose levels. Finally, we found that between 1.0% and 2.4% of participants carried rare potentially pathogenic variants for cardiometabolic disorders. These findings may facilitate studies aimed at therapeutics and screening of these common disorders."
+        },
+        {
+            "pmid": "35130036",
+            "title": "Causative Variants for Inherited Cardiac Conditions in a Southeast Asian Population Cohort.",
+            "pubdate": "2022 Apr",
+            "abstract": "Variable penetrance and late-onset phenotypes are key challenges for classifying causal as well as incidental findings in inherited cardiac conditions. Allele frequencies of variants in ancestry-specific populations, along with clinical variant analysis and interpretation, are critical to determine their true significance."
+        },
+        {
+            "pmid": "25031304",
+            "title": "Sarcomere mutation-specific expression patterns in human hypertrophic cardiomyopathy.",
+            "pubdate": "2014 Aug",
+            "abstract": "Heterozygous mutations in sarcomere genes in hypertrophic cardiomyopathy (HCM) are proposed to exert their effect through gain of function for missense mutations or loss of function for truncating mutations. However, allelic expression from individual mutations has not been sufficiently characterized to support this exclusive distinction in human HCM."
+        },
+        {
+            "pmid": "29121657",
+            "title": "Hypertrophic cardiomyopathy clinical phenotype is independent of gene mutation and mutation dosage.",
+            "pubdate": "2017",
+            "abstract": "Over 1,500 gene mutations are known to cause hypertrophic cardiomyopathy (HCM). Previous studies suggest that cardiac \u03b2-myosin heavy chain (MYH7) gene mutations are commonly associated with a more severe phenotype, compared to cardiac myosin binding protein-C (MYBPC3) gene mutations with milder phenotype, incomplete penetrance and later age of onset. Compound mutations can worsen the phenotype. This study aimed to validate these comparative differences in a large cohort of individuals and families with HCM. We performed genome-phenome correlation among 80 symptomatic HCM patients, 35 asymptomatic carriers and 35 non-carriers, using an 18-gene clinical diagnostic HCM panel. A total of 125 mutations were identified in 14 genes. MYBPC3 and MYH7 mutations contributed to 50.0% and 24.4% of the HCM patients, respectively, suggesting that MYBPC3 mutations were the most frequent cause of HCM in our cohort. Double mutations were found in only nine HCM patients (7.8%) who were phenotypically indistinguishable from single-mutation carriers. Comparisons of clinical parameters of MYBPC3 and MYH7 mutants were not statistically significant, but asymptomatic carriers had high left ventricular ejection fraction and diastolic dysfunction when compared to non-carriers. The presence of double mutations increases the risk for symptomatic HCM with no change in severity, as determined in this study subset. The pathologic effects of MYBPC3 and MYH7 were found to be independent of gene mutation location. Furthermore, HCM pathology is independent of protein domain disruption in both MYBPC3 and MYH7. These data provide evidence that MYBPC3 mutations constitute the preeminent cause of HCM and that they are phenotypically indistinguishable from HCM caused by MYH7 mutations."
+        },
+        {
+            "pmid": "19574547",
+            "title": "Evidence from human myectomy samples that MYBPC3 mutations cause hypertrophic cardiomyopathy through haploinsufficiency.",
+            "pubdate": "2009 Jul 31",
+            "abstract": "Most sarcomere gene mutations that cause hypertrophic cardiomyopathy are missense alleles that encode dominant negative proteins. The potential exceptions are mutations in the MYBPC3 gene (encoding cardiac myosin-binding protein-C [MyBP-C]), which frequently encode truncated proteins."
+        },
+        {
+            "pmid": "35626289",
+            "title": "The Genetic Architecture of Hypertrophic Cardiomyopathy in Hungary: Analysis of 242 Patients with a Panel of 98 Genes.",
+            "pubdate": "2022 May 3",
+            "abstract": "Hypertrophic cardiomyopathy (HCM) is a primary disease of the myocardium most commonly caused by mutations in sarcomeric genes. We aimed to perform a nationwide large-scale genetic analysis of a previously unreported, representative HCM cohort in Hungary. A total of 242 consecutive HCM index patients (127 men, 44 \u00b1 11 years) were studied with next generation sequencing using a custom-designed gene-panel comprising 98 cardiomyopathy-related genes. A total of 90 patients (37%) carried pathogenic/likely pathogenic (P/LP) variants. The percentage of patients with P/LP variants in genes with definitive evidence for HCM association was 93%. Most of the patients with P/LP variants had mutations in MYBPC3 (55 pts, 61%) and in MYH7 (21 pts, 23%). Double P/LP variants were present in four patients (1.7%). P/LP variants in other genes could be detected in \u22643% of patients. Of the patients without P/LP variants, 46 patients (19%) carried a variant of unknown significance. Non-HCM P/LP variants were identified in six patients (2.5%), with two in RAF1 (p.Leu633Val, p.Ser257Leu) and one in DES (p.Arg406Trp), FHL1 (p.Glu96Ter), TTN (p.Lys23480fs), and in the mitochondrial genome (m.3243A>G). Frameshift, nonsense, and splice-variants made up 82% of all P/LP MYBPC3 variants. In all the other genes, missense mutations were the dominant form of variants. The MYBPC3 p.Gln1233Ter, the MYBPC3 p.Pro955ArgfsTer95, and the MYBPC3 p.Ser593ProfsTer11 variants were identified in 12, 7, and 13 patients, respectively. These three variants made up 36% of all patients with identified P/LP variants, raising the possibility of a possible founder effect for these mutations. Similar to other HCM populations, the MYBPC3 and the MYH7 genes seemed to be the most frequently affected genes in Hungarian HCM patients. The high prevalence of three MYBPC3 mutations raises the possibility of a founder effect in our HCM cohort."
+        },
+        {
+            "pmid": "28771489",
+            "title": "Additional value of screening for minor genes and copy number variants in hypertrophic cardiomyopathy.",
+            "pubdate": "2017",
+            "abstract": "Hypertrophic cardiomyopathy (HCM) is the most prevalent inherited heart disease. Next-generation sequencing (NGS) is the preferred genetic test, but the diagnostic value of screening for minor and candidate genes, and the role of copy number variants (CNVs) deserves further evaluation."
+        },
+        {
+            "pmid": "12707239",
+            "title": "Hypertrophic cardiomyopathy: distribution of disease genes, spectrum of mutations, and implications for a molecular diagnosis strategy.",
+            "pubdate": "2003 May 6",
+            "abstract": "Hypertrophic cardiomyopathy is an autosomal-dominant disorder in which 10 genes and numerous mutations have been reported. The aim of the present study was to perform a systematic screening of these genes in a large population, to evaluate the distribution of the disease genes, and to determine the best molecular strategy in clinical practice."
+        },
+        {
+            "pmid": "32656747",
+            "title": "Genetic, clinical, molecular, and pathogenic aspects of the South Asian-specific polymorphic MYBPC3(\u039425bp) variant.",
+            "pubdate": "2020 Aug",
+            "abstract": "Hypertrophic cardiomyopathy (HCM) is a cardiac genetic disease characterized by ventricular enlargement, diastolic dysfunction, and increased risk for sudden cardiac death. Sarcomeric genetic defects are the predominant known cause of HCM. In particular, mutations in the myosin-binding protein C gene (MYBPC3) are associated with ~\u200940% of all HCM cases in which a genetic basis has been established. A decade ago, our group reported a 25-base pair deletion in intron 32 of MYBPC3 (MYBPC3\u039425bp) that is uniquely prevalent in South Asians and is associated with autosomal dominant cardiomyopathy. Although our studies suggest that this deletion results in left ventricular dysfunction, cardiomyopathies, and heart failure, the precise mechanism by which this variant predisposes to heart disease remains unclear. Increasingly appreciated, however, is the contribution of secondary risk factors, additional mutations, and lifestyle choices in augmenting or modifying the HCM phenotype in MYBPC3\u039425bp carriers. Therefore, the goal of this review article is to summarize the current research dedicated to understanding the molecular pathophysiology of HCM in South Asians with the MYBPC3\u039425bp variant. An emphasis is to review the latest techniques currently applied to explore the MYBPC3\u039425bp pathogenesis and to provide a foundation for developing new diagnostic strategies and advances in therapeutics."
+        },
+        {
+            "pmid": "27290639",
+            "title": "New perspective in diagnostics of mitochondrial disorders: two years' experience with whole-exome sequencing at a national paediatric centre.",
+            "pubdate": "2016 Jun 12",
+            "abstract": "Whole-exome sequencing (WES) has led to an exponential increase in identification of causative variants in mitochondrial disorders (MD)."
+        },
+        {
+            "pmid": "40195560",
+            "title": "Common-variant and rare-variant genetic architecture of heart failure across the allele-frequency spectrum.",
+            "pubdate": "2025 Apr",
+            "abstract": "Heart failure is a complex trait, influenced by environmental and genetic factors, affecting over 30 million individuals worldwide. Here we report common-variant and rare-variant association studies of all-cause heart failure and examine how different classes of genetic variation impact its heritability. We identify 176 common-variant risk loci at genome-wide significance in 2,358,556 individuals and cluster these signals into five broad modules based on pleiotropic associations with anthropomorphic traits/obesity, blood pressure/renal function, atherosclerosis/lipids, immune activity and arrhythmias. In parallel, we uncover exome-wide significant associations for heart failure and rare predicted loss-of-function variants in TTN, MYBPC3, FLNC and BAG3 using exome sequencing of 376,334 individuals. We find that total burden heritability of rare coding variants is highly concentrated in a small set of Mendelian cardiomyopathy genes, while common-variant heritability is diffusely spread throughout the genome. Finally, we show that common-variant background modifies heart failure risk among carriers of rare pathogenic truncating variants in TTN. Together, these findings discern genetic links between dysregulated metabolism and heart failure and highlight a polygenic component to heart failure not captured by current clinical genetic testing."
+        },
+        {
+            "pmid": "23283745",
+            "title": "Multiple gene mutations, not the type of mutation, are the modifier of left ventricle hypertrophy in patients with hypertrophic cardiomyopathy.",
+            "pubdate": "2013 Jun",
+            "abstract": "Genotype-phenotype correlation of hypertrophic cardiomyopathy (HCM) has been challenging because of the genetic and clinical heterogeneity. To determine the mutation profile of Chinese patients with HCM and to correlate genotypes with phenotypes, we performed a systematic mutation screening of the eight most commonly mutated genes encoding sarcomere proteins in 200 unrelated Chinese adult patients using direct DNA sequencing. A total of 98 mutations were identified in 102 mutation carriers. The frequency of mutations in MYH7, MYBPC3, TNNT2 and TNNI3 was 26.0, 18.0, 4.0 and 3.5 % respectively. Among the 200 genotyped HCM patients, 83 harbored a single mutation, and 19 (9.5 %) harbored multiple mutations. The number of mutations was positively correlated with the maximum wall thickness. We found that neither particular gene nor specific mutation was correlated to clinical phenotype. In summary, the frequency of multiple mutations was greater in Chinese HCM patients than in the Caucasian population. Multiple mutations in sarcomere protein may be a risk factor for left ventricular wall thickness."
+        },
+        {
+            "pmid": "27600940",
+            "title": "Targeted next-generation sequencing helps to decipher the genetic and phenotypic heterogeneity of hypertrophic cardiomyopathy.",
+            "pubdate": "2016 Oct",
+            "abstract": "Hypertrophic cardiomyopathy\u00a0(HCM) is mainly associated with myosin, heavy chain\u00a07\u00a0(MYH7) and myosin binding protein\u00a0C, cardiac\u00a0(MYBPC3) mutations. In order to better explain the clinical and genetic heterogeneity in HCM patients, in this study, we implemented a target-next generation sequencing\u00a0(NGS) assay. An Ion\u00a0AmpliSeq\u2122 Custom Panel for the enrichment of 19\u00a0genes, of which 9\u00a0of these did not encode thick/intermediate and thin myofilament\u00a0(TTm) proteins and, among them, 3\u00a0responsible of HCM phenocopy, was created. Ninety-two DNA samples were analyzed by the Ion Personal Genome Machine: 73\u00a0DNA samples\u00a0(training set), previously genotyped in some of the genes by Sanger sequencing, were used to optimize the NGS strategy, whereas 19\u00a0DNA samples\u00a0(discovery set) allowed the evaluation of NGS performance. In the training set, we identified 72\u00a0out\u00a0of\u00a073 expected mutations and 15\u00a0additional mutations: the molecular diagnosis was achieved in one patient with a previously wild-type status and the pre-excitation syndrome was explained in another. In the discovery set, we identified 20\u00a0mutations, 5\u00a0of which were in genes encoding non-TTm proteins, increasing the diagnostic yield by approximately\u00a020%: a single mutation in genes encoding non-TTm proteins was identified in 2\u00a0out of 3\u00a0borderline HCM patients, whereas co-occuring mutations in genes encoding TTm and galactosidase\u00a0alpha\u00a0(GLA) altered proteins were characterized in a male with HCM and multiorgan dysfunction. Our combined targeted NGS-Sanger sequencing-based strategy allowed the molecular diagnosis of HCM with greater efficiency than using the conventional\u00a0(Sanger) sequencing alone. Mutant alleles encoding non-TTm proteins may aid in the complete understanding of the genetic and phenotypic heterogeneity of HCM: co-occuring mutations of genes encoding TTm and non-TTm proteins could explain the wide variability of the HCM phenotype, whereas mutations in genes encoding only the non-TTm proteins are identifiable in patients with a milder HCM status."
+        },
+        {
+            "pmid": "31513939",
+            "title": "Clinical and ECG variables to predict the outcome of genetic testing in hypertrophic cardiomyopathy.",
+            "pubdate": "2020 Mar",
+            "abstract": "Knowledge on the influence of specific genotypes on the phenotypic expression of hypertrophic cardiomyopathy (HCM) is emerging. The objective of this study was to evaluate the genotype-phenotype relation in HCM patients and to construct a score to predict the genetic yield based to improve counseling. Unrelated HCM patients who underwent genetic testing were included in the analysis. Multivariate logistic regression was performed to identify variables that predict a positive genetic test. A weighted score was constructed based on the odds ratios. In total, 378 HCM patients were included of whom 141 carried a mutation (global yield 37%), 181 were mutation negative and 56 only carried a variant of unknown significance. We identified age at diagnosis <45 years, familial HCM, familial sudden death, arrhythmic syncope, maximal wall thickness \u226520\u202fmm, asymmetrical hypertrophy and the absence of negative T waves in the lateral ECG leads as significant predictors of a positive genetic test. When we included these values in a risk score we found very high correlation between the score and the observed genetic yield (Pearson r\u202f=\u202f0.98). MYBPC3 mutation carriers more frequently suffered sudden cardiac death compared to troponin complex mutations carriers (p\u202f=\u202f0.01) and a similar trend was observed compared to MYH7 mutation carriers (p\u202f=\u202f0.08) and mutation negative patients (p\u202f=\u202f0.11). To conclude, a simple score system based on clinical variables can predict the genetic yield in HCM index patients, aiding in counseling HCM patients. MYBPC3 mutation carriers had a worse outcome regarding sudden cardiac death."
+        },
+        {
+            "pmid": "30456444",
+            "title": "Allelic imbalance and haploinsufficiency in MYBPC3-linked hypertrophic cardiomyopathy.",
+            "pubdate": "2019 May",
+            "abstract": "Mutations in cardiac myosin binding protein C (MYBPC3) represent the most frequent cause of familial hypertrophic cardiomyopathy (HCM), making up approximately 50% of identified HCM mutations. MYBPC3 is distinct among other sarcomere genes associated with HCM in that truncating mutations make up the vast majority, whereas nontruncating mutations predominant in other sarcomere genes. Several studies using myocardial tissue from HCM patients have found reduced abundance of wild-type MYBPC3 compared to control hearts, suggesting haploinsufficiency of full-length MYBPC3. Further, decreased mutant versus wild-type mRNA and lack of truncated mutant MYBPC3 protein has been demonstrated, highlighting the presence of allelic imbalance. In this review, we will begin by introducing allelic imbalance and haploinsufficiency, highlighting the broad role each plays within the spectrum of human disease. We will subsequently focus on the roles allelic imbalance and haploinsufficiency play within MYBPC3-linked HCM. Finally, we will explore the implications of these findings on future directions of HCM research. An improved understanding of allelic imbalance and haploinsufficiency may help us better understand genotype-phenotype relationships in HCM and develop novel targeted therapies, providing exciting future research opportunities."
+        }
+    ],
+    "pubmed_pmids": [
+        "28912181",
+        "32841044",
+        "33782553",
+        "38819352",
+        "37409452",
+        "40050430",
+        "40194828",
+        "35544052",
+        "39708028",
+        "36403865",
+        "40056366",
+        "33041871",
+        "30354366",
+        "39851041",
+        "33297970",
+        "37271167",
+        "26869393",
+        "20173211",
+        "41313109",
+        "33724884",
+        "24093860",
+        "35583889",
+        "32565061",
+        "20641121",
+        "20350521",
+        "18488914",
+        "41258892",
+        "20542340",
+        "37961455",
+        "24051368",
+        "37445689",
+        "34542152",
+        "30681346",
+        "30700234",
+        "35177841",
+        "35130036",
+        "25031304",
+        "29121657",
+        "19574547",
+        "35626289",
+        "28771489",
+        "12707239",
+        "32656747",
+        "27290639",
+        "40195560",
+        "23283745",
+        "27600940",
+        "31513939",
+        "30456444"
+    ],
+    "llm_raw_response": "Let me analyze the evidence for a genetic association between MYBPC3 and Atrial fibrillation and flutter.\n\n## Step-by-step analysis:\n\n**Direct evidence from human studies:**\n\n1. **PMID 40050430** - \"Sequencing in over 50,000 cases identifies coding and structural variation underlying atrial fibrillation risk\" - This is a large meta-analysis of genome/exome sequencing from 52,416 AF cases identifying MYBPC3 as a novel association with AF through burden tests of rare coding variation. This is human genetic evidence.\n\n2. **PMID 38819352** - \"Atrial Fibrillation Substrate and Catheter Ablation Outcomes in MYBPC3- and MYH7-Mediated Hypertrophic Cardiomyopathy\" - Directly examines AF outcomes in MYBPC3-mediated HCM patients, showing effects on atrial myopathy and AF clinical course.\n\n3. **PMID 30354366** - \"Incident Atrial Fibrillation Is Associated With MYH7 Sarcomeric Gene Variation in Hypertrophic Cardiomyopathy\" - While this study found MYH7 had higher AF incidence than MYBPC3, it included MYBPC3 carriers (n=659) and documented AF occurrence in this cohort, providing human evidence of the association.\n\n4. **PMID 26869393** - \"Impact of Genotype on the Occurrence of Atrial Fibrillation in Patients With Hypertrophic Cardiomyopathy\" - Examined AF prevalence in 237 HCM patients including MYBPC3 carriers (58%), documenting AF occurrence though finding it was driven by hemodynamic factors rather than genotype alone.\n\n5. **PMID 33041871** - \"Proteomic Analysis of Atrial Appendages Revealed the Pathophysiological Changes of Atrial Fibrillation\" - Identified MYBPC3 among differentially expressed proteins in AF patients' atrial tissue, suggesting involvement in AF pathophysiology.\n\n6. **PMID 37961455** - \"Proteolytic degradation of atrial sarcomere proteins underlies contractile defects in atrial fibrillation\" - Discusses sarcomeric protein degradation in AF, relevant to MYBPC3's role as a sarcomeric protein.\n\n**Assessment:**\n\nThe evidence shows:\n- MYBPC3 variants are associated with AF in large-scale human genetic studies (PMID 40050430)\n- AF is documented in MYBPC3-carrying HCM patients (PMIDs 38819352, 30354366, 26869393)\n- MYBPC3 is differentially expressed in AF tissue (PMID 33041871)\n- However, the relationship appears complex and may be mediated through HCM/structural remodeling rather than direct causation\n- The evidence is credible but not overwhelming in demonstrating a direct causal relationship\n\nThis fits the **\"Existing\"** category: there is at least one credible large-scale human genetic study (PMID 40050430) reporting association between MYBPC3 variants and AF, plus multiple studies documenting AF in MYBPC3 carriers with HCM. However, the evidence is not yet definitive regarding direct causation versus mediation through cardiomyopathy phenotypes.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple human studies demonstrate an association between MYBPC3 variants and atrial fibrillation. A large meta-analysis of 52,416 AF cases identified MYBPC3 as a novel gene associated with AF through rare coding variant burden testing. Additionally, several studies document AF occurrence in MYBPC3-carrying hypertrophic cardiomyopathy patients, and proteomic analysis identified MYBPC3 among differentially expressed proteins in AF tissue. However, the evidence is not yet definitive regarding whether MYBPC3 variants directly cause AF or contribute through structural remodeling and hemodynamic consequences of cardiomyopathy, limiting classification to \"Established.\"</justification>\n  <pmids>\n    <pmid>40050430</pmid>\n    <pmid>38819352</pmid>\n    <pmid>30354366</pmid>\n    <pmid>26869393</pmid>\n    <pmid>33041871</pmid>\n    <pmid>28912181</pmid>\n    <pmid>36403865</pmid>\n    <pmid>37445689</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "Multiple human studies demonstrate an association between MYBPC3 variants and atrial fibrillation. A large meta-analysis of 52,416 AF cases identified MYBPC3 as a novel gene associated with AF through rare coding variant burden testing. Additionally, several studies document AF occurrence in MYBPC3-carrying hypertrophic cardiomyopathy patients, and proteomic analysis identified MYBPC3 among differentially expressed proteins in AF tissue. However, the evidence is not yet definitive regarding whether MYBPC3 variants directly cause AF or contribute through structural remodeling and hemodynamic consequences of cardiomyopathy, limiting classification to \"Established.\"",
+        "pmids": [
+            "40050430",
+            "38819352",
+            "30354366",
+            "26869393",
+            "33041871",
+            "28912181",
+            "36403865",
+            "37445689"
+        ]
+    },
+    "api_response": {
+        "gene_name": "MYBPC3",
+        "gene_aliases": [
+            "CMYBP-C",
+            "CMH4",
+            "FHC"
+        ],
+        "phenotype": "Atrial fibrillation and flutter",
+        "synonyms": [
+            "AF",
+            "AFib",
+            "Atrial fibrillation/flutter",
+            "Auricular fibrillation",
+            "Atrial arrhythmia",
+            "Supraventricular arrhythmia",
+            "Atrial flutter",
+            "Atrial fibrillation",
+            "Auricular flutter"
+        ],
+        "verdict": "Existing",
+        "justification": "Multiple human studies demonstrate an association between MYBPC3 variants and atrial fibrillation. A large meta-analysis of 52,416 AF cases identified MYBPC3 as a novel gene associated with AF through rare coding variant burden testing. Additionally, several studies document AF occurrence in MYBPC3-carrying hypertrophic cardiomyopathy patients, and proteomic analysis identified MYBPC3 among differentially expressed proteins in AF tissue. However, the evidence is not yet definitive regarding whether MYBPC3 variants directly cause AF or contribute through structural remodeling and hemodynamic consequences of cardiomyopathy, limiting classification to \"Established.\"",
+        "articles_found": 49,
+        "cited_articles": [
+            {
+                "pmid": "40050430",
+                "title": "Sequencing in over 50,000 cases identifies coding and structural variation underlying atrial fibrillation risk.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40050430/"
+            },
+            {
+                "pmid": "38819352",
+                "title": "Atrial Fibrillation Substrate and Catheter\u00a0Ablation Outcomes in MYBPC3-\u00a0and MYH7-Mediated Hypertrophic Cardiomyopathy.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38819352/"
+            },
+            {
+                "pmid": "30354366",
+                "title": "Incident Atrial Fibrillation Is Associated With MYH7 Sarcomeric Gene Variation in Hypertrophic Cardiomyopathy.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/30354366/"
+            },
+            {
+                "pmid": "26869393",
+                "title": "Impact of Genotype on the Occurrence of Atrial Fibrillation in Patients With Hypertrophic Cardiomyopathy.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/26869393/"
+            },
+            {
+                "pmid": "33041871",
+                "title": "Proteomic Analysis of Atrial Appendages Revealed the Pathophysiological Changes of Atrial Fibrillation.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/33041871/"
+            },
+            {
+                "pmid": "28912181",
+                "title": "Hypertrophic Cardiomyopathy: Genetics, Pathogenesis, Clinical Manifestations, Diagnosis, and Therapy.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28912181/"
+            },
+            {
+                "pmid": "36403865",
+                "title": "Current and emerging perspectives on pathophysiology, diagnosis, and management of hypertrophic cardiomyopathy.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36403865/"
+            },
+            {
+                "pmid": "37445689",
+                "title": "An Update on MYBPC3 Gene Mutation in Hypertrophic Cardiomyopathy.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37445689/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "39210047",
+                "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "37608813",
+                "title": "The inter-chamber differences in the contractile function between left and right atrial cardiomyocytes in atrial fibrillation in rats.",
+                "abstract": "",
+                "year": "2023",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "37652022",
+                "title": "The penetrance of rare variants in cardiomyopathy-associated genes: A cross-sectional approach to estimating penetrance for secondary findings.",
+                "abstract": "",
+                "year": "2023 Sep 7",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "31641117",
+                "title": "Sequence variants with large effects on cardiac electrophysiology and disease.",
+                "abstract": "",
+                "year": "2019 Oct 22",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "38819352",
+                "title": "Atrial Fibrillation Substrate and Catheter\u00a0Ablation Outcomes in MYBPC3-\u00a0and MYH7-Mediated Hypertrophic Cardiomyopathy.",
+                "abstract": "",
+                "year": "2024 Jul",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "PPR237470",
+                "title": "",
+                "abstract": "",
+                "year": 2020,
+                "source": "europepmc"
+            },
+            {
+                "pmid": "PMC10440706",
+                "title": "",
+                "abstract": "",
+                "year": 2023,
+                "source": "europepmc"
+            },
+            {
+                "pmid": "40594668",
+                "title": "Left ventricular global longitudinal strain and diagnostic yield of genetic testing in hypertrophic cardiomyopathy in a multicenter registry analysis.",
+                "abstract": "",
+                "year": "2025 Jul 2",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "36944631",
+                "title": "Clinical and genetic associations of deep learning-derived cardiac magnetic resonance-based left ventricular mass.",
+                "abstract": "",
+                "year": "2023 Mar 21",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "30297972",
+                "title": "Genotype and Lifetime Burden of Disease in Hypertrophic Cardiomyopathy: Insights from the Sarcomeric Human Cardiomyopathy Registry (SHaRe).",
+                "abstract": "",
+                "year": "2018 Oct 2",
+                "source": "europepmc"
+            }
+        ],
+        "run_price_total": 0.026214,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000972,
+                "output_cost": 0.002265,
+                "total_cost": 0.0032370000000000003
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.013592,
+                "output_cost": 0.005435000000000001,
+                "total_cost": 0.019027000000000002
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.003575,
+                "output_cost": 0.00037499999999999995,
+                "total_cost": 0.00395
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000134571",
+            "traits_count": 300,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_MYBPC3_Atrial_fibrillation_and_flutter.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0000538",
+                    "name": "hypertrophic cardiomyopathy",
+                    "score": 0.8509456060016539,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007268",
+                    "name": "hypertrophic cardiomyopathy 4",
+                    "score": 0.8445354924149432,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014163",
+                    "name": "left ventricular noncompaction 10",
+                    "score": 0.7963924361392085,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000318",
+                    "name": "cardiomyopathy",
+                    "score": 0.7526802130393421,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0800368",
+                    "name": "cardiomyopathy, dilated, 1MM",
+                    "score": 0.7407766212336492,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_99739",
+                    "name": "Rare familial disorder with hypertrophic cardiomyopathy",
+                    "score": 0.701210893413591,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000407",
+                    "name": "dilated cardiomyopathy",
+                    "score": 0.5982652974142959,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024573",
+                    "name": "familial hypertrophic cardiomyopathy",
+                    "score": 0.5788706516075713,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001626",
+                    "name": "Abnormality of the cardiovascular system",
+                    "score": 0.5763527685316774,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008647",
+                    "name": "hypertrophic cardiomyopathy 1",
+                    "score": 0.5641152214076863,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018901",
+                    "name": "left ventricular noncompaction",
+                    "score": 0.5358167876272173,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000591",
+                    "name": "intrinsic cardiomyopathy",
+                    "score": 0.5323789231926058,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0030682",
+                    "name": "Left ventricular noncompaction",
+                    "score": 0.4480184051017401,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001657",
+                    "name": "Prolonged QT interval",
+                    "score": 0.43769031605026226,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001670",
+                    "name": "Asymmetric septal hypertrophy",
+                    "score": 0.43343504068855854,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044970",
+                    "name": "mitochondrial disease",
+                    "score": 0.4253864127420917,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003896",
+                    "name": "left ventricular hypertrophy",
+                    "score": 0.4183725015986558,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0700036",
+                    "name": "familial isolated dilated cardiomyopathy",
+                    "score": 0.38682214673844756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005303",
+                    "name": "sudden infant death syndrome",
+                    "score": 0.36994943453938645,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011482",
+                    "name": "dilated cardiomyopathy 1I",
+                    "score": 0.3595431254089472,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016587",
+                    "name": "arrhythmogenic right ventricular cardiomyopathy",
+                    "score": 0.34205094606967024,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0006682",
+                    "name": "Premature ventricular contraction",
+                    "score": 0.3418613655833492,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0001249",
+                    "name": "Intellectual disability",
+                    "score": 0.3409374159466374,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0012817",
+                    "name": "Noncompaction cardiomyopathy",
+                    "score": 0.3403830461646103,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0012722",
+                    "name": "Heart block",
+                    "score": 0.3400134663099256,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_1001802",
+                    "name": "isolated noncompaction of the ventricular myocardium",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001649",
+                    "name": "Tachycardia",
+                    "score": 0.3400134663099256,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0002094",
+                    "name": "Dyspnea",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007269",
+                    "name": "dilated cardiomyopathy 1A",
+                    "score": 0.3311056545164484,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015263",
+                    "name": "Brugada syndrome",
+                    "score": 0.3290229575682062,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009719",
+                    "name": "artificial cardiac pacemaker",
+                    "score": 0.30361423428312734,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.30052742299808494,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010674",
+                    "name": "cardioverter defibrillator",
+                    "score": 0.2779687113629146,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.2672011018835021,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.2593576153112119,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004611",
+                    "name": "low density lipoprotein cholesterol measurement",
+                    "score": 0.24956773883920783,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010151",
+                    "name": "soluble triggering receptor expressed on myeloid cells 2 measurement",
+                    "score": 0.24558156119860747,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003892",
+                    "name": "pulmonary function measurement",
+                    "score": 0.21795088280534514,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000537",
+                    "name": "hypertension",
+                    "score": 0.19080479844472475,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022185",
+                    "name": "total cholesterol in medium LDL",
+                    "score": 0.19008916291638633,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009142",
+                    "name": "autosomal dominant dilated cardiomyopathy",
+                    "score": 0.18931046109889874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.18738330447859244,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.18483186048371308,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.18195569276106136,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000275",
+                    "name": "atrial fibrillation",
+                    "score": 0.1785291894470269,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_1001450",
+                    "name": "Wolff-Parkinson-White Syndrome",
+                    "score": 0.16532887880536193,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004298",
+                    "name": "cardiovascular measurement",
+                    "score": 0.16336574409626958,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009493",
+                    "name": "paroxysmal tachycardia",
+                    "score": 0.16299726502653483,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004614",
+                    "name": "apolipoprotein A 1 measurement",
+                    "score": 0.16197146326734368,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004327",
+                    "name": "electrocardiography",
+                    "score": 0.16124001925400724,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020946",
+                    "name": "phospholipids:total lipids ratio",
+                    "score": 0.1585210547336409,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008390",
+                    "name": "prothrombin time measurement",
+                    "score": 0.15800760936265335,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020945",
+                    "name": "free cholesterol:total lipids ratio",
+                    "score": 0.1575594970904378,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003911",
+                    "name": "atrial flutter",
+                    "score": 0.15671498087048802,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0011484",
+                    "name": "catecholaminergic polymorphic ventricular tachycardia 1",
+                    "score": 0.15394420698895708,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.15107342413846728,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016333",
+                    "name": "familial dilated cardiomyopathy",
+                    "score": 0.14935132572091783,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004348",
+                    "name": "hematocrit",
+                    "score": 0.14800797226237394,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009315",
+                    "name": "thrombophilia",
+                    "score": 0.147966806384527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004695",
+                    "name": "intraocular pressure measurement",
+                    "score": 0.14783768193492683,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0032263",
+                    "name": "Increased blood pressure",
+                    "score": 0.14075721127628937,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.14010640308958247,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.13928994051194105,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005144",
+                    "name": "blood VLDL cholesterol amount",
+                    "score": 0.13445154844758597,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022611",
+                    "name": "magnetic resonance imaging of the heart",
+                    "score": 0.13351185081363093,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017990",
+                    "name": "catecholaminergic polymorphic ventricular tachycardia",
+                    "score": 0.13156082375424633,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.13152237570507005,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.13018563788655665,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003144",
+                    "name": "heart failure",
+                    "score": 0.12708119262051312,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022174",
+                    "name": "phospholipids in large LDL measurement",
+                    "score": 0.12706149790492555,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.12692201206795523,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.12563178880071882,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005538",
+                    "name": "thrombin generation potential measurement",
+                    "score": 0.12377722470855171,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042233",
+                    "name": "level of low-density lipoprotein receptor-related protein 4 in blood serum",
+                    "score": 0.12059356335922389,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004286",
+                    "name": "venous thromboembolism",
+                    "score": 0.11949950916793757,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0004757",
+                    "name": "Paroxysmal atrial fibrillation",
+                    "score": 0.11863513335378928,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0003100",
+                    "name": "peripheral neuropathy",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0005157",
+                    "name": "Concentric hypertrophic cardiomyopathy",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0009830",
+                    "name": "Peripheral neuropathy",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004329",
+                    "name": "alcohol drinking",
+                    "score": 0.1177540119569832,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.116613546099045,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010618",
+                    "name": "pappalysin\u20101 measurement",
+                    "score": 0.11608722320521468,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.11366285377329934,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004458",
+                    "name": "C-reactive protein measurement",
+                    "score": 0.11201877278305147,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018309",
+                    "name": "Hirschsprung disease",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002251",
+                    "name": "Aganglionic megacolon",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.10905827784833562,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000110",
+                    "name": "bone tissue density",
+                    "score": 0.10697919177332672,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_101016",
+                    "name": "Romano-Ward syndrome",
+                    "score": 0.10655371778135472,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.09850789828980748,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000373",
+                    "name": "congestive heart failure",
+                    "score": 0.09823540518674458,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004190",
+                    "name": "open-angle glaucoma",
+                    "score": 0.09393544375886419,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_871",
+                    "name": "Familial progressive cardiac conduction defect",
+                    "score": 0.09325420603499616,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008205",
+                    "name": "left ventricular structural measurement",
+                    "score": 0.09158454412391238,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018054",
+                    "name": "familial atrial fibrillation",
+                    "score": 0.09076331021026343,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.08362277071362742,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013147",
+                    "name": "dilated cardiomyopathy 1CC",
+                    "score": 0.08342177012157238,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012667",
+                    "name": "dilated cardiomyopathy 1W",
+                    "score": 0.08342177012157238,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.08330361417123343,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022298",
+                    "name": "phospholipids in very large HDL measurement ",
+                    "score": 0.08289002251030382,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.08266239956107387,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001134",
+                    "name": "essential hypertension",
+                    "score": 0.08107626941822087,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011840",
+                    "name": "dilated cardiomyopathy 1M",
+                    "score": 0.08089795035835885,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014095",
+                    "name": "dilated cardiomyopathy 1JJ",
+                    "score": 0.07992426143287079,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_51083",
+                    "name": "Familial short QT syndrome",
+                    "score": 0.07958789243457233,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001645",
+                    "name": "coronary artery disease",
+                    "score": 0.07931594325816682,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012746",
+                    "name": "dilated cardiomyopathy 2A",
+                    "score": 0.07924279724526051,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005041",
+                    "name": "glaucoma",
+                    "score": 0.0792423517630181,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.07888207630092321,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022189",
+                    "name": "total lipids in large HDL",
+                    "score": 0.07840578930862512,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012808",
+                    "name": "dilated cardiomyopathy 1AA",
+                    "score": 0.0777588467201326,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022234",
+                    "name": "cholesterol to total lipids in large HDL percentage ",
+                    "score": 0.07743406999246057,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004698",
+                    "name": "insomnia",
+                    "score": 0.07740973037071908,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_247",
+                    "name": "Arrhythmogenic right ventricular dysplasia",
+                    "score": 0.07702570308270514,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012693",
+                    "name": "glycogen storage disease due to muscle and heart glycogen synthase deficiency",
+                    "score": 0.07681565274192856,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013477",
+                    "name": "hypertrophic cardiomyopathy 20",
+                    "score": 0.07602204642989621,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007270",
+                    "name": "cardiomyopathy, familial restrictive, 1",
+                    "score": 0.0757739273707326,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022312",
+                    "name": "total lipids in very large HDL measurement ",
+                    "score": 0.07513055475335392,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1479",
+                    "name": "Atrial septal defect - atrioventricular conduction defects",
+                    "score": 0.07471782576221418,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015487",
+                    "name": "fatal infantile encephalocardiomyopathy",
+                    "score": 0.07469158148608875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022248",
+                    "name": "cholesteryl esters to total lipids in large HDL percentage ",
+                    "score": 0.07443688345027698,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013198",
+                    "name": "dilated cardiomyopathy 1EE",
+                    "score": 0.07408253852422535,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013211",
+                    "name": "dilated cardiomyopathy 1FF",
+                    "score": 0.07344773379326901,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030317",
+                    "name": "cardiomyopathy, familial hypertrophic, 28",
+                    "score": 0.07340045837019056,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004732",
+                    "name": "lipoprotein measurement",
+                    "score": 0.07334968326543405,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013200",
+                    "name": "hypertrophic cardiomyopathy 15",
+                    "score": 0.07290794188328784,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013371",
+                    "name": "dilated cardiomyopathy 1U",
+                    "score": 0.07284066054118213,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022273",
+                    "name": "free cholesterol in very large HDL measurement ",
+                    "score": 0.07268219202069605,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.0726760111525308,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000840",
+                    "name": "alcohol consumption quality",
+                    "score": 0.07259811180253072,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014100",
+                    "name": "dilated cardiomyopathy 1KK",
+                    "score": 0.07233847032253427,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011843",
+                    "name": "hypertrophic cardiomyopathy 25",
+                    "score": 0.07227267411947556,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000400",
+                    "name": "diabetes mellitus",
+                    "score": 0.0722423747613713,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957545",
+                    "name": "cardiomyopathy, dilated, 2I",
+                    "score": 0.07209322362584955,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012738",
+                    "name": "long QT syndrome 11",
+                    "score": 0.07197937249839252,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013168",
+                    "name": "dilated cardiomyopathy 1DD",
+                    "score": 0.0716639463585262,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_217622",
+                    "name": "Sensorineural deafness with dilated cardiomyopathy",
+                    "score": 0.07158350852880155,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0013852",
+                    "name": "hypertrophic cardiomyopathy 21",
+                    "score": 0.07141617744694319,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008648",
+                    "name": "ventricular tachycardia, familial",
+                    "score": 0.07121621679034701,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013479",
+                    "name": "dilated cardiomyopathy 1HH",
+                    "score": 0.07106168518699625,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017989",
+                    "name": "His bundle tachycardia",
+                    "score": 0.07102688308401345,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050068",
+                    "name": "serum albumin amount",
+                    "score": 0.07079670326447701,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013197",
+                    "name": "hypertrophic cardiomyopathy 14",
+                    "score": 0.07051847076642884,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004892",
+                    "name": "refractive error",
+                    "score": 0.07042143650680571,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011702",
+                    "name": "dilated cardiomyopathy 1L",
+                    "score": 0.06953295918252128,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1344",
+                    "name": "Atrial stand still",
+                    "score": 0.0689670078157646,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010946",
+                    "name": "hypertrophic cardiomyopathy 6",
+                    "score": 0.06846478100751882,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050115",
+                    "name": "HDL particle size",
+                    "score": 0.06823496103808245,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011459",
+                    "name": "arrhythmogenic right ventricular dysplasia 5",
+                    "score": 0.06736959681124599,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013030",
+                    "name": "dilated cardiomyopathy 1BB",
+                    "score": 0.06736030187790068,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013373",
+                    "name": "dilated cardiomyopathy 1V",
+                    "score": 0.06726285632476864,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011541",
+                    "name": "dilated cardiomyopathy 1J",
+                    "score": 0.06638963118789253,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0010046",
+                    "name": "fatty acid amount",
+                    "score": 0.06632748859821348,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000612",
+                    "name": "myocardial infarction",
+                    "score": 0.06621402234963093,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013339",
+                    "name": "dilated cardiomyopathy 1GG",
+                    "score": 0.0660962422734725,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013369",
+                    "name": "hypertrophic cardiomyopathy 7",
+                    "score": 0.06607430770909695,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012745",
+                    "name": "dilated cardiomyopathy 1Z",
+                    "score": 0.0659249358511619,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011003",
+                    "name": "dilated cardiomyopathy 1E",
+                    "score": 0.06573319576933005,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004536",
+                    "name": "total blood protein measurement",
+                    "score": 0.06560907581527393,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005304",
+                    "name": "atrial conduction disease",
+                    "score": 0.06558742115531392,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859372",
+                    "name": "cardiomyopathy, familial hypertrophic, 29, with polyglucosan bodies",
+                    "score": 0.06545628806320754,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004617",
+                    "name": "cystatin C measurement",
+                    "score": 0.06544337428590424,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010542",
+                    "name": "dilated cardiomyopathy 3B",
+                    "score": 0.06537687972498571,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022188",
+                    "name": "concentration of large HDL particles measurement",
+                    "score": 0.06532695824065304,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013848",
+                    "name": "dilated cardiomyopathy 2B",
+                    "score": 0.06448152119647663,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012804",
+                    "name": "hypertrophic cardiomyopathy 12",
+                    "score": 0.06428821040026239,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014621",
+                    "name": "Brugada syndrome 9",
+                    "score": 0.0642034123558264,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957984",
+                    "name": "cardiomyopathy, dilated, 2j",
+                    "score": 0.0640917684413904,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012062",
+                    "name": "dilated cardiomyopathy 1O",
+                    "score": 0.0640397192785223,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013412",
+                    "name": "hypertrophic cardiomyopathy 9",
+                    "score": 0.06396965309773832,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011423",
+                    "name": "autosomal recessive limb-girdle muscular dystrophy type 2E",
+                    "score": 0.06395548997641824,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011400",
+                    "name": "dilated cardiomyopathy 1G",
+                    "score": 0.06372555792304756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030062",
+                    "name": "arrhythmogenic right ventricular dysplasia, familial, 14",
+                    "score": 0.06343618716293653,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001333",
+                    "name": "Glycogen Storage Disease Type 2b",
+                    "score": 0.06311098358269238,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007805",
+                    "name": "HDL cholesterol change measurement",
+                    "score": 0.0630645416269165,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859381",
+                    "name": "cardiomyopathy, dilated, 100",
+                    "score": 0.0625463271613766,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012112",
+                    "name": "hypertrophic cardiomyopathy 10",
+                    "score": 0.06250448933904452,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_300751",
+                    "name": "Familial dilated cardiomyopathy with conduction defect due to LMNA mutation",
+                    "score": 0.06242631588081256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_171445",
+                    "name": "Muscle filaminopathy",
+                    "score": 0.062361362710213974,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024771",
+                    "name": "myopathy, distal, 7, adult-onset, X-linked",
+                    "score": 0.06232676798259409,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000319",
+                    "name": "cardiovascular disease",
+                    "score": 0.06222626345141187,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008102",
+                    "name": "sick sinus syndrome 2, autosomal dominant",
+                    "score": 0.062149883753846225,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022251",
+                    "name": "cholesteryl esters to total lipids in medium HDL percentage ",
+                    "score": 0.06212346557579707,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014883",
+                    "name": "hypertrophic cardiomyopathy 26",
+                    "score": 0.062048129410818796,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013474",
+                    "name": "hypertrophic cardiomyopathy 17",
+                    "score": 0.06201524556136972,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013530",
+                    "name": "atrial fibrillation, familial, 10",
+                    "score": 0.06166435451560152,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0022238",
+                    "name": "cholesterol to total lipids in medium LDL percentage ",
+                    "score": 0.061385730725245766,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007152",
+                    "name": "arrhythmogenic right ventricular dysplasia 1",
+                    "score": 0.06137894964693395,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022279",
+                    "name": "free cholesterol to total lipids in large HDL percentage ",
+                    "score": 0.06136499072683448,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004145",
+                    "name": "myopathy",
+                    "score": 0.06134933026822009,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022257",
+                    "name": "cholesteryl esters to total lipids in very large HDL percentage ",
+                    "score": 0.06121379690941994,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022264",
+                    "name": "free cholesterol in HDL measurement ",
+                    "score": 0.06121379690941994,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012704",
+                    "name": "dilated cardiomyopathy 1X",
+                    "score": 0.06113589956194337,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012737",
+                    "name": "long QT syndrome 10",
+                    "score": 0.06084023567819561,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0971175",
+                    "name": "cardiomyopathy, dilated, 2K",
+                    "score": 0.060820832735824656,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_98911",
+                    "name": "Distal myotilinopathy",
+                    "score": 0.060795824498991,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.060585485376296475,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001467",
+                    "name": "Hypereosinophilic syndrome",
+                    "score": 0.06042955473054448,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024540",
+                    "name": "Jervell and Lange-Nielsen syndrome 1",
+                    "score": 0.06004194319207666,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002945",
+                    "name": "familial cardiomyopathy",
+                    "score": 0.05987999329975382,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019441",
+                    "name": "ATTRV122I amyloidosis",
+                    "score": 0.05986244039368268,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007266",
+                    "name": "hypertrophic cardiomyopathy 2",
+                    "score": 0.059860961990458976,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014550",
+                    "name": "long QT syndrome 15",
+                    "score": 0.05985515753351901,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.059853793383180434,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012900",
+                    "name": "cardiomyopathy, familial restrictive, 3",
+                    "score": 0.05985344720008039,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012799",
+                    "name": "hypertrophic cardiomyopathy 11",
+                    "score": 0.05982390980822028,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859168",
+                    "name": "myopathy, myofibrillar, 12, infantile-onset, with cardiomyopathy",
+                    "score": 0.059721897304026786,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012684",
+                    "name": "arrhythmogenic right ventricular dysplasia 12",
+                    "score": 0.059646082103281046,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010543",
+                    "name": "Barth syndrome",
+                    "score": 0.059620468166129974,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030680",
+                    "name": "cardiomyopathy, dilated, 2F",
+                    "score": 0.059603785742133784,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_2515",
+                    "name": "Microcephaly - cardiomyopathy",
+                    "score": 0.05954666717559227,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009618",
+                    "name": "microcephaly-cardiomyopathy syndrome",
+                    "score": 0.05954666717559227,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012417",
+                    "name": "heart-hand syndrome, Slovenian type",
+                    "score": 0.0595430637720091,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000825",
+                    "name": "atrial heart septal defect",
+                    "score": 0.05938034118635503,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013550",
+                    "name": "distal myopathy with posterior leg and anterior hand involvement",
+                    "score": 0.05933120212031111,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100316",
+                    "name": "long QT syndrome 1",
+                    "score": 0.058962770016397326,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010870",
+                    "name": "tibial muscular dystrophy",
+                    "score": 0.058824177570890555,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030887",
+                    "name": "cardiomyopathy, dilated, 2G",
+                    "score": 0.05874229510086376,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013195",
+                    "name": "hypertrophic cardiomyopathy 13",
+                    "score": 0.05870889124166451,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004138",
+                    "name": "bundle branch block",
+                    "score": 0.058593190161712626,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007240",
+                    "name": "progressive familial heart block, type 1A",
+                    "score": 0.058593190161712626,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013291",
+                    "name": "glycogen storage disease XV",
+                    "score": 0.05856603630850038,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_263297",
+                    "name": "Glycogen storage disease due to glycogenin deficiency",
+                    "score": 0.05856603630850038,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012434",
+                    "name": "arrhythmogenic right ventricular dysplasia 10",
+                    "score": 0.05841353328790757,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016097",
+                    "name": "symptomatic form of muscular dystrophy of Duchenne and Becker in female carriers",
+                    "score": 0.05832421815635875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0800033",
+                    "name": "N-acetyl-aspartyl-glutamate (NAAG) measurement",
+                    "score": 0.058180044830340054,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009677",
+                    "name": "autosomal recessive limb-girdle muscular dystrophy type 2C",
+                    "score": 0.05817352607705391,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013513",
+                    "name": "atrial fibrillation, familial, 9",
+                    "score": 0.058157085933184686,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0009927",
+                    "name": "Antihypertensive use measurement",
+                    "score": 0.05791687887060587,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_98912",
+                    "name": "Late-onset distal myopathy, Markesbery-Griggs type",
+                    "score": 0.0577164769368724,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012736",
+                    "name": "long QT syndrome 9",
+                    "score": 0.05746966740347113,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013062",
+                    "name": "long QT syndrome 12",
+                    "score": 0.05732922705869096,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012286",
+                    "name": "myopathy, autophagic vacuolar, infantile-onset",
+                    "score": 0.057250434686893587,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012061",
+                    "name": "familial sick sinus syndrome",
+                    "score": 0.05719617831100445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011581",
+                    "name": "arrhythmogenic cardiomyopathy with wooly hair and keratoderma",
+                    "score": 0.057195408352973855,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0060663",
+                    "name": "congenital heart defects, multiple types, 5",
+                    "score": 0.05706851926953212,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012648",
+                    "name": "isobutyryl-CoA dehydrogenase deficiency",
+                    "score": 0.057058920459417385,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010311",
+                    "name": "Becker muscular dystrophy",
+                    "score": 0.056994634096916415,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012652",
+                    "name": "autosomal recessive limb-girdle muscular dystrophy type 2L",
+                    "score": 0.05693813970968501,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009326",
+                    "name": "congenital heart block",
+                    "score": 0.05684684116624939,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024562",
+                    "name": "sick sinus syndrome 1",
+                    "score": 0.056819206859226055,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004278",
+                    "name": "sudden cardiac arrest",
+                    "score": 0.05677516525987613,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014073",
+                    "name": "dilated cardiomyopathy 1II",
+                    "score": 0.05668035776104244,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012742",
+                    "name": "Brugada syndrome 3",
+                    "score": 0.05663441693188371,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012314",
+                    "name": "short QT syndrome type 3",
+                    "score": 0.05661224214060263,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001644",
+                    "name": "Dilated cardiomyopathy",
+                    "score": 0.05647463650213687,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008050",
+                    "name": "MYH7-related skeletal myopathy",
+                    "score": 0.05645773106946603,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017735",
+                    "name": "congenital aortic valve stenosis",
+                    "score": 0.05629730877387588,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022330",
+                    "name": "triglycerides to total lipids in large HDL percentage ",
+                    "score": 0.056114610013781985,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012215",
+                    "name": "myofibrillar myopathy 3",
+                    "score": 0.056098731464732376,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005763",
+                    "name": "pulse pressure measurement",
+                    "score": 0.05599337676367911,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011857",
+                    "name": "atrial fibrillation, familial, 3",
+                    "score": 0.055946998402170156,
+                    "matched": true
+                },
+                {
+                    "disease_id": "Orphanet_59135",
+                    "name": "Laing early-onset distal myopathy",
+                    "score": 0.05553378143275427,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007173",
+                    "name": "atrial septal defect 7",
+                    "score": 0.055501005859307985,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007174",
+                    "name": "Lown-Ganong-Levine syndrome",
+                    "score": 0.05544436979979898,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_844",
+                    "name": "Atrial tachyarrhythmia with short PR interval",
+                    "score": 0.05544436979979898,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859368",
+                    "name": "short QT syndrome 7",
+                    "score": 0.05541480341142419,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011968",
+                    "name": "autosomal recessive limb-girdle muscular dystrophy type 2D",
+                    "score": 0.05538995943230372,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009486",
+                    "name": "diabetic eye disease",
+                    "score": 0.05527076853832625,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013960",
+                    "name": "sinoatrial node dysfunction and deafness",
+                    "score": 0.055215230289894446,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0008848",
+                    "name": "atrioventricular dissociation",
+                    "score": 0.05520783869280076,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_602",
+                    "name": "Distal myopathy, Nonaka type",
+                    "score": 0.055062265294483284,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011603",
+                    "name": "GNE myopathy",
+                    "score": 0.055062265294483284,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013049",
+                    "name": "DPM3-congenital disorder of glycosylation",
+                    "score": 0.05481776563517378,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007271",
+                    "name": "familial cutaneous collagenoma",
+                    "score": 0.0543806862521812,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009710",
+                    "name": "Thomsen and Becker disease",
+                    "score": 0.05432469477848904,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015281",
+                    "name": "atrial standstill",
+                    "score": 0.054192335913197935,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013148",
+                    "name": "Brugada syndrome 8",
+                    "score": 0.05417301509968359,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020943",
+                    "name": "cholesterol:total lipids ratio",
+                    "score": 0.05412680838166475,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011787",
+                    "name": "autosomal recessive limb-girdle muscular dystrophy type 2I",
+                    "score": 0.05390445373861271,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012871",
+                    "name": "Jervell and Lange-Nielsen syndrome 2",
+                    "score": 0.053840393230467354,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859255",
+                    "name": "peripheral motor neuropathy, childhood-onset, biotin-responsive",
+                    "score": 0.05380179266786694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014548",
+                    "name": "long QT syndrome 14",
+                    "score": 0.05367777809440609,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013372",
+                    "name": "long QT syndrome 5",
+                    "score": 0.05345603018159526,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013015",
+                    "name": "Brugada syndrome 5",
+                    "score": 0.05330819823972138,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020745",
+                    "name": "ventricular arrhythmias due to cardiac ryanodine receptor calcium release deficiency syndrome",
+                    "score": 0.05321523864016112,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006340",
+                    "name": "mean arterial pressure",
+                    "score": 0.053134981715403685,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012248",
+                    "name": "autosomal recessive limb-girdle muscular dystrophy type 2K",
+                    "score": 0.05307613494252204,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012127",
+                    "name": "autosomal recessive limb-girdle muscular dystrophy type 2J",
+                    "score": 0.05303922623436752,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013279",
+                    "name": "long QT syndrome 13",
+                    "score": 0.05275382845769433,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018371",
+                    "name": "nebulin-related early-onset distal myopathy",
+                    "score": 0.052698596801633114,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022249",
+                    "name": "cholesteryl esters to total lipids in large LDL percentage ",
+                    "score": 0.05212692952795538,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016830",
+                    "name": "Emery-Dreifuss muscular dystrophy",
+                    "score": 0.05193479843528475,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019264",
+                    "name": "alpha-N-acetylgalactosaminidase deficiency type 3",
+                    "score": 0.05159776214002643,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012313",
+                    "name": "short QT syndrome type 2",
+                    "score": 0.05137159980117354,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012714",
+                    "name": "early-onset myopathy with fatal cardiomyopathy",
+                    "score": 0.05115703816331493,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011001",
+                    "name": "Brugada syndrome 1",
+                    "score": 0.05102419473776994,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012277",
+                    "name": "myofibrillar myopathy 4",
+                    "score": 0.05095315327681387,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014877",
+                    "name": "myopathy, distal, 5",
+                    "score": 0.05086999780950981,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009931",
+                    "name": "Agents acting on the renin-angiotensin system use measurement",
+                    "score": 0.05086754461646065,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013162",
+                    "name": "autosomal recessive limb-girdle muscular dystrophy type 2N",
+                    "score": 0.05072329513941413,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008589",
+                    "name": "esterified cholesterol measurement",
+                    "score": 0.05064954868623679,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011895",
+                    "name": "idiopathic hypereosinophilic syndrome",
+                    "score": 0.050575411867004885,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050114",
+                    "name": "VLDL particle size",
+                    "score": 0.05053762060126907,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008475",
+                    "name": "mood instability measurement",
+                    "score": 0.05051810648337698,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010655",
+                    "name": "megabladder, congenital",
+                    "score": 0.05045894288224383,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016001",
+                    "name": "2-hydroxyglutaric aciduria",
+                    "score": 0.05045170527675625,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010924",
+                    "name": "D-2-hydroxyglutaric aciduria",
+                    "score": 0.05045170527675625,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_399058",
+                    "name": "Alpha-B crystallin-related late-onset distal myopathy",
+                    "score": 0.05044048236850232,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040179",
+                    "name": "level of phosphatidylcholine",
+                    "score": 0.05030310270514849,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "39210047",
+                    "title": "Rare coding variant analysis for human diseases across biobanks and ancestries.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "37608813",
+                    "title": "The inter-chamber differences in the contractile function between left and right atrial cardiomyocytes in atrial fibrillation in rats.",
+                    "abstract": "",
+                    "year": "2023",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "37652022",
+                    "title": "The penetrance of rare variants in cardiomyopathy-associated genes: A cross-sectional approach to estimating penetrance for secondary findings.",
+                    "abstract": "",
+                    "year": "2023 Sep 7",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "31641117",
+                    "title": "Sequence variants with large effects on cardiac electrophysiology and disease.",
+                    "abstract": "",
+                    "year": "2019 Oct 22",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "38819352",
+                    "title": "Atrial Fibrillation Substrate and Catheter\u00a0Ablation Outcomes in MYBPC3-\u00a0and MYH7-Mediated Hypertrophic Cardiomyopathy.",
+                    "abstract": "",
+                    "year": "2024 Jul",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "PPR237470",
+                    "title": "",
+                    "abstract": "",
+                    "year": 2020,
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "PMC10440706",
+                    "title": "",
+                    "abstract": "",
+                    "year": 2023,
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "40594668",
+                    "title": "Left ventricular global longitudinal strain and diagnostic yield of genetic testing in hypertrophic cardiomyopathy in a multicenter registry analysis.",
+                    "abstract": "",
+                    "year": "2025 Jul 2",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "36944631",
+                    "title": "Clinical and genetic associations of deep learning-derived cardiac magnetic resonance-based left ventricular mass.",
+                    "abstract": "",
+                    "year": "2023 Mar 21",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "30297972",
+                    "title": "Genotype and Lifetime Burden of Disease in Hypertrophic Cardiomyopathy: Insights from the Sarcomeric Human Cardiomyopathy Registry (SHaRe).",
+                    "abstract": "",
+                    "year": "2018 Oct 2",
+                    "source": "europepmc"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "atrial fibrillation\natrial flutter\nParoxysmal atrial fibrillation\nfamilial atrial fibrillation\nTachycardia\nPremature ventricular contraction\nHeart block\nWolff-Parkinson-White Syndrome\nparoxysmal tachycardia",
+                "input_tokens": 3575,
+                "output_tokens": 75
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.3418613655833492,
+        "raw_response": "Let me analyze the evidence for a genetic association between MYBPC3 and Atrial fibrillation and flutter.\n\n## Step-by-step analysis:\n\n**Direct evidence from human studies:**\n\n1. **PMID 40050430** - \"Sequencing in over 50,000 cases identifies coding and structural variation underlying atrial fibrillation risk\" - This is a large meta-analysis of genome/exome sequencing from 52,416 AF cases identifying MYBPC3 as a novel association with AF through burden tests of rare coding variation. This is human genetic evidence.\n\n2. **PMID 38819352** - \"Atrial Fibrillation Substrate and Catheter Ablation Outcomes in MYBPC3- and MYH7-Mediated Hypertrophic Cardiomyopathy\" - Directly examines AF outcomes in MYBPC3-mediated HCM patients, showing effects on atrial myopathy and AF clinical course.\n\n3. **PMID 30354366** - \"Incident Atrial Fibrillation Is Associated With MYH7 Sarcomeric Gene Variation in Hypertrophic Cardiomyopathy\" - While this study found MYH7 had higher AF incidence than MYBPC3, it included MYBPC3 carriers (n=659) and documented AF occurrence in this cohort, providing human evidence of the association.\n\n4. **PMID 26869393** - \"Impact of Genotype on the Occurrence of Atrial Fibrillation in Patients With Hypertrophic Cardiomyopathy\" - Examined AF prevalence in 237 HCM patients including MYBPC3 carriers (58%), documenting AF occurrence though finding it was driven by hemodynamic factors rather than genotype alone.\n\n5. **PMID 33041871** - \"Proteomic Analysis of Atrial Appendages Revealed the Pathophysiological Changes of Atrial Fibrillation\" - Identified MYBPC3 among differentially expressed proteins in AF patients' atrial tissue, suggesting involvement in AF pathophysiology.\n\n6. **PMID 37961455** - \"Proteolytic degradation of atrial sarcomere proteins underlies contractile defects in atrial fibrillation\" - Discusses sarcomeric protein degradation in AF, relevant to MYBPC3's role as a sarcomeric protein.\n\n**Assessment:**\n\nThe evidence shows:\n- MYBPC3 variants are associated with AF in large-scale human genetic studies (PMID 40050430)\n- AF is documented in MYBPC3-carrying HCM patients (PMIDs 38819352, 30354366, 26869393)\n- MYBPC3 is differentially expressed in AF tissue (PMID 33041871)\n- However, the relationship appears complex and may be mediated through HCM/structural remodeling rather than direct causation\n- The evidence is credible but not overwhelming in demonstrating a direct causal relationship\n\nThis fits the **\"Existing\"** category: there is at least one credible large-scale human genetic study (PMID 40050430) reporting association between MYBPC3 variants and AF, plus multiple studies documenting AF in MYBPC3 carriers with HCM. However, the evidence is not yet definitive regarding direct causation versus mediation through cardiomyopathy phenotypes.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple human studies demonstrate an association between MYBPC3 variants and atrial fibrillation. A large meta-analysis of 52,416 AF cases identified MYBPC3 as a novel gene associated with AF through rare coding variant burden testing. Additionally, several studies document AF occurrence in MYBPC3-carrying hypertrophic cardiomyopathy patients, and proteomic analysis identified MYBPC3 among differentially expressed proteins in AF tissue. However, the evidence is not yet definitive regarding whether MYBPC3 variants directly cause AF or contribute through structural remodeling and hemodynamic consequences of cardiomyopathy, limiting classification to \"Established.\"</justification>\n  <pmids>\n    <pmid>40050430</pmid>\n    <pmid>38819352</pmid>\n    <pmid>30354366</pmid>\n    <pmid>26869393</pmid>\n    <pmid>33041871</pmid>\n    <pmid>28912181</pmid>\n    <pmid>36403865</pmid>\n    <pmid>37445689</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "28912181",
+            "32841044",
+            "33782553",
+            "38819352",
+            "37409452",
+            "40050430",
+            "40194828",
+            "35544052",
+            "39708028",
+            "36403865",
+            "40056366",
+            "33041871",
+            "30354366",
+            "39851041",
+            "33297970",
+            "37271167",
+            "26869393",
+            "20173211",
+            "41313109",
+            "33724884",
+            "24093860",
+            "35583889",
+            "32565061",
+            "20641121",
+            "20350521",
+            "18488914",
+            "41258892",
+            "20542340",
+            "37961455",
+            "24051368",
+            "37445689",
+            "34542152",
+            "30681346",
+            "30700234",
+            "35177841",
+            "35130036",
+            "25031304",
+            "29121657",
+            "19574547",
+            "35626289",
+            "28771489",
+            "12707239",
+            "32656747",
+            "27290639",
+            "40195560",
+            "23283745",
+            "27600940",
+            "31513939",
+            "30456444"
+        ]
+    }
+}

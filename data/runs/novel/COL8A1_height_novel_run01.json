@@ -1,0 +1,925 @@
+{
+    "gene_name": "COL8A1",
+    "phenotype": "height",
+    "synonyms": [
+        "stature",
+        "body height",
+        "standing height",
+        "linear growth",
+        "tallness",
+        "vertical measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "39154854",
+            "title": "Collagen VIII in vascular diseases.",
+            "pubdate": "2024 Nov",
+            "abstract": "Collagens have dual functions in the extracellular matrix (ECM), acting as both structural components and signaling molecules in matricellular communication. Although collagen molecules share a common triple helix motif, the supramolecular organization helps classify them into nearly 30 different types of collagens. Collagen type VIII is a non-fibrillar, short-chain, network-forming collagen that is expressed throughout the vasculature. Collagen VIII expression is aberrant in cardiovascular, lung, and renal disease, as well as in several different types of cancer. It plays active roles in angiogenesis, vessel injury repair, maintenance of arterial compliance, atherosclerotic plaque formation and stability modulation, fibrosis, and ECM remodeling. This review presents an overview of the characteristics of collagen VIII in vascular-related disorders, from clinical significance to laboratory studies, with a major focus on highlighting the signaling properties of collagen VIII in the vascular ECM. The expression patterns of collagen VIII in human diseases and experimental animal models highlight the protein's important yet underexplored functions. A deeper understanding of its mechanisms and downstream signaling pathways may pave the way for translational and tissue engineering applications of collagen VIII."
+        },
+        {
+            "pmid": "41042748",
+            "title": "COL8A1 regulates endothelial phenotype in inflammatory endothelial-to-mesenchymal transition.",
+            "pubdate": "2025 Nov 1",
+            "abstract": "Endothelial-to-mesenchymal transition (EndMT) has been implicated in inflammatory vascular pathologies such as atherosclerosis. The nonfibrillar collagen type VIII functions as a pivotal player in atherogenesis, but its role in EndMT is not well understood. We assessed the role of the \u03b1 1 chain of collagen type VIII (COL8A1) in inflammatory EndMT. Single-cell RNA-seq analysis of murine and human endothelial cells exposed to atherogenic stimuli in vivo revealed increased COL8A1 expression. Immunofluorescent analyses showed that COL8A1 expression was increased in murine atherosclerotic lesions, coinciding with the decreased expression of the endothelial marker platelet endothelial cell adhesion molecule-1. Treatment of human aortic endothelial cells (HAECs) with tumor necrosis factor-\u03b1 (TNF-\u03b1) induced inflammatory EndMT. Interestingly, TNF-\u03b1 treatment had a biphasic effect on COL8A1 expression in HAECs, with an initial downregulation followed by upregulation at 5 days of treatment. HAECs were then subjected to either exogenous recombinant COL8A1 (rcol8a1) exposure, lentiviral COL8A1 overexpression, or COL8A1 siRNA inhibition. Functionally, COL8A1 knockdown in HAECs suppressed endothelial gene programs, impaired tube formation, and enhanced NF-\u03baB/Snail activation. Conversely, recombinant COL8A1 or lentiviral overexpression preserved endothelial morphology and markers and attenuated TNF-\u03b1-induced EndMT. Our findings suggest that COL8A1 is a key regulator of endothelial stability during inflammatory stress. Its transient inhibition facilitates early EndMT via NF-kB/Snail signaling, whereas its later induction in advanced disease reflects endothelial remodeling within atherosclerotic lesions. These findings identify COL8A1 as both a biomarker and a potential therapeutic target in vascular disease.NEW & NOTEWORTHY Short-term tumor necrosis factor-\u03b1 (TNF-\u03b1) treatment inhibits COL8A1 expression in human aortic endothelial cells (HAECs). COL8A1 inhibition decreases the expression of genes related to endothelial function and promotes endothelial-to-mesenchymal transition signaling. COL8A1 promotes the maintenance of endothelial traits in HAECs. TNF-\u03b1-induced COL8A1 inhibition helps to facilitate inflammatory EndMT via NF-\u03baB/Snail signaling."
+        },
+        {
+            "pmid": "40461943",
+            "title": "Evaluating the Potential of COL8A1 as a Therapeutic Target for Chemoresistance, Disease Progression, and a Prognostic Marker in Gastric Cancer.",
+            "pubdate": "2025 Jun",
+            "abstract": "This study aimed to identify key genes associated with post-chemotherapy recurrence in gastric cancer patients. Gene expression data from multiple cohorts were analysed to determine differentially expressed genes between recurrent and non-recurrent cases. A prognostic risk model incorporating COL8A1, HSPB7 and SLIT2 was developed and validated across six independent cohorts. The risk score demonstrated significant associations with disease-free and overall survival, tumour grade and molecular subtypes. Notably, the risk score showed potential as a predictor of immunotherapy response, outperforming established markers such as microsatellite instability score and Epstein-Barr virus status. Analysis of the tumour immune microenvironment revealed a correlation between risk score and M2 macrophage infiltration. A nomogram integrating the risk score with clinical factors demonstrated high accuracy in predicting patient survival. Further investigation of COL8A1 revealed its significant role in gastric cancer cell proliferation, metastasis, and chemoresistance. In\u00a0vitro and in\u00a0vivo experiments showed that COL8A1 knockdown inhibited cancer cell growth, invasion, and metastasis while enhancing chemosensitivity. These findings provide valuable insights into the molecular mechanisms of gastric cancer recurrence and offer potential biomarkers for prognosis and treatment response prediction. The study highlights the importance of integrating genomic data with clinical information to improve patient stratification and personalised treatment strategies in gastric cancer management."
+        },
+        {
+            "pmid": "38575892",
+            "title": "Two patients with Knobloch syndrome due to mutation in COL8A1 gene: case report and review of the literature.",
+            "pubdate": "2024 Apr 4",
+            "abstract": "Knobloch syndrome (KNO, OMIM # 267,750) is a rare ciliopathy group sydrome characterized by a collagen synthesis disorder. It represents an uncommon cause of pediatric retinal detachment. This report presents two cases with different COL18A1 gene mutations, complicated by retinal detachment."
+        },
+        {
+            "pmid": "38429534",
+            "title": "COL8A1 Regulates Esophageal Squamous Carcinoma Proliferation and Invasion Through PI3K/AKT Pathway.",
+            "pubdate": "2024 May",
+            "abstract": "Esophageal squamous carcinoma (ESCC) is a gastrointestinal malignancy with a high mortality, but the tumorigenesis is still unclear, restricting the target therapy development of ESCC. We explored the role of COL8A1 in ESCC development."
+        },
+        {
+            "pmid": "35624176",
+            "title": "COL8A1 facilitates the growth of triple-negative breast cancer via FAK/Src activation.",
+            "pubdate": "2022 Jul",
+            "abstract": "Triple-negative breast cancer (TNBC) is one of the most aggressive breast cancer subtypes, and treatment options are limited because of the lack of signature molecules and heterogeneous properties of cancer. COL8A1 expression is higher in breast cancer than in normal tissues and is strongly correlated with worse overall survival in patients with breast cancer. However, the biological function of COL8A1 on cancer progression is not fully understood. In this study, we investigated the biological function of COL8A1 on TNBC progression."
+        },
+        {
+            "pmid": "41074556",
+            "title": "Reduced Mitochondrial Adenine Nucleotide Translocase 1 (ANT1) Correlates With Aging-Associated Airway Remodeling.",
+            "pubdate": "2025 Dec",
+            "abstract": "Aging generates a variety of phenotypes in the lungs with increased alveolar airspaces or emphysema, decreased surface area, and increased disease susceptibility. Senescence, oxidative stress, and mitochondrial dysfunction are known contributory factors. However, the underlying mechanisms promoting unhealthy aging remain unclear. Adenine nucleotide Translocase 1 (ANT1), a mitochondrial ADP/ATP transporter, is important for mitochondrial metabolism. Loss of ANT1 has been implicated in the development of pulmonary fibrosis, a disease characterized by accelerated lung aging, through mitochondrial dysfunction and senescence. To determine the role of ANT1 in normal lung aging, we analyzed aged human lung data from the Human Lung Cell Atlas and evaluated the ANT1-related mechanism in an aged genetic mouse and in\u00a0vitro models. Analysis of SLC25A4 (ANT1) gene expression in the Human Lung Cell Atlas data from healthy adults (ages 20-80) revealed an age-associated reduction in SLC25A4 in alveolar type 2 pneumocytes (AT2), and airway ciliated and basal cells. Using an Ant1-deficient mouse model, aged Ant1-null mice developed increased airway thickening and airway resistance on lung function testing compared to aged wildtype mice. In human airway epithelial cells, ANT1 knockdown resulted in upregulation of senescence and tissue remodeling genes, including COL8A1. Aged Ant1-null mice and aged human airways similarly had increased p21 expression in AT2 and airway club cells, increased SASP markers, and increased COL8A1 expression in the airways. We demonstrate for the first time that ANT1, an important multifunctional mitochondrial protein, plays a significant role in the pathogenesis of lung aging by regulating senescence and airway matrix remodeling."
+        },
+        {
+            "pmid": "31191752",
+            "title": "RAD51B (rs8017304 and rs2588809), TRIB1 (rs6987702, rs4351379, and rs4351376), COL8A1 (rs13095226), and COL10A1 (rs1064583) Gene Variants with Predisposition to Age-Related Macular Degeneration.",
+            "pubdate": "2019",
+            "abstract": "Age-related macular degeneration (AMD) is a progressive neurodegenerative disease of a central part of the neural retina (macula) and a leading cause of blindness in elderly people. While it is known that the AMD is a multifactorial disease, genetic factors involved in lipid metabolism, inflammation, and neovascularization are currently being widely studied in genome-wide association studies (GWAS). The aim of our study was to evaluate the impact of new single nucleotide polymorphisms (SNPs) in RAD51B, TRIB1, COL8A1, and COL10A1 genes on AMD development."
+        },
+        {
+            "pmid": "29197628",
+            "title": "Towards the application of precision medicine in Age-Related Macular Degeneration.",
+            "pubdate": "2018 Mar",
+            "abstract": "The review essentially describes genetic and non-genetic variables contributing to the onset and progression of exudative Age-related Macular Degeneration (AMD) in Italian population. In particular, AMD susceptibility within Italian population is contributed to by genetic variants, accounting for 23% of disease and non-genetic variants, accounting for 10% of AMD. Our data highlighted prominent differences concerning genetic and non-genetic contributors to AMD in our cohort with respect to worldwide populations. Among genetic variables, SNPs of CFH, ARMS2, IL-8, TIMP3, SLC16A8, RAD51B, VEGFA and COL8A1 were significantly associated with the risk of AMD in the Italian cohort. Surprisingly, other susceptibility variants described in European, American and Asiatic populations, did not reach the significance threshold in our cohort. As expected, advanced age, smoking and dietary habits were associated with the disease. In addition, we also describe a number of gene-gene and gene-phenotype interactions. In fact, AMD-associated genes may be involved in the alteration of Bruch's membrane and induction of angiogenesis, contributing to exacerbate the damage caused by aging and environmental factors. Our review provides an overview of genetic and non-genetic factors characterizing AMD susceptibility in Italian population, outlining the differences with respect to the worldwide populations. Altogether, these data reflect historical, geographic, demographic and lifestyle peculiarities of Italian population. The role of epigenetics, pharmacogenetics, comorbities and genetic counseling in the management of AMD patients have been described, in the perspective of the application of a \"population-specific precision medicine\" approach addressed to prevent AMD onset and improve patients' quality of life."
+        },
+        {
+            "pmid": "32326527",
+            "title": "RNAseq-Based Prioritization Revealed COL6A5, COL8A1, COL10A1 and MIR146A as Common and Differential Susceptibility Biomarkers for Psoriasis and Psoriatic Arthritis: Confirmation from Genotyping Analysis of 1417 Italian Subjects.",
+            "pubdate": "2020 Apr 15",
+            "abstract": "Psoriasis (Ps) and Psoriatic Arthritis (PsA) are characterized by a multifactorial etiology, involving genetic and environmental factors. The present study aimed to investigate polymorphisms (SNPs) within genes involved in extracellular matrix and cell homeostasis and microRNA genes as susceptibility biomarkers for Ps and PsA. Bioinformatic analysis on public RNA-seq data allowed for selection of rs12488457 (A/C, COL6A5), rs13081855 (G/T, COL8A1), rs3812111 (A/T, COL10A1) and rs2910164 (C/G, MIR146A) as candidate biomarkers. These polymorphisms were analyzed by Real-Time PCR in a cohort of 1417 Italian patients (393 Ps, 424 PsA, 600 controls). Statistical and bioinformatic tools were utilized for assessing the genetic association and predicting the effects of the selected SNPs. rs12488457, rs13081855 and rs2910164 were significantly associated with both Ps (p = 1.39 \u00d7 10-8, p = 4.52 \u00d7 10-4, p = 0.04, respectively) and PsA (p = 5.12 \u00d7 10-5, p = 1.19 \u00d7 10-6, p = 0.01, respectively). rs3812111, instead, was associated only with PsA (p = 0.005). Bioinformatic analysis revealed common and differential biological pathways involved in Ps and PsA. COL6A5 and COL8A1 take part in the proliferation and angiogenic pathways which are altered in Ps/PsA and contribute to inflammation together with MIR146A. On the other hand, the exclusive association of COL10A1 with PsA highlighted the specific involvement of bone metabolism in PsA."
+        },
+        {
+            "pmid": "38737460",
+            "title": "Association Between Sleep Apnea Syndrome and Osteoarthritis: Insights from Bidirectional Mendelian Randomization and Bioinformatics Analysis.",
+            "pubdate": "2024",
+            "abstract": "Sleep apnea syndrome(SAS) and osteoarthritis (OA) are two prevalent diseases that often coexist, but the causal relationship between them remains unclear. In light of this, our team utilizes Mendelian Randomization and bioinformatics analysis methods to investigate the potential association between the two diseases."
+        },
+        {
+            "pmid": "39989459",
+            "title": "SPP1hi macrophages, NKG7 T cells, CCL5hi fibroblasts, and IgM plasma cells are dominant features of necrobiosis.",
+            "pubdate": "2025 Feb 24",
+            "abstract": "Necrobiosis is a histologic term used to describe abnormal deposits of \"degenerating\" collagen within the skin. It can be found as an incidental finding in various granulomatous conditions, but is a hallmark of necrobiosis lipoidica (NL) and necrobiotic xanthogranuloma (NXG). There is limited prior research on necrobiosis. Here, we employed single-cell analysis of lesional and nonlesional skin to study the pathophysiology of necrobiosis. Our findings demonstrate that necrobiotic lesional skin is characterized by SPP1hi macrophages expressing MARCO; NKG7-expressing effector CD8+ T cells coexpressing CCL5, IFNG, GZMs, and PRF1; CCL5hi fibroblasts coexpressing CXCL9, diverse collagens (e.g., COL4A4, COL11A1, COL8A1), and TIMP1; and IGHM-expressing plasma cells. Integrative analysis of signaling ligands and receptor expression identified strong cell-cell communication between NKG7+ T cells, CCL5hi fibroblasts, and SPP1-expressing macrophages. In contrast, these cell populations were not dominant features of systemic sclerosis, another collagen deposition disease. Furthermore, although SPP1-expressing macrophages were detectable in sarcoidosis, IFNG-expressing T cells were a more defining feature of sarcoidosis compared with NL and NXG. From these findings, we speculate that necrobiosis results from the deposition of diverse collagens and ECM proteins through a process driven by CCL5-expressing fibroblasts and SPP1-expressing macrophages."
+        },
+        {
+            "pmid": "39175116",
+            "title": "Targeting CD13/Aminopeptidase N as a Novel Therapeutic Approach for Scleroderma Fibrosis.",
+            "pubdate": "2025 Jan",
+            "abstract": "Systemic sclerosis (SSc) is an autoimmune multisystem disease with poorly understood pathogenesis and ineffective treatment options. Soluble CD13 (sCD13), generated by the cleavage of cell surface CD13 via matrix metalloproteinase 14 (MMP14), signals through the bradykinin receptor B1 (B1R) to elicit pro-inflammatory, pro-arthritic, and pro-angiogenic responses. In this study, we explored the antifibrotic potential of targeting the sCD13-B1R axis in SSc."
+        },
+        {
+            "pmid": "31680973",
+            "title": "Genotype-Phenotype Association Analysis Reveals New Pathogenic Factors for Osteogenesis Imperfecta Disease.",
+            "pubdate": "2019",
+            "abstract": "Osteogenesis imperfecta (OI), mainly caused by structural abnormalities of type I collagen, is a hereditary rare disease characterized by increased bone fragility and reduced bone mass. Clinical manifestations of OI mostly include multiple repeated bone fractures, thin skin, blue sclera, hearing loss, cardiovascular and pulmonary system abnormalities, triangular face, dentinogenesis imperfecta (DI), and walking with assistance. Currently, 20 causative genes with 18 subtypes have been identified for OI, of them, variations in COL1A1 and COL1A2 have been demonstrated to be major causative factors to OI. However, the complexity of the bone formation process indicates that there are potential new pathogenic genes associated with OI. To comprehensively explore the underlying mechanism of OI, we conducted association analysis between genotypes and phenotypes of OI diseases and found that mutations in COL1A1 and COL1A2 contributed to a large proportion of the disease phenotypes. We categorized the clinical phenotypes and the genotypes based on the variation types for those 155 OI patients collected from literature, and association study revealed that three phenotypes (bone deformity, DI, walking with assistance) were enriched in two variation types (the Gly-substitution missense and groups of frameshift, nonsense, and splicing variations). We also identified four novel variations (c.G3290A (p.G1097D), c.G3289C (p.G1097R), c.G3289A (p.G1097S), c.G3281A (p.G1094D)) in gene COL1A1 and two novel variations (c.G2332T (p.G778C), c.G2341T (p.G781C)) in gene COL1A2, which could potentially contribute to the disease. In addition, we identified several new potential pathogenic genes (ADAMTS2, COL5A2, COL8A1) based on the integration of protein-protein interaction and pathway enrichment analysis. Our study provides new insights into the association between genotypes and phenotypes of OI and novel information for dissecting the underlying mechanism of the disease."
+        },
+        {
+            "pmid": "26617902",
+            "title": "COL8A1 rs13095226 polymorphism shows no association with neovascular age-related macular degeneration or polypoidal choroidal vasculopathy in Chinese subjects.",
+            "pubdate": "2015",
+            "abstract": "Age-related macular degeneration (AMD) is the main cause of visual impairment and legal blindness in older individuals. COL8A1 rs13095226 variants have recently been implicated associated with neovascular age-related macular degeneration (nAMD) and Polypoidal Choroidal Vasculopathy (PCV) in American studies. The aim of this study was to investigate the association between the COL8A1 rs13095226 Polymorphism and neovascular age-related macular degeneration (nAMD) and polypoidal choroidal vasculopathy (PCV) in Chinese people."
+        },
+        {
+            "pmid": "36058688",
+            "title": "[Construction of zebrafish models for screening intracranial hemorrhage associated genes].",
+            "pubdate": "2022 Sep 6",
+            "abstract": "Objective: To construct zebrafish models for the screening of intracranial hemorrhage (ICH) associated genes. Methods: ICH zebrafish models were constructed through morpholino oligonucleotides (MOs) technique and microinjection technique, and multiple verification was performed from macro and micro perspectives. First, the normal wild-type AB strain zebrafish injected with control MO was used as the control group, and AB zebrafish embryos microinjected with MOs of genes related to development of neural crest-derived cells (NCDCs) were used as the study group, such as col8a1 MO, tfap2\u03b1 MO, msx1a MO, msx2 MO, and dkk1a MO. Preliminary verification of the model was conducted under a white-light optical microscope. Then, the model was verified by Tg (flk1: gfp; gata1: dsRed) double transgenic zebrafish, with vascular endothelial cells labeled by green fluorescent protein (GFP) and red blood cell labeled by fluorescent protein (dsRed), and thus the location of cerebral hemorrhage can be observed more clearly. Specifically, zebrafish embryos were microinjected with Control MO as the control group and those microinjected with col8a1 MO as the study group. Then the embryos were cultured until 48 hours post-fertilization to observe the leakage of red blood cells under the confocal laser scanning microscope. Finally, Tg (flk1: gfp) transgenic zebrafish was used to verify the model based on the blood-brain barrier (BBB). Through the leakage of dextran-rhodamine and DAPI dyes, the destruction of BBB and the occurrence of cerebral hemorrhage in zebrafish were further clarified, and quantitative statistics were carried out to verify the relationship between NCDCs development related genes and cerebral hemorrhage phenotype, which proved that the modeling was effective. Results: The zebrafish with col8a1, tfap2\u03b1, and msx1 mutations in the study group had apparent ICH compared with wildtype zebrafish, and the prevalence of ICH was 18.18% (52/286), 23.04% (62/251), and 35.94% (23/64), respectively. While, the zebrafish with msx2 and dkk1a mutations rarely had ICH, with the ICH prevalence of 1.03% (1/97) and 1.15% (1/87), respectively. The prevalence of red blood cells leakage in Tg (flk1:gfp; gata1:dsred) double transgenic zebrafish injected with Control Mo and col8a1 Mo was 0.37% (1/273) and 18.18% (52/286) (P<0.001). The number of DAPI positive nuclei of Tg (flk1: gfp) transgenic zebrafish injected with Control Mo and col8a1 Mo was 10.05\u00b15.27 and 60.35\u00b13.96 (P<0.001), and the fluorescent intensity of midbrain parenchymal induced by dextran-rhodamin leakage was 2.54\u00b14.70 and 5.13\u00b13.52 (P<0.001). Conclusion: This study successfully constructs the ICH zebrafish models, and ICH-related genes are screened out, such as col8a1, tfap2\u03b1, msx1, and so on."
+        },
+        {
+            "pmid": "40603206",
+            "title": "Spatially informed phenotyping by cyclic-in-situ-hybridisation identifies novel fibroblast populations and their pathogenic niches in systemic sclerosis.",
+            "pubdate": "2025 Nov",
+            "abstract": "Spatially nonresolved transcriptomic data identified several functionally distinct populations of fibroblasts in health and disease. However, in-depth transcriptional profiling in situ at the single-cell resolution has not been possible so far. We thus aimed to profile these populations by single-cell spatial transcriptomics using cyclic in situ hybridisation (cISH)."
+        },
+        {
+            "pmid": "38999967",
+            "title": "Exudative Age-Related Macular Degeneration: Association between Treatment Efficacy and Single-Nucleotide Variants in RAD51B, TRIB1, COL8A1, COL10A1, IL-9, IL-10, and VEGFA Genes.",
+            "pubdate": "2024 Jun 22",
+            "abstract": "Age-related macular degeneration (AMD) is a progressive neurodegenerative condition leading to vision loss and eventual blindness, with exudative AMD posing a heightened risk due to choroidal neovascularization and localized edema. Therapies targeting the VEGF pathway aim to address this mechanism for treatment effectiveness. Our study aimed to evaluate associations between specific genetic variants (RAD51B rs8017304, rs2588809; TRIB1 rs6987702, rs4351379; COL8A1 rs13095226; COL10A1 rs1064583; IL-9 rs1859430, rs2069870, rs11741137, rs2069885, rs2069884; IL-10 rs1800871, rs1800872, rs1800896; VEGFA rs1570360, rs699947, rs3025033, rs2146323) and the response to anti-VEGF treatment for exudative AMD. We enrolled 119 patients with exudative AMD categorized as responders or non-responders based on their response to anti-VEGF treatment. Statistical analysis revealed that RAD51B rs8017304 heterozygous and homozygous minor allele carriers had increased CMT before treatment compared to wild-type genotype carriers (p = 0.004). Additionally, TRIB1 rs4351379 heterozygous and homozygous minor allele carriers exhibited a greater decrease in central macular thickness (CMT) after 6 months of treatment than wild-type genotype carriers (p = 0.030). IL-9 rs1859430, rs2069870, and rs2069884 heterozygous and homozygous minor allele carriers had worse BCVA before treatment than wild-type genotype carriers (p = 0.018, p = 0.012, p = 0.041, respectively). Conversely, IL-9 rs2069885 heterozygous and homozygous minor allele carriers showed greater improvement in BCVA after 6 months compared to wild-type genotype carriers (p = 0.032). Furthermore, VEGFA rs699947 heterozygous and homozygous minor allele carriers had better BCVA before treatment and after 3 and 6 months of treatment than wild-type genotype carriers (p = 0.003, p = 0.022, respectively), with these carriers also exhibiting higher CMT after 6 months of anti-VEGF treatment (p = 0.032). Not all results remained statistically significant under this stringent correction for multiple comparisons. The comparisons of the serum concentrations of IL-10, VEGF-A, and VEGF-R2/KDR between non-responders and responders did not yield statistically significant differences. Our study identified significant associations between genetic variants, including RAD51B rs8017304, TRIB1 rs4351379, IL-9 rs1859430, rs2069870, rs2069884, rs2069885, and VEGFA rs699947, and parameters related to the efficacy of exudative AMD treatment, such as BCVA and CMT."
+        },
+        {
+            "pmid": "23533600",
+            "title": "CNV analysis in Tourette syndrome implicates large genomic rearrangements in COL8A1 and NRXN1.",
+            "pubdate": "2013",
+            "abstract": "Tourette syndrome (TS) is a neuropsychiatric disorder with a strong genetic component. However, the genetic architecture of TS remains uncertain. Copy number variation (CNV) has been shown to contribute to the genetic make-up of several neurodevelopmental conditions, including schizophrenia and autism. Here we describe CNV calls using SNP chip genotype data from an initial sample of 210 TS cases and 285 controls ascertained in two Latin American populations. After extensive quality control, we found that cases (N\u200a=\u200a179) have a significant excess (P\u200a=\u200a0.006) of large CNV (>500 kb) calls compared to controls (N\u200a=\u200a234). Amongst 24 large CNVs seen only in the cases, we observed four duplications of the COL8A1 gene region. We also found two cases with \u223c400 kb deletions involving NRXN1, a gene previously implicated in neurodevelopmental disorders, including TS. Follow-up using multiplex ligation-dependent probe amplification (and including 53 more TS cases) validated the CNV calls and identified additional patients with rearrangements in COL8A1 and NRXN1, but none in controls. Examination of available parents indicates that two out of three NRXN1 deletions detected in the TS cases are de-novo mutations. Our results are consistent with the proposal that rare CNVs play a role in TS aetiology and suggest a possible role for rearrangements in the COL8A1 and NRXN1 gene regions."
+        },
+        {
+            "pmid": "38874710",
+            "title": "Identification of LRRC46 as a novel candidate gene for high myopia.",
+            "pubdate": "2024 Sep",
+            "abstract": "High myopia (HM) is the primary cause of blindness, with the microstructural organization and composition of collagenous fibers in the cornea and sclera playing a crucial role in the biomechanical behavior of these tissues. In a previously reported myopic linkage region, MYP5 (17q21-22), a potential candidate gene, LRRC46 (c.C235T, p.Q79X), was identified in a large Han Chinese pedigree. LRRC46 is expressed in various eye tissues in humans and mice, including the retina, cornea, and sclera. In subsequent cell experiments, the mutation (c.C235T) decreased the expression of LRRC46 protein in human corneal epithelial cells (HCE-T). Further investigation revealed that Lrrc46-/- mice (KO) exhibited a classical myopia phenotype. The thickness of the cornea and sclera in KO mice became thinner and more pronounced with age, the activity of limbal stem cells decreased, and microstructural changes were observed in the fibroblasts of the sclera and cornea. We performed RNA-seq on scleral and corneal tissues of KO and normal control wild-type (WT) mice, which indicated a significant downregulation of the collagen synthesis-related pathway (extracellular matrix, ECM) in KO mice. Subsequent in vitro studies further indicated that LRRC46, a member of the important LRR protein family, primarily affected the formation of collagens. This study suggested that LRRC46 is a novel candidate gene for HM, influencing collagen protein VIII (Col8a1) formation in the eye and gradually altering the biomechanical structure of the cornea and sclera, thereby promoting the occurrence and development of HM."
+        }
+    ],
+    "pubmed_pmids": [
+        "39154854",
+        "41042748",
+        "40461943",
+        "38575892",
+        "38429534",
+        "35624176",
+        "41074556",
+        "31191752",
+        "29197628",
+        "32326527",
+        "38737460",
+        "39989459",
+        "39175116",
+        "31680973",
+        "26617902",
+        "36058688",
+        "40603206",
+        "38999967",
+        "23533600",
+        "38874710"
+    ],
+    "llm_raw_response": "I'll analyze the provided literature systematically to evaluate the genetic association between COL8A1 and height.\n\n## Step-by-step analysis:\n\n**Searching for direct height associations:**\n- None of the abstracts mention height as a phenotype\n- No studies report genetic variants in COL8A1 associated with height measurements or stature\n\n**Examining the papers:**\n1. Papers on vascular disease, endothelial function, cancer (gastric, breast, esophageal), AMD, psoriasis, osteoarthritis, necrobiosis, scleroderma, osteogenesis imperfecta, Tourette syndrome, myopia, and lung aging\n2. Most focus on COL8A1's role in extracellular matrix, fibrosis, angiogenesis, and disease pathology\n3. One paper (PMID: 31680973) on osteogenesis imperfecta mentions COL8A1 as a \"potential pathogenic gene\" based on protein-protein interaction and pathway analysis, but this is about bone fragility/strength, not height\n4. One paper (PMID: 38874710) on high myopia mentions Col8a1 in the context of corneal and scleral collagen formation, but this relates to eye tissue biomechanics, not skeletal height\n\n**Checking for relevant precursors/mechanisms:**\n- While COL8A1 is involved in collagen synthesis and extracellular matrix organization, which are theoretically relevant to bone and skeletal development, there is no evidence linking COL8A1 variants to height\n- The osteogenesis imperfecta paper identifies COL8A1 as a potential gene but focuses on bone fragility, not growth or stature\n- No human genetic studies associate COL8A1 variants with height\n\n**Conclusion:**\nThere is no credible evidence\u2014neither direct association studies nor mechanistic studies in humans\u2014linking COL8A1 variants to height. While COL8A1's biological role in collagen and ECM could theoretically be relevant to skeletal development, there are no studies demonstrating this connection for height specifically.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles report any association between COL8A1 variants and height, either through direct genetic association studies or through mechanistic evidence in humans. While COL8A1 is involved in collagen synthesis and extracellular matrix organization\u2014processes theoretically relevant to skeletal development\u2014no studies establish or suggest a causal or associative link between COL8A1 and height. The literature focuses on COL8A1's roles in vascular disease, cancer, AMD, and other conditions unrelated to stature. Therefore, there is no existing, established, or even hypothesized evidence for a COL8A1\u2013height relationship.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles report any association between COL8A1 variants and height, either through direct genetic association studies or through mechanistic evidence in humans. While COL8A1 is involved in collagen synthesis and extracellular matrix organization\u2014processes theoretically relevant to skeletal development\u2014no studies establish or suggest a causal or associative link between COL8A1 and height. The literature focuses on COL8A1's roles in vascular disease, cancer, AMD, and other conditions unrelated to stature. Therefore, there is no existing, established, or even hypothesized evidence for a COL8A1\u2013height relationship.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "COL8A1",
+        "gene_aliases": [
+            "C3ORF7",
+            "MGC9568"
+        ],
+        "phenotype": "height",
+        "synonyms": [
+            "stature",
+            "body height",
+            "standing height",
+            "linear growth",
+            "tallness",
+            "vertical measurement"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles report any association between COL8A1 variants and height, either through direct genetic association studies or through mechanistic evidence in humans. While COL8A1 is involved in collagen synthesis and extracellular matrix organization\u2014processes theoretically relevant to skeletal development\u2014no studies establish or suggest a causal or associative link between COL8A1 and height. The literature focuses on COL8A1's roles in vascular disease, cancer, AMD, and other conditions unrelated to stature. Therefore, there is no existing, established, or even hypothesized evidence for a COL8A1\u2013height relationship.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38116116",
+                "title": "Analysis across Taiwan Biobank, Biobank Japan, and UK Biobank identifies hundreds of novel loci for 36 quantitative traits.",
+                "abstract": "",
+                "year": "2023 Dec 13",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "31562340",
+                "title": "Characterizing rare and low-frequency height-associated variants in the Japanese population.",
+                "abstract": "",
+                "year": "2019 Sep 27",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40436827",
+                "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                "abstract": "",
+                "year": "2025 May 28",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37106081",
+                "title": "Participation bias in the UK Biobank distorts genetic associations and downstream analyses.",
+                "abstract": "",
+                "year": "2023 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37377600",
+                "title": "Variants in JAZF1 are associated with asthma, type 2 diabetes, and height in the United Kingdom biobank population.",
+                "abstract": "",
+                "year": "2023",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39134668",
+                "title": "A Genomics England haplotype reference panel and imputation of UK Biobank.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.015096,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.00148,
+                "total_cost": 0.00242
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.008354,
+                "output_cost": 0.00332,
+                "total_cost": 0.011674
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000902,
+                "output_cost": 0.0001,
+                "total_cost": 0.001002
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000144810",
+            "traits_count": 89,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_COL8A1_height.txt",
+            "traits": [
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.5088051278159585,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007814",
+                    "name": "refractive error measurement",
+                    "score": 0.485990503294123,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007800",
+                    "name": "body fat percentage",
+                    "score": 0.48244721417694825,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000023",
+                    "name": "Inguinal hernia",
+                    "score": 0.4544108386243229,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004713",
+                    "name": "FEV/FVC ratio",
+                    "score": 0.4525240794631521,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0004299",
+                    "name": "Hernia of the abdominal wall",
+                    "score": 0.42066401277899323,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005041",
+                    "name": "glaucoma",
+                    "score": 0.411896050675336,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.4070837405187545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004468",
+                    "name": "glucose measurement",
+                    "score": 0.40483057150646923,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001365",
+                    "name": "age-related macular degeneration",
+                    "score": 0.38564500254365425,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0100790",
+                    "name": "Hernia",
+                    "score": 0.3780956341492117,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.37787925530928745,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.37694136090075747,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.3765082567090713,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004190",
+                    "name": "open-angle glaucoma",
+                    "score": 0.37331245969387056,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007789",
+                    "name": "BMI-adjusted waist circumference",
+                    "score": 0.36029071285659986,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006939",
+                    "name": "cup-to-disc ratio measurement",
+                    "score": 0.34565986795430614,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.32892079670452623,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0801555",
+                    "name": "E3 ubiquitin-protein ligase RNF128 measurement",
+                    "score": 0.32618783487531494,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001866",
+                    "name": "ventral hernia",
+                    "score": 0.3212377270441999,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2051280",
+                    "name": "level of G1/S-specific cyclin-E1 in blood",
+                    "score": 0.3176346507190341,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009373",
+                    "name": "edema",
+                    "score": 0.3157170765058602,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001291",
+                    "name": "brain compression",
+                    "score": 0.3157170765058602,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003893",
+                    "name": "ovarian neoplasm",
+                    "score": 0.3145709465246171,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004683",
+                    "name": "wet macular degeneration",
+                    "score": 0.308673145124738,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.30076371388073725,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009003",
+                    "name": "ovarian dysfunction",
+                    "score": 0.2986874561003242,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021778",
+                    "name": "uromodulin measurement",
+                    "score": 0.2889732795639211,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004980",
+                    "name": "appendicular lean mass",
+                    "score": 0.2877401197177214,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0010685",
+                    "name": "menopausal or post-menopausal disease",
+                    "score": 0.2842242865868816,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008561",
+                    "name": "diaphragmatic hernia",
+                    "score": 0.27857313817218665,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.27556662042054786,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100096",
+                    "name": "COVID-19",
+                    "score": 0.27299120997641774,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004343",
+                    "name": "waist-hip ratio",
+                    "score": 0.27239736444850216,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007788",
+                    "name": "BMI-adjusted waist-hip ratio",
+                    "score": 0.26334365710831054,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004685",
+                    "name": "hip geometry",
+                    "score": 0.25795757975137756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0006216",
+                    "name": "optic disc size trait",
+                    "score": 0.2429100996082385,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.23777539147262375,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009002",
+                    "name": "splenic disease",
+                    "score": 0.23010760588898696,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007442",
+                    "name": "placenta praevia",
+                    "score": 0.22477748136897874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.2222547573986554,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803316",
+                    "name": "abdominal adipose tissue measurement",
+                    "score": 0.21200615822620295,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010067",
+                    "name": "corneal resistance factor",
+                    "score": 0.21168015585075048,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041447",
+                    "name": "level of eukaryotic translation initiation factor 3 subunit G in blood serum",
+                    "score": 0.21095739499267935,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041047",
+                    "name": "level of C-type lectin domain family 4 member D in blood serum",
+                    "score": 0.20830333605631457,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001492",
+                    "name": "atrophic macular degeneration",
+                    "score": 0.20056497059491918,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.19289247087462807,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0801819",
+                    "name": "n-acetyltransferase 14 measurement",
+                    "score": 0.18224027331567305,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2043196",
+                    "name": "level of Rap guanine nucleotide exchange factor 1 in blood serum",
+                    "score": 0.18224027331567305,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001537",
+                    "name": "Umbilical hernia",
+                    "score": 0.18125255705038867,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0004063",
+                    "name": "left atrium capacity",
+                    "score": 0.1812429800835174,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100114",
+                    "name": "dry age related macular degeneration",
+                    "score": 0.1795279265027323,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050009",
+                    "name": "brain volume",
+                    "score": 0.1781878120010329,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0001574",
+                    "name": "Abnormality of the integument",
+                    "score": 0.17583582128369585,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000688",
+                    "name": "dyshidrosis",
+                    "score": 0.1697157704726308,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004574",
+                    "name": "total cholesterol measurement",
+                    "score": 0.1671207594021624,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008163",
+                    "name": "intercellular adhesion molecule 2 measurement",
+                    "score": 0.1308919473393338,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001087",
+                    "name": "heart rate",
+                    "score": 0.12894699408255586,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_98974",
+                    "name": "Fuchs endothelial corneal dystrophy",
+                    "score": 0.09550204531011716,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.08359548577397552,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004193",
+                    "name": "basal cell carcinoma",
+                    "score": 0.08043891631831124,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005543",
+                    "name": "glioma",
+                    "score": 0.07948111235025339,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000641",
+                    "name": "papillary thyroid carcinoma",
+                    "score": 0.07857203768131032,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.07727721939662562,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.07463459843216061,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009019",
+                    "name": "congenital hereditary endothelial dystrophy of cornea",
+                    "score": 0.07345953981640475,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020364",
+                    "name": "posterior polymorphous corneal dystrophy",
+                    "score": 0.07241486076049598,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001085",
+                    "name": "waist circumference",
+                    "score": 0.06901282383722537,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001822",
+                    "name": "Hallux valgus",
+                    "score": 0.06775785016809055,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010426",
+                    "name": "X-linked endothelial corneal dystrophy",
+                    "score": 0.062466387038808295,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000766",
+                    "name": "corneal endothelial dystrophy",
+                    "score": 0.0620968071841236,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010425",
+                    "name": "Lisch epithelial corneal dystrophy",
+                    "score": 0.06026369110488748,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.05884713044279751,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013206",
+                    "name": "corneal dystrophy, Fuchs endothelial, 6",
+                    "score": 0.05762489094243871,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011414",
+                    "name": "Peters anomaly",
+                    "score": 0.05746781950419771,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015486",
+                    "name": "keratoconus",
+                    "score": 0.05645701860163504,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.056225004581749644,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013204",
+                    "name": "corneal dystrophy, Fuchs endothelial, 4",
+                    "score": 0.05612439673241882,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.05435579160682372,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013203",
+                    "name": "corneal dystrophy, Fuchs endothelial, 3",
+                    "score": 0.053943875589779075,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013830",
+                    "name": "keratoconus 5",
+                    "score": 0.053921700798497986,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009018",
+                    "name": "central cloudy dystrophy of Fran\u00e7ois",
+                    "score": 0.05323428226878445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_98972",
+                    "name": "Central cloudy dystrophy of Francois",
+                    "score": 0.05323428226878445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007374",
+                    "name": "Schnyder corneal dystrophy",
+                    "score": 0.05323428226878445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007851",
+                    "name": "keratoconus 1",
+                    "score": 0.05294600998213037,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054771",
+                    "name": "keratoconus 9",
+                    "score": 0.05257643012744567,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859248",
+                    "name": "corneal dystrophy, punctiform and polychromatic pre-descemet",
+                    "score": 0.05072853085402216,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0009917",
+                    "name": "Persistent pupillary membrane",
+                    "score": 0.05049199974702396,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010579",
+                    "name": "X-linked corneal dermoid",
+                    "score": 0.0502037274603699,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38116116",
+                    "title": "Analysis across Taiwan Biobank, Biobank Japan, and UK Biobank identifies hundreds of novel loci for 36 quantitative traits.",
+                    "abstract": "",
+                    "year": "2023 Dec 13",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "31562340",
+                    "title": "Characterizing rare and low-frequency height-associated variants in the Japanese population.",
+                    "abstract": "",
+                    "year": "2019 Sep 27",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40436827",
+                    "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                    "abstract": "",
+                    "year": "2025 May 28",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37106081",
+                    "title": "Participation bias in the UK Biobank distorts genetic associations and downstream analyses.",
+                    "abstract": "",
+                    "year": "2023 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37377600",
+                    "title": "Variants in JAZF1 are associated with asthma, type 2 diabetes, and height in the United Kingdom biobank population.",
+                    "abstract": "",
+                    "year": "2023",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39134668",
+                    "title": "A Genomics England haplotype reference panel and imputation of UK Biobank.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body height\nsitting height measurement\nbody weight\nappendicular lean mass\nbrain volume",
+                "input_tokens": 902,
+                "output_tokens": 20
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.5088051278159585,
+        "raw_response": "I'll analyze the provided literature systematically to evaluate the genetic association between COL8A1 and height.\n\n## Step-by-step analysis:\n\n**Searching for direct height associations:**\n- None of the abstracts mention height as a phenotype\n- No studies report genetic variants in COL8A1 associated with height measurements or stature\n\n**Examining the papers:**\n1. Papers on vascular disease, endothelial function, cancer (gastric, breast, esophageal), AMD, psoriasis, osteoarthritis, necrobiosis, scleroderma, osteogenesis imperfecta, Tourette syndrome, myopia, and lung aging\n2. Most focus on COL8A1's role in extracellular matrix, fibrosis, angiogenesis, and disease pathology\n3. One paper (PMID: 31680973) on osteogenesis imperfecta mentions COL8A1 as a \"potential pathogenic gene\" based on protein-protein interaction and pathway analysis, but this is about bone fragility/strength, not height\n4. One paper (PMID: 38874710) on high myopia mentions Col8a1 in the context of corneal and scleral collagen formation, but this relates to eye tissue biomechanics, not skeletal height\n\n**Checking for relevant precursors/mechanisms:**\n- While COL8A1 is involved in collagen synthesis and extracellular matrix organization, which are theoretically relevant to bone and skeletal development, there is no evidence linking COL8A1 variants to height\n- The osteogenesis imperfecta paper identifies COL8A1 as a potential gene but focuses on bone fragility, not growth or stature\n- No human genetic studies associate COL8A1 variants with height\n\n**Conclusion:**\nThere is no credible evidence\u2014neither direct association studies nor mechanistic studies in humans\u2014linking COL8A1 variants to height. While COL8A1's biological role in collagen and ECM could theoretically be relevant to skeletal development, there are no studies demonstrating this connection for height specifically.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles report any association between COL8A1 variants and height, either through direct genetic association studies or through mechanistic evidence in humans. While COL8A1 is involved in collagen synthesis and extracellular matrix organization\u2014processes theoretically relevant to skeletal development\u2014no studies establish or suggest a causal or associative link between COL8A1 and height. The literature focuses on COL8A1's roles in vascular disease, cancer, AMD, and other conditions unrelated to stature. Therefore, there is no existing, established, or even hypothesized evidence for a COL8A1\u2013height relationship.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "39154854",
+            "41042748",
+            "40461943",
+            "38575892",
+            "38429534",
+            "35624176",
+            "41074556",
+            "31191752",
+            "29197628",
+            "32326527",
+            "38737460",
+            "39989459",
+            "39175116",
+            "31680973",
+            "26617902",
+            "36058688",
+            "40603206",
+            "38999967",
+            "23533600",
+            "38874710"
+        ]
+    }
+}

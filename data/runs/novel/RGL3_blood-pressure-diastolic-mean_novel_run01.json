@@ -1,0 +1,708 @@
+{
+    "gene_name": "RGL3",
+    "phenotype": "blood-pressure-diastolic-mean",
+    "synonyms": [
+        "mean diastolic blood pressure",
+        "average diastolic blood pressure",
+        "diastolic BP mean",
+        "DBP mean",
+        "mean DBP",
+        "diastolic pressure mean"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "33859359",
+            "title": "Multi-ancestry genome-wide gene-sleep interactions identify novel loci for blood pressure.",
+            "pubdate": "2021 Nov",
+            "abstract": "Long and short sleep duration are associated with elevated blood pressure (BP), possibly through effects on molecular pathways that influence neuroendocrine and vascular systems. To gain new insights into the genetic basis of sleep-related BP variation, we performed genome-wide gene by short or long sleep duration interaction analyses on four BP traits (systolic BP, diastolic BP, mean arterial pressure, and pulse pressure) across five ancestry groups in two stages using 2 degree of freedom (df) joint test followed by 1df test of interaction effects. Primary multi-ancestry analysis in 62,969 individuals in stage 1 identified three novel gene by sleep interactions that were replicated in an additional 59,296 individuals in stage 2 (stage 1\u2009+\u20092 Pjoint\u2009<\u20095\u2009\u00d7\u200910-8), including rs7955964 (FIGNL2/ANKRD33) that increases BP among long sleepers, and rs73493041 (SNORA26/C9orf170) and rs10406644 (KCTD15/LSM14A) that increase BP among short sleepers (Pint\u2009<\u20095\u2009\u00d7\u200910-8). Secondary ancestry-specific analysis identified another novel gene by long sleep interaction at rs111887471 (TRPC3/KIAA1109) in individuals of African ancestry (Pint\u2009=\u20092\u2009\u00d7\u200910-6). Combined stage 1 and 2 analyses additionally identified significant gene by long sleep interactions at 10 loci including MKLN1 and RGL3/ELAVL3 previously associated with BP, and significant gene by short sleep interactions at 10 loci including C2orf43 previously associated with BP (Pint\u2009<\u200910-3). 2df test also identified novel loci for BP after modeling sleep that has known functions in sleep-wake regulation, nervous and cardiometabolic systems. This study indicates that sleep and primary mechanisms regulating BP may interact to elevate BP level, suggesting novel insights into sleep-related BP regulation."
+        },
+        {
+            "pmid": "37248299",
+            "title": "Polygenic prediction of preeclampsia and gestational hypertension.",
+            "pubdate": "2023 Jun",
+            "abstract": "Preeclampsia and gestational hypertension are common pregnancy complications associated with adverse maternal and child outcomes. Current tools for prediction, prevention and treatment are limited. Here we tested the association of maternal DNA sequence variants with preeclampsia in 20,064 cases and 703,117 control individuals and with gestational hypertension in 11,027 cases and 412,788 control individuals across discovery and follow-up cohorts using multi-ancestry meta-analysis. Altogether, we identified 18 independent loci associated with preeclampsia/eclampsia and/or gestational hypertension, 12 of which are new (for example, MTHFR-CLCN6, WNT3A, NPR3, PGR and RGL3), including two loci (PLCE1 and FURIN) identified in the multitrait analysis. Identified loci highlight the role of natriuretic peptide signaling, angiogenesis, renal glomerular function, trophoblast development and immune dysregulation. We derived genome-wide polygenic risk scores that predicted preeclampsia/eclampsia and gestational hypertension in external cohorts, independent of clinical risk factors, and reclassified eligibility for low-dose aspirin to prevent preeclampsia. Collectively, these findings provide mechanistic insights into the hypertensive disorders of pregnancy and have the potential to advance pregnancy risk stratification."
+        },
+        {
+            "pmid": "37285119",
+            "title": "Genetic Risk Factors Associated With Preeclampsia and Hypertensive Disorders of Pregnancy.",
+            "pubdate": "2023 Jul 1",
+            "abstract": "A genetic contribution to preeclampsia susceptibility has been established but is still incompletely understood."
+        },
+        {
+            "pmid": "38548989",
+            "title": "Protein-altering variants at copy number-variable regions influence diverse human phenotypes.",
+            "pubdate": "2024 Apr",
+            "abstract": "Copy number variants (CNVs) are among the largest genetic variants, yet CNVs have not been effectively ascertained in most genetic association studies. Here we ascertained protein-altering CNVs from UK Biobank whole-exome sequencing data (n\u2009=\u2009468,570) using haplotype-informed methods capable of detecting subexonic CNVs and variation within segmental duplications. Incorporating CNVs into analyses of rare variants predicted to cause gene loss of function (LOF) identified 100 associations of predicted LOF variants with 41 quantitative traits. A low-frequency partial deletion of RGL3 exon 6 conferred one of the strongest protective effects of gene LOF on hypertension risk (odds ratio\u2009=\u20090.86 (0.82-0.90)). Protein-coding variation in rapidly evolving gene families within segmental duplications-previously invisible to most analysis methods-generated some of the human genome's largest contributions to variation in type 2 diabetes risk, chronotype and blood cell traits. These results illustrate the potential for new genetic insights from genomic variation that has escaped large-scale analysis to date."
+        },
+        {
+            "pmid": "37333244",
+            "title": "Hidden protein-altering variants influence diverse human phenotypes.",
+            "pubdate": "2023 Jun 9",
+            "abstract": "Structural variants (SVs) comprise the largest genetic variants, altering from 50 base pairs to megabases of DNA. However, SVs have not been effectively ascertained in most genetic association studies, leaving a key gap in our understanding of human complex trait genetics. We ascertained protein-altering SVs from UK Biobank whole-exome sequencing data (n=468,570) using haplotype-informed methods capable of detecting sub-exonic SVs and variation within segmental duplications. Incorporating SVs into analyses of rare variants predicted to cause gene loss-of-function (pLoF) identified 100 associations of pLoF variants with 41 quantitative traits. A low-frequency partial deletion of RGL3 exon 6 appeared to confer one of the strongest protective effects of gene LoF on hypertension risk (OR = 0.86 [0.82-0.90]). Protein-coding variation in rapidly-evolving gene families within segmental duplications-previously invisible to most analysis methods-appeared to generate some of the human genome's largest contributions to variation in type 2 diabetes risk, chronotype, and blood cell traits. These results illustrate the potential for new genetic insights from genomic variation that has escaped large-scale analysis to date."
+        },
+        {
+            "pmid": "23425858",
+            "title": "The DELLA protein RGL3 positively contributes to jasmonate/ethylene defense responses.",
+            "pubdate": "2013 Apr",
+            "abstract": "Gibberellins (GA) are phytohormones controlling major aspects of plant lifecycle including seed germination, growth and flower development. GA signaling is also involved in resistance to adverse conditions, thus providing a mechanism for environmentally responsive growth regulation. We recently characterized the function of a core component of the GA signal transduction pathway: RGL3. RGL3 belongs to the DELLA family of negative GA response regulators. Jasmonate (JA) rapidly induces RGL3 expression, which in turn enhances the expression of JA-responsive genes by inhibiting the activity of key repressors of JA signaling, the JAZ proteins. JA and ethylene (ET) are well known to play synergistic roles in plant disease resistance. Accordingly, we showed that RGL3 regulates plant defense responses by modulating JA/ET-mediated defense signaling pathway."
+        },
+        {
+            "pmid": "37176017",
+            "title": "Risk Effects of rs1799945 Polymorphism of the HFE Gene and Intergenic Interactions of GWAS-Significant Loci for Arterial Hypertension in the Caucasian Population of Central Russia.",
+            "pubdate": "2023 May 5",
+            "abstract": "The aim of this case-control replicative study was to investigate the link between GWAS-impact for arterial hypertension (AH) and/or blood pressure (BP) gene polymorphisms and AH risk in Russian subjects (Caucasian population of Central Russia). AH (n = 939) and control (n = 466) cohorts were examined for ten GWAS AH/BP risk loci. The genotypes/alleles of these SNP and their combinations (SNP-SNP interactions) were tested for their association with the AH development using a logistic regression statistical procedure. The genotype GG of the SNP rs1799945 (C/G) HFE was strongly linked with an increased AH risk (ORrecGG = 2.53; 95%CIrecGG1.03-6.23; ppermGG = 0.045). The seven SNPs such as rs1173771 (G/A) AC026703.1, rs1799945 (C/G) HFE, rs805303 (G/A) BAG6, rs932764 (A/G) PLCE1, rs4387287 (C/A) OBFC1, rs7302981 (G/A) CERS5, rs167479 (T/G) RGL3, out of ten regarded loci, were related with AH within eight SNP-SNP interaction models (<0.001 \u2264 pperm-interaction \u2264 0.047). Three polymorphisms such as rs8068318 (T/C) TBX2, rs633185 (C/G) ARHGAP42, and rs2681472 (A/G) ATP2B1 were not linked with AH. The pairwise rs805303 (G/A) BAG6-rs7302981 (G/A) CERS5 combination was a priority in determining the susceptibility to AH (included in six out of eight SNP-SNP interaction models [75%] and described 0.82% AH entropy). AH-associated variants are conjecturally functional for 101 genes involved in processes related to the immune system (major histocompatibility complex protein, processing/presentation of antigens, immune system process regulation, etc.). In conclusion, the rs1799945 polymorphism of the HFE gene and intergenic interactions of BAG6, CERS5, AC026703.1, HFE, PLCE1, OBFC1, RGL3 have been linked with AH risky in the Caucasian population of Central Russia."
+        },
+        {
+            "pmid": "37175507",
+            "title": "Sex-Specific Features of the Correlation between GWAS-Noticeable Polymorphisms and Hypertension in Europeans of Russia.",
+            "pubdate": "2023 Apr 25",
+            "abstract": "The aim of the study was directed at studying the sex-specific features of the correlation between genome-wide association studies (GWAS)-noticeable polymorphisms and hypertension (HTN). In two groups of European subjects of Russia (n = 1405 in total), such as men (n = 821 in total: n = 564 HTN, n = 257 control) and women (n = 584 in total: n = 375 HTN, n = 209 control), the distribution of ten specially selected polymorphisms (they have confirmed associations of GWAS level with blood pressure (BP) parameters and/or HTN in Europeans) has been considered. The list of studied loci was as follows: (PLCE1) rs932764 A > G, (AC026703.1) rs1173771 G > A, (CERS5) rs7302981 G > A, (HFE) rs1799945 C > G, (OBFC1) rs4387287 C > A, (BAG6) rs805303 G > A, (RGL3) rs167479 T > G, (ARHGAP42) rs633185 C > G, (TBX2) rs8068318 T > C, and (ATP2B1) rs2681472 A > G. The contribution of individual loci and their inter-locus interactions to the HTN susceptibility with bioinformatic interpretation of associative links was evaluated separately in men's and women's cohorts. The men-women differences in involvement in the disease of the BP/HTN-associated GWAS SNPs were detected. Among women, the HTN risk has been associated with HFE rs1799945 C > G (genotype GG was risky; ORGG = 11.15 ppermGG = 0.014) and inter-locus interactions of all 10 examined SNPs as part of 26 intergenic interactions models. In men, the polymorphism BAG6 rs805303 G > A (genotype AA was protective; ORAA = 0.30 ppermAA = 0.0008) and inter-SNPs interactions of eight loci in only seven models have been founded as HTN-correlated. HTN-linked loci and strongly linked SNPs were characterized by pronounced polyvector functionality in both men and women, but at the same time, signaling pathways of HTN-linked genes/SNPs in women and men were similar and were represented mainly by immune mechanisms. As a result, the present study has demonstrated a more pronounced contribution of BP/HTN-associated GWAS SNPs to the HTN susceptibility (due to weightier intergenic interactions) in European women than in men."
+        },
+        {
+            "pmid": "38574408",
+            "title": "Enhanced resolution profiling in twins reveals differential methylation signatures of type 2 diabetes with links to its complications.",
+            "pubdate": "2024 May",
+            "abstract": "Type 2 diabetes (T2D) susceptibility is influenced by genetic and environmental factors. Previous findings suggest DNA methylation as a potential mechanism in T2D pathogenesis and progression."
+        },
+        {
+            "pmid": "36556383",
+            "title": "Effects of Pre-Pregnancy Overweight/Obesity on the Pattern of Association of Hypertension Susceptibility Genes with Preeclampsia.",
+            "pubdate": "2022 Dec 3",
+            "abstract": "The aim of this study was to explore the effects of pre-pregnancy overweight/obesity on the pattern of association of hypertension susceptibility genes with preeclampsia (PE). Ten single-nucleotide polymorphisms (SNPs) of the 10 genome-wide association studies (GWAS)-significant hypertension/blood pressure (BP) candidate genes were genotyped in 950 pregnant women divided into two cohorts according to their pre-pregnancy body mass index (preBMI): preBMI \u2265 25 (162 with PE and 159 control) and preBMI < 25 (290 with PE and 339 control). The PLINK software package was utilized to study the association (analyzed four genetic models using logistic regression). The functionality of PE-correlated loci was analyzed by performing an in silico database analysis. Two SNP hypertension/BP genes, rs805303 BAG6 (OR: 0.36\u22120.66) and rs167479 RGL3 (OR: 1.86), in subjects with preBMI \u2265 25 were associated with PE. No association between the studied SNPs and PE in the preBMI < 25 group was determined. Further analysis showed that two PE-associated SNPs are functional (have weighty eQTL, sQTL, regulatory, and missense values) and could be potentially implicated in PE development. In conclusion, this study was the first to discover the modifying influence of overweight/obesity on the pattern of association of GWAS-significant hypertension/BP susceptibility genes with PE: these genes are linked with PE in preBMI \u2265 25 pregnant women and are not PE-involved in the preBMI < 25 group."
+        },
+        {
+            "pmid": "36553520",
+            "title": "Aggregation of Genome-Wide Association Data from FinnGen and UK Biobank Replicates Multiple Risk Loci for Pregnancy Complications.",
+            "pubdate": "2022 Nov 30",
+            "abstract": "Complications endangering mother or fetus affect around one in seven pregnant women. Investigation of the genetic susceptibility to such diseases is of high importance for better understanding of the disease biology as well as for prediction of individual risk. In this study, we collected and analyzed GWAS summary statistics from the FinnGen cohort and UK Biobank for 24 pregnancy complications. In FinnGen, we identified 11 loci associated with pregnancy hypertension, excessive vomiting, and gestational diabetes. When UK Biobank and FinnGen data were combined, we discovered six loci reaching genome-wide significance in the meta-analysis. These include rs35954793 in FGF5 (p=6.1\u00d710-9), rs10882398 in PLCE1 (p=8.9\u00d710-9), and rs167479 in RGL3 (p=5.2\u00d710-9) for pregnancy hypertension, rs10830963 in MTNR1B (p=4.5\u00d710-41) and rs36090025 in TCF7L2 (p=3.4\u00d710-15) for gestational diabetes, and rs2963457 in the EBF1 locus (p=6.5\u00d710-9) for preterm birth. In addition to the identified genome-wide associations, we also replicated 14 out of 40 previously reported GWAS markers for pregnancy complications, including four more preeclampsia-related variants. Finally, annotation of the GWAS results identified a causal relationship between gene expression in the cervix and gestational hypertension, as well as both known and previously uncharacterized genetic correlations between pregnancy complications and other traits. These results suggest new prospects for research into the etiology and pathogenesis of pregnancy complications, as well as early risk prediction for these disorders."
+        },
+        {
+            "pmid": "36219912",
+            "title": "Polymorphisms of hypertension susceptibility genes as a risk factors of preeclampsia in the Caucasian population of central Russia.",
+            "pubdate": "2022 Nov",
+            "abstract": "The study was designed to assess the effects of hypertension (HT) susceptibility genes polymorphisms in the development of preeclampsia (PE) in Caucasians from Central Russia."
+        },
+        {
+            "pmid": "23770287",
+            "title": "Rit subfamily small GTPases: regulators in neuronal differentiation and survival.",
+            "pubdate": "2013 Oct",
+            "abstract": "Ras family small GTPases serve as binary molecular switches to regulate a broad array of cellular signaling cascades, playing essential roles in a vast range of normal physiological processes, with dysregulation of numerous Ras-superfamily G-protein-dependent regulatory cascades underlying the development of human disease. However, the physiological function for many \"orphan\" Ras-related GTPases remain poorly characterized, including members of the Rit subfamily GTPases. Rit is the founding member of a novel branch of the Ras subfamily, sharing close homology with the neuronally expressed Rin and Drosophila Ric GTPases. Here, we highlight recent studies using transgenic and knockout animal models which have begun to elucidate the physiological roles for the Rit subfamily, including emerging roles in the regulation of neuronal morphology and cellular survival signaling, and discuss new genetic data implicating Rit and Rin signaling in disorders such as cancer, Parkinson's disease, autism, and schizophrenia."
+        },
+        {
+            "pmid": "32012796",
+            "title": "GAI Functions in the Plant Response to Dehydration Stress in Arabidopsis thaliana.",
+            "pubdate": "2020 Jan 27",
+            "abstract": "DELLA (GAI/RGA/RGL1/RGL2/RGL3) proteins are key negative regulators in GA (gibberellin) signaling and are involved in regulating plant growth as a response to environmental stresses. It has been shown that the DELLA protein PROCERA (PRO) in tomato promotes drought tolerance, but its molecular mechanism remains unknown. Here, we showed that the gai-1 (gibberellin insensitive 1) mutant (generated from the gai-1 (Ler) allele (with a 17 amino acid deletion within the DELLA domain of GAI) by backcrossing gai-1 (Ler) with Col-0 three times), the gain-of-function mutant of GAI (GA INSENSITIVE) in Arabidopsis, increases drought tolerance. The stomatal density of the gai-1 mutant was increased but its stomatal aperture was decreased under abscisic acid (ABA) treatment conditions, suggesting that the drought tolerance of the gai-1 mutant is a complex trait. We further tested the interactions between DELLA proteins and ABF2 (abscisic acid (ABA)-responsive element (ABRE)-binding transcription factors) and found that there was a strong interaction between DELLA proteins and ABF2. Our results provide new insight into DELLA proteins and their role in drought stress tolerance."
+        },
+        {
+            "pmid": "29576075",
+            "title": "Ectopic expression of StCBF1and ScCBF1 have different functions in response to freezing and drought stresses in Arabidopsis.",
+            "pubdate": "2018 May",
+            "abstract": "Solanum tuberosum potato species constitute the bulk of economically and agronomically important potato production. However, S. tuberosum is a drought- and frost-sensitive species that is incapable of acclimating to the cold. Solanum commersonii is a tuber-bearing wild potato species that exhibits greater frost and drought resistance than S. tuberosum. CBF/DREB (C-REPET BINDING FACTOR/DROUGHT RESPONSE ELEMENT BINGING FACTOR) transcription factors play important roles in response to a variety of abiotic stresses, such as cold, drought and salt stresses. To explore different functions between S. tuberosum CBF1 (StCBF1) and S. commersonii CBF1 (ScCBF1), Arabidopsis was transformed with the ScCBF1 and StCBF1 genes driven by a constitutive CaMV35S promoter. Our results reveal that the ScCBF1 transgenic lines are much more tolerant to freezing and drought than the StCBF1 transgenic lines. The development of transgenic plants was altered, resulting in dwarf phenotype with delayed flowering and thicker and additional rosette leaves. The expression levels of several COR (COLD-RESPONSIVE) genes and development-related genes, including genes that inhibited plant growth (GA2ox7, RGL3) and delayed flowering (FLC) were higher in transgenic plants. These results suggest that these two potato CBF1 play important roles in the plant response to abiotic stress and can influence plant growth and development, and ScCBF1 plays a more pronounced function than StCBF1."
+        },
+        {
+            "pmid": "24157606",
+            "title": "PIF3 is involved in the primary root growth inhibition of Arabidopsis induced by nitric oxide in the light.",
+            "pubdate": "2014 Apr",
+            "abstract": "PHYTOCHROME INTERACTING FACTOR3 (PIF3) is an important component in the phytochrome signaling pathway and mediates plant responses to various environmental conditions. We found that PIF3 is involved in the inhibition of root growth of Arabidopsis thaliana seedlings induced by nitric oxide (NO) in light. Overexpression of PIF3 partially alleviated the inhibitory effect of NO on root growth, whereas the pif3-1 mutant displayed enhanced sensitivity to NO in terms of root growth. During phytochrome signaling, the photoreceptor PHYB mediates the degradation of PIF3. We found that the phyB-9 mutant had a similar phenotype to that of PIF3ox in terms of responsiveness to NO. Furthermore, NO treatment promoted the accumulation of PHYB, and thus reduced PIF3 content. Our results further show that the activity of PIF3 is regulated by the DELLA protein RGL3[RGA (repressor of ga1-3) LIKE 3]. Therefore, we speculate that PIF3 lies downstream of PHYB and RGL3, and plays an important role in the inhibitory effect of NO on root growth of Arabidopsis seedlings in light."
+        }
+    ],
+    "pubmed_pmids": [
+        "33859359",
+        "37248299",
+        "37285119",
+        "38548989",
+        "37333244",
+        "23425858",
+        "37176017",
+        "37175507",
+        "38574408",
+        "36556383",
+        "36553520",
+        "36219912",
+        "23770287",
+        "32012796",
+        "29576075",
+        "24157606"
+    ],
+    "llm_raw_response": "Let me analyze the evidence systematically.\n\n**Step 1: Identify relevant papers**\n\nPapers mentioning RGL3 and blood pressure/diastolic measures in humans:\n1. PMID 33859359 - Gene-sleep interactions: mentions RGL3/ELAVL3 with gene-by-long-sleep interaction for BP\n2. PMID 37248299 - Preeclampsia/gestational hypertension: RGL3 identified as new locus\n3. PMID 38548989 - CNV analysis: RGL3 exon 6 deletion protective for hypertension\n4. PMID 37333244 - SV analysis: RGL3 exon 6 deletion protective for hypertension (similar to above)\n5. PMID 37176017 - Russian population: rs167479 (RGL3) associated with arterial hypertension\n6. PMID 37175507 - Sex-specific features: rs167479 (RGL3) examined in HTN\n7. PMID 36556383 - Pre-pregnancy obesity: rs167479 RGL3 associated with preeclampsia\n8. PMID 36553520 - FinnGen/UK Biobank: rs167479 in RGL3 for pregnancy hypertension\n\nPapers about RGL3 biology (plant studies - not human):\n- PMID 23425858 - Plant defense responses (Arabidopsis)\n- PMID 32012796 - Plant drought stress (Arabidopsis)\n- PMID 29576075 - Plant stress response (Arabidopsis)\n- PMID 24157606 - Plant root growth (Arabidopsis)\n\nPapers about other genes/topics:\n- PMID 37285119 - General preeclampsia review (no specific RGL3 mention in abstract)\n- PMID 38574408 - Type 2 diabetes methylation (not RGL3-related)\n- PMID 23770287 - Rit subfamily GTPases (not RGL3)\n\n**Step 2: Evaluate evidence quality**\n\nMultiple human genetic studies (PMID 33859359, 37248299, 38548989, 37333244, 37176017, 37175507, 36556383, 36553520) consistently report:\n- RGL3 variants (rs167479, exon 6 deletion) associated with blood pressure/hypertension phenotypes\n- These are GWAS-identified loci replicated across populations\n- Association with hypertension-related traits (preeclampsia, gestational hypertension)\n\nHowever, these are **association studies**, not mechanistic proof of causation. The evidence is strong and replicated but not definitively causal.\n\n**Step 3: Categorize**\n\nThe evidence shows:\n- Multiple credible human genetic studies reporting RGL3 variants associated with BP/hypertension\n- Consistent replication across different cohorts and populations\n- Association with related phenotypes (preeclampsia, gestational hypertension)\n- This meets the threshold for \"Existing\" - credible association evidence, though not mechanistically proven causation\n\nThis does NOT reach \"Established\" because there is no mechanistic proof of causation, only genetic association.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple human genetic association studies consistently report that RGL3 variants (particularly rs167479 and an exon 6 deletion) are associated with blood pressure and hypertension-related phenotypes across diverse populations. These findings have been replicated in large GWAS meta-analyses and population-specific studies. However, the evidence is limited to genetic association rather than mechanistic proof of causation, and the phenotypes studied (preeclampsia, gestational hypertension, general hypertension) are related to but not identical to diastolic blood pressure specifically. The consistent replication across independent cohorts supports a genuine genetic contribution.</justification>\n  <pmids>\n    <pmid>33859359</pmid>\n    <pmid>37248299</pmid>\n    <pmid>38548989</pmid>\n    <pmid>37333244</pmid>\n    <pmid>37176017</pmid>\n    <pmid>37175507</pmid>\n    <pmid>36556383</pmid>\n    <pmid>36553520</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "Multiple human genetic association studies consistently report that RGL3 variants (particularly rs167479 and an exon 6 deletion) are associated with blood pressure and hypertension-related phenotypes across diverse populations. These findings have been replicated in large GWAS meta-analyses and population-specific studies. However, the evidence is limited to genetic association rather than mechanistic proof of causation, and the phenotypes studied (preeclampsia, gestational hypertension, general hypertension) are related to but not identical to diastolic blood pressure specifically. The consistent replication across independent cohorts supports a genuine genetic contribution.",
+        "pmids": [
+            "33859359",
+            "37248299",
+            "38548989",
+            "37333244",
+            "37176017",
+            "37175507",
+            "36556383",
+            "36553520"
+        ]
+    },
+    "api_response": {
+        "gene_name": "RGL3",
+        "gene_aliases": [
+            "FLJ32585"
+        ],
+        "phenotype": "blood-pressure-diastolic-mean",
+        "synonyms": [
+            "mean diastolic blood pressure",
+            "average diastolic blood pressure",
+            "diastolic BP mean",
+            "DBP mean",
+            "mean DBP",
+            "diastolic pressure mean"
+        ],
+        "verdict": "Existing",
+        "justification": "Multiple human genetic association studies consistently report that RGL3 variants (particularly rs167479 and an exon 6 deletion) are associated with blood pressure and hypertension-related phenotypes across diverse populations. These findings have been replicated in large GWAS meta-analyses and population-specific studies. However, the evidence is limited to genetic association rather than mechanistic proof of causation, and the phenotypes studied (preeclampsia, gestational hypertension, general hypertension) are related to but not identical to diastolic blood pressure specifically. The consistent replication across independent cohorts supports a genuine genetic contribution.",
+        "articles_found": 16,
+        "cited_articles": [
+            {
+                "pmid": "33859359",
+                "title": "Multi-ancestry genome-wide gene-sleep interactions identify novel loci for blood pressure.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/33859359/"
+            },
+            {
+                "pmid": "37248299",
+                "title": "Polygenic prediction of preeclampsia and gestational hypertension.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37248299/"
+            },
+            {
+                "pmid": "38548989",
+                "title": "Protein-altering variants at copy number-variable regions influence diverse human phenotypes.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38548989/"
+            },
+            {
+                "pmid": "37333244",
+                "title": "Hidden protein-altering variants influence diverse human phenotypes.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37333244/"
+            },
+            {
+                "pmid": "37176017",
+                "title": "Risk Effects of rs1799945 Polymorphism of the HFE Gene and Intergenic Interactions of GWAS-Significant Loci for Arterial Hypertension in the Caucasian Population of Central Russia.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37176017/"
+            },
+            {
+                "pmid": "37175507",
+                "title": "Sex-Specific Features of the Correlation between GWAS-Noticeable Polymorphisms and Hypertension in Europeans of Russia.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37175507/"
+            },
+            {
+                "pmid": "36556383",
+                "title": "Effects of Pre-Pregnancy Overweight/Obesity on the Pattern of Association of Hypertension Susceptibility Genes with Preeclampsia.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36556383/"
+            },
+            {
+                "pmid": "36553520",
+                "title": "Aggregation of Genome-Wide Association Data from FinnGen and UK Biobank Replicates Multiple Risk Loci for Pregnancy Complications.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36553520/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39663699",
+                "title": "Large-scale brainstem neuroimaging and genetic analyses provide new insights into the neuronal mechanisms of hypertension.",
+                "abstract": "",
+                "year": "2025 Jan 9",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38689001",
+                "title": "Genome-wide analysis in over 1 million individuals of European ancestry yields improved polygenic risk scores for blood pressure traits.",
+                "abstract": "",
+                "year": "2024 May",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39134668",
+                "title": "A Genomics England haplotype reference panel and imputation of UK Biobank.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40436827",
+                "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                "abstract": "",
+                "year": "2025 May 28",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36329257",
+                "title": "Phenome-wide analysis of Taiwan Biobank reveals novel glycemia-related loci and genetic risks for diabetes.",
+                "abstract": "",
+                "year": "2022 Nov 3",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.014814,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000972,
+                "output_cost": 0.0018000000000000002,
+                "total_cost": 0.002772
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006262,
+                "output_cost": 0.005195,
+                "total_cost": 0.011457
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.00048,
+                "output_cost": 0.00010499999999999999,
+                "total_cost": 0.000585
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000205517",
+            "traits_count": 50,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_RGL3_blood-pressure-diastolic-mean.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.5032080539144592,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.5031266904876948,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000537",
+                    "name": "hypertension",
+                    "score": 0.5031102971254569,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006340",
+                    "name": "mean arterial pressure",
+                    "score": 0.5011982810040485,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0005763",
+                    "name": "pulse pressure measurement",
+                    "score": 0.49914553470036965,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004298",
+                    "name": "cardiovascular measurement",
+                    "score": 0.47635597297527066,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001134",
+                    "name": "essential hypertension",
+                    "score": 0.4727580293656497,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0032263",
+                    "name": "Increased blood pressure",
+                    "score": 0.45036833201427406,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007010",
+                    "name": "drug use measurement",
+                    "score": 0.4405525067948331,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0003124",
+                    "name": "Hypercholesterolemia",
+                    "score": 0.435502206579664,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000668",
+                    "name": "preeclampsia",
+                    "score": 0.432821067431703,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000275",
+                    "name": "atrial fibrillation",
+                    "score": 0.4255815655017524,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001645",
+                    "name": "coronary artery disease",
+                    "score": 0.40743834389600203,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000319",
+                    "name": "cardiovascular disease",
+                    "score": 0.4035798499714632,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024664",
+                    "name": "hypertension, pregnancy-induced",
+                    "score": 0.4025433146540325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006945",
+                    "name": "diastolic blood pressure change measurement",
+                    "score": 0.37128977007682046,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0009927",
+                    "name": "Antihypertensive use measurement",
+                    "score": 0.3689658934571705,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009930",
+                    "name": "Calcium channel blocker use measurement",
+                    "score": 0.35345266652549195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009931",
+                    "name": "Agents acting on the renin-angiotensin system use measurement",
+                    "score": 0.35345266652549195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000712",
+                    "name": "stroke",
+                    "score": 0.35345266652549195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009929",
+                    "name": "Beta blocking agent use measurement",
+                    "score": 0.35345266652549195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009928",
+                    "name": "Diuretic use measurement",
+                    "score": 0.35345266652549195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003911",
+                    "name": "atrial flutter",
+                    "score": 0.35345266652549195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.314626460164815,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.31275082237345087,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004269",
+                    "name": "cardiac arrhythmia",
+                    "score": 0.28276213322039356,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021487",
+                    "name": "cryptic phenotype measurement",
+                    "score": 0.28276213322039356,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003779",
+                    "name": "Hashimoto's thyroiditis",
+                    "score": 0.28276213322039356,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000341",
+                    "name": "chronic obstructive pulmonary disease",
+                    "score": 0.28276213322039356,
+                    "matched": false
+                },
+                {
+                    "disease_id": "GO_0009410",
+                    "name": "response to xenobiotic stimulus",
+                    "score": 0.28276213322039356,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000627",
+                    "name": "thyroid disease",
+                    "score": 0.28276213322039356,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003777",
+                    "name": "heart disease",
+                    "score": 0.28276213322039356,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009683",
+                    "name": "puerperal disorder",
+                    "score": 0.27023755327698545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009682",
+                    "name": "pregnancy disorder",
+                    "score": 0.27023755327698545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.2510367264962525,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.20863239919390938,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.1916011829331821,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.1775339340967399,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.17362067545497345,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004911",
+                    "name": "familial hypercholesterolemia",
+                    "score": 0.15495166446338757,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.1413326475804485,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002181",
+                    "name": "exostosis",
+                    "score": 0.14083482153255,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.14083482153255,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009885",
+                    "name": "frailty measurement",
+                    "score": 0.13930131728464493,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004529",
+                    "name": "lipid measurement",
+                    "score": 0.13889654036397875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001011",
+                    "name": "phospholipid level",
+                    "score": 0.13889654036397875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.12255494159453355,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.07354679070446615,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003893",
+                    "name": "ovarian neoplasm",
+                    "score": 0.05444776619032359,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004615",
+                    "name": "apolipoprotein B measurement",
+                    "score": 0.051983467775800915,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39663699",
+                    "title": "Large-scale brainstem neuroimaging and genetic analyses provide new insights into the neuronal mechanisms of hypertension.",
+                    "abstract": "",
+                    "year": "2025 Jan 9",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38689001",
+                    "title": "Genome-wide analysis in over 1 million individuals of European ancestry yields improved polygenic risk scores for blood pressure traits.",
+                    "abstract": "",
+                    "year": "2024 May",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39134668",
+                    "title": "A Genomics England haplotype reference panel and imputation of UK Biobank.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40436827",
+                    "title": "Genome-wide association studies in a large Korean cohort identify quantitative trait loci for 36 traits and illuminate their genetic architectures.",
+                    "abstract": "",
+                    "year": "2025 May 28",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36329257",
+                    "title": "Phenome-wide analysis of Taiwan Biobank reveals novel glycemia-related loci and genetic risks for diabetes.",
+                    "abstract": "",
+                    "year": "2022 Nov 3",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "diastolic blood pressure\nmean arterial pressure\ndiastolic blood pressure change measurement",
+                "input_tokens": 480,
+                "output_tokens": 21
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.5031266904876948,
+        "raw_response": "Let me analyze the evidence systematically.\n\n**Step 1: Identify relevant papers**\n\nPapers mentioning RGL3 and blood pressure/diastolic measures in humans:\n1. PMID 33859359 - Gene-sleep interactions: mentions RGL3/ELAVL3 with gene-by-long-sleep interaction for BP\n2. PMID 37248299 - Preeclampsia/gestational hypertension: RGL3 identified as new locus\n3. PMID 38548989 - CNV analysis: RGL3 exon 6 deletion protective for hypertension\n4. PMID 37333244 - SV analysis: RGL3 exon 6 deletion protective for hypertension (similar to above)\n5. PMID 37176017 - Russian population: rs167479 (RGL3) associated with arterial hypertension\n6. PMID 37175507 - Sex-specific features: rs167479 (RGL3) examined in HTN\n7. PMID 36556383 - Pre-pregnancy obesity: rs167479 RGL3 associated with preeclampsia\n8. PMID 36553520 - FinnGen/UK Biobank: rs167479 in RGL3 for pregnancy hypertension\n\nPapers about RGL3 biology (plant studies - not human):\n- PMID 23425858 - Plant defense responses (Arabidopsis)\n- PMID 32012796 - Plant drought stress (Arabidopsis)\n- PMID 29576075 - Plant stress response (Arabidopsis)\n- PMID 24157606 - Plant root growth (Arabidopsis)\n\nPapers about other genes/topics:\n- PMID 37285119 - General preeclampsia review (no specific RGL3 mention in abstract)\n- PMID 38574408 - Type 2 diabetes methylation (not RGL3-related)\n- PMID 23770287 - Rit subfamily GTPases (not RGL3)\n\n**Step 2: Evaluate evidence quality**\n\nMultiple human genetic studies (PMID 33859359, 37248299, 38548989, 37333244, 37176017, 37175507, 36556383, 36553520) consistently report:\n- RGL3 variants (rs167479, exon 6 deletion) associated with blood pressure/hypertension phenotypes\n- These are GWAS-identified loci replicated across populations\n- Association with hypertension-related traits (preeclampsia, gestational hypertension)\n\nHowever, these are **association studies**, not mechanistic proof of causation. The evidence is strong and replicated but not definitively causal.\n\n**Step 3: Categorize**\n\nThe evidence shows:\n- Multiple credible human genetic studies reporting RGL3 variants associated with BP/hypertension\n- Consistent replication across different cohorts and populations\n- Association with related phenotypes (preeclampsia, gestational hypertension)\n- This meets the threshold for \"Existing\" - credible association evidence, though not mechanistically proven causation\n\nThis does NOT reach \"Established\" because there is no mechanistic proof of causation, only genetic association.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple human genetic association studies consistently report that RGL3 variants (particularly rs167479 and an exon 6 deletion) are associated with blood pressure and hypertension-related phenotypes across diverse populations. These findings have been replicated in large GWAS meta-analyses and population-specific studies. However, the evidence is limited to genetic association rather than mechanistic proof of causation, and the phenotypes studied (preeclampsia, gestational hypertension, general hypertension) are related to but not identical to diastolic blood pressure specifically. The consistent replication across independent cohorts supports a genuine genetic contribution.</justification>\n  <pmids>\n    <pmid>33859359</pmid>\n    <pmid>37248299</pmid>\n    <pmid>38548989</pmid>\n    <pmid>37333244</pmid>\n    <pmid>37176017</pmid>\n    <pmid>37175507</pmid>\n    <pmid>36556383</pmid>\n    <pmid>36553520</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "33859359",
+            "37248299",
+            "37285119",
+            "38548989",
+            "37333244",
+            "23425858",
+            "37176017",
+            "37175507",
+            "38574408",
+            "36556383",
+            "36553520",
+            "36219912",
+            "23770287",
+            "32012796",
+            "29576075",
+            "24157606"
+        ]
+    }
+}

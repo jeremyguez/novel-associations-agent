@@ -1,0 +1,816 @@
+{
+    "gene_name": "SRPK2",
+    "phenotype": "waist-circumference-mean",
+    "synonyms": [
+        "mean waist circumference",
+        "average waist circumference",
+        "WC mean",
+        "waist girth mean",
+        "abdominal circumference mean",
+        "central obesity measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "37129868",
+            "title": "Targeting hepatic serine-arginine protein kinase 2 ameliorates alcohol-associated liver disease by alternative splicing control of lipogenesis.",
+            "pubdate": "2023 Nov 1",
+            "abstract": "Lipid accumulation induced by alcohol consumption is not only an early pathophysiological response but also a prerequisite for the progression of alcohol-associated liver disease (ALD). Alternative splicing regulates gene expression and protein diversity; dysregulation of this process is implicated in human liver diseases. However, how the alternative splicing regulation of lipid metabolism contributes to the pathogenesis of ALD remains undefined."
+        },
+        {
+            "pmid": "31898732",
+            "title": "Cooperation of SRPK2, Numb and p53 in the malignant biology and chemosensitivity of colorectal cancer.",
+            "pubdate": "2020 Jan 31",
+            "abstract": "Serine-arginine protein kinase 2 (SRPK2) is aberrantly expressed in human malignancies including colorectal cancer (CRC). However, little is known about the molecular mechanisms, and the role of SRPK2 in chemosensitivity remains unexplored in CRC. We recently showed that SRPK2 promotes pancreatic cancer progression by down-regulating Numb and p53. Therefore, we investigated the cooperation between SRPK2, Numb and p53 in the cell migration, invasion and chemosensitivity of CRC in vitro. Here, we showed that SRPK2 expression was higher in CRC tumors than in nontumor tissues. SRPK2 expression was positively associated with clinicopathological characteristics of CRC patients, including tumor differentiation, T stage, N stage and UICC stage. Additionally, SRPK2 had no association with mutant p53 (mtp53) in SW480 and SW620 cells, but negatively regulated Numb and wild-type p53 (wtp53) in response to 5-fluorouracil or cisplatin treatment in HCT116 cells. Moreover, SRPK2, Numb and p53 coimmunoprecipitated into a triple complex with or without the treatment of 5-fluorouracil in HCT116 cells, and p53 knockdown reversed the up-regulation of wtp53 induced by SRPK2 silencing with chemical agent treatment. Furthermore, overexpression of SRPK2 increased cell migration and invasion and decreased chemosensitivity to 5-fluorouracil or cisplatin in HCT116 cells. Conversely, SRPK2 silencing decreased cell migration and invasion and increased chemosensitivity to 5-fluorouracil or cisplatin, yet these effects could be reversed by p53 knockdown under chemical agent treatment. These results thus reveal a novel role of SRPK2-Numb-p53 signaling in the progression of CRC and demonstrate that SRPK2 is a potential therapeutic target for CRC clinical therapy."
+        },
+        {
+            "pmid": "36096767",
+            "title": "An IGF-1R-mTORC1-SRPK2 signaling Axis contributes to FASN regulation in breast cancer.",
+            "pubdate": "2022 Sep 12",
+            "abstract": "Fatty acid synthase (FASN) expression is associated with a more aggressive breast cancer phenotype and is regulated downstream of receptor tyrosine kinase (RTK) signaling pathways. Recently, post transcriptional regulation of lipogenic transcripts have been demonstrated as being mediated downstream of serine-arginine rich protein kinase 2 (SRPK2), which acts to phosphorylate serine-arginine rich splicing factors (SRSFs), resulting in RNA binding and various RNA regulatory processes. Though post-transcriptional regulation of FASN has been studied previously, the upstream mediators of these pathways have not been elucidated."
+        },
+        {
+            "pmid": "35153686",
+            "title": "SRPK2 Expression and Beta-Amyloid Accumulation Are Associated With BV2 Microglia Activation.",
+            "pubdate": "2021",
+            "abstract": "The extracellular deposition of \u03b2-amyloid (A\u03b2) is a pathological hallmark in Alzheimer's disease (AD), which induces microglial activation in the pathology of AD. The expression of serine/threonine-protein kinase 2 (SRPK2) is increased in the brain tissues of patients with AD. In this study, we examined the effect of SRPK2 in the activation of microglia."
+        },
+        {
+            "pmid": "23197718",
+            "title": "SRPK2 phosphorylates tau and mediates the cognitive defects in Alzheimer's disease.",
+            "pubdate": "2012 Nov 28",
+            "abstract": "Serine-arginine protein kinases 2 (SRPK2) is a cell cycle-regulated kinase that phosphorylates serine/arginine domain-containing proteins and mediates pre-mRNA splicing with unclear function in neurons. Here, we show that SRPK2 phosphorylates tau on S214, suppresses tau-dependent microtubule polymerization, and inhibits axonal elongation in neurons. Depletion of SRPK2 in dentate gyrus inhibits tau phosphorylation in APP/PS1 mouse and alleviates the impaired cognitive behaviors. The defective LTP in APP/PS1 mice is also improved after SRPK2 depletion. Moreover, active SRPK2 is increased in the cortex of APP/PS1 mice and the pathological structures of human Alzheimer's disease (AD) brain. Therefore, our study suggests SRPK2 may contribute to the formation of hyperphosphorylated tau and the pathogenesis of AD."
+        },
+        {
+            "pmid": "29587239",
+            "title": "Enhanced expression of SRPK2 contributes to aggressive progression and metastasis in prostate cancer.",
+            "pubdate": "2018 Jun",
+            "abstract": "Serine/Arginine-Rich Protein-Specific Kinase-2 (SRSF protein kinase-2, SRPK2) is up-regulated in multiple human tumors. However, the expression, function and clinical significance of SRPK2 in prostate cancer (PCa) has not yet been understood. We therefore aimed to determine the association of SRPK2 with tumor progression and metastasis in PCa patients in our present study. The expression of SRPK2 was detected by some public datasets and validated using a clinical tissue microarray (TMA) by immunohistochemistry. The association of SRPK2 expression with various clinicopathological characteristics of PCa patients was subsequently statistically analyzed based on the The Cancer Genome Atlas (TCGA) dataset and clinical TMA. The effects of SRPK2 on cancer cell proliferation, migration, invasion, cell cycle progression, apoptosis and tumor growth were then respectively investigated using in vitro and in vivo experiments. First, public datasets showed that SRPK2 expression was greater in PCa tissues when compared with non-cancerous tissues. Statistical analysis demonstrated that high expression of SRPK2 was significantly correlated with a higher Gleason Score, advanced pathological stage and the presence of tumor metastasis in the TCGA Dataset (all P\u202f<\u202f0.01). Similar correlations between SRPK2 and a higher Gleason Score or advanced pathological stage were also identified in the TMA (P\u202f<\u202f0.05). Kaplan-Meier curve analyses showed that the biochemical recurrence (BCR)-free time of PCa patients with SRPK2 high expression was shorter than for those with SRPK2 low expression (P\u202f<\u202f0.05). Second, cell function experiments in PCa cell lines revealed that enhanced SRPK2 expression could promote cell proliferation, migration, invasion and cell cycle progression but suppress tumor cell apoptosis in vitro. Xenograft experiments showed that SRPK2 promoted tumor growth in vivo. In conclusion, our data demonstrated that SRPK2 may play an important role in the progression and metastasis of PCa, which suggests that it might be a potential therapeutic target for PCa clinical therapy."
+        },
+        {
+            "pmid": "30373880",
+            "title": "Delta-secretase (AEP) mediates tau-splicing imbalance and accelerates cognitive decline in tauopathies.",
+            "pubdate": "2018 Dec 3",
+            "abstract": "SRPK2 is abnormally activated in tauopathies including Alzheimer's disease (AD). SRPK2 is known to play an important role in pre-mRNA splicing by phosphorylating SR-splicing factors. Dysregulation of tau exon 10 pre-mRNA splicing causes pathological imbalances in 3R- and 4R-tau, leading to neurodegeneration; however, the role of SRPK2 in these processes remains unclear. Here we show that delta-secretase (also known as asparagine endopeptidase; AEP), which is activated in AD, cleaves SRPK2 and increases its nuclear translocation as well as kinase activity, augmenting exon 10 inclusion. Conversely, AEP-uncleavable SRPK2 N342A mutant increases exon 10 exclusion. Lentiviral expression of truncated SRPK2 increases 4R-tau isoforms and accelerates cognitive decline in htau mice. Uncleavable SRPK2 N342A expression improves synaptic functions and prevents spatial memory deficits in tau intronic mutant FTDP-17 transgenic mice. Hence, AEP mediates tau-splicing imbalance in tauopathies via cleaving SRPK2."
+        },
+        {
+            "pmid": "18425142",
+            "title": "Phosphorylation of human PRP28 by SRPK2 is required for integration of the U4/U6-U5 tri-snRNP into the spliceosome.",
+            "pubdate": "2008 May",
+            "abstract": "Several protein kinases, including SRPK1 and SRPK2, have been implicated in spliceosome assembly and catalytic activation. However, little is known about their targets. Here we show that SRPK1 is predominantly associated with U1 small nuclear ribonucleoprotein (snRNP), whereas SRPK2 associates with the U4/U6-U5 tri-snRNP. RNAi-mediated depletion in HeLa cells showed that SRPK2 is essential for cell viability, and it is required for spliceosomal B complex formation. SRPK2 knock down results in hypophosphorylation of the arginine-serine (RS) domain-containing human PRP28 protein (PRP28, also known as DDX23), and destabilizes PRP28 association with the tri-snRNP. Immunodepletion of PRP28 from HeLa cell nuclear extract and complementation studies revealed that PRP28 phosphorylation is required for its stable association with the tri-snRNP and for tri-snRNP integration into the B complex. Our results demonstrate a role for SRPK2 in splicing and reveal a previously unknown function for PRP28 in spliceosome assembly."
+        },
+        {
+            "pmid": "28826672",
+            "title": "Delta-Secretase Phosphorylation by SRPK2 Enhances Its Enzymatic Activity, Provoking Pathogenesis in Alzheimer's Disease.",
+            "pubdate": "2017 Sep 7",
+            "abstract": "Delta-secretase, a lysosomal asparagine endopeptidase (AEP), simultaneously cleaves both APP and tau, controlling the onset of pathogenesis of Alzheimer's disease (AD). However, how this protease is post-translationally regulated remains unclear. Here we report that serine-arginine protein kinase 2 (SRPK2) phosphorylates delta-secretase and enhances its enzymatic activity. SRPK2 phosphorylates serine 226 on delta-secretase and accelerates its autocatalytic cleavage, leading to its cytoplasmic translocation and escalated enzymatic activities. Delta-secretase is highly phosphorylated in human AD brains, tightly correlated with SRPK2 activity. Overexpression of a phosphorylation mimetic (S226D) in young 3xTg mice strongly promotes APP and tau fragmentation and facilitates amyloid plaque deposits and neurofibrillary tangle (NFT) formation, resulting in cognitive impairment. Conversely, viral injection of the non-phosphorylatable mutant (S226A) into 5XFAD mice decreases APP and tau proteolytic cleavage, attenuates AD pathologies, and reverses cognitive defects. Our findings support that delta-secretase phosphorylation by SRPK2 plays a critical role in aggravating AD pathogenesis."
+        },
+        {
+            "pmid": "32098814",
+            "title": "Serine-Arginine Protein Kinase 1 Regulates Ebola Virus Transcription.",
+            "pubdate": "2020 Feb 25",
+            "abstract": "Ebola virus (EBOV) causes a severe and often fatal disease for which no approved vaccines or antivirals are currently available. EBOV VP30 has been described as a viral phosphoprotein, and nonphosphorylated VP30 is essential and sufficient to support secondary transcription in an EBOV-specific minigenome system; however, phosphorylatable serine residues near the N terminus of VP30 are required to support primary viral transcription as well as the reinitiation of VP30-mediated transcription at internal EBOV genes. While the dephosphorylation of VP30 by the cellular phosphatase PP2A was found to be mediated by nucleoprotein, the VP30-specific kinases and the role of phosphorylation remain unknown. Here, we report that serine-arginine protein kinase 1 (SRPK1) and SRPK2 phosphorylate serine 29 of VP30, which is located in an N-terminal R26xxS29 motif. Interaction with VP30 via the R26xxS29 motif recruits SRPK1 into EBOV-induced inclusion bodies, the sites of viral RNA synthesis, and an inhibitor of SRPK1/SRPK2 downregulates primary viral transcription. When the SRPK1 recognition motif of VP30 was mutated in a recombinant EBOV, virus replication was severely impaired. It is presumed that the interplay between SRPK1 and PP2A in the EBOV inclusions provides a comprehensive regulatory circuit to ensure the activity of VP30 in EBOV transcription. Thus, the identification of SRPK1 is an important mosaic stone that completes our picture of the players involved in Ebola virus transcription regulation.IMPORTANCE The largest Ebola virus (EBOV) epidemic in West Africa ever caused more than 28,000 cases and 11,000 deaths, and the current EBOV epidemic in the Democratic Republic of the Congo continues, with more than 3,000 cases to date. Therefore, it is essential to develop antivirals against EBOV. Recently, an inhibitor of the cellular phosphatase PP2A-mediated dephosphorylation of the EBOV transcription factor VP30 has been shown to suppress the spread of Ebola virus. Here, we identified the protein kinase SRPK1 as a VP30-specific kinase that phosphorylates serine 29, the same residue that is dephosphorylated by PP2A. SRPK1-mediated phosphorylation of serine 29 enabled primary viral transcription. Mutation of the SRPK1 recognition motif in VP30 resulted in significant growth inhibition of EBOV. Similarly, elevation of the phosphorylation status of serine 29 by overexpression of SRPK1 inhibited EBOV growth, highlighting the importance of reversible phosphorylation of VP30 as a potential therapeutic target."
+        },
+        {
+            "pmid": "37907504",
+            "title": "eQTL colocalization analysis highlights novel susceptibility genes in Autism Spectrum Disorders (ASD).",
+            "pubdate": "2023 Oct 31",
+            "abstract": "Autism Spectrum Disorders (ASD) are a group of neurodevelopmental disorders (NDDs) characterized by difficulties in social interaction and communication, repetitive behavior, and restricted interests. ASD has proven to have a strong genetic component. However, defining causal genes is still one of the main challenges in GWAS, since the vast majority (>90%) of detected signals lie within the non-coding genome. Expression quantitative trait locus (eQTL) colocalization analysis determines whether a specific variant is responsible for both a local eQTL and GWAS association and has helped leverage data and rendering gene discovery for a wide array of diseases. Here we further mine the largest ASD GWAS performed to date (18,381 cases and 27,969 controls) altogether with GWAS summary statistics from the main PGC studies (Schizophrenia, MD (Major Depression) and ADHD (Attention Deficit/Hyperactivity Disorder)), by using eQTpLot, a newly developed tool that illustrates the colocalization of GWAS and eQTL signals in a locus, and the enrichment of and correlation between the candidate gene eQTLs and trait-significant variants. This analysis points up 8 genes with a significant eQTL colocalization signal in ASD (CRHR1, KANSL1, MANBA, MAPT, MMP12, NKX2-2, PTPRE and WNT3) and one gene (SRPK2) with a marginally significant colocalization signal (r\u2009=\u20090.69, p\u2009<\u20091\u2009\u00d7\u200910-6), and specifically highlights the potentially causal role of MAPT (r\u2009=\u20090.76, p\u2009<\u20091\u2009\u00d7\u200910-6), NKX2-2 (r\u2009=\u20090.71, p-value\u2009=\u20092.26-02) and PTPRE (r\u2009=\u20090.97, p-value\u2009=\u20092.63-04) when restricting the analysis to brain tissue."
+        },
+        {
+            "pmid": "33236406",
+            "title": "Inhibition of Long Noncoding RNA Linc-Pint by Hepatitis C Virus in Infected Hepatocytes Enhances Lipogenesis.",
+            "pubdate": "2021 Jul",
+            "abstract": "HCV often causes chronic infection in liver, cirrhosis, and, in some instances, HCC. HCV encodes several factors' those impair host genes for establishment of chronic infection. The long noncoding RNAs (lncRNAs) display diverse effects on biological regulations. However, their role in virus replication and underlying diseases is poorly understood. In this study, we have shown that HCV exploits lncRNA long intergenic nonprotein-coding RNA, p53 induced transcript (Linc-Pint) in hepatocytes for enhancement of lipogenesis."
+        },
+        {
+            "pmid": "37183907",
+            "title": "The pre-mRNA alternative splicing regulated by SRPK2: A new player in alcohol-associated liver disease?",
+            "pubdate": "2023 Nov 1",
+            "abstract": ""
+        },
+        {
+            "pmid": "23071587",
+            "title": "Abnormal expression of the pre-mRNA splicing regulators SRSF1, SRSF2, SRPK1 and SRPK2 in non small cell lung carcinoma.",
+            "pubdate": "2012",
+            "abstract": "Splicing abnormalities frequently occur in cancer. A key role as splice site choice regulator is played by the members of the SR (Ser/Arg-rich) family of proteins. We recently demonstrated that SRSF2 is involved in cisplatin-mediated apoptosis of human lung carcinoma cell lines. In this study, by using immunohistochemistry, we demonstrate that the SR proteins SRSF1 and SRSF2 are overexpressed in 63% and 65% of lung adenocarcinoma (ADC) as well as in 68% and 91% of squamous cell lung carcinoma (SCC), respectively, compared to normal lung epithelial cells. In addition, we show that SRSF2 overexpression correlates with high level of phosphorylated SRSF2 in both ADC (p<0.0001) and SCC (p = 0.02), indicating that SRSF2 mostly accumulates under a phosphorylated form in lung tumors. Consistently, we further show that the SR-phosphorylating kinases SRPK1 and SRPK2 are upregulated in 92% and 94% of ADC as well as in 72% and 68% of SCC, respectively. P-SRSF2 and SRPK2 scores are correlated in ADC (p = 0.01). Using lung adenocarcinoma cell lines, we demonstrate that SRSF1 overexpression leads to a more invasive phenotype, evidenced by activation of PI3K/AKT and p42/44MAPK signaling pathways, increased growth capacity in soft agar, acquisition of mesenchymal markers such as E cadherin loss, vimentin and fibronectin gain, and increased resistance to chemotherapies. Finally, we provide evidence that high levels of SRSF1 and P-SRSF2 proteins are associated with extensive stage (III-IV) in ADC. Taken together, these results indicate that a global deregulation of pre-mRNA splicing regulators occurs during lung tumorigenesis and does not predict same outcome in both Non Small Cell Lung Carcinoma histological sub-types, likely contributing to a more aggressive phenotype in adenocarcinoma."
+        },
+        {
+            "pmid": "27989580",
+            "title": "The promises and challenges of exome sequencing in familial, non-syndromic congenital heart disease.",
+            "pubdate": "2017 Mar 1",
+            "abstract": "Exome sequencing is an established strategy to identify causal variants in families with two or more members affected by congenital heart disease (CHD). This unbiased approach, in which both rare and common variants are identified, makes it suitable to research complex, heterogeneous diseases such as CHD."
+        },
+        {
+            "pmid": "35366598",
+            "title": "Common effects of bipolar disorder medications on expression quantitative trait loci genes.",
+            "pubdate": "2022 Jun",
+            "abstract": "The molecular mechanism(s) underpinning the clinical efficacy of the current drugs for bipolar disorder (BD) are largely unknown. This study evaluated the transcriptional perturbations potentially playing roles in the therapeutic efficacy of four commonly prescribed psychotropic drugs used to treat BD. NT2-N cells were treated with lamotrigine, lithium, quetiapine, valproate or vehicle control for 24\u00a0h. Genome-wide mRNA expression was quantified by RNA-sequencing. Incorporating drug-induced gene expression profiles with BD-associated transcriptional changes from post-mortem brains, we identified potential therapeutic-relevant genes associated with both drug treatments and BD pathophysiology and focused on expression quantitative trait loci (eQTL) genes with genome-wide association with BD. Each eQTL gene was ranked based on its potential role in the therapeutic effect across multiple drugs. The expression of highest-ranked eQTL genes were measured by RT-qPCR to confirm their transcriptional changes observed in RNA-seq. We found 775 genes for which at least 2 drugs reversed expression levels relative to the differential expression in post-mortem brains. Pathway analysis identified enriched biological processes highlighting mitochondrial and endoplasmic reticulum function. Differential expression of SRPK2 and CHDH was confirmed by RT-qPCR following multiple-dose treatments. We pinpointed potential genes involved in the beneficial effects of drugs used for BD and their main associated biological pathways. CHDH, which encodes a mitochondrial protein, had a significant dose-responsive downregulation following treatment with increasing doses of quetiapine and lamotrigine, which in combination with the enriched mitochondrial pathways suggests potential therapeutic roles and demand more studies on mitochondrial involvement in BD to identify novel treatment targets."
+        },
+        {
+            "pmid": "32082134",
+            "title": "Loss of miR-369 Promotes Tau Phosphorylation by Targeting the Fyn and Serine/Threonine-Protein Kinase 2 Signaling Pathways in Alzheimer's Disease Mice.",
+            "pubdate": "2019",
+            "abstract": "Alzheimer's disease (AD) is a progressive neurodegenerative dementia with the key pathological hallmarks amyloid-beta deposition and neurofibrillary tangles composed of hyperphosphorylated tau. microRNAs (miRNAs) are small non-coding RNAs that contribute to the pathogenesis of AD. In this study, we investigated the effect of the loss of miR-369 on the phosphorylation of tau protein and the activation of the kinases Fyn and serine/threonine-protein kinase 2 (SRPK2) as the upstream molecules facilitating tau phosphorylation in miR-369 knockout 3xTg-AD mice."
+        },
+        {
+            "pmid": "12417631",
+            "title": "Human autoimmune sera as molecular probes for the identification of an autoantigen kinase signaling pathway.",
+            "pubdate": "2002 Nov 4",
+            "abstract": "Using human autoimmune sera as molecular probes, we previously described the association of phosphorylated serine/arginine splicing factors (SR splicing factors) with the U1-small nuclear ribonucleoprotein (U1-snRNP) and U3-small nucleolar RNP (snoRNP) in apoptotic cells. SR proteins are highly conserved autoantigens whose activity is tightly regulated by reversible phosphorylation of serine residues by at least eight different SR protein kinase kinases (SRPKs), including SRPK1, SRPK2, and the scleroderma autoantigen topoisomerase I. In this report, we demonstrate that only one of the known SRPKs, SRPK1, is associated with the U1-snRNP autoantigen complex in healthy and apoptotic cells. SRPK1 is activated early during apoptosis, followed by caspase-mediated proteolytic inactivation at later time points. SRPKs are cleaved in vivo after multiple apoptotic stimuli, and cleavage can be inhibited by overexpression of bcl-2 and bcl-x(L), and by exposure to soluble peptide caspase inhibitors. Incubation of recombinant caspases with in vitro-translated SRPKs demonstrates that SRPK1 and SRPK2 are in vitro substrates for caspases-8 and -9, respectively. In contrast, topoisomerase I is cleaved by downstream caspases (-3 and -6). Since each of these SRPKs sits at a distinct checkpoint in the caspase cascade, SRPKs may serve an important role in signaling pathways governing apoptosis, alternative mRNA splicing, SR protein trafficking, RNA stability, and possibly the generation of autoantibodies directed against splicing factors."
+        },
+        {
+            "pmid": "39734325",
+            "title": "Genome-wide association study on chronic postsurgical pain after abdominal surgeries in the UK Biobank.",
+            "pubdate": "2025 May",
+            "abstract": "Chronic pain is one of the most common and severe complications after surgery, affecting quality of life and overall wellbeing of patients. Several risk factors have been identified but the mechanisms of chronic postsurgical pain development remain unclear. This study aimed to identify single-nucleotide polymorphisms associated with developing chronic postsurgical pain after abdominal surgery, one of the most common types of surgery."
+        },
+        {
+            "pmid": "35967328",
+            "title": "Multiplex protein profiling of bronchial aspirates reveals disease-, mortality- and respiratory sequelae-associated signatures in critically ill patients with ARDS secondary to SARS-CoV-2 infection.",
+            "pubdate": "2022",
+            "abstract": "Bronchial aspirates (BAS) obtained during invasive mechanical ventilation (IMV) constitutes a useful tool for molecular phenotyping and decision making."
+        }
+    ],
+    "pubmed_pmids": [
+        "37129868",
+        "31898732",
+        "36096767",
+        "35153686",
+        "23197718",
+        "29587239",
+        "30373880",
+        "18425142",
+        "28826672",
+        "32098814",
+        "37907504",
+        "33236406",
+        "37183907",
+        "23071587",
+        "27989580",
+        "35366598",
+        "32082134",
+        "12417631",
+        "39734325",
+        "35967328"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nI need to find papers that discuss SRPK2 and waist-circumference-mean (a measure of central obesity/metabolic phenotype).\n\nReviewing the abstracts:\n- Most papers focus on SRPK2's role in cancer, Alzheimer's disease, viral infection, splicing regulation, and liver disease\n- One paper (PMID: 37129868) discusses SRPK2 in alcohol-associated liver disease and lipogenesis\n- One paper (PMID: 36096767) discusses SRPK2 in breast cancer and FASN (fatty acid synthase) regulation\n- One paper (PMID: 37907504) mentions SRPK2 in an eQTL colocalization analysis for autism spectrum disorders with a marginally significant signal\n- One paper (PMID: 35366598) mentions SRPK2 differential expression in bipolar disorder medication studies\n- Several papers discuss SRPK2 in tau phosphorylation and neurodegeneration\n\n**Step 2: Assess relevance to waist-circumference-mean**\n\nWaist circumference is a measure of central/abdominal obesity and metabolic health. Papers discussing:\n- Lipogenesis (PMID: 37129868) - relevant to lipid metabolism but no direct waist circumference data\n- FASN regulation (PMID: 36096767) - relevant to fatty acid synthesis but no waist circumference data\n- eQTL analysis in ASD (PMID: 37907504) - mentions SRPK2 with marginally significant colocalization but in autism, not metabolic traits\n- Bipolar disorder (PMID: 35366598) - mentions SRPK2 expression changes but not related to waist circumference\n\n**Step 3: Determine category**\n\nNone of the papers provide:\n- Direct evidence of SRPK2 variants causing waist-circumference changes in humans (Established)\n- Human genetic association studies linking SRPK2 to waist circumference (Existing)\n- Clear mechanistic evidence connecting SRPK2 biology to waist circumference regulation (Hypothesized would require stronger biological relevance)\n\nWhile SRPK2 regulates lipogenesis and fatty acid metabolism (which are metabolically relevant), there is no direct evidence linking SRPK2 to waist circumference as a phenotype. The papers discuss lipid metabolism in disease contexts (liver disease, cancer) but not in relation to body composition or waist circumference.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No evidence in the provided literature directly links SRPK2 variants or expression to waist-circumference-mean. While SRPK2 regulates lipogenesis and fatty acid metabolism (relevant to metabolic health), the papers focus on disease contexts (liver disease, cancer, neurodegeneration) rather than body composition or anthropometric measures. The eQTL study mentioning SRPK2 concerns autism spectrum disorders, not metabolic traits. There is no human genetic association or mechanistic evidence connecting SRPK2 to waist circumference specifically.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "No evidence in the provided literature directly links SRPK2 variants or expression to waist-circumference-mean. While SRPK2 regulates lipogenesis and fatty acid metabolism (relevant to metabolic health), the papers focus on disease contexts (liver disease, cancer, neurodegeneration) rather than body composition or anthropometric measures. The eQTL study mentioning SRPK2 concerns autism spectrum disorders, not metabolic traits. There is no human genetic association or mechanistic evidence connecting SRPK2 to waist circumference specifically.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "SRPK2",
+        "gene_aliases": [
+            "SFRSK2"
+        ],
+        "phenotype": "waist-circumference-mean",
+        "synonyms": [
+            "mean waist circumference",
+            "average waist circumference",
+            "WC mean",
+            "waist girth mean",
+            "abdominal circumference mean",
+            "central obesity measurement"
+        ],
+        "verdict": "Novel",
+        "justification": "No evidence in the provided literature directly links SRPK2 variants or expression to waist-circumference-mean. While SRPK2 regulates lipogenesis and fatty acid metabolism (relevant to metabolic health), the papers focus on disease contexts (liver disease, cancer, neurodegeneration) rather than body composition or anthropometric measures. The eQTL study mentioning SRPK2 concerns autism spectrum disorders, not metabolic traits. There is no human genetic association or mechanistic evidence connecting SRPK2 to waist circumference specifically.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "30239722",
+                "title": "Meta-analysis of genome-wide association studies for body fat distribution in 694\u00a0649 individuals of European ancestry.",
+                "abstract": "",
+                "year": "2019 Jan 1",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "30595370",
+                "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                "abstract": "",
+                "year": "2019 Jan 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "31669095",
+                "title": "Shared genetic and experimental links between obesity-related traits and asthma subtypes in UK Biobank.",
+                "abstract": "",
+                "year": "2020 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37377600",
+                "title": "Variants in JAZF1 are associated with asthma, type 2 diabetes, and height in the United Kingdom biobank population.",
+                "abstract": "",
+                "year": "2023",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36137488",
+                "title": "Shared genetics between classes of obesity and psychiatric disorders: A large-scale genome-wide cross-trait analysis.",
+                "abstract": "",
+                "year": "2022 Nov",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38538606",
+                "title": "New role of fat-free mass in cancer risk linked with genetic predisposition.",
+                "abstract": "",
+                "year": "2024 Mar 27",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40796553",
+                "title": "Modeling the genomic architecture of adiposity and anthropometrics across the lifespan.",
+                "abstract": "",
+                "year": "2025 Aug 13",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.014457000000000001,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000964,
+                "output_cost": 0.00178,
+                "total_cost": 0.002744
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.007155,
+                "output_cost": 0.0037300000000000002,
+                "total_cost": 0.010885
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000628,
+                "output_cost": 0.0002,
+                "total_cost": 0.000828
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000135250",
+            "traits_count": 71,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_SRPK2_waist-circumference-mean.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0005090",
+                    "name": "schizophrenia",
+                    "score": 0.4491231780192855,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100096",
+                    "name": "COVID-19",
+                    "score": 0.40108555508870014,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007788",
+                    "name": "BMI-adjusted waist-hip ratio",
+                    "score": 0.3844289490850125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003756",
+                    "name": "autism spectrum disorder",
+                    "score": 0.3787994776076723,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004343",
+                    "name": "waist-hip ratio",
+                    "score": 0.3773994505062376,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_2050062",
+                    "name": "serum alanine aminotransferase amount",
+                    "score": 0.3758216889044028,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003888",
+                    "name": "attention deficit hyperactivity disorder",
+                    "score": 0.37571678741634773,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008354",
+                    "name": "cognitive function measurement",
+                    "score": 0.3745183672479997,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.3741073246445804,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.37013422446672883,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004985",
+                    "name": "bipolar disorder",
+                    "score": 0.36600829527575035,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009718",
+                    "name": "peak expiratory flow",
+                    "score": 0.35615370895622195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.3554184235720552,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007789",
+                    "name": "BMI-adjusted waist circumference",
+                    "score": 0.34491184596359054,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0005422",
+                    "name": "skin aging",
+                    "score": 0.3371177975165508,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004337",
+                    "name": "intelligence",
+                    "score": 0.3363916222137067,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.3276958078877886,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004319",
+                    "name": "smoking cessation",
+                    "score": 0.3191699558111984,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042202",
+                    "name": "level of LIM domain and actin-binding protein 1 in blood serum",
+                    "score": 0.3087466747455948,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.3068111843349085,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010967",
+                    "name": "urinary microalbumin measurement",
+                    "score": 0.29996815926297404,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0002095",
+                    "name": "skin pigmentation",
+                    "score": 0.2939667053360797,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021429",
+                    "name": "N-acetylarginine measurement",
+                    "score": 0.2876336207070265,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004895",
+                    "name": "Tourette syndrome",
+                    "score": 0.28222604336236184,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004242",
+                    "name": "obsessive-compulsive disorder",
+                    "score": 0.28222604336236184,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002009",
+                    "name": "major depressive disorder",
+                    "score": 0.28222604336236184,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005351",
+                    "name": "anorexia nervosa",
+                    "score": 0.28222604336236184,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000833",
+                    "name": "bone remodeling disease",
+                    "score": 0.2803574285698932,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000968",
+                    "name": "vitamin D level",
+                    "score": 0.2780824273866214,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009332",
+                    "name": "executive function measurement",
+                    "score": 0.27267755956909917,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004631",
+                    "name": "tongue cancer",
+                    "score": 0.27211950712114075,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008546",
+                    "name": "poisoning",
+                    "score": 0.27186804978511875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.27186804978511875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004784",
+                    "name": "self reported educational attainment",
+                    "score": 0.2694414809853373,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050135",
+                    "name": "growth differentiation factor 15  level",
+                    "score": 0.2687415858929071,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010158",
+                    "name": "sugar consumption measurement",
+                    "score": 0.2662821062512495,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003958",
+                    "name": "sunburn",
+                    "score": 0.26446374919457516,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.2628853505050746,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008052",
+                    "name": "C-C motif chemokine 3-like 1 measurement",
+                    "score": 0.2607401099259097,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001216",
+                    "name": "tooth disease",
+                    "score": 0.2607401099259097,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.2567472361797268,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022235",
+                    "name": "cholesterol to total lipids in large LDL percentage ",
+                    "score": 0.24944468604341763,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0005494",
+                    "name": "aging rate",
+                    "score": 0.24944468604341763,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000537",
+                    "name": "hypertension",
+                    "score": 0.24686418085606532,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001073",
+                    "name": "obesity",
+                    "score": 0.2351733642688638,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0011015",
+                    "name": "educational attainment",
+                    "score": 0.19984218770817208,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044919",
+                    "name": "malignant renal pelvis neoplasm",
+                    "score": 0.19294080178967254,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050068",
+                    "name": "serum albumin amount",
+                    "score": 0.18823435314329154,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002496",
+                    "name": "actinic keratosis",
+                    "score": 0.18152938591394144,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003777",
+                    "name": "heart disease",
+                    "score": 0.1771961250669077,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020092",
+                    "name": "neuroinflammatory disorder",
+                    "score": 0.17528161773681705,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004517",
+                    "name": "arterial stiffness measurement",
+                    "score": 0.1711342299603629,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001365",
+                    "name": "age-related macular degeneration",
+                    "score": 0.13416849428234653,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009749",
+                    "name": "age at first sexual intercourse measurement",
+                    "score": 0.12808605575395177,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007660",
+                    "name": "neuroticism measurement",
+                    "score": 0.12808605575395177,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001134",
+                    "name": "essential hypertension",
+                    "score": 0.12611790370078604,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009768",
+                    "name": "glutamine measurement",
+                    "score": 0.1198347666468293,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001087",
+                    "name": "heart rate",
+                    "score": 0.11982002640307732,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000812",
+                    "name": "vertebral column disorder",
+                    "score": 0.11966089124798113,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001085",
+                    "name": "waist circumference",
+                    "score": 0.1179032892795897,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_0004528",
+                    "name": "fat pad mass",
+                    "score": 0.1179032892795897,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007800",
+                    "name": "body fat percentage",
+                    "score": 0.1179032892795897,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.11173658173285277,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803316",
+                    "name": "abdominal adipose tissue measurement",
+                    "score": 0.10315168729753518,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004683",
+                    "name": "wet macular degeneration",
+                    "score": 0.09779589937003981,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001492",
+                    "name": "atrophic macular degeneration",
+                    "score": 0.09779589937003981,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.0933088893791808,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.08902725961820797,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.08215719105212621,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.06897626174230968,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.06578521413387693,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "30239722",
+                    "title": "Meta-analysis of genome-wide association studies for body fat distribution in 694\u00a0649 individuals of European ancestry.",
+                    "abstract": "",
+                    "year": "2019 Jan 1",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "30595370",
+                    "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                    "abstract": "",
+                    "year": "2019 Jan 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "31669095",
+                    "title": "Shared genetic and experimental links between obesity-related traits and asthma subtypes in UK Biobank.",
+                    "abstract": "",
+                    "year": "2020 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37377600",
+                    "title": "Variants in JAZF1 are associated with asthma, type 2 diabetes, and height in the United Kingdom biobank population.",
+                    "abstract": "",
+                    "year": "2023",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36137488",
+                    "title": "Shared genetics between classes of obesity and psychiatric disorders: A large-scale genome-wide cross-trait analysis.",
+                    "abstract": "",
+                    "year": "2022 Nov",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38538606",
+                    "title": "New role of fat-free mass in cancer risk linked with genetic predisposition.",
+                    "abstract": "",
+                    "year": "2024 Mar 27",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40796553",
+                    "title": "Modeling the genomic architecture of adiposity and anthropometrics across the lifespan.",
+                    "abstract": "",
+                    "year": "2025 Aug 13",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "waist circumference\nBMI-adjusted waist circumference\nwaist-hip ratio\nabdominal adipose tissue measurement\nbody fat percentage\nfat pad mass\nobesity",
+                "input_tokens": 628,
+                "output_tokens": 40
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.3773994505062376,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nI need to find papers that discuss SRPK2 and waist-circumference-mean (a measure of central obesity/metabolic phenotype).\n\nReviewing the abstracts:\n- Most papers focus on SRPK2's role in cancer, Alzheimer's disease, viral infection, splicing regulation, and liver disease\n- One paper (PMID: 37129868) discusses SRPK2 in alcohol-associated liver disease and lipogenesis\n- One paper (PMID: 36096767) discusses SRPK2 in breast cancer and FASN (fatty acid synthase) regulation\n- One paper (PMID: 37907504) mentions SRPK2 in an eQTL colocalization analysis for autism spectrum disorders with a marginally significant signal\n- One paper (PMID: 35366598) mentions SRPK2 differential expression in bipolar disorder medication studies\n- Several papers discuss SRPK2 in tau phosphorylation and neurodegeneration\n\n**Step 2: Assess relevance to waist-circumference-mean**\n\nWaist circumference is a measure of central/abdominal obesity and metabolic health. Papers discussing:\n- Lipogenesis (PMID: 37129868) - relevant to lipid metabolism but no direct waist circumference data\n- FASN regulation (PMID: 36096767) - relevant to fatty acid synthesis but no waist circumference data\n- eQTL analysis in ASD (PMID: 37907504) - mentions SRPK2 with marginally significant colocalization but in autism, not metabolic traits\n- Bipolar disorder (PMID: 35366598) - mentions SRPK2 expression changes but not related to waist circumference\n\n**Step 3: Determine category**\n\nNone of the papers provide:\n- Direct evidence of SRPK2 variants causing waist-circumference changes in humans (Established)\n- Human genetic association studies linking SRPK2 to waist circumference (Existing)\n- Clear mechanistic evidence connecting SRPK2 biology to waist circumference regulation (Hypothesized would require stronger biological relevance)\n\nWhile SRPK2 regulates lipogenesis and fatty acid metabolism (which are metabolically relevant), there is no direct evidence linking SRPK2 to waist circumference as a phenotype. The papers discuss lipid metabolism in disease contexts (liver disease, cancer) but not in relation to body composition or waist circumference.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No evidence in the provided literature directly links SRPK2 variants or expression to waist-circumference-mean. While SRPK2 regulates lipogenesis and fatty acid metabolism (relevant to metabolic health), the papers focus on disease contexts (liver disease, cancer, neurodegeneration) rather than body composition or anthropometric measures. The eQTL study mentioning SRPK2 concerns autism spectrum disorders, not metabolic traits. There is no human genetic association or mechanistic evidence connecting SRPK2 to waist circumference specifically.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "37129868",
+            "31898732",
+            "36096767",
+            "35153686",
+            "23197718",
+            "29587239",
+            "30373880",
+            "18425142",
+            "28826672",
+            "32098814",
+            "37907504",
+            "33236406",
+            "37183907",
+            "23071587",
+            "27989580",
+            "35366598",
+            "32082134",
+            "12417631",
+            "39734325",
+            "35967328"
+        ]
+    }
+}

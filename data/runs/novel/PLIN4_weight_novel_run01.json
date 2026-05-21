@@ -1,0 +1,723 @@
+{
+    "gene_name": "PLIN4",
+    "phenotype": "weight",
+    "synonyms": [
+        "body weight",
+        "body mass",
+        "BW",
+        "body weight measurement",
+        "corporal weight",
+        "weight status"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "35390677",
+            "title": "Neuronal SH2B1 attenuates apoptosis in an MPTP mouse model of Parkinson's disease via promoting PLIN4 degradation.",
+            "pubdate": "2022 Jun",
+            "abstract": "The incidence of Parkinson's disease (PD) has increased tremendously, especially in the aged population and people with metabolic dysfunction; however, its underlying molecular mechanisms remain unclear. SH2B1, an intracellular adaptor protein, contributes to the signal transduction of several receptor tyrosine kinases and exerts beneficial metabolic effects for body weight regulation; however, whether SH2B1 plays a major role in pathological neurodegeneration in PD has not yet been investigated. This study aimed to investigate the effects of SH2B1 in 1-methyl-4-phenyl-1,2,3,6-tetrahydropyridine (MPTP)-induced PD mice with Sh2b1 deficiency or neuron-specific Sh2b1 overexpression. Cellular and molecular mechanisms were elucidated using human dopaminergic neuron SH-SY5Y cells analysed. We found that SH2B1 expression was confirmed to be downregulated in the blood samples of PD patients and in the brains of mice with MPTP-induced chronic PD. Sh2b1 deficiency caused marked exacerbation of behavioural defects and increased neuronal apoptosis in MPTP-treated mice, whereas restoration of neuron-specific Sh2b1 expression significantly reversed these effects. Similar results were observed in MPP\u00a0+\u00a0-treated SH-SY5Y cells. Mechanistically, upon binding to heat shock cognate 70 (HSC70), SH2B1 promotes HSC70-related recognition and PLIN4 lysosomal translocation and degradation, thus suppressing lipid peroxidation stress in the brains of PD mice. Adeno-associated virus-mediated rescue of neuronal HSC70 expression functionally alleviated the neuropathology of PD in wild-type but not in Sh2b1-deficient mice. This is the first study to examine the molecular underpinnings of SH2B1 against MPTP-induced neurodegeneration through cell autonomous promotion of neuronal survival in an in vivo PD model. Our findings reveal that SH2B1 antagonizes neurodegenerative pathology in PD via the SH2B1-HSC70-PLIN4 axis."
+        },
+        {
+            "pmid": "23423172",
+            "title": "Inactivation of Plin4 downregulates Plin5 and reduces cardiac lipid accumulation in mice.",
+            "pubdate": "2013 Apr 1",
+            "abstract": "Plin4 is a lipid droplet protein (LDP) found predominantly in white adipose tissue (WAT). The Plin4 gene is immediately downstream of the Plin5 gene; the two genes exhibit distinct though overlapping tissue expression patterns. Plin4 is absent in brown adipose tissue (BAT) and liver and expressed at low levels in heart and skeletal muscle, whereas Plin5 is highly expressed in these oxidative tissues but at a low level in WAT. The physiological role of Plin4 remains unclear. We have generated Plin4(-/-) mice by gene targeting. Loss of Plin4 has no effect on body weight or composition or on adipose mass or development. However, the triacylglycerol (TAG) content in heart, but not other oxidative tissues such as BAT, soleus muscle, and liver, is markedly reduced in Plin4(-/-) mice. The heart of Plin4(-/-) mice displays reduced Plin5 mRNA and protein levels (by ~38 and 87%, respectively, vs. wild-type) but unchanged mRNA levels of other perilipin family genes (Plin2 and Plin3) or genes involved in glucose and lipid metabolism. Despite reduced cardiac TAG level, both young and aged Plin4(-/-) mice maintain normal heart function as wild-type mice, as measured by echocardiography. Interestingly, Plin4 deficiency prevents the lipid accumulation in the heart that normally occurs after a prolonged (48-h) fast. It also protects the heart from cardiac steatosis induced by high-fat diet or when Plin4(-/-) mice are bred into Lep(-/-) obese background. In conclusion, inactivation of Plin4 downregulates Plin5 and reduces cardiac lipid accumulation in mice."
+        },
+        {
+            "pmid": "29361938",
+            "title": "Long-term effects of Garcinia cambogia/Glucomannan on weight loss in people with obesity, PLIN4, FTO and Trp64Arg polymorphisms.",
+            "pubdate": "2018 Jan 24",
+            "abstract": "Overweight and obesity are considered major health problems that contribute to increase mortality and quality of life. Both conditions have a high prevalence across the world reaching epidemic numbers. Our aim was to evaluate the effects of the administration of Garcinia cambogia (GC) and Glucomannan (GNN) on long-term weight loss in people with overweight or obesity."
+        },
+        {
+            "pmid": "30293593",
+            "title": "Moderating effect of PLIN4 genetic variant on impulsivity traits in 5-year-old-children born small for gestational age.",
+            "pubdate": "2018 Oct",
+            "abstract": "Poor fetal growth is associated with long-term behavioral, metabolic and psychiatric alterations, including impulsivity, insulin resistance, and mood disorders. However, the consumption of omega-3 polyunsaturated fatty acid (n-3 PUFA) seems to be protective for this population, improving inhibitory control and behavioral reactivity. We investigated whether the presence of the A allele of rs8887 SNP (PLIN4 gene), known to be associated with increased sensitivity to the consumption of n-3 PUFAs, interacts with fetal growth influencing inhibitory control. 152 five-year-old children were genotyped and performed the Stop Signal Task (SSRT). There was a significant interaction between birth weight and the presence of the A allele on SSRT performance, in which lower birth weight associated with poorer inhibitory control only in non-carriers. These results suggest that a higher responsiveness to n-3 PUFAS protects small for gestational age children from developing poor response inhibition, highlighting that optimizing n-3 PUFA intake may benefit this population."
+        },
+        {
+            "pmid": "30507998",
+            "title": "Effects of polymorphisms in APOB, APOE, HSD11\u03b21, PLIN4, and ADIPOQ genes on lipid profile and anthropometric variables related to obesity in children and adolescents.",
+            "pubdate": "2018 Oct-Dec",
+            "abstract": "Genes can influence lipid profile and anthropometric variables related to obesity. The present study aimed to verify if variants of the APOE, APOB, ADIPOQ, HSD11\u03b21, and PLIN4 genes are associated with lipid levels or anthropometric variables in a sample comprised of 393 Euro-Brazilian children and adolescents. DNA was genotyped by TaqMan allelic discrimination assay. The \u03b54 and \u03b52 alleles of the APOE gene were associated respectively with lower high-density lipoprotein cholesterol (HDL-C) and low-density lipoprotein cholesterol (LDL-C) levels (p=0.015 and p=0.012, respectively), while the \u03b53 allele was associated with higher abdominal circumference (p=0.0416) and excess weight (p=0.0001). The G allele (rs846910) of the HSD11\u03b21 gene was also associated with excess weight (p=0.039). No other association was found. Our results indicate that the \u03b54 and \u03b52 alleles could contribute to lower HDL-C and LDL-C levels, respectively, furthermore, the \u03b53 allele and the G allele (rs846910) of HSD11\u03b21 gene may be risk factors for excess of weight.These findings are very important because we observed that some genetic variants influence the lipid profile and anthropometric variables early in life."
+        },
+        {
+            "pmid": "19385027",
+            "title": "Relationship between perilipin gene polymorphisms and body weight and body composition during weight loss and weight maintenance.",
+            "pubdate": "2009 Mar 23",
+            "abstract": "Genetic variation in the perilipin (PLIN) gene may play a role in the etiology and treatment of obesity."
+        },
+        {
+            "pmid": "34875679",
+            "title": "Identification of Rare Loss-of-Function Genetic Variation Regulating Body Fat Distribution.",
+            "pubdate": "2022 Mar 24",
+            "abstract": "Biological and translational insights from large-scale, array-based genetic studies of fat distribution, a key determinant of metabolic health, have been limited by the difficulty in linking predominantly noncoding variants to specific gene targets. Rare coding variant analyses provide greater confidence that a specific gene is involved, but do not necessarily indicate whether gain or loss of function (LoF) would be of most therapeutic benefit."
+        },
+        {
+            "pmid": "38660759",
+            "title": "Methylation profiles at birth linked to early childhood obesity.",
+            "pubdate": "2024 Apr 25",
+            "abstract": "Childhood obesity represents a significant global health concern and identifying its risk factors is crucial for developing intervention programs. Many \"omics\" factors associated with the risk of developing obesity have been identified, including genomic, microbiomic, and epigenomic factors. Here, using a sample of 48 infants, we investigated how the methylation profiles in cord blood and placenta at birth were associated with weight outcomes (specifically, conditional weight gain, body mass index, and weight-for-length ratio) at age six months. We characterized genome-wide DNA methylation profiles using the Illumina Infinium MethylationEpic chip, and incorporated information on child and maternal health, and various environmental factors into the analysis. We used regression analysis to identify genes with methylation profiles most predictive of infant weight outcomes, finding a total of 23 relevant genes in cord blood and 10 in placenta. Notably, in cord blood, the methylation profiles of three genes (PLIN4, UBE2F, and PPP1R16B) were associated with all three weight outcomes, which are also associated with weight outcomes in an independent cohort suggesting a strong relationship with weight trajectories in the first six months after birth. Additionally, we developed a Methylation Risk Score (MRS) that could be used to identify children most at risk for developing childhood obesity. While many of the genes identified by our analysis have been associated with weight-related traits (e.g., glucose metabolism, BMI, or hip-to-waist ratio) in previous genome-wide association and variant studies, our analysis implicated several others, whose involvement in the obesity phenotype should be evaluated in future functional investigations."
+        },
+        {
+            "pmid": "26471304",
+            "title": "Olanzapine promotes the accumulation of lipid droplets and the expression of multiple perilipins in human adipocytes.",
+            "pubdate": "2015 Nov 27",
+            "abstract": "Second generation antipsychotics are useful for the treatment of schizophrenia, but concerns have been raised about the side effects of diabetes mellitus and obesity. Olanzapine, especially, is associated with more weight gain than the others. It has been reported that olanzapine promotes adipocyte-differentiation in rodents both in\u00a0vivo and in\u00a0vitro. In this study the effects of antipsychotics on human adipocytes were investigated by using human mesenchymal stem cells (hMSCs). When hMSCs were differentiated and treated with various antipsychotics, olanzapine and clozapine increased intracellular lipids. Olanzapine induced lipid accumulation in a dose-dependent manner. Proteomic analysis revealed that PLIN4 and several enzymes for lipid metabolism were increased in the hMSCs after olanzapine treatment. During adipocyte differentiation, olanzapine increased the protein expression of PLIN1, PLIN2 and PLIN4. These proteins are known to be associated with the initial stage of lipid droplet formation. Immunocytochemistry showed that olanzapine increased and enlarged the lipid droplets coated with PLIN1 and PLIN2 while PLIN4 was largely distributed in the cytosol. mRNA expression of PLIN2, but not PLIN1 or PLIN4, was increased by olanzapine. On the other hand, olanzapine did not alter the mRNA level of transcription regulators involved in adipocyte-differentiation or adipokines. The present study shows that olanzapine induced transient PLIN2 expression in hMSCs that could result in an accumulation of lipid droplets and overexpression of PLIN1 and PLIN4, providing information of possible interest for olanzapine-induced weight gain."
+        },
+        {
+            "pmid": "18812483",
+            "title": "Effects of perilipin (PLIN) gene variation on metabolic syndrome risk and weight loss in obese children and adolescents.",
+            "pubdate": "2008 Dec",
+            "abstract": "Genetic polymorphisms at the perilipin (PLIN) locus have been investigated for their potential utility as markers for obesity and metabolic syndrome (MS). We examined in obese children and adolescents (OCA) aged 7-14 yr the association of single-nucleotide polymorphisms (SNP) at the PLIN locus with anthropometric, metabolic traits, and weight loss after 20-wk multidisciplinary behavioral and nutritional treatment without medication."
+        },
+        {
+            "pmid": "41261028",
+            "title": "[Mechanism of electroacupuncture in protecting sciatic nerve of diabetic rats based on transcriptomics techniques].",
+            "pubdate": "2025 Nov 25",
+            "abstract": "To observe the protective effect of electroacupuncture(EA) on the structure and function of sciatic nerve in diabetic rats, so as to explore its mechanism in delaying diabetic peripheral neuropathy (DPN)."
+        },
+        {
+            "pmid": "15355432",
+            "title": "Genetic variation at the perilipin (PLIN) locus is associated with obesity-related phenotypes in White women.",
+            "pubdate": "2004 Oct",
+            "abstract": "Perilipin coats intracellular lipid droplets and modulates adipocyte lipolysis. We have evaluated the association between several polymorphisms at the perilipin (PLIN) locus (PLIN1 : 6209T > C, PLIN4 : 11482G > A, PLIN5 : 13041A > G, and PLIN6 : 14995A > T) with obesity-related phenotypes in 1589 White subjects randomly selected from a general Spanish population. In women (n = 801), the less common alleles of PLIN1 and PLIN4, in strong linkage disequilibrium (D' : 0.96), were significantly associated with lower body mass index. Carriers of the allele 2 (6209C) at the PLIN1 locus weighed significantly less (-2.2 kg; p = 0.007) than women homozygotes for the wild-type genotype. The same was true for 11482A carriers at PLIN4 (p = 0.01). Moreover, the PLIN4 variant was associated with significantly lower waist-to-hip ratio, plasma glucose, and triacylglycerol concentrations. No significant associations with these obesity-related phenotypes were found in men. In agreement with these results, statistically significant gene-gender interactions were obtained when the risk of obesity was estimated (281 subjects were obese and 1308 non-obese). Only in women, PLIN1 and PLIN4 variant alleles (6209C and 11482A) were associated with a lower obesity risk [Odds ratio (OR) = 0.58, 95% confidence interval (CI): 0.38-0.93 and OR = 0.56, 95% CI: 0.36-0.89, respectively]. In summary, our data suggest that common alleles at the PLIN locus modulate body weight and metabolic variables in humans."
+        },
+        {
+            "pmid": "35804799",
+            "title": "Consumption of Grapes Modulates Gene Expression, Reduces Non-Alcoholic Fatty Liver Disease, and Extends Longevity in Female C57BL/6J Mice Provided with a High-Fat Western-Pattern Diet.",
+            "pubdate": "2022 Jul 5",
+            "abstract": "A key objective of this study was to explore the potential of dietary grape consumption to modulate adverse effects caused by a high-fat (western-pattern) diet. Female C57BL/6J mice were purchased at six-weeks-of-age and placed on a standard (semi-synthetic) diet (STD). At 11 weeks-of-age, the mice were continued on the STD or placed on the STD supplemented with 5% standardized grape powder (STD5GP), a high-fat diet (HFD), or an HFD supplemented with 5% standardized grape powder (HFD5GP). After being provided with the respective diets for 13 additional weeks, the mice were euthanized, and liver was collected for biomarker analysis, determination of genetic expression (RNA-Seq), and histopathological examination. All four dietary groups demonstrated unique genetic expression patterns. Using pathway analysis tools (GO, KEGG and Reactome), relative to the STD group, differentially expressed genes of the STD5GP group were significantly enriched in RNA, mitochondria, and protein translation related pathways, as well as drug metabolism, glutathione, detoxification, and oxidative stress associated pathways. The expression of Gstp1 was confirmed to be upregulated by about five-fold (RT-qPCR), and, based on RNA-Seq data, the expression of additional genes associated with the reduction of oxidative stress and detoxification (Gpx4 and 8, Gss, Gpx7, Sod1) were enhanced by dietary grape supplementation. Cluster analysis of genetic expression patterns revealed the greatest divergence between the HFD5GP and HFD groups. In the HFD5GP group, relative to the HFD group, 14 genes responsible for the metabolism, transportation, hydrolysis, and sequestration of fatty acids were upregulated. Conversely, genes responsible for lipid content and cholesterol synthesis (Plin4, Acaa1b, Slc27a1) were downregulated. The two top classifications emerging as enriched in the HFD5GP group vs. the HFD group (KEGG pathway analysis) were Alzheimer's disease and nonalcoholic fatty liver disease (NAFLD), both of which have been reported in the literature to bear a causal relationship. In the current study, nonalcoholic steatohepatitis was indicated by histological observations that revealed archetype markers of fatty liver induced by the HFD. The adverse response was diminished by grape intervention. In addition to these studies, life-long survival was assessed with C57BL/6J mice. C57BL/6J mice were received at four-weeks-of-age and placed on the STD. At 14-weeks-of-age, the mice were divided into two groups (100 per group) and provided with the HFD or the HFD5GP. Relative to the HFD group, the survival time of the HFD5GP group was enhanced (log-rank test, p = 0.036). The respective hazard ratios were 0.715 (HFD5GP) and 1.397 (HFD). Greater body weight positively correlated with longevity; the highest body weight of the HFD5GP group was attained later in life than the HFD group (p = 0.141). These results suggest the potential of dietary grapes to modulate hepatic gene expression, prevent oxidative damage, induce fatty acid metabolism, ameliorate NAFLD, and increase longevity when co-administered with a high-fat diet."
+        },
+        {
+            "pmid": "32184719",
+            "title": "The Effect of Silibinin on Protein Expression Profile in White Adipose Tissue of Obese Mice.",
+            "pubdate": "2020",
+            "abstract": "To investigate the effect of silibinin on the protein expression profile of white adipose tissue (WAT) in obese mice by using Tandem Mass Tag (TMT) and liquid chromatography-tandem mass spectrometry (LC-MS/MS)."
+        },
+        {
+            "pmid": "39188638",
+            "title": "Coffee pulp improves glucose and lipid metabolism disorder in high-fat diet-induced diabetic mice.",
+            "pubdate": "2024 Sep",
+            "abstract": "Coffee berry extracts are anti-lipogenic and lipolytic. This study aims to investigate the effect and mechanism of coffee pulp on high-fat diet (HFD)-induced glucose and lipid metabolism disorder in mice."
+        },
+        {
+            "pmid": "26725391",
+            "title": "[Effect of Interaction between PLIN Gene Polymorphisms and Open Lifestyle Intervention on Weight-loss in Chinese Han Adults].",
+            "pubdate": "2015 Dec",
+            "abstract": "To explore the effect of the interaction between PLIN gene polymorphisms and open lifestyle intervention on weight-loss in Chinese Han adults."
+        },
+        {
+            "pmid": "34235195",
+            "title": "Distinct Roles of Perilipins in the Intramuscular Deposition of Lipids in Glutamine-Supplemented, Low-, and Normal-Birth-Weight Piglets.",
+            "pubdate": "2021",
+            "abstract": "Piglets with low birth weight (LBW) usually have reduced muscle mass and increased lipid deposition compared with their normal-birth-weight (NBW) littermates. Supplementation of piglets with amino acids during the first days of life may improve muscle growth and simultaneously alter the intramuscular lipid deposition. The aim of the current study was to investigate the influence of glutamine (Gln) supplementation during the early suckling period on lipid deposition in the longissimus muscle (MLD) and the role of different perilipin (PLIN) family members in this process. Four groups were generated consisting of 72 male LBW piglets and 72 NBW littermates. Piglets were supplemented with either 1 g Gln/kg body weight or an isonitrogenous amount of alanine (Ala) between days post natum (dpn) 1 and 12. Twelve piglets per group were slaughtered at 5, 12, and 26 dpn, and muscle tissue was collected. Perilipins were localized by immunohistochemistry in muscle sections. The mRNA and protein abundances of PLIN family members and related lipases were quantified by quantitative RT-PCR (qPCR) and western blots, respectively. While PLIN1 was localized around lipid droplets in mature and developing adipocytes, PLIN2 was localized at intramyocellular lipid droplets, PLIN3 and 4 at cell membranes of muscle fibers and adipocytes, and PLIN5 in the cytoplasm of undefined cells. The western blot results indicated higher protein abundances of PLIN2, 3, 4, and 5 in LBW piglets (p < 0.05) at 5 dpn compared with their NBW littermates independent of supplementation, while not directly reflecting the mRNA expression levels. The mRNA abundance of PLIN2 was lower while PLIN4 was higher in piglets at 26 dpn in comparison with piglets at 5 dpn (p < 0.01). Relative mRNA expression of LPL and CGI-58 was lowest in piglets at 5 dpn (p < 0.001). However, ATGL mRNA was not influenced by birth weight or supplementation, but the Spearman correlation coefficient analysis revealed close correlations with PLIN2, 4, and 5 mRNA at 5 and 26 dpn (r > 0.5, p < 0.001). The results indicated the importance of birth weight and age for intramuscular lipid deposition and different roles of PLIN family members in this process, but no clear modulating effect of Gln supplementation."
+        },
+        {
+            "pmid": "41170398",
+            "title": "Dietary n-3 polyunsaturated fatty acids enhance dry matter intake in transition cows by regulating taste transduction gene expression in the liver associated with rumen microbial alteration.",
+            "pubdate": "2025 Sep",
+            "abstract": "This study explored the effect of supplementing the diet with n-3 polyunsaturated fatty acids (PUFA) on liver gene expression and its contribution to the recovery of cows during the transition phase. A total of 30 multiparous non-lactating Holstein dairy cows (35 d before expected calving) were randomly fed a diet with either 1% dry matter (DM) of hydrogenated fatty acid (FA) (C16:00 enriched; control group [CON]) or 3.5% DM of extruding flaxseed (n-3 enriched; HN3 group). The cows underwent a 7-d adaptation period, followed by a 28-d prepartum period and a 28-d postpartum period. In the beginning of the experiment, parity, body weight (BW), body condition score (BCS) and milk yield were 2.6 \u00b1 1.2, 757.5 \u00b1 65.8 kg, 3.3 \u00b1 0.2 and 10,286.5 \u00b1 1464.8 kg/previous lactation (mean \u00b1 SD), respectively. The relative abundances of Bacteroidota (P = 0.047) and Spirochaetota (P = 0.091) were higher and that of Patescibacteria (P = 0.076) was lower in the HN3 group than in the CON group on 4 d before prepartum. The dry matter intake (DMI) of cows was positively correlated with the abundance of bacteria in the rumen (Spirochaetota: r = 0.871, P < 0.001; Bacteroidota: r = 0.896, P < 0.001) and the differential expression of genes involved in taste transduction (ACSL1: r = 0.673, P < 0.001; PLIN4: r = 0.632, P < 0.01; CPT1A: r = 0.694, P < 0.001). These results suggest that dietary n-3 PUFA at an appropriate concentration can promote DMI recovery by upregulating the expression of these genes and maintaining the balance of the rumen microbiota."
+        },
+        {
+            "pmid": "20495294",
+            "title": "Association of lifestyle factors, polymorphisms in adiponectin, perilipin and hormone sensitive lipase, and clinical markers in Japanese males.",
+            "pubdate": "2010",
+            "abstract": "According to recent genome-wide association studies, a number of single nucleotide polymorphisms is reported to be associated with diseases or several clinical markers. Among them, adiponectin (ADIPOQ) and perilipin (PLIN) polymorphisms are major factors of obesity. However, the association between lifestyle factor, these polymorphisms and obesity-related clinical markers in Japanese is not well researched. Therefore, the aim of present study is to investigate the association between lifestyle factor, polymorphisms of lipid metabolic genes, and clinical markers in 148 middle-aged Japanese males. The study revealed that ADIPOQ 45 T>G and ADIPOQ 276 G>T genotypes were significantly associated with triglyceride, total cholesterol, hemoglobin A1c (HbA1c) in blood and body mass index (BMI). PLIN4 11482 G>A and hormone sensitive lipase (LIPE)-60 C>G genotypes were respectively associated with BMI and serum triglyceride. Not only genetic factors but also lifestyle factors influence several clinical markers. The BMI of subjects who like sweets and have the GG allele in ADIPOQ 276 G>T was higher than that of subjects who don't like sweets. The habit of eating fruits and fish affected low-density lipoprotein-cholesterol of the GT allele and HbA1c of the TT allele in ADIPOQ 276 G>T. Those findings indicate improvement and conservation of lifestyle depending on genetic predisposition in ADIPOQ, PLIN and LIPE should be encouraged."
+        },
+        {
+            "pmid": "15111493",
+            "title": "Adipose tissue expression of the lipid droplet-associating proteins S3-12 and perilipin is controlled by peroxisome proliferator-activated receptor-gamma.",
+            "pubdate": "2004 May",
+            "abstract": "In a systematic search for peroxisome proliferator-activated receptor-gamma (PPAR-gamma) target genes, we identified S3-12 and perilipin as novel direct PPAR-gamma target genes. Together with adipophilin and tail-interacting protein of 47 kDa, these genes are lipid droplet-associating proteins with distinct expression pattern but overlapping expression in adipose tissue. The expression of S3-12 and perilipin is tightly correlated to the expression and activation of PPAR-gamma in adipocytes, and promoter characterization revealed that the S3-12 and the perilipin promoters contain three and one evolutionarily conserved PPAR response elements, respectively. We furthermore demonstrate that the expression of S3-12 and perilipin is reduced in obese compared with lean Zucker rats, whereas the expression of adipophilin is increased. Others have shown that perilipin is an essential factor in the hormonal regulation of lipolysis of stored triglycerides within adipose tissue. The direct regulation of perilipin and S3-12 by PPAR-gamma therefore is likely to be an important mediator of the in vivo effects of prolonged treatment with PPAR-gamma activators: insulin sensitization, fatty acid trapping in adipose tissue, reduced basal adipose lipolysis, and weight gain."
+        },
+        {
+            "pmid": "39732641",
+            "title": "Exploring key embryonic developmental morphokinetic parameters that affect clinical outcomes during the PGT cycle using time-lapse monitoring systems.",
+            "pubdate": "2024 Dec 28",
+            "abstract": "Is it possible to predict blastocyst quality, embryo chromosomal ploidy, and clinical pregnancy outcome after single embryo transfer from embryo developmental morphokinetic parameters?"
+        },
+        {
+            "pmid": "33458580",
+            "title": "Panorama of the distal myopathies.",
+            "pubdate": "2020 Dec",
+            "abstract": "Distal myopathies are genetic primary muscle disorders with a prominent weakness at onset in hands and/or feet. The age of onset (from early childhood to adulthood), the distribution of muscle weakness (upper versus lower limbs) and the histological findings (ranging from nonspecific myopathic changes to myofibrillar disarrays and rimmed vacuoles) are extremely variable. However, despite being characterized by a wide clinical and genetic heterogeneity, the distal myopathies are a category of muscular dystrophies: genetic diseases with progressive loss of muscle fibers. Myopathic congenital arthrogryposis is also a form of distal myopathy usually caused by focal amyoplasia. Massive parallel sequencing has further expanded the long list of genes associated with a distal myopathy, and contributed identifying as distal myopathy-causative rare variants in genes more often related with other skeletal or cardiac muscle diseases. Currently, almost 20 genes (ACTN2, CAV3, CRYAB, DNAJB6, DNM2, FLNC, HNRNPA1, HSPB8, KHLH9, LDB3, MATR3, MB, MYOT, PLIN4, TIA1, VCP, NOTCH2NLC, LRP12, GIPS1) have been associated with an autosomal dominant form of distal myopathy. Pathogenic changes in four genes (ADSSL, ANO5, DYSF, GNE) cause an autosomal recessive form; and disease-causing variants in five genes (DES, MYH7, NEB, RYR1 and TTN) result either in a dominant or in a recessive distal myopathy. Finally, a digenic mechanism, underlying a Welander-like form of distal myopathy, has been recently elucidated. Rare pathogenic mutations in SQSTM1, previously identified with a bone disease (Paget disease), unexpectedly cause a distal myopathy when combined with a common polymorphism in TIA1. The present review aims at describing the genetic basis of distal myopathy and at summarizing the clinical features of the different forms described so far."
+        },
+        {
+            "pmid": "38140813",
+            "title": "Molecular mechanisms of perilipin protein function in lipid droplet metabolism.",
+            "pubdate": "2024 May",
+            "abstract": "Perilipins are abundant lipid droplet (LD) proteins present in all metazoans and also in Amoebozoa and fungi. Humans express five perilipins, which share a similar domain organization: an amino-terminal PAT domain and an 11-mer repeat region, which can fold into amphipathic helices that interact with LDs, followed by a structured carboxy-terminal domain. Variations of this organization that arose during vertebrate evolution allow for functional specialization between perilipins in relation to the metabolic needs of different tissues. We discuss how different features of perilipins influence their interaction with LDs and their cellular targeting. PLIN1 and PLIN5 play a direct role in lipolysis by regulating the recruitment of lipases to LDs and LD interaction with mitochondria. Other perilipins, particularly PLIN2, appear to protect LDs from lipolysis, but the molecular mechanism is not clear. PLIN4 stands out with its long repetitive region, whereas PLIN3 is most widely expressed and is used as a nascent LD marker. Finally, we discuss the genetic variability in perilipins in connection with metabolic disease, prominent for PLIN1 and PLIN4, underlying the importance of understanding the molecular function of perilipins."
+        },
+        {
+            "pmid": "38406378",
+            "title": "Long-read sequencing improves diagnostic rate in neuromuscular disorders.",
+            "pubdate": "2023",
+            "abstract": "Massive parallel sequencing methods, such as exome, genome, and targeted DNA sequencing, have aided molecular diagnosis of genetic diseases in the last 20 years. However, short-read sequencing methods still have several limitations, such inaccurate genome assembly, the inability to detect large structural variants, and variants located in hard-to-sequence regions like highly repetitive areas. The recently emerged PacBio single-molecule real-time (SMRT) and Oxford nanopore technology (ONT) long-read sequencing (LRS) methods have been shown to overcome most of these technical issues, leading to an increase in diagnostic rate. LRS methods are contributing to the detection of repeat expansions in novel disease-causing genes (e.g., ABCD3, NOTCH2NLC and RILPL1 causing an Oculopharyngodistal myopathy or PLIN4 causing a Myopathy with rimmed ubiquitin-positive autophagic vacuolation), of structural variants (e.g., in DMD), and of single nucleotide variants in repetitive regions (TTN and NEB). Moreover, these methods have simplified the characterization of the D4Z4 repeats in DUX4, facilitating the diagnosis of Facioscapulohumeral muscular dystrophy (FSHD). We review recent studies that have used either ONT or PacBio SMRT sequencing methods and discuss different types of variants that have been detected using these approaches in individuals with neuromuscular disorders."
+        },
+        {
+            "pmid": "40216746",
+            "title": "Correction of dysregulated lipid metabolism normalizes gene expression in oligodendrocytes and prolongs lifespan in female poly-GA C9orf72 mice.",
+            "pubdate": "2025 Apr 11",
+            "abstract": "Clinical and genetic research links altered cholesterol metabolism with ALS development and progression, yet pinpointing specific pathomechanisms remain challenging. We investigated how cholesterol dysmetabolism interacts with protein aggregation, demyelination, and neuronal loss in ALS. Bulk RNAseq transcriptomics showed decreased cholesterol biosynthesis and increased cholesterol export in ALS mouse models (GA-Nes, GA-Camk2a GA-CFP, rNLS8) and patient samples (spinal cord), suggesting an adaptive response to cholesterol overload. Consequently, we assessed the efficacy of the cholesterol-binding drug 2-hydroxypropyl-\u03b2-cyclodextrin (CD) in a fast-progressing C9orf72 ALS mouse model with extensive poly-GA expression and myelination deficits. CD treatment normalized cholesteryl ester levels, lowered neurofilament light chain levels, and prolonged lifespan in female but not male GA-Nes mice, without impacting poly-GA aggregates. Single nucleus transcriptomics indicated that CD primarily affected oligodendrocytes, significantly restored myelin gene expression, increased density of myelinated axons, inhibited the disease-associated oligodendrocyte response, and downregulated the lipid-associated genes Plin4 and ApoD. These results suggest that reducing excess free cholesterol in the CNS could be a viable ALS treatment strategy."
+        },
+        {
+            "pmid": "39513361",
+            "title": "All-trans retinoic acid inhibits glioblastoma progression and attenuates radiation-induced brain injury.",
+            "pubdate": "2024 Nov 8",
+            "abstract": "Radiotherapy (RT) remains a primary treatment modality for glioblastoma (GBM), but it induces cellular senescence and is strongly implicated in GBM progression and RT-related injury. Recently, eliminating senescent cells has emerged as a promising strategy for treating cancer and for mitigating radiation-induced brain injury (RBI). Here, we investigated the impact of all-trans retinoic acid (RA) on radiation-induced senescence. The findings of this study revealed that RA effectively eliminated astrocytes, which are particularly prone to senescence after radiation, and that the removal of senescence-associated secretory phenotype factor-producing astrocytes inhibited GBM cell proliferation in vitro. Moreover, RA-mediated clearance of senescent cells improved survival in GBM-bearing mice and alleviated radiation-induced cognitive impairment. Through RNA sequencing, we found that the AKT/mTOR/PPAR\u03b3/Plin4 signaling pathway is involved in RA-mediated clearance of senescent cells. In summary, these results suggest that RA could be a potential senolytic drug for preventing GBM progression and improving RBI."
+        },
+        {
+            "pmid": "40693562",
+            "title": "Repeat Expansions in PLIN4 Cause Autosomal Dominant Vacuolar Myopathy With Sarcolemmal Features.",
+            "pubdate": "2025 Oct",
+            "abstract": "We aim to describe and characterize two unrelated Spanish families suffering from an autosomal dominant autophagic vacuolar myopathy caused by repeat expansions in PLIN4."
+        },
+        {
+            "pmid": "35499779",
+            "title": "Expanding the phenotype and genotype spectra of PLIN4-associated myopathy with rimmed ubiquitin-positive autophagic vacuolation.",
+            "pubdate": "2022 Jun",
+            "abstract": ""
+        },
+        {
+            "pmid": "39102614",
+            "title": "Clinical, Histopathologic, and Genetic Features of Patients With Myofibrillary and Distal Myopathies: Experience From the Italian Network.",
+            "pubdate": "2024 Aug 27",
+            "abstract": "The diagnostic process for myofibrillar myopathies (MFM) and distal myopathies (DM) is particularly complex because of the large number of causative genes, the existence of still molecularly undefined disease entities, and the overlapping features between the 2 categories. This study aimed to characterize a large cohort of patients affected by MFM and DM and identify the most important diagnostic and prognostic aspects of these diseases."
+        },
+        {
+            "pmid": "31537618",
+            "title": "A Unique Morphological Phenotype in Chemoresistant Triple-Negative Breast Cancer Reveals Metabolic Reprogramming and PLIN4 Expression as a Molecular Vulnerability.",
+            "pubdate": "2019 Dec",
+            "abstract": "The major obstacle in successfully treating triple-negative breast cancer (TNBC) is resistance to cytotoxic chemotherapy, the mainstay of treatment in this disease. Previous preclinical models of chemoresistance in TNBC have suffered from a lack of clinical relevance. Using a single high dose chemotherapy treatment, we developed a novel MDA-MB-436 cell-based model of chemoresistance characterized by a unique and complex morphologic phenotype, which consists of polyploid giant cancer cells giving rise to neuron-like mononuclear daughter cells filled with smaller but functional mitochondria and numerous lipid droplets. This resistant phenotype is associated with metabolic reprogramming with a shift to a greater dependence on fatty acids and oxidative phosphorylation. We validated both the molecular and histologic features of this model in a clinical cohort of primary chemoresistant TNBCs and identified several metabolic vulnerabilities including a dependence on PLIN4, a perilipin coating the observed lipid droplets, expressed both in the TNBC-resistant cells and clinical chemoresistant tumors treated with neoadjuvant doxorubicin-based chemotherapy. These findings thus reveal a novel mechanism of chemotherapy resistance that has therapeutic implications in the treatment of drug-resistant cancer. IMPLICATIONS: These findings underlie the importance of a novel morphologic-metabolic phenotype associated with chemotherapy resistance in TNBC, and bring to light novel therapeutic targets resulting from vulnerabilities in this phenotype, including the expression of PLIN4 essential for stabilizing lipid droplets in resistant cells."
+        },
+        {
+            "pmid": "26515554",
+            "title": "Pathophysiology of lipid droplet proteins in liver diseases.",
+            "pubdate": "2016 Jan 15",
+            "abstract": "Cytosolic lipid droplets (LDs) are present in most cell types, and consist of a core comprising neutral lipids, mainly triglycerides and sterol esters, surrounded by a monolayer of phospholipids. LDs are heterogeneous in their structure, chemical composition, and tissue distribution. LDs are coated by several proteins, including perilipins and other structural proteins, lipogenic enzymes, lipases and membrane-trafficking proteins. Five proteins of the perilipin (PLIN) family (PLIN1 (perilipin), PLIN2 (adipose differentiation-related protein), PLIN3 (tail-interacting protein of 47kDa), PLIN4 (S3-12), and PLIN5 (myocardial lipid droplet protein)), are associated with LD formation. More recently, the CIDE family of proteins, hypoxia-inducible protein 2 (HIG2), and patanin-like phospholipase domain-containing 3 (PNPLA3) have also gained attention in hepatic LD biology. Evidence suggests that LD proteins are involved in the pathophysiology of fatty liver diseases characterized by excessive lipid accumulation in hepatocytes. This review article will focus on how hepatic LDs and their associated proteins are involved in the pathogenesis of three chronic liver conditions: hepatitis C virus infection, non-alcoholic fatty liver disease, and alcoholic liver disease."
+        },
+        {
+            "pmid": "21533135",
+            "title": "The PLIN4 variant rs8887 modulates obesity related phenotypes in humans through creation of a novel miR-522 seed site.",
+            "pubdate": "2011 Apr 20",
+            "abstract": "PLIN4 is a member of the PAT family of lipid storage droplet (LSD) proteins. Associations between seven single nucleotide polymorphisms (SNPs) at human PLIN4 with obesity related phenotypes were investigated using meta-analysis followed by a determination if these phenotypes are modulated by interactions between PLIN4 SNPs and dietary PUFA. Samples consisted of subjects from two populations of European ancestry. We demonstrated association of rs8887 with anthropometrics. Meta-analysis demonstrated significant interactions between the rs8887 minor allele with PUFA n3 modulating anthropometrics. rs884164 showed interaction with both n3 and n6 PUFA modulating anthropometric and lipid phenotypes. In silico analysis of the PLIN4 3'UTR sequence surrounding the rs8887 minor A allele predicted a seed site for the human microRNA-522 (miR-522), suggesting a functional mechanism. Our data showed that a PLIN4 3'UTR luciferase reporter carrying the A allele of rs8887 was reduced in response to miR-522 mimics compared to the G allele. These results suggest variation at the PLIN4 locus, and its interaction with PUFA as a modulator of obesity related phenotypes, acts in part through creation of a miR-522 regulatory site."
+        },
+        {
+            "pmid": "40194991",
+            "title": "Berberine Attenuates Nonalcoholic Hepatic Steatosis by Regulating Lipid Droplet-Associated Proteins: In\u00a0Vivo, In\u00a0Vitro and Molecular Evidence.",
+            "pubdate": "2025 Apr",
+            "abstract": "Hepatic lipid droplet (LD) accumulation is a hallmark of nonalcoholic fatty liver disease (NAFLD). Although the clinical efficacy of berberine (BBR) in treating NAFLD has been established, the mechanism remains uncertain. This study is to evaluate the effects of BBR on hepatic LDs and investigate the underlying mechanisms. Using high-fat diet-induced obese (DIO) mice as the model for NAFLD, BBR was administered daily by gavage for 4\u2009weeks. Liver tissue was examined for changes in lipid deposition and histology. Transcriptomics was performed to screen differently expressed genes. The potential targets of BBR against NAFLD were then determined by Western Blot and immunostaining. In oleic acid (OA)-induced HepG2 cells, the link between BBR and potential targets was further elucidated through the activation or antagonism of PPAR\u03b1. The binding of BBR to potential targets was predicted using molecular docking. BBR significantly reduced hepatic steatosis by decreasing LD size rather than number. Transcriptomics with validation demonstrated that BBR modulated the expression of LD-associated proteins CIDEA and PLIN4 in the liver. Further investigations revealed that BBR reversed the abnormal elevation of BSCL2 and PLIN2 in steatotic livers. Finally, we found that BBR reduced LD size in OA-induced HepG2 cells by regulating BSCL2 and PPAR\u03b1-mediated CIDEA/PLIN4/PLIN2. Notably, BBR could bind well to PPAR\u03b1 and BSCL2. BBR can attenuate hepatic steatosis in DIO mice by reducing LD size through the regulation of LD-associated proteins."
+        },
+        {
+            "pmid": "33478506",
+            "title": "Proteomics analysis of a human brain sample from a mucolipidosis type IV patient reveals pathophysiological pathways.",
+            "pubdate": "2021 Jan 21",
+            "abstract": "Mucolipidosis type IV (MLIV), an ultra-rare neurodevelopmental and neurodegenerative disorder, is caused by mutations in the MCOLN1 gene, which encodes the late endosomal/lysosomal transient receptor potential channel TRPML1 (mucolipin 1). The precise pathophysiogical pathways that cause neurological disease in MLIV are poorly understood. Recently, the first post-mortem brain sample became available from a single MLIV patient, and in the current study we performed mass spectrometry (MS)-based proteomics on this tissue with a view to delineating pathological pathways, and to compare with previously-published data on MLIV, including studies using the Mcoln1-/- mouse."
+        },
+        {
+            "pmid": "29967574",
+            "title": "Plin4-Dependent Lipid Droplets Hamper Neuronal Mitophagy in the MPTP/p-Induced Mouse Model of Parkinson's Disease.",
+            "pubdate": "2018",
+            "abstract": "Epidemiological studies have shown that both lipid metabolism disorder and mitochondrial dysfunction are correlated with the pathogenesis of neurodegenerative diseases (NDDs), including Parkinson's disease (PD). Emerging evidence suggests that deposition of intracellular lipid droplets (LDs) participates in lipotoxicity and precedes neurodegeneration. Perilipin family members were recognized to facilitate LD movement and cellular signaling interactions. However, the direct interaction between Perilipin-regulated LD deposition and mitochondrial dysfunction in dopaminergic (DA) neurons remains obscure. Here, we demonstrate a novel type of lipid dysregulation involved in PD progression as evidenced by upregulated expression of Plin4 (a coating protein and regulator of LDs), and increased intracellular LD deposition that correlated with the loss of TH-ir (Tyrosine hydroxylase-immunoreactive) neurons in the MPTP/p-induced PD model mouse mesencephalon. Further, in vitro experiments showed that inhibition of LD storage by downregulating Plin4 promoted survival of SH-SY5Y cells. Mechanistically, reduced LD storage restored autophagy, leading to alleviation of mitochondrial damage, which in turn promoted cell survival. Moreover, the parkin-poly-Ub-p62 pathway was involved in this Plin4/LD-induced inhibition of mitophagy. These findings were further confirmed in primary cultures of DA-nergic neurons, in which autophagy inhibitor treatment significantly countermanded the ameliorations conferred by Plin4 silencing. Collectively, these experiments demonstrate that a dysfunctional Plin4/LD/mitophagy axis is involved in PD pathology and suggest Plin4-LDs as a potential biomarker as well as therapeutic strategy for PD."
+        },
+        {
+            "pmid": "40488265",
+            "title": "Current understanding of skeletal muscle repeat expansion disorders.",
+            "pubdate": "2025 Oct 1",
+            "abstract": "Here, we summarize the current knowledge about the genetics and proposed mechanisms of disease underlying skeletal muscle short tandem repeat (STR) expansion disorders."
+        },
+        {
+            "pmid": "21847662",
+            "title": "Role of lipid droplet proteins in liver steatosis.",
+            "pubdate": "2011 Dec",
+            "abstract": "Five proteins of the perilipin (Plin) family such as Plin1 (perilipin) Plin2 (adipose differentiation-related protein), Plin3 (tail-interacting protein of 47\u00a0kDa), Plin4 (S3-12), and Plin5 (myocardial lipid droplet protein) are characterized as lipid droplet (LD) proteins in adipocytes. Recent reports have demonstrated that fat-specific protein 27 (FSP27) and hypoxia-inducible protein 2 (HIG2) are also thought to be novel LD proteins in addition to proteins of the Plin family. Growing evidence have shown that LD proteins play a role in the pathophysiology in the fatty liver disease which is characterized by hepatocytes containing LD with excessive neutral lipid. Studies showed LD proteins such as Plin1, Plin2, Plin3, Plin5, FSP27, and HIG2 are expressed in the liver steatosis. Among them, a high fat diet increases expression of Plin2 and/or FSP27 through activation of peroxisome proliferator-activated receptor \u03b3 to develop fatty liver. In this article, recent advances on the role of LD proteins in pathophysiology of fatty liver diseases are summarized."
+        },
+        {
+            "pmid": "36985364",
+            "title": "Probiotic Bifidobacterium breve MCC1274 Protects against Oxidative Stress and Neuronal Lipid Droplet Formation via PLIN4 Gene Regulation.",
+            "pubdate": "2023 Mar 20",
+            "abstract": "Consumption of Bifidobacterium breve MCC1274 has been shown to improve memory and prevent brain atrophy in populations with mild cognitive impairment (MCI). Preclinical in vivo studies using Alzheimer's disease (AD) models indicate that this probiotic protects against brain inflammation. There is growing evidence that lipid droplets are associated with brain inflammation, and lipid-associated proteins called perilipins could play an important role in neurodegenerative diseases such as dementia. In this study, we found that B. breve MCC1274 cell extracts significantly decreased the expression of perilipin 4 (PLIN4), which encodes a lipid droplet docking protein whose expression is known to be increased during inflammation in SH-SY5Y cells. Niacin, an MCC1274 cell extract component, increased PLIN4 expression by itself. Moreover, MCC1274 cell extracts and niacin blocked the PLIN4 induction caused by oxidative stress in SH-SY5Y cells, reduced lipid droplet formation, and prevented IL-6 cytokine production. These results offer a possible explanation for the effect of this strain on brain inflammation."
+        },
+        {
+            "pmid": "15731108",
+            "title": "S3-12, Adipophilin, and TIP47 package lipid in adipocytes.",
+            "pubdate": "2005 May 13",
+            "abstract": "Animals have evolved mechanisms to maintain circulating nutrient levels when energy demands exceed feeding opportunities. Mammals store most of their energy as triacylglycerol in the perilipin-coated lipid droplets of adipocytes. How newly synthesized triacylglycerol is delivered to perilipin-coated lipid droplets is poorly understood. Perilipin is a member of the evolutionarily related family of PAT proteins (Perilipin, Adipophilin, TIP47), which is defined by sequence similarity and association with lipid droplets. We previously showed that S3-12, which is also a member of this family, associates with a separate pool of lipid droplets that emerge when triacylglycerol storage is driven by adding oleate to the culture medium of adipocytes. Our current data extend these findings to demonstrate that nascent lipid droplets emerge with a coat composed of S3-12, TIP47, and adipophilin. After 100 min of oleate treatment, the nascent lipid droplets are more heterogeneous: S3-12 and TIP47 coat smaller, peripheral droplets and adipophilin coats a more medial population of droplets. Fractionation of untreated and oleate-treated adipocytes shows oleate-dependent redistribution of TIP47 and adipophilin from cytosolic fractions to the lipid droplet fraction. Inhibition of protein synthesis with cycloheximide does not block the oleate-induced formation of the nascent lipid droplets, nor does it prevent TAG accumulation. We suggest that the non-lipid droplet pools of S3-12, adipophilin, and TIP47 constitute a ready reservoir of coat proteins to permit rapid packaging of newly synthesized triacylglycerol and to maximize energy storage during nutrient excess."
+        },
+        {
+            "pmid": "26400566",
+            "title": "[Lipid droplet-associated proteins. Importance in steatosis, steatohepatitis and hepatocarcinogenesis].",
+            "pubdate": "2015 Nov",
+            "abstract": "Hepatocellular steatosis constitutes the most frequent liver disease in western countries and may progress to steatohepatitis, liver cirrhosis and hepatocellular carcinoma (HCC). The lipid droplet (LD)-associated proteins perilipin, adipophilin, TIP47 (\"tail interacting protein of 47 kDa\"), S3-12 and myocardial LD protein (MLDP), so-called perilipins 1-5 (PAT family) govern formation, maintenance and degradation of LDs. A lack of perilipin in mice inhibits obesity and a lack of adipophilin or TIP47 inhibit the development of fatty liver disease. In long-term cell culture models as well as in liver biopsies of patients with different acute and chronic liver diseases, LD-associated proteins are sequentially recruited to LDs and regulated via peroxisome proliferator-activated receptor (PPAR) \u03b1 and PPAR\u03b3 as well as posttranscriptionally via alternative splicing, LD fusion and lipolysis. Whereas TIP47 and MLDP coat small newly formed LDs in acute microvesicular steatosis, adipophilin constitutes a robust general marker for LDs in many different cell types. Perilipin is important for the long-term storage of lipids in macrovesicular steatosis and controls lipolysis via hormone-dependent phosphorylation. During malignant transformation, increased formation of small LDs and overexpression of adipophilin, TIP47 and MLDP are detected, possibly as the expression of an altered tumor metabolism analogous to a Warburg effect. Adipophilin correlates positively with the proliferation rate of HCC cells. Cultured cells with downregulation of TIP47 or adipophilin via small interfering RNA (siRNA) or small hairpin RNA (shRNA) show less but larger LDs with reduced neutral fat content."
+        }
+    ],
+    "pubmed_pmids": [
+        "35390677",
+        "23423172",
+        "29361938",
+        "30293593",
+        "30507998",
+        "19385027",
+        "34875679",
+        "38660759",
+        "26471304",
+        "18812483",
+        "41261028",
+        "15355432",
+        "35804799",
+        "32184719",
+        "39188638",
+        "26725391",
+        "34235195",
+        "41170398",
+        "20495294",
+        "15111493",
+        "39732641",
+        "33458580",
+        "38140813",
+        "38406378",
+        "40216746",
+        "39513361",
+        "40693562",
+        "35499779",
+        "39102614",
+        "31537618",
+        "26515554",
+        "21533135",
+        "40194991",
+        "33478506",
+        "29967574",
+        "40488265",
+        "21847662",
+        "36985364",
+        "15731108",
+        "26400566"
+    ],
+    "llm_raw_response": "Let me analyze the evidence systematically.\n\n## Step 1: Identify relevant papers on PLIN4 and weight\n\n**Human genetic association studies:**\n- PMID 29361938: Garcinia cambogia/Glucomannan on weight loss with PLIN4 polymorphisms\n- PMID 30293593: PLIN4 rs8887 SNP interaction with birth weight and impulsivity in children\n- PMID 30507998: PLIN4 polymorphisms and anthropometric variables in children/adolescents (no significant association found)\n- PMID 19385027: Perilipin gene polymorphisms and body weight during weight loss/maintenance\n- PMID 15355432: PLIN4 11482G>A associated with lower BMI, waist-to-hip ratio, glucose, and triacylglycerol in women\n- PMID 18812483: PLIN gene variation and metabolic syndrome risk in obese children\n- PMID 20495294: PLIN4 11482 G>A associated with BMI in Japanese males\n- PMID 21533135: PLIN4 rs8887 modulates obesity-related phenotypes through miR-522 seed site\n\n**Mechanistic/functional studies (mostly animal/in vitro):**\n- PMID 23423172: Plin4 knockout mice - no effect on body weight or adipose mass\n- PMID 35804799: Grape consumption downregulates Plin4 in HFD mice\n- PMID 26471304: Olanzapine increases PLIN4 expression in human adipocytes\n- PMID 38660759: PLIN4 methylation at birth associated with infant weight outcomes\n\n## Step 2: Evaluate evidence quality\n\n**For \"Established\" category:** Requires multiple clinical/mechanistic studies in humans showing PLIN4 variants CAUSE weight changes. \n\nThe human studies show:\n- PMID 15355432: Clear association of PLIN4 11482A allele with lower BMI and metabolic traits in women (n=801)\n- PMID 21533135: Meta-analysis showing rs8887 association with anthropometrics, with functional mechanism (miR-522)\n- PMID 20495294: Association with BMI in Japanese males\n- PMID 30293593: Gene-environment interaction with n-3 PUFA\n- PMID 38660759: Methylation of PLIN4 at birth predicts infant weight trajectories\n\nHowever:\n- PMID 30507998: Found NO significant association between PLIN4 and anthropometric variables\n- PMID 23423172: Plin4 knockout had NO effect on body weight (animal model)\n- Evidence is not uniformly strong across all populations\n\n**For \"Existing\" category:** At least one credible study reports association between PLIN4 variation and weight.\n\nMultiple human studies demonstrate associations, though not universally replicated. The evidence is credible but limited in scope and consistency.\n\n## Step 3: Classification decision\n\nThe evidence shows:\n1. Multiple human genetic association studies (PMID 15355432, 21533135, 20495294)\n2. Functional mechanism proposed (miR-522 regulation)\n3. Gene-environment interactions documented (PMID 30293593)\n4. Epigenetic associations with weight outcomes (PMID 38660759)\n5. BUT: Not all studies replicate (PMID 30507998 found no association)\n6. AND: Animal knockout shows no body weight effect (PMID 23423172)\n\nThis meets the threshold for **\"Existing\"** rather than \"Established\" because:\n- There are credible human studies showing association\n- But evidence is not uniformly replicated\n- Mechanistic studies are limited\n- Some negative findings exist\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple human genetic association studies demonstrate that PLIN4 variants are associated with weight-related phenotypes, including BMI, waist-to-hip ratio, and anthropometric measures, particularly in women and with gene-environment interactions involving dietary PUFA. A functional mechanism has been proposed involving miR-522 regulation, and methylation of PLIN4 at birth predicts infant weight trajectories. However, evidence is not uniformly replicated across all populations (one study found no association), and animal knockout models show no effect on body weight, limiting confidence in a direct causal role. The association is credible but evidence remains limited and inconsistent across studies.</justification>\n  <pmids>\n    <pmid>15355432</pmid>\n    <pmid>21533135</pmid>\n    <pmid>20495294</pmid>\n    <pmid>30293593</pmid>\n    <pmid>38660759</pmid>\n    <pmid>29361938</pmid>\n    <pmid>18812483</pmid>\n    <pmid>30507998</pmid>\n    <pmid>23423172</pmid>\n    <pmid>26471304</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "Multiple human genetic association studies demonstrate that PLIN4 variants are associated with weight-related phenotypes, including BMI, waist-to-hip ratio, and anthropometric measures, particularly in women and with gene-environment interactions involving dietary PUFA. A functional mechanism has been proposed involving miR-522 regulation, and methylation of PLIN4 at birth predicts infant weight trajectories. However, evidence is not uniformly replicated across all populations (one study found no association), and animal knockout models show no effect on body weight, limiting confidence in a direct causal role. The association is credible but evidence remains limited and inconsistent across studies.",
+        "pmids": [
+            "15355432",
+            "21533135",
+            "20495294",
+            "30293593",
+            "38660759",
+            "29361938",
+            "18812483",
+            "30507998",
+            "23423172",
+            "26471304"
+        ]
+    },
+    "api_response": {
+        "gene_name": "PLIN4",
+        "gene_aliases": [
+            "S3-12",
+            "KIAA1881"
+        ],
+        "phenotype": "weight",
+        "synonyms": [
+            "body weight",
+            "body mass",
+            "BW",
+            "body weight measurement",
+            "corporal weight",
+            "weight status"
+        ],
+        "verdict": "Existing",
+        "justification": "Multiple human genetic association studies demonstrate that PLIN4 variants are associated with weight-related phenotypes, including BMI, waist-to-hip ratio, and anthropometric measures, particularly in women and with gene-environment interactions involving dietary PUFA. A functional mechanism has been proposed involving miR-522 regulation, and methylation of PLIN4 at birth predicts infant weight trajectories. However, evidence is not uniformly replicated across all populations (one study found no association), and animal knockout models show no effect on body weight, limiting confidence in a direct causal role. The association is credible but evidence remains limited and inconsistent across studies.",
+        "articles_found": 40,
+        "cited_articles": [
+            {
+                "pmid": "15355432",
+                "title": "Genetic variation at the perilipin (PLIN) locus is associated with obesity-related phenotypes in White women.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15355432/"
+            },
+            {
+                "pmid": "21533135",
+                "title": "The PLIN4 variant rs8887 modulates obesity related phenotypes in humans through creation of a novel miR-522 seed site.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/21533135/"
+            },
+            {
+                "pmid": "20495294",
+                "title": "Association of lifestyle factors, polymorphisms in adiponectin, perilipin and hormone sensitive lipase, and clinical markers in Japanese males.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/20495294/"
+            },
+            {
+                "pmid": "30293593",
+                "title": "Moderating effect of PLIN4 genetic variant on impulsivity traits in 5-year-old-children born small for gestational age.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/30293593/"
+            },
+            {
+                "pmid": "38660759",
+                "title": "Methylation profiles at birth linked to early childhood obesity.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38660759/"
+            },
+            {
+                "pmid": "29361938",
+                "title": "Long-term effects of Garcinia cambogia/Glucomannan on weight loss in people with obesity, PLIN4, FTO and Trp64Arg polymorphisms.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29361938/"
+            },
+            {
+                "pmid": "18812483",
+                "title": "Effects of perilipin (PLIN) gene variation on metabolic syndrome risk and weight loss in obese children and adolescents.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/18812483/"
+            },
+            {
+                "pmid": "30507998",
+                "title": "Effects of polymorphisms in APOB, APOE, HSD11\u03b21, PLIN4, and ADIPOQ genes on lipid profile and anthropometric variables related to obesity in children and adolescents.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/30507998/"
+            },
+            {
+                "pmid": "23423172",
+                "title": "Inactivation of Plin4 downregulates Plin5 and reduces cardiac lipid accumulation in mice.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23423172/"
+            },
+            {
+                "pmid": "26471304",
+                "title": "Olanzapine promotes the accumulation of lipid droplets and the expression of multiple perilipins in human adipocytes.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/26471304/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "33097823",
+                "title": "The genetic architecture of appendicular lean mass characterized by association analysis in the UK Biobank study.",
+                "abstract": "",
+                "year": "2020 Oct 23",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.022765,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.0013349999999999998,
+                "total_cost": 0.0022749999999999997
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.014013,
+                "output_cost": 0.00607,
+                "total_cost": 0.020083
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000327,
+                "output_cost": 7.999999999999999e-05,
+                "total_cost": 0.00040699999999999997
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000167676",
+            "traits_count": 30,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_PLIN4_weight.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004343",
+                    "name": "waist-hip ratio",
+                    "score": 0.4465882315475986,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004324",
+                    "name": "body weights and measures",
+                    "score": 0.4210627334922909,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007788",
+                    "name": "BMI-adjusted waist-hip ratio",
+                    "score": 0.3390932914976623,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007800",
+                    "name": "body fat percentage",
+                    "score": 0.26406411385436396,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007745",
+                    "name": "lactate measurement",
+                    "score": 0.2044059841562399,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.19999143775933395,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.19913475502310063,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.19794154726968152,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000032",
+                    "name": "hip circumference",
+                    "score": 0.1959779134852557,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004348",
+                    "name": "hematocrit",
+                    "score": 0.1546623083492204,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.1538623890034455,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011155",
+                    "name": "vacuolar Neuromyopathy",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.1081330126489835,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.10687943629105848,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.10562155399685437,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.10231501908983694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045276",
+                    "name": "erythrocyte attribute",
+                    "score": 0.10084126729233212,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.09915687502786828,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.09468022769332293,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004980",
+                    "name": "appendicular lean mass",
+                    "score": 0.0939525452618989,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004460",
+                    "name": "soluble transferrin receptor measurement",
+                    "score": 0.09326191322770756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022318",
+                    "name": "triglycerides in large HDL measurement ",
+                    "score": 0.09326191322770756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007789",
+                    "name": "BMI-adjusted waist circumference",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004503",
+                    "name": "hematological measurement",
+                    "score": 0.09021247260097125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010114",
+                    "name": "citrate measurement",
+                    "score": 0.07273145583678169,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.06307056784658234,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010701",
+                    "name": "mean reticulocyte volume",
+                    "score": 0.06029372933119998,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002272",
+                    "name": "reticulocyte amount",
+                    "score": 0.05888635692349874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005180",
+                    "name": "Parkinson disease",
+                    "score": 0.05456126669850066,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045231",
+                    "name": "height growth attribute",
+                    "score": 0.052913071017124724,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "33097823",
+                    "title": "The genetic architecture of appendicular lean mass characterized by association analysis in the UK Biobank study.",
+                    "abstract": "",
+                    "year": "2020 Oct 23",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body weights and measures\nappendicular lean mass\nbody fat percentage",
+                "input_tokens": 327,
+                "output_tokens": 16
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.4210627334922909,
+        "raw_response": "Let me analyze the evidence systematically.\n\n## Step 1: Identify relevant papers on PLIN4 and weight\n\n**Human genetic association studies:**\n- PMID 29361938: Garcinia cambogia/Glucomannan on weight loss with PLIN4 polymorphisms\n- PMID 30293593: PLIN4 rs8887 SNP interaction with birth weight and impulsivity in children\n- PMID 30507998: PLIN4 polymorphisms and anthropometric variables in children/adolescents (no significant association found)\n- PMID 19385027: Perilipin gene polymorphisms and body weight during weight loss/maintenance\n- PMID 15355432: PLIN4 11482G>A associated with lower BMI, waist-to-hip ratio, glucose, and triacylglycerol in women\n- PMID 18812483: PLIN gene variation and metabolic syndrome risk in obese children\n- PMID 20495294: PLIN4 11482 G>A associated with BMI in Japanese males\n- PMID 21533135: PLIN4 rs8887 modulates obesity-related phenotypes through miR-522 seed site\n\n**Mechanistic/functional studies (mostly animal/in vitro):**\n- PMID 23423172: Plin4 knockout mice - no effect on body weight or adipose mass\n- PMID 35804799: Grape consumption downregulates Plin4 in HFD mice\n- PMID 26471304: Olanzapine increases PLIN4 expression in human adipocytes\n- PMID 38660759: PLIN4 methylation at birth associated with infant weight outcomes\n\n## Step 2: Evaluate evidence quality\n\n**For \"Established\" category:** Requires multiple clinical/mechanistic studies in humans showing PLIN4 variants CAUSE weight changes. \n\nThe human studies show:\n- PMID 15355432: Clear association of PLIN4 11482A allele with lower BMI and metabolic traits in women (n=801)\n- PMID 21533135: Meta-analysis showing rs8887 association with anthropometrics, with functional mechanism (miR-522)\n- PMID 20495294: Association with BMI in Japanese males\n- PMID 30293593: Gene-environment interaction with n-3 PUFA\n- PMID 38660759: Methylation of PLIN4 at birth predicts infant weight trajectories\n\nHowever:\n- PMID 30507998: Found NO significant association between PLIN4 and anthropometric variables\n- PMID 23423172: Plin4 knockout had NO effect on body weight (animal model)\n- Evidence is not uniformly strong across all populations\n\n**For \"Existing\" category:** At least one credible study reports association between PLIN4 variation and weight.\n\nMultiple human studies demonstrate associations, though not universally replicated. The evidence is credible but limited in scope and consistency.\n\n## Step 3: Classification decision\n\nThe evidence shows:\n1. Multiple human genetic association studies (PMID 15355432, 21533135, 20495294)\n2. Functional mechanism proposed (miR-522 regulation)\n3. Gene-environment interactions documented (PMID 30293593)\n4. Epigenetic associations with weight outcomes (PMID 38660759)\n5. BUT: Not all studies replicate (PMID 30507998 found no association)\n6. AND: Animal knockout shows no body weight effect (PMID 23423172)\n\nThis meets the threshold for **\"Existing\"** rather than \"Established\" because:\n- There are credible human studies showing association\n- But evidence is not uniformly replicated\n- Mechanistic studies are limited\n- Some negative findings exist\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple human genetic association studies demonstrate that PLIN4 variants are associated with weight-related phenotypes, including BMI, waist-to-hip ratio, and anthropometric measures, particularly in women and with gene-environment interactions involving dietary PUFA. A functional mechanism has been proposed involving miR-522 regulation, and methylation of PLIN4 at birth predicts infant weight trajectories. However, evidence is not uniformly replicated across all populations (one study found no association), and animal knockout models show no effect on body weight, limiting confidence in a direct causal role. The association is credible but evidence remains limited and inconsistent across studies.</justification>\n  <pmids>\n    <pmid>15355432</pmid>\n    <pmid>21533135</pmid>\n    <pmid>20495294</pmid>\n    <pmid>30293593</pmid>\n    <pmid>38660759</pmid>\n    <pmid>29361938</pmid>\n    <pmid>18812483</pmid>\n    <pmid>30507998</pmid>\n    <pmid>23423172</pmid>\n    <pmid>26471304</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "35390677",
+            "23423172",
+            "29361938",
+            "30293593",
+            "30507998",
+            "19385027",
+            "34875679",
+            "38660759",
+            "26471304",
+            "18812483",
+            "41261028",
+            "15355432",
+            "35804799",
+            "32184719",
+            "39188638",
+            "26725391",
+            "34235195",
+            "41170398",
+            "20495294",
+            "15111493",
+            "39732641",
+            "33458580",
+            "38140813",
+            "38406378",
+            "40216746",
+            "39513361",
+            "40693562",
+            "35499779",
+            "39102614",
+            "31537618",
+            "26515554",
+            "21533135",
+            "40194991",
+            "33478506",
+            "29967574",
+            "40488265",
+            "21847662",
+            "36985364",
+            "15731108",
+            "26400566"
+        ]
+    }
+}

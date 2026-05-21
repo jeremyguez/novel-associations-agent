@@ -1,0 +1,277 @@
+{
+    "gene_name": "ARMC8",
+    "phenotype": "height",
+    "synonyms": [
+        "stature",
+        "body height",
+        "standing height",
+        "linear growth",
+        "tallness",
+        "vertical measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "40317322",
+            "title": "The interactome of tau phosphorylated at T217 in Alzheimer's disease human brain tissue.",
+            "pubdate": "2025 May 3",
+            "abstract": "Hyperphosphorylated tau (pTau) in Alzheimer's disease (AD) brain tissue is a complex mix of multiple tau species that are variably phosphorylated. The emerging studies suggest that phosphorylation of specific residues may alter the role of tau. The role of specific pTau species can be explored through protein interactome studies. The aim of this study was to analyse the interactome of tau phosphorylated at T217 (pT217), which biomarker studies suggest is one of the earliest accumulating tau species in AD. pT217 interactors were identified in fresh-frozen human brain tissue from 10 cases of advanced AD using affinity purification-mass spectrometry. The cases included a balanced cohort of APOE \u03b53/\u03b53 and \u03b54/\u03b54 genotypes (n\u2009=\u20095 each) to explore how apolipoprotein E altered phosphorylated tau interactions. The results were compared to our previous interactome dataset that profiled the interactors of PHF1-enriched tau to determine\u00a0if individual pTau species have different interactomes. 23 proteins were identified as bona fide pT217 interactors, including known pTau interactor SQSTM1. pT217 enriched tau was phosphorylated at fewer residues compared to PHF1-enriched tau, suggesting an earlier stage of pathology development. Notable pT217 interactors included five subunits of the CTLH E3 ubiquitin ligase (WDR26, ARMC8, GID8, RANBP9, MAEA), which has not previously been linked to AD. In APOE \u03b53/\u03b53 cases pT217 significantly interacted with 46 proteins compared to 28 in APOE \u03b54/\u03b54 cases, but these proteins were significantly overlapped. CTLH E3 ubiquitin ligase subunits significantly interacted with phosphorylated tau in both APOE genotypes. pT217 interactions with SQSTM1, WDR26 and RANBP9 were validated using co-immunoprecipitation and immunofluorescent microscopy of post-mortem human brain tissue, which showed colocalisation of both protein interactors with tau pathology. Our results report the interactome of pT217 in human Alzheimer's disease brain tissue for the first time and highlight the CTLH E3 ubiquitin ligase complex as a significant novel interactor of pT217 tau."
+        },
+        {
+            "pmid": "18215130",
+            "title": "Proteasome-dependent degradation of alpha-catenin is regulated by interaction with ARMc8alpha.",
+            "pubdate": "2008 May 1",
+            "abstract": "ARMc8 (armadillo-repeat-containing protein 8) is a key component of the CTLH (C-terminal to lissencephaly type-1-like homology motif) complex in mammalian cells. This complex is well conserved in Saccharomyces cerevisiae and has been characterized as a FBPase (fructose-1, 6-bisphosphatase)-degrading complex. The yeast homologue of ARMc8, Gid (glucose-induced degradation) 5p, plays an essential role in the ubiquitin- and proteasome-dependent degradation of FBPase. To elucidate the function of ARMc8, we used a yeast two-hybrid system to screen a human skeletal muscle cDNA library. alpha-Catenin was isolated as a binding protein of ARMc8alpha. This association was confirmed by co-immunoprecipitation assay using MDCK (Madin-Darby canine kidney) cells in which exogenous alpha-catenin and ARMc8alpha were overexpressed. The association was also confirmed by co-immunoprecipitation assay using endogenous proteins in untransfected MDCK cells. We then used immunofluorescence microscopy of MDCK cells and C2C12 cells to investigate the intracellular distribution of ARMc8. Exogenously expressed ARMc8 was co-localized with alpha-catenin and beta-catenin along the cell membrane, suggesting an association between alpha-catenin and ARMc8 in the cells. To compare the binding domain of alpha-catenin with ARMc8alpha with that of beta-catenin, we performed a co-immunoprecipitation assay, again using 5'- and 3'-deletion constructs of alpha-catenin. The N-terminal sequence (amino acids 82-148) of alpha-catenin was sufficient to bind to both ARMc8alpha and beta-catenin. Next, we investigated the proteasome-dependent degradation of alpha-catenin by immunoblotting using proteasome inhibitors. Co-expression of ARMc8alpha with alpha-catenin resulted in rapid degradation of the exogenous alpha-catenin. Furthermore, ARMc8 knockdown inhibited alpha-catenin degradation and prolonged the half-life of alpha-catenin. We conclude that ARMc8alpha associates with alpha-catenin and up-regulates its degradation."
+        },
+        {
+            "pmid": "40346622",
+            "title": "Knockdown of eIF3a alleviates pulmonary arterial hypertension by inhibiting endothelial-to-mesenchymal transition via TGF\u03b21/SMAD pathway.",
+            "pubdate": "2025 May 9",
+            "abstract": "Pulmonary arterial hypertension (PAH) is a life-threatening disease characterized by vascular remodeling and involves Endothelial-to-Mesenchymal transition (EndMT) in pulmonary artery endothelial cells (PAECs). EndMT is a complex cell differentiation process, mainly showing the detachment of endothelial cell migration and reducing endothelial cell characteristics to varying degrees, acquiring mesenchymal cell characteristics. In addition, numerous studies have reported that eIF3a over expression plays an important role in the occurrence and development of fibrotic diseases, cancer, and degenerative lesions, however, the mechanisms of eIF3a affecting the dysfunction of pulmonary arterial endothelial cells remains largely unknown. Therefore, we aimed to demonstrate the underlying mechanisms of eIF3a-knockdown inhibiting EndMT by regulating TGF\u03b21/SMAD signal pathway in PAH."
+        },
+        {
+            "pmid": "27712595",
+            "title": "Armadillo Repeat-Containing Protein 8 (ARMC8) Silencing Inhibits Proliferation and Invasion in Osteosarcoma Cells.",
+            "pubdate": "2016",
+            "abstract": "Armadillo repeat-containing protein 8 (ARMC8) plays an important role in regulating cell migration, proliferation, tissue maintenance, signal transduction, and tumorigenesis. However, the expression pattern and role of ARMC8 in osteosarcoma are still unclear. In this study, our aims were to examine the effects of ARMC8 on osteosarcoma and to explore its underlying mechanism. Our results demonstrated that ARMC8 was overexpressed in osteosarcoma cell lines. Knockdown of ARMC8 significantly inhibited osteosarcoma cell proliferation in vitro and markedly inhibited xenograft tumor growth in vivo. ARMC8 silencing also suppressed the epithelial-mesenchymal transition (EMT) phenotype, as well as inhibited the migration and invasion of osteosarcoma cells. Furthermore, knockdown of ARMC8 obviously inhibited the expression of \u03b2-catenin, c-Myc, and cyclin D1 in MG-63 cells. In conclusion, this report demonstrates that ARMC8 silencing inhibits proliferation and invasion of osteosarcoma cells. Therefore, ARMC8 may play an important role in the development and progression of human osteosarcoma and may represent a novel therapeutic target in the treatment of osteosarcoma."
+        },
+        {
+            "pmid": "26232863",
+            "title": "A novel biomarker ARMc8 promotes the malignant progression of ovarian cancer.",
+            "pubdate": "2015 Oct",
+            "abstract": "Ovarian cancer is the most lethal gynecologic malignancy worldwide, and the survival rates have remained low in spite of medical advancements. More research is dedicated to the identification of novel biomarkers for this deadly disease. The association between ARMc8 and ovarian cancer remained unraveled. In this study, immunohistochemical staining was used to examine ARMc8 expression in 247 cases of ovarian cancer, 19 cases of borderline ovarian tumors, 41 cases of benign ovarian tumors, and 9 cases of normal ovarian tissues. It was shown that ARMc8 was predominantly located in the cytoplasm of tumor cells, and its expression was up-regulated in the ovarian cancer (61.9%) and the borderline ovarian tumor tissues (57.9%), in comparison with the benign ovarian tumors (12.2%; P < .05) and the normal ovarian tissues (11.1%; P < .05). In ovarian cancer, ARMc8 expression was closely related to International Federation of Gynecology and Obstetrics stages (P = .002), histology grade (P < .001), lymph node metastasis (P = .008), and poor prognosis (P < .001). Univariate and multivariate Cox analyses revealed that ARMc8 expression was an independent prognostic factor for ovarian cancer (P = .039 and P = .005). In addition, ARMc8 could promote the invasion and migration of ovarian cancer cells. Overexpressing ARMc8 enhanced the invasion and metastasis capacity of ARMc8-low Cavo-3 cells (P < .001), whereas interfering ARMc8 significantly reduced cell invasion and metastasis in ARMc8-high SK-OV-3 cells (P < .001). Furthermore, ARMc8 could up-regulate matrix metalloproteinase-7 and snail and down-regulate \u03b1-catenin, p120ctn, and E-cadherin. Collectively, ARMc8 may enhance the invasion and metastasis of ovarian cancer cells and likely to become a potential therapeutic target for ovarian cancer."
+        },
+        {
+            "pmid": "36680668",
+            "title": "Discovery of differentially expressed novel miRNAs in breast normal cells and their putative targets.",
+            "pubdate": "2023 Oct",
+            "abstract": "MicroRNAs (miRNAs) play critical role in normal breast development and their altered expression may lead to breast cancer. Identification of new miRNAs allows us to understand the normal physiological process and associated disease pathophysiology. In the present study we identify the novel miRNAs in withaferin A treated breast normal cells (MCF-10A) using small RNA sequencing. The pathophysiological potential of the identified miRNAs was checked by studying their expression pattern in MDA-MB-231 and MCF-7 breast cancer cells using qRT-PCR technique. The secondary/tertiary structure of the identified miRNAs, target gene enrichment in Gene Ontology terms and KEGG pathway, miRNA-mRNA interaction of the sorted target genes, miRNA-mRNA/miRNA-argonaute protein/miRNA-mRNA-argonaute protein interaction and stability, were studied using bioinformatics tools/software, and molecular dynamics simulations. Hsa-miR-N88585 and hsa-miR-N461089 were identified and validated as novel miRNAs in normal breast cells. Up-expression of identified miRNAs in MDA-MB-231 and MCF-7 cells indicates their oncogenic nature. Identified target genes were enriched in classical signaling pathways (AMPK and Ras) and important GO terms. PLXDC2, BHLHE40, ARMC8, and PECAM1, CDC27, KCNK3 genes were sorted as putative targets for hsa-miR-N88585 and hsa-miR-N461089, respectively. MD simulation revealed stable hsa-miR-N88585/hsa-miR-N461089-AGO protein complex formation which indicates their further processing. In conclusion, the study identifies hsa-miR-N88585 and hsa-miR-N461089 as novel miRNAs in breast normal cells which are significantly inversely expressed in breast cancer cells. Further experiments are required to study the role of identified novel miRNAs in normal breast development and pathophysiology of breast cancer."
+        },
+        {
+            "pmid": "25519312",
+            "title": "Identification of rare variants for hypertension with incorporation of linkage information.",
+            "pubdate": "2014",
+            "abstract": "We conducted linkage analysis using the genome-wide association study data on chromosome 3, and then assessed association between hypertension and rare variants of genes located in the regions showing evidence of linkage. The rare variants were collapsed if their minor allele frequencies were less than or equal to the thresholds: 0.01, 0.03, or 0.05. In the collapsing process, they were either unweighted or weighted by the nonparametric linkage log of odds scores in 2 different schemes: exponential weighting and cumulative weighting. Logistic regression models using the generalized estimating equations approach were used to assess association between the collapsed rare variants and hypertension adjusting for age and gender. Evidence of association from the weighted and unweighted collapsing schemes with minor allele frequencies \u22640.01, after accounting for multiple testing, was found for genes DOCK3 (p = 0.0090), ARMC8 (p = 1.29E-5), KCNAB1 (p = 5.8E-4), and MYRIP (p = 5.79E-6). DOCK3 and MYRIP are newly discovered. Incorporating linkage scores as weights was found to help identify rare causal variants with a large effect size."
+        },
+        {
+            "pmid": "30292870",
+            "title": "Molecular cloning, characterization and expression analysis of ARMC6, ARMC7, ARMC8 from Pacific white shrimp, Litopenaeus vannamei.",
+            "pubdate": "2019 Jan 15",
+            "abstract": "Armadillo repeat-containing proteins (ARMCs) comprise a large family that is widely distributed in eukaryotes and plays prominent roles in cell-cell adhesion, intracellular signaling, and cytoskeletal regulation. In this study, three ARMC genes, termed LvARMC6, LvARMC7 and LvARMC8, were identified and characterized from Litopenaeus vannamei. The complete cDNAs open reading frames (ORF) of LvARMC6, LvARMC7, and LvARMC8 (GenBank accession no. MG735126, MG728109 and KX058562) were 1410\u202fbp, 570\u202fbp and 2046\u202fbp, encoding 469, 189, and 681 amino acids, respectively. Topology analysis indicated that three ARM domains were present in LvARMC6, one in LvARMC7 and six in LvARMC8. The identities of all the three LvARMCs with other species were between 50% and 71%. Phylogenetic analysis illustrated that different subtype of ARMCs formed their own separate branches and LvARMCs were placed in branch of invertebrates respectively with strong bootstrap support. The constitutive expressions of LvARMCs were confirmed by real-time quantitative PCR. LvARMC6, LvARMC7 and LvARMC8 were expressed highest in heart, gills and epithelium, respectively. After challenge with either white spot syndrome virus (WSSV), Vibrio parahemolyticus, or Staphylococcus aureus, all of the LvARMCs demonstrated differential expression profiles in hemocytes, hepatopancreas, intestine and gills. Taken together, our results suggest that LvARMCs may play a role in the innate immune defense against pathogenic viral and bacterial infections of L. vannamei."
+        },
+        {
+            "pmid": "30036398",
+            "title": "Investigation of epigenetic regulatory networks associated with autism spectrum disorder (ASD) by integrated global LINE-1 methylation and gene expression profiling analyses.",
+            "pubdate": "2018",
+            "abstract": "The exact cause and mechanisms underlying the pathobiology of autism spectrum disorder (ASD) remain unclear. Dysregulation of long interspersed element-1 (LINE-1) has been reported in the brains of ASD-like mutant mice and ASD brain tissues. However, the role and methylation of LINE-1 in individuals with ASD remain unclear. In this study, we aimed to investigate whether LINE-1 insertion is associated with differentially expressed genes (DEGs) and to assess LINE-1 methylation in ASD."
+        },
+        {
+            "pmid": "25329471",
+            "title": "The challenges of genome-wide interaction studies: lessons to learn from the analysis of HDL blood levels.",
+            "pubdate": "2014",
+            "abstract": "Genome-wide association studies (GWAS) have revealed 74 single nucleotide polymorphisms (SNPs) associated with high-density lipoprotein cholesterol (HDL) blood levels. This study is, to our knowledge, the first genome-wide interaction study (GWIS) to identify SNP\u00d7SNP interactions associated with HDL levels. We performed a GWIS in the Rotterdam Study (RS) cohort I (RS-I) using the GLIDE tool which leverages the massively parallel computing power of Graphics Processing Units (GPUs) to perform linear regression on all genome-wide pairs of SNPs. By performing a meta-analysis together with Rotterdam Study cohorts II and III (RS-II and RS-III), we were able to filter 181 interaction terms with a p-value<1 \u00b7 10-8 that replicated in the two independent cohorts. We were not able to replicate any of these interaction term in the AGES, ARIC, CHS, ERF, FHS and NFBC-66 cohorts (Ntotal\u200a=\u200a30,011) when adjusting for multiple testing. Our GWIS resulted in the consistent finding of a possible interaction between rs774801 in ARMC8 (ENSG00000114098) and rs12442098 in SPATA8 (ENSG00000185594) being associated with HDL levels. However, p-values do not reach the preset Bonferroni correction of the p-values. Our study suggest that even for highly genetically determined traits such as HDL the sample sizes needed to detect SNP\u00d7SNP interactions are large and the 2-step filtering approaches do not yield a solution. Here we present our analysis plan and our reservations concerning GWIS."
+        },
+        {
+            "pmid": "26568774",
+            "title": "The effects of long-term daily folic acid and vitamin B12 supplementation on genome-wide DNA methylation in elderly subjects.",
+            "pubdate": "2015",
+            "abstract": "Folate and its synthetic form folic acid function as donor of one-carbon units and have been, together with other B-vitamins, implicated in programming of epigenetic processes such as DNA methylation during early development. To what extent regulation of DNA methylation can be altered via B-vitamins later in life, and how this relates to health and disease, is not exactly known. The aim of this study was to identify effects of long-term supplementation with folic acid and vitamin B12 on genome-wide DNA methylation in elderly subjects. This project was part of a randomized, placebo-controlled trial on effects of supplemental intake of folic acid and vitamin B12 on bone fracture incidence (B-vitamins for the PRevention Of Osteoporotic Fractures (B-PROOF) study). Participants with mildly elevated homocysteine levels, aged 65-75\u00a0years, were randomly assigned to take 400\u00a0\u03bcg folic acid and 500\u00a0\u03bcg vitamin B12 per day or a placebo during an intervention period of 2\u00a0years. DNA was isolated from buffy coats, collected before and after intervention, and genome-wide DNA methylation was determined in 87 participants (n\u2009=\u200944 folic acid/vitamin B12, n\u2009=\u200943 placebo) using the Infinium HumanMethylation450 BeadChip."
+        },
+        {
+            "pmid": "20224683",
+            "title": "Armadillo Repeat Containing 8alpha Binds to HRS and Promotes HRS Interaction with Ubiquitinated Proteins.",
+            "pubdate": "2010 Jan 13",
+            "abstract": "Recently, we reported that a complex with an essential role in the degradation of Fructose-1,6-bisphosphatase in yeast is well conserved in mammalian cells; we named this mammalian complex C-terminal to the Lissencephaly type-1-like homology (CTLH) complex. Although the function of the CTLH complex remains unclear, here we used yeast two-hybrid screening to isolate Hepatocyte growth factor-regulated tyrosine kinase substrate (HRS) as a protein binding to a key component of CTLH complex, Armadillo repeat containing 8 (ARMc8) alpha. The association was confirmed by a yeast two-hybrid assay and a co-immunoprecipitation assay. The proline-rich domain of HRS was essential for the association. As demonstrated through immunofluorescence microscopy, ARMc8alpha co-localized with HRS. ARMc8alpha promoted the interaction of HRS with various ubiquitinated proteins through the ubiquitin-interacting motif. These findings suggest that HRS mediates protein endosomal trafficking partly through its interaction with ARMc8alpha."
+        },
+        {
+            "pmid": "23393132",
+            "title": "Vid28 protein is required for the association of vacuole import and degradation (Vid) vesicles with actin patches and the retention of Vid vesicle proteins in the intracellular fraction.",
+            "pubdate": "2013 Apr 26",
+            "abstract": "Gluconeogenic enzymes are induced when Saccharomyces cerevisiae are starved of glucose. However, when glucose is added to prolonged starved cells, these enzymes are degraded in the vacuole via the vacuole import and degradation (Vid) pathway. The Vid pathway is linked to the nonclassical secretory and internalizing pathways. In prolonged starved cells, substantial amounts of the key gluconeogenic enzyme fructose-1,6-bisphosphatase (FBPase) are in the extracellular fraction (periplasm). However, when glucose is added to glucose-starved cells, levels of extracellular FBPase decrease rapidly. Ultrastructural studies indicate that FBPase is in Vid/endosomes following glucose addition, suggesting that FBPase is internalized in response to glucose refeeding. Under the same conditions, the majority of Vid vesicle proteins are in the intracellular fraction. In yeast, actin polymerization is involved in endocytosis. Vid vesicles associate with actin patches initially, and they dissociate later. Here, we show that VID28 plays a critical role in the association of Vid vesicles with actin patches and the retention of Vid vesicle proteins in the intracellular fraction. Vid28p was distributed to Vid vesicles and interacted with other Vid vesicle proteins. Vid28p contains an Armadillo (ARM) domain required for FBPase degradation. When VID28 was deleted or when the ARM domain was mutated, Vid vesicles failed to co-localize with actin patches, and Vid vesicle proteins appeared in the extracellular fraction. We suggest that the ARM domain is required for the association of Vid vesicles with actin patches and the retention of Vid vesicle proteins in the intracellular fraction."
+        }
+    ],
+    "pubmed_pmids": [
+        "40317322",
+        "18215130",
+        "40346622",
+        "27712595",
+        "26232863",
+        "36680668",
+        "25519312",
+        "30292870",
+        "30036398",
+        "25329471",
+        "26568774",
+        "20224683",
+        "23393132"
+    ],
+    "llm_raw_response": "Let me analyze the provided articles systematically to evaluate the genetic association between ARMC8 and height.\n\n**Step 1: Review all articles for relevance to ARMC8 and height**\n\n1. PMID 40317322 - Tau phosphorylation in Alzheimer's disease; mentions ARMC8 as part of CTLH complex but unrelated to height\n2. PMID 18215130 - ARMC8 and alpha-catenin degradation; cell biology, not height-related\n3. PMID 40346622 - eIF3a and pulmonary arterial hypertension; no ARMC8 or height mention\n4. PMID 27712595 - ARMC8 in osteosarcoma; cancer biology, not height-related\n5. PMID 26232863 - ARMC8 in ovarian cancer; cancer biology, not height-related\n6. PMID 36680668 - miRNAs in breast cells; ARMC8 mentioned as putative target but unrelated to height\n7. PMID 25519312 - **Rare variants for hypertension; mentions ARMC8 association with hypertension, not height**\n8. PMID 30292870 - ARMC8 in shrimp; non-human organism, not height-related\n9. PMID 30036398 - LINE-1 methylation in autism; no ARMC8 or height mention\n10. PMID 25329471 - Genome-wide interaction study for HDL levels; mentions ARMC8 SNP interaction but unrelated to height\n11. PMID 26568774 - DNA methylation and B-vitamin supplementation; no ARMC8 or height mention\n12. PMID 20224683 - ARMC8 and HRS protein interaction; cell biology, not height-related\n13. PMID 23393132 - Vid28 (ARMC8 alias) in yeast; non-human organism, not height-related\n\n**Step 2: Assess for height-specific evidence**\n\nNone of the articles directly investigate or report an association between ARMC8 variants and height in humans. The articles focus on:\n- ARMC8's role in cancer biology\n- ARMC8's protein interactions in cellular pathways\n- ARMC8 in non-human organisms (yeast, shrimp)\n- ARMC8 in unrelated phenotypes (Alzheimer's disease, hypertension, HDL levels)\n\n**Step 3: Determine category**\n\nThere is no evidence\u2014direct, indirect, or mechanistic\u2014linking ARMC8 to height. While ARMC8 is involved in various cellular processes, none of these have established connections to height determination or skeletal growth. The gene is not mentioned in any height-related context in the provided literature.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles establish or suggest a relationship between ARMC8 and height. While ARMC8 is studied in various contexts (cancer biology, protein degradation, Alzheimer's disease, hypertension, and HDL metabolism), there is no evidence\u2014genetic, functional, or mechanistic\u2014linking ARMC8 variants or expression to height phenotypes. The articles do not provide a biological basis or pathway connecting ARMC8 to skeletal growth or stature determination. ARMC8 and height are not meaningfully connected in the literature provided.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles establish or suggest a relationship between ARMC8 and height. While ARMC8 is studied in various contexts (cancer biology, protein degradation, Alzheimer's disease, hypertension, and HDL metabolism), there is no evidence\u2014genetic, functional, or mechanistic\u2014linking ARMC8 variants or expression to height phenotypes. The articles do not provide a biological basis or pathway connecting ARMC8 to skeletal growth or stature determination. ARMC8 and height are not meaningfully connected in the literature provided.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "ARMC8",
+        "gene_aliases": [
+            "HSPC056",
+            "VID28",
+            "DKFZP434A043",
+            "GID5"
+        ],
+        "phenotype": "height",
+        "synonyms": [
+            "stature",
+            "body height",
+            "standing height",
+            "linear growth",
+            "tallness",
+            "vertical measurement"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles establish or suggest a relationship between ARMC8 and height. While ARMC8 is studied in various contexts (cancer biology, protein degradation, Alzheimer's disease, hypertension, and HDL metabolism), there is no evidence\u2014genetic, functional, or mechanistic\u2014linking ARMC8 variants or expression to height phenotypes. The articles do not provide a biological basis or pathway connecting ARMC8 to skeletal growth or stature determination. ARMC8 and height are not meaningfully connected in the literature provided.",
+        "articles_found": 13,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.013028000000000001,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.00148,
+                "total_cost": 0.00242
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.00624,
+                "output_cost": 0.004165,
+                "total_cost": 0.010405000000000001
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000178,
+                "output_cost": 2.5e-05,
+                "total_cost": 0.000203
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000114098",
+            "traits_count": 11,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_ARMC8_height.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.3197457058018558,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.30153034484697205,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.2917252049501621,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.2889730302910954,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.26760089699462486,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007874",
+                    "name": "gut microbiome measurement",
+                    "score": 0.26476173109421336,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.14756599462553266,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.12560128719229824,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004468",
+                    "name": "glucose measurement",
+                    "score": 0.1030892029581899,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000637",
+                    "name": "osteosarcoma",
+                    "score": 0.07959066428348244,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004986",
+                    "name": "urinary bladder carcinoma",
+                    "score": 0.07454220346848942,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body height",
+                "input_tokens": 178,
+                "output_tokens": 5
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.2917252049501621,
+        "raw_response": "Let me analyze the provided articles systematically to evaluate the genetic association between ARMC8 and height.\n\n**Step 1: Review all articles for relevance to ARMC8 and height**\n\n1. PMID 40317322 - Tau phosphorylation in Alzheimer's disease; mentions ARMC8 as part of CTLH complex but unrelated to height\n2. PMID 18215130 - ARMC8 and alpha-catenin degradation; cell biology, not height-related\n3. PMID 40346622 - eIF3a and pulmonary arterial hypertension; no ARMC8 or height mention\n4. PMID 27712595 - ARMC8 in osteosarcoma; cancer biology, not height-related\n5. PMID 26232863 - ARMC8 in ovarian cancer; cancer biology, not height-related\n6. PMID 36680668 - miRNAs in breast cells; ARMC8 mentioned as putative target but unrelated to height\n7. PMID 25519312 - **Rare variants for hypertension; mentions ARMC8 association with hypertension, not height**\n8. PMID 30292870 - ARMC8 in shrimp; non-human organism, not height-related\n9. PMID 30036398 - LINE-1 methylation in autism; no ARMC8 or height mention\n10. PMID 25329471 - Genome-wide interaction study for HDL levels; mentions ARMC8 SNP interaction but unrelated to height\n11. PMID 26568774 - DNA methylation and B-vitamin supplementation; no ARMC8 or height mention\n12. PMID 20224683 - ARMC8 and HRS protein interaction; cell biology, not height-related\n13. PMID 23393132 - Vid28 (ARMC8 alias) in yeast; non-human organism, not height-related\n\n**Step 2: Assess for height-specific evidence**\n\nNone of the articles directly investigate or report an association between ARMC8 variants and height in humans. The articles focus on:\n- ARMC8's role in cancer biology\n- ARMC8's protein interactions in cellular pathways\n- ARMC8 in non-human organisms (yeast, shrimp)\n- ARMC8 in unrelated phenotypes (Alzheimer's disease, hypertension, HDL levels)\n\n**Step 3: Determine category**\n\nThere is no evidence\u2014direct, indirect, or mechanistic\u2014linking ARMC8 to height. While ARMC8 is involved in various cellular processes, none of these have established connections to height determination or skeletal growth. The gene is not mentioned in any height-related context in the provided literature.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles establish or suggest a relationship between ARMC8 and height. While ARMC8 is studied in various contexts (cancer biology, protein degradation, Alzheimer's disease, hypertension, and HDL metabolism), there is no evidence\u2014genetic, functional, or mechanistic\u2014linking ARMC8 variants or expression to height phenotypes. The articles do not provide a biological basis or pathway connecting ARMC8 to skeletal growth or stature determination. ARMC8 and height are not meaningfully connected in the literature provided.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "40317322",
+            "18215130",
+            "40346622",
+            "27712595",
+            "26232863",
+            "36680668",
+            "25519312",
+            "30292870",
+            "30036398",
+            "25329471",
+            "26568774",
+            "20224683",
+            "23393132"
+        ]
+    }
+}

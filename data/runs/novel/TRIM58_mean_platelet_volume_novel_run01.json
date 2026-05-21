@@ -1,0 +1,732 @@
+{
+    "gene_name": "TRIM58",
+    "phenotype": "mean platelet volume",
+    "synonyms": [
+        "MPV",
+        "average platelet volume",
+        "mean platelet size",
+        "platelet mean volume",
+        "platelet volume mean"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "34434284",
+            "title": "Identification of the molecular function of tripartite motif containing 58 in human lung cancer.",
+            "pubdate": "2021 Sep",
+            "abstract": "Lung cancer is a major public health problem worldwide, with a high associated incidence and mortality. In the present study, novel epigenetic signatures were identified through genome-wide DNA methylation microarrays. The results revealed that tripartite motif containing 58 (TRIM58), a potential tumor suppressor gene exhibited high methylation and low expression in lung cancer tissue samples compared with normal tissues. Receiver operating characteristic curve analysis demonstrated that TRIM58 may be a promising early diagnostic indicator of lung cancer. In addition, the present study analyzed the role of TRIM58 in tumorigenesis and development in lung cancer A549 cells. Wound healing assay and transwell migration assay were used to investigate cell migration, and flow cytometry analysis was used to detect apoptosis. Silencing TRIM58 accelerated the proliferation and migration of lung cancer cells. In contrast, the overexpression of TRIM58 significantly inhibited the proliferation and migration of lung cancer cells and promoted apoptosis. Gene set enrichment analysis revealed that TRIM58 expression was negatively correlated with MYC targets, G2M checkpoints and the mTORC1 signaling pathway. These results of the present study suggested that TRIM58, a potential tumor suppressor gene may serve as a novel diagnostic biomarker and therapeutic target in human lung cancer."
+        },
+        {
+            "pmid": "39855744",
+            "title": "Application of TRIM58 Gene Methylation-Based Minimal Residual Disease Assays in Non-Small Cell Lung Cancer for Prognosis Prediction and Treatment Decision.",
+            "pubdate": "2024 Nov",
+            "abstract": "To identify key genes associated with the prognosis of non-small cell lung cancer (NSCLC) through bioinformatics analysis and experimental validation, exploring the expression of the TRIM58 gene and its potential effect as a tumor suppressor."
+        },
+        {
+            "pmid": "33816562",
+            "title": "Silencing of the TRIM58 Gene by Aberrant Promoter Methylation is Associated with a Poor Patient Outcome and Promotes Cell Proliferation and Migration in Clear Cell Renal Cell Carcinoma.",
+            "pubdate": "2021",
+            "abstract": "To investigate the underlying molecular mechanism of tripartite motif-containing 58 (TRIM58) in the development of clear cell renal cell carcinoma (ccRCC), we explored TRIM58 expression and methylation in tumor tissues and the association with clinicopathological features and prognosis of tissue samples; Moreover, we examined the direct gene transcription of TRIM58-specific DNA demethyltransferase (TRIM58-TET1) by the CRISPR-dCas9 fused with the catalytic domain of TET1 and the biological functions in RCC cells. In this study, we demonstrate that TRIM58 is frequently downregulated by promoter methylation in ccRCC tissues, associated significantly with tumor nuclear grade and poor patient survival. TRIM58-TET1 directly induces demethylation of TRIM58 CpG islands, and activates TRIM58 transcription in RCC cell lines. Besides, DNA demethylation of TRIM58 by TRIM58-TET1 significantly inhibits cell proliferation and migration Overall, our results demonstrate that TRIM58 is inactivated by promoter methylation, associates with tumor nuclear grade and poor survival, and TRIM58 DNA demethylation could directly activate TRIM58 transcription and inhibit cell proliferation and migration in RCC cell lines."
+        },
+        {
+            "pmid": "36644609",
+            "title": "TRIM58 Interacts with ZEB1 to Suppress NSCLC Tumor Malignancy by Promoting ZEB1 Protein Degradation via UPP.",
+            "pubdate": "2023",
+            "abstract": "Currently, how to successfully control refractory and metastatic diseases remains a fundamental goal for clinicians to improve therapeutic effects for patients with non-small cell lung cancer (NSCLC). Several studies have discovered that TRIM58, a member of tripartite motif protein family, shows antitumor effect in multiple types of cancer. In this study, we aimed to further clarify the molecular regulatory network of TRIM58 and corresponding targets for NSCLC patients."
+        },
+        {
+            "pmid": "25241935",
+            "title": "Trim58 degrades Dynein and regulates terminal erythropoiesis.",
+            "pubdate": "2014 Sep 29",
+            "abstract": "TRIM58 is an E3 ubiquitin ligase superfamily member implicated by genome-wide association studies to regulate human erythrocyte traits. Here, we show that Trim58 expression is induced during late erythropoiesis and that its depletion by small hairpin RNAs (shRNAs) inhibits the maturation of late-stage nucleated erythroblasts to anucleate reticulocytes. Imaging flow cytometry studies demonstrate that Trim58 regulates polarization and/or extrusion of erythroblast nuclei. In vitro, Trim58 directly binds and ubiquitinates the intermediate chain of the microtubule motor dynein. In cells, Trim58 stimulates proteasome-dependent degradation of the dynein holoprotein complex. During erythropoiesis, Trim58 expression, dynein loss, and enucleation occur concomitantly, and all are inhibited by Trim58 shRNAs. Dynein regulates nuclear positioning and microtubule organization, both of which undergo dramatic changes during erythroblast enucleation. Thus, we propose that Trim58 promotes this process by eliminating dynein. Our findings identify an erythroid-specific regulator of enucleation and elucidate a previously unrecognized mechanism for controlling dynein activity."
+        },
+        {
+            "pmid": "27373520",
+            "title": "Aberrant methylation of TRIM58 in hepatocellular carcinoma and its potential clinical implication.",
+            "pubdate": "2016 Aug",
+            "abstract": "TRIM58 (tripartite motif containing 58) has been reported as a novel methylated gene in hepatocellular carcinoma (HCC) by methylation microarrays. However, its associations with mRNA expression and clinicopathological characteristics have not been evaluated. In this study, we explored the potential clinical implications of TRIM58 methylation in HCC. We analyzed the methylation level of TRIM58 in 181\u00a0HCC tissues, 172\u00a0matched adjacent non-tumor tissues and 13\u00a0normal liver tissues using methylation-sensitive restriction enzyme based quantitative PCR and bisulfite genomic sequencing. Further, the mRNA expression level of TRIM58 was measured in 46\u00a0paired HCC and adjacent non-tumor tissues by quantitative real-time PCR. Moreover, the relationship between TRIM58 methylation and mRNA expression, the clinicopathological features, as well as prognostic value were evaluated. The results showed that TRIM58 methylation was significantly higher in HCC tissues compared with adjacent non-tumor tissues and normal liver tissues (both p<0.0001). Using 10% as the cut-off value, hypermethylation of TRIM58 was specific in HCC tissues (28.18%, 51/181), with a tendency to correlate with unfavorable disease-free survival (p=0.047). Moreover, TRIM58 expression was significantly decreased in HCC tissues compared with adjacent non-tumor tissues (p<0.0001), and showed a negative association with DNA methylation (p=0.015, rs=\u00a0-0.260). Our data indicate that TRIM58 methylation is a common event in HCC and may contribute to downregulation of its mRNA expression. Furthermore, hypermethylation of TRIM58 tends to be associated with worse DFS after hepatectomy. However, the potential clinical application of TRIM58 need to be further investigated."
+        },
+        {
+            "pmid": "36578908",
+            "title": "Predictive and Prognostic Value of TRIM58 Protein Expression in Patients with Breast Cancer Receiving Neoadjuvant Chemotherapy.",
+            "pubdate": "2022",
+            "abstract": "Tripartite motif-containing protein (TRIM) family members play crucial roles in carcinogenesis and chemotherapy resistance. In this study, we aimed to determine whether TRIM58 protein expression is related to patient responses to neoadjuvant therapy (NAT) and their survival outcome."
+        },
+        {
+            "pmid": "35718959",
+            "title": "Bcl11a and the Correlated Key Genes Ascribable to Globin Switching: An In-silico Study.",
+            "pubdate": "2022",
+            "abstract": "Reactivation of HbF is a potential strategy to ameliorate symptoms of hemoglobinopathies such as sickle cell disease and b-thalassemia. After birth, there is a switch from fetal to adult hemoglobin, for which the molecular mechanisms and key regulators await further understanding in order to develop effective methods for HbF reactivation. Bcl11a, one of the major HbF reactivation regulators, demonstrates no significant changes at transcriptional levels in F erythroblasts compared to the non-HbF expressing cells. Therefore, it is possible that posttranscriptional regulation and epigenetic effects, for which the miRNAs play an important role, are the primary causes of the decreased Bcl11a protein level in adult erythroblasts."
+        },
+        {
+            "pmid": "28966687",
+            "title": "Screening of differentially expressed genes associated with Kawasaki disease by microarray analysis.",
+            "pubdate": "2017 Oct",
+            "abstract": "Kawasaki disease (KD) is an autoimmune disorder that can induce coronary artery aneurysms, particularly in the case of delayed diagnosis and/or treatment. Early diagnosis is important for treatment and reduces the risk of heart injury. The aim of the present study was to identify differentially expressed genes by comparing the levels of gene expression in human umbilical vein endothelial cells following treatment with plasma from healthy individuals and patients with acute or convalescent KD. Following comparison of the control and acute KD groups, 385 up-regulated and 537 down-regulated genes were identified in the acute KD group. In the convalescent group, 505 and 879 genes were up-regulated and down-regulated, respectively, relative to the control group. Genes involved in the immune system and cell growth factors were up-regulated, while genes functioning in methylation were down-regulated, following treatment with KD plasma. In addition, five potential candidate molecular markers of KD, C-X-C motif chemokine ligand 2 (CXCL2), interleukin (IL) 8, tripartite motif containing 58 (TRIM58), immunoglobulin superfamily member 3 (IGSF3) and runt related transcription factor 1 (RUNX1) were identified by microarray analysis and verified using quantitative polymerase chain reaction. A significant positive correlation was identified between the neutrophil polys and expression levels of four of these candidate genes, including CXCL2, IL8, TRIM58, and IGSF3 (all P<0.01; R2\u22650.64). However, only CXCL2 expression was significantly positively correlated with neutrophil polys (P=0.01; R2=0.64) and neutrophil bands (P<0.001; R2=0.73). These results indicate that CXCL2 serves a crucial role in the injury of endothelial cells by KD plasma."
+        },
+        {
+            "pmid": "24674592",
+            "title": "Genome-wide association studies for hematological traits in Chinese Sutai pigs.",
+            "pubdate": "2014 Mar 27",
+            "abstract": "It has been shown that hematological traits are strongly associated with the metabolism and the immune system in domestic pig. However, little is known about the genetic architecture of hematological traits. To identify quantitative trait loci (QTL) controlling hematological traits, we performed single marker Genome-wide association studies (GWAS) and haplotype analysis for 15 hematological traits in 495 Chinese Sutai pigs."
+        },
+        {
+            "pmid": "37179169",
+            "title": "Effects of fecal microbiota transplant on DNA methylation in patients with systemic lupus erythematosus.",
+            "pubdate": "2023 Dec",
+            "abstract": "Systemic lupus erythematosus (SLE) is a highly heterogeneous autoimmune disease characterized by multiple organ damage accompanied by the over-production of autoantibodies. Decreased intestinal flora diversity and disruption of homeostasis have been proven to be associated with pathogenesis of SLE. In previous study, a clinical trial was conducted to verify the safety and effectiveness of fecal microbiota transplantation (FMT) in the treatment of SLE. To explore the mechanism of FMT in the treatment of SLE, we included 14 SLE patients participating in clinical trials, including 8 in responders group (Rs) and 6 in non-responders group (NRs), and collected peripheral blood DNA and serum. We found that the serum of S-adenosylmethionine (SAM), methylation group donor, was upregulated after FMT, accompanied by an increase in genome-wide DNA methylation level in Rs. We further showed that the methylation levels in promoter regions of Interferon-\u03b3 (IFN-\u03b3), induced Helicase C Domain Containing Protein 1 (IFIH1), endoplasmic reticulum membrane protein complex 8 (EMC8), and Tripartite motif-containing protein 58 (TRIM58) increased after FMT treatment. On the contrary, there was no significant change in the methylation of IFIH1 promoter region in the NRs after FMT, and the methylation level of IFIH1 in the Rs was significantly higher than that in the NRs at week 0. We included 850\u00a0K methylation chip sequencing, combining previous data of metagenomic sequencing, and metabolomic sequencing for multi-omics analysis to discuss the relationship between flora-metabolite-methylation in FMT. Finally, we found that hexanoic acid treatment can up-regulate the global methylation of peripheral blood mononuclear cells in SLE patients. Overall, our results delineate changes in methylation level after FMT treatment of SLE and reveal possible mechanisms of FMT treatment in terms of the recovery of abnormal hypomethylation."
+        },
+        {
+            "pmid": "39999933",
+            "title": "Transcriptomic analysis of chronic chikungunya in the Reunionese CHIKGene cohort uncovers a shift in gene expression more than 10 years after infection.",
+            "pubdate": "2025 May-Jun",
+            "abstract": "In 2005-2006, a chikungunya epidemic of unprecedented magnitude hit Reunion Island, which raised a public health concern through the substantial proportions of long-lasting manifestations. To understand the pathophysiology underlying chronic chikungunya (CC), we designed the CHIKGene cohort study and collected blood samples from 133 subjects diagnosed with CC and from 86 control individuals that had recovered within 3 months, 12-to-15 years after exposure."
+        },
+        {
+            "pmid": "36534449",
+            "title": "A nomogram for predicting prognosis of multiple myeloma patients based on a ubiquitin-proteasome gene signature.",
+            "pubdate": "2022 Dec 18",
+            "abstract": "Multiple myeloma (MM) is a malignant hematopoietic disease that is usually incurable. However, the ubiquitin-proteasome system (UPS) genes have not yet been established as a prognostic predictor for MM, despite their potential applications in other cancers."
+        },
+        {
+            "pmid": "32391956",
+            "title": "Microarray expression profiling of long noncoding RNAs in the progesterone-treated lung cancer cells.",
+            "pubdate": "2020 Oct",
+            "abstract": "The increasing incidence and unique biological features of lung cancer in women has prompted renewed interest in the role of sex hormones in this disease. We previously showed that progesterone (P4) inhibited lung cancer tumorigenesis and progression. Here, we investigated the effects of P4 on expression of long noncoding RNAs (lncRNAs) and target mRNAs in lung cancer cells."
+        },
+        {
+            "pmid": "41167638",
+            "title": "Cadonilimab combined with taxane and cisplatin as the first-line treatment of advanced esophageal squamous cell carcinoma: an open-label, multicenter phase II trial.",
+            "pubdate": "2025 Oct 30",
+            "abstract": "Cadonilimab, a bispecific antibody simultaneously targeting programmed cell death 1 (PD-1) and cytotoxic T lymphocyte antigen 4, may further boost antitumor activity compared with PD-1 or programmed cell death ligand 1 (PD-L1) inhibitors. Here, we evaluated the safety and efficacy of cadonilimab combined with chemotherapy as the first-line treatment in advanced esophageal squamous cell carcinoma (ESCC)."
+        },
+        {
+            "pmid": "25856432",
+            "title": "Transcriptome markers of viral persistence in naturally-infected andes virus (bunyaviridae) seropositive long-tailed pygmy rice rats.",
+            "pubdate": "2015",
+            "abstract": "Long-tailed pygmy rice rats (Oligoryzomys longicaudatus) are principal reservoir hosts of Andes virus (ANDV) (Bunyaviridae), which causes most hantavirus cardiopulmonary syndrome cases in the Americas. To develop tools for the study of the ANDV-host interactions, we used RNA-Seq to generate a de novo transcriptome assembly. Splenic RNA from five rice rats captured in Chile, three of which were ANDV-infected, was used to generate an assembly of 66,173 annotated transcripts, including noncoding RNAs. Phylogenetic analysis of selected predicted proteins showed similarities to those of the North American deer mouse (Peromyscus maniculatus), the principal reservoir of Sin Nombre virus (SNV). One of the infected rice rats had about 50-fold more viral burden than the others, suggesting acute infection, whereas the remaining two had levels consistent with persistence. Differential expression analysis revealed distinct signatures among the infected rodents. The differences could be due to 1) variations in viral load, 2) dimorphic or reproductive differences in splenic homing of immune cells, or 3) factors of unknown etiology. In the two persistently infected rice rats, suppression of the JAK-STAT pathway at Stat5b and Ccnot1, elevation of Casp1, RIG-I pathway factors Ppp1cc and Mff, and increased FC receptor-like transcripts occurred. Caspase-1 and Stat5b activation pathways have been shown to stimulate T helper follicular cell (TFH) development in other species. These data are also consistent with reports suggestive of TFH stimulation in deer mice experimentally infected with hantaviruses. In the remaining acutely infected rice rat, the apoptotic pathway marker Cox6a1 was elevated, and putative anti-viral factors Abcb1a, Fam46c, Spp1, Rxra, Rxrb, Trmp2 and Trim58 were modulated. Transcripts for preproenkephalin (Prenk) were reduced, which may be predictive of an increased T cell activation threshold. Taken together, this transcriptome dataset will permit rigorous examination of rice rat-ANDV interactions and may lead to better understanding of virus ecology."
+        },
+        {
+            "pmid": "32218699",
+            "title": "Integrative analysis of DNA methylation-driven genes for the prognosis of lung squamous cell carcinoma using MethylMix.",
+            "pubdate": "2020",
+            "abstract": "Background: DNA methylation acts as a key component in epigenetic modifications of genomic function and functions as disease-specific prognostic biomarkers for lung squamous cell carcinoma (LUSC). This present study aimed to identify methylation-driven genes as prognostic biomarkers for LUSC using bioinformatics analysis. Materials and Methods: Differentially expressed RNAs were obtained using the edge R package from 502 LUSC tissues and 49 adjacent non-LUSC tissues. Differentially methylated genes were obtained using the limma R package from 504 LUSC tissues and 69 adjacent non-LUSC tissues. The methylation-driven genes were obtained using the MethylMix R package from 500 LUSC tissues with matched DNA methylation data and gene expression data and 69 non-LUSC tissues with DNA methylation data. Gene ontology and ConsensusPathDB pathway analysis were performed to analyze the functional enrichment of methylation-driven genes. Univariate and multivariate Cox regression analyses were performed to identify the independent effect of differentially methylated genes for predicting the prognosis of LUSC. Results: A total of 44 methylation-driven genes were obtained. Univariate and multivariate Cox regression analyses showed that twelve aberrant methylated genes (ATP6V0CP3, AGGF1P3, RP11-264L1.4, HIST1H4K, LINC01158, CH17-140K24.1, CTC-523E23.14, ADCYAP1, COX11P1, TRIM58, FOXD4L6, CBLN1) were entered into a Cox predictive model associated with overall survival in LUSC patients. Methylation and gene expression combined survival analysis showed that the survival rate of hypermethylation and low-expression of DQX1 and WDR61 were low. The expression of DQX1 had a significantly negatively correlated with the methylation site cg02034222. Conclusion: Methylation-driven genes DQX1 and WDR61 might be potential biomarkers for predicting the prognosis of LUSC."
+        },
+        {
+            "pmid": "31105813",
+            "title": "Novel methylation-driven genes identified as prognostic indicators for lung squamous cell carcinoma.",
+            "pubdate": "2019",
+            "abstract": "Lung cancer remains the leading cause of cancer death. DNA methylation plays an essential role in carcinogenesis through regulating gene expression and gene alternative splicing. However, the role of methylation in the tumorigenesis of lung squamous cell carcinoma (SCC) and its association with prognosis remains unclear. Here, we used an integrative approach to evaluate the prognostic value of epigenetic processes in lung SCC by examining the data provided by The Cancer Genome Atlas (TCGA). We found that the mean methylation level was significantly decreased in lung SCC. We also identified methylation-driven genes which were associated with cancer-related pathways. The multivariate Cox regression analysis showed four methylation-driven genes, GCSAM, GPR75, NHLRC1, and TRIM58, could be served as prognostic indicators for lung SCC. Validation on two external GEO datasets showed consistent methylation alterations of the four genes. These findings may have important implications in the understanding of the potential therapeutic method for lung SCC."
+        },
+        {
+            "pmid": "36016582",
+            "title": "Prognostic Signature, Immune Features, and Therapeutic Responses of a Novel Ubiquitination-Related Gene Signature in Lung Adenocarcinoma.",
+            "pubdate": "2022",
+            "abstract": "Growing studies have implicated the association of ubiquitination-related genes (UbRGs) with the cancer progression and the long-term survival of patients. However, the prognostic values of UbRGs in lung adenocarcinoma (LUAD) have not been investigated. Our study aimed to establish a ubiquitination-related model for prognosis prediction and internal mechanism investigation. The transcriptome expression profiles and corresponding clinical information of LUAD were obtained from TCGA and GEO datasets. Differentially expressed genes (DEGs) were screened between LUAD specimens and nontumor specimens. Kaplan-Meier analysis and univariate assays were carried out on DEGs to preliminarily screen survival-related UbRGs. Then, the LASSO Cox regression model was applied to develop a multigene signature, which was then demonstrated in two GEO datasets by the use of Kaplan-Meier, ROC, and Cox analyses. We estimated the immune cell infiltration in tumor microenvironment via CIBERSORT and immunotherapy response through the TIDE algorithm. In this study, a total of 71 ubiquitination-related DEGs were identified. Nine UbRGs, including TUBA4A, TRIM2, PLK1, ARRB1, TRIM58, PLK1, ARRB1, CCNB1, TRIM6, PTTG1, and CCT2, were included to establish a risk model, which was validated in TCGA and GEO datasets. The multivariate assays demonstrated that the 9-UbRGs signature was a robust independent prognostic factor in the overall survival of LUAD patients. The abundance of CD8 T cells, activated CD4 T memory cells, resting NK cells and macrophages was higher in the high-risk group, and the TMB of high-risk group was statistically higher than the low-risk group. Multiple drugs approved by FAD, targeting UbRGs, were available for the treatment of LUAD. Overall, we identified a nine ubiquitination-related gene signature, and the signature may be applied to be a potential biomarker for CD8 T cells response and clinical responses to immune checkpoint inhibitors for LUAD."
+        },
+        {
+            "pmid": "30810905",
+            "title": "Differential Expression of Genes for Ubiquitin Ligases in Medulloblastoma Subtypes.",
+            "pubdate": "2019 Jun",
+            "abstract": "Using publically available datasets on gene expression in medulloblastoma (MB) subtypes, we selected genes for ubiquitin ligases and identified statistically those that best predicted each of the four major MB subgroups as separate disease entities. We identify a gene coding for an ubiquitin ligase, ZNRF3, whose overexpression alone can predict the WNT subgroup for 100% in the Pfister dataset. For the SHH subgroup, we identify a gene for a regulatory subunit of the protein phosphatase 2A (PP2A), PPP2R2C, as the major predictor among the E3 ligases genes. The ubiquitin and ubiquitin-like conjugation database (UUCD) lists PPP2R2C as coding for a Cullin Ring ubiquitin ligase adaptor. For group 3 MBs, the best ubiquitin ligase predictor was PPP2R2B, a gene which codes for another regulatory subunit of the PP2A holoenzyme. For group 4, the best E3 gene predictors were MID2, ZBTB18, and PPP2R2A, which codes for a third PP2A regulatory subunit. Heatmap analysis of the E3 gene data shows that expression of ten genes for ubiquitin ligases can be used to classify MBs into the four major consensus subgroups. This was illustrated by analysis of gene expression of ubiquitin ligases of the Pfister dataset and confirmed in the dataset of Cavalli. We conclude that genes for ubiquitin ligases can be used as genetic markers for MB subtypes and that the proteins coded for by these genes should be investigated as subtype specific therapeutic targets for MB."
+        }
+    ],
+    "pubmed_pmids": [
+        "34434284",
+        "39855744",
+        "33816562",
+        "36644609",
+        "25241935",
+        "27373520",
+        "36578908",
+        "35718959",
+        "28966687",
+        "24674592",
+        "37179169",
+        "39999933",
+        "36534449",
+        "32391956",
+        "41167638",
+        "25856432",
+        "32218699",
+        "31105813",
+        "36016582",
+        "30810905"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant articles**\n\nI need to find articles that discuss TRIM58 and mean platelet volume (MPV) or related hematological traits.\n\nScanning through the abstracts:\n- Most articles focus on TRIM58's role in cancer (lung cancer, renal cell carcinoma, hepatocellular carcinoma, breast cancer, medulloblastoma)\n- One article (PMID: 25241935) discusses \"Trim58 degrades Dynein and regulates terminal erythropoiesis\" - this is about red blood cell maturation, not platelet volume\n- One article (PMID: 24674592) mentions \"Genome-wide association studies for hematological traits in Chinese Sutai pigs\" - this is in pigs, not humans\n- Several articles mention TRIM58 in methylation studies related to various cancers\n- One article (PMID: 28966687) on Kawasaki disease mentions TRIM58 as a differentially expressed gene but in context of endothelial cell injury, not platelet volume\n\n**Step 2: Assess for direct evidence of TRIM58-MPV association**\n\nLooking specifically for human genetic studies linking TRIM58 variants to mean platelet volume:\n- No articles directly report TRIM58 variants associated with MPV in humans\n- The pig GWAS study (PMID: 24674592) is in animals, not humans\n- The erythropoiesis study (PMID: 25241935) involves red blood cells and dynein degradation, not platelets\n\n**Step 3: Assess for biological plausibility**\n\nThe erythropoiesis paper (PMID: 25241935) shows TRIM58 is an E3 ubiquitin ligase involved in terminal erythropoiesis. While this demonstrates TRIM58 has hematological functions, it specifically addresses red blood cell enucleation, not megakaryopoiesis or platelet production.\n\n**Step 4: Determine category**\n\n- **Established**: No human genetic studies showing TRIM58 variants cause MPV\n- **Existing**: No credible human studies reporting TRIM58 variation contributes to MPV\n- **Hypothesized**: TRIM58 is an E3 ubiquitin ligase with demonstrated roles in hematological processes (erythropoiesis), suggesting potential biological relevance to other blood cell traits, but no direct evidence for platelet volume\n- **Novel**: Most likely, as there is no demonstrated connection between TRIM58 and platelet volume in the literature\n\nThe biological evidence (TRIM58's role in hematological processes) is insufficient to establish even a hypothesized relationship without some connection to megakaryopoiesis or platelet biology.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No articles in the provided literature establish or suggest a direct relationship between TRIM58 and mean platelet volume. While TRIM58 is demonstrated to be an E3 ubiquitin ligase involved in terminal erythropoiesis (red blood cell maturation), this does not extend to platelet biology or megakaryopoiesis. The single hematological GWAS study (PMID: 24674592) was conducted in pigs, not humans, and does not specifically address MPV. The remaining articles focus on TRIM58's role in various cancers and other non-hematological contexts, with no mechanistic or genetic evidence linking TRIM58 to platelet volume regulation.</justification>\n  <pmids>\n    <pmid>25241935</pmid>\n    <pmid>24674592</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "No articles in the provided literature establish or suggest a direct relationship between TRIM58 and mean platelet volume. While TRIM58 is demonstrated to be an E3 ubiquitin ligase involved in terminal erythropoiesis (red blood cell maturation), this does not extend to platelet biology or megakaryopoiesis. The single hematological GWAS study (PMID: 24674592) was conducted in pigs, not humans, and does not specifically address MPV. The remaining articles focus on TRIM58's role in various cancers and other non-hematological contexts, with no mechanistic or genetic evidence linking TRIM58 to platelet volume regulation.",
+        "pmids": [
+            "25241935",
+            "24674592"
+        ]
+    },
+    "api_response": {
+        "gene_name": "TRIM58",
+        "gene_aliases": [
+            "BIA2"
+        ],
+        "phenotype": "mean platelet volume",
+        "synonyms": [
+            "MPV",
+            "average platelet volume",
+            "mean platelet size",
+            "platelet mean volume",
+            "platelet volume mean"
+        ],
+        "verdict": "Novel",
+        "justification": "No articles in the provided literature establish or suggest a direct relationship between TRIM58 and mean platelet volume. While TRIM58 is demonstrated to be an E3 ubiquitin ligase involved in terminal erythropoiesis (red blood cell maturation), this does not extend to platelet biology or megakaryopoiesis. The single hematological GWAS study (PMID: 24674592) was conducted in pigs, not humans, and does not specifically address MPV. The remaining articles focus on TRIM58's role in various cancers and other non-hematological contexts, with no mechanistic or genetic evidence linking TRIM58 to platelet volume regulation.",
+        "articles_found": 20,
+        "cited_articles": [
+            {
+                "pmid": "25241935",
+                "title": "Trim58 degrades Dynein and regulates terminal erythropoiesis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25241935/"
+            },
+            {
+                "pmid": "24674592",
+                "title": "Genome-wide association studies for hematological traits in Chinese Sutai pigs.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/24674592/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "27863252",
+                "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                "abstract": "",
+                "year": "2016 Nov 17",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38064665",
+                "title": "Genetic basis of pregnancy-associated decreased platelet counts and gestational thrombocytopenia.",
+                "abstract": "",
+                "year": "2024 Apr 11",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34662886",
+                "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                "abstract": "",
+                "year": "2021 Nov",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "38351177",
+                "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                "abstract": "",
+                "year": "2024 Feb 13",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.014119,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.00124,
+                "total_cost": 0.002192
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006971,
+                "output_cost": 0.0043,
+                "total_cost": 0.011271
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000536,
+                "output_cost": 0.00012,
+                "total_cost": 0.000656
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000162722",
+            "traits_count": 55,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_TRIM58_mean_platelet_volume.txt",
+            "traits": [
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.6593445875161124,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.6026056598349132,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.5878770142557648,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.571738430085806,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.5704949627569332,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.5703273993044693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.5696785751665595,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010701",
+                    "name": "mean reticulocyte volume",
+                    "score": 0.5644817780337327,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.5631954322511901,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.5578329684814768,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.5562738073746161,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002272",
+                    "name": "reticulocyte amount",
+                    "score": 0.5425890259545131,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.5421177900260893,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045276",
+                    "name": "erythrocyte attribute",
+                    "score": 0.5409166289531115,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.5404182986301252,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004503",
+                    "name": "hematological measurement",
+                    "score": 0.5319507273080677,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.5277079390964378,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022223",
+                    "name": "metabolite ratio",
+                    "score": 0.5275534541214066,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021802",
+                    "name": "spermidine measurement",
+                    "score": 0.5174669294637119,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007984",
+                    "name": "platelet component distribution width",
+                    "score": 0.5157035690519102,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.5059398610015665,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.5035695720360471,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010114",
+                    "name": "citrate measurement",
+                    "score": 0.4827086476670482,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0003179",
+                    "name": "platelet quantity",
+                    "score": 0.46978863031295665,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001907",
+                    "name": "Thromboembolism",
+                    "score": 0.44547363284347874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045223",
+                    "name": "myeloid leukocyte count",
+                    "score": 0.44456934468120357,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045260",
+                    "name": "red blood cell density",
+                    "score": 0.44211678204379573,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.4421029370209582,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.4406150211179412,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006312",
+                    "name": "mitochondrial DNA measurement",
+                    "score": 0.43245152423929756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007629",
+                    "name": "hemoglobin A1 measurement",
+                    "score": 0.3538365767828601,
+                    "matched": false
+                },
+                {
+                    "disease_id": "GO_0050896",
+                    "name": "response to stimulus",
+                    "score": 0.3535778279550971,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008446",
+                    "name": "platelet-to-lymphocyte ratio",
+                    "score": 0.3531208210437425,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050078",
+                    "name": "blood metabolite level",
+                    "score": 0.3531208210437425,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050092",
+                    "name": "serum metabolite level",
+                    "score": 0.3531208210437425,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004571",
+                    "name": "butyrylcholinesterase measurement",
+                    "score": 0.3531208210437425,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041419",
+                    "name": "level of elongation factor 1-delta in blood serum",
+                    "score": 0.35306544095239256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006810",
+                    "name": "oleic acid measurement",
+                    "score": 0.3502138729074186,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0010046",
+                    "name": "fatty acid amount",
+                    "score": 0.3502138729074186,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008114",
+                    "name": "dynein light chain roadblock-type 1 measurement",
+                    "score": 0.32067091819754956,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0802726",
+                    "name": "malectin measurement",
+                    "score": 0.2468603698951252,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0802497",
+                    "name": "dynein light chain Tctex-type 3 measurement",
+                    "score": 0.2355518609791161,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007874",
+                    "name": "gut microbiome measurement",
+                    "score": 0.17755301439963306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006864",
+                    "name": "breastfeeding duration",
+                    "score": 0.17755301439963306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.10112000352922207,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003767",
+                    "name": "inflammatory bowel disease",
+                    "score": 0.09446153102528741,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.09349115344311186,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008903",
+                    "name": "lung cancer",
+                    "score": 0.07918336699458633,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000222",
+                    "name": "acute myeloid leukemia",
+                    "score": 0.07748857619889248,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.07653957726091877,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000637",
+                    "name": "osteosarcoma",
+                    "score": 0.07508630714344193,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012831",
+                    "name": "inflammatory bowel disease 13",
+                    "score": 0.0695179706661924,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012845",
+                    "name": "inflammatory bowel disease 19",
+                    "score": 0.0695179706661924,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054849",
+                    "name": "inflammatory bowel disease 29",
+                    "score": 0.06807660923292207,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_238569",
+                    "name": "Autosomal recessive early-onset inflammatory bowel disease",
+                    "score": 0.05818110862373918,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "27863252",
+                    "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                    "abstract": "",
+                    "year": "2016 Nov 17",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38064665",
+                    "title": "Genetic basis of pregnancy-associated decreased platelet counts and gestational thrombocytopenia.",
+                    "abstract": "",
+                    "year": "2024 Apr 11",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34662886",
+                    "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2021 Nov",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "38351177",
+                    "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                    "abstract": "",
+                    "year": "2024 Feb 13",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "platelet volume\nmean reticulocyte volume\nplatelet component distribution width\nhematological measurement",
+                "input_tokens": 536,
+                "output_tokens": 24
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.6593445875161124,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant articles**\n\nI need to find articles that discuss TRIM58 and mean platelet volume (MPV) or related hematological traits.\n\nScanning through the abstracts:\n- Most articles focus on TRIM58's role in cancer (lung cancer, renal cell carcinoma, hepatocellular carcinoma, breast cancer, medulloblastoma)\n- One article (PMID: 25241935) discusses \"Trim58 degrades Dynein and regulates terminal erythropoiesis\" - this is about red blood cell maturation, not platelet volume\n- One article (PMID: 24674592) mentions \"Genome-wide association studies for hematological traits in Chinese Sutai pigs\" - this is in pigs, not humans\n- Several articles mention TRIM58 in methylation studies related to various cancers\n- One article (PMID: 28966687) on Kawasaki disease mentions TRIM58 as a differentially expressed gene but in context of endothelial cell injury, not platelet volume\n\n**Step 2: Assess for direct evidence of TRIM58-MPV association**\n\nLooking specifically for human genetic studies linking TRIM58 variants to mean platelet volume:\n- No articles directly report TRIM58 variants associated with MPV in humans\n- The pig GWAS study (PMID: 24674592) is in animals, not humans\n- The erythropoiesis study (PMID: 25241935) involves red blood cells and dynein degradation, not platelets\n\n**Step 3: Assess for biological plausibility**\n\nThe erythropoiesis paper (PMID: 25241935) shows TRIM58 is an E3 ubiquitin ligase involved in terminal erythropoiesis. While this demonstrates TRIM58 has hematological functions, it specifically addresses red blood cell enucleation, not megakaryopoiesis or platelet production.\n\n**Step 4: Determine category**\n\n- **Established**: No human genetic studies showing TRIM58 variants cause MPV\n- **Existing**: No credible human studies reporting TRIM58 variation contributes to MPV\n- **Hypothesized**: TRIM58 is an E3 ubiquitin ligase with demonstrated roles in hematological processes (erythropoiesis), suggesting potential biological relevance to other blood cell traits, but no direct evidence for platelet volume\n- **Novel**: Most likely, as there is no demonstrated connection between TRIM58 and platelet volume in the literature\n\nThe biological evidence (TRIM58's role in hematological processes) is insufficient to establish even a hypothesized relationship without some connection to megakaryopoiesis or platelet biology.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No articles in the provided literature establish or suggest a direct relationship between TRIM58 and mean platelet volume. While TRIM58 is demonstrated to be an E3 ubiquitin ligase involved in terminal erythropoiesis (red blood cell maturation), this does not extend to platelet biology or megakaryopoiesis. The single hematological GWAS study (PMID: 24674592) was conducted in pigs, not humans, and does not specifically address MPV. The remaining articles focus on TRIM58's role in various cancers and other non-hematological contexts, with no mechanistic or genetic evidence linking TRIM58 to platelet volume regulation.</justification>\n  <pmids>\n    <pmid>25241935</pmid>\n    <pmid>24674592</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "34434284",
+            "39855744",
+            "33816562",
+            "36644609",
+            "25241935",
+            "27373520",
+            "36578908",
+            "35718959",
+            "28966687",
+            "24674592",
+            "37179169",
+            "39999933",
+            "36534449",
+            "32391956",
+            "41167638",
+            "25856432",
+            "32218699",
+            "31105813",
+            "36016582",
+            "30810905"
+        ]
+    }
+}

@@ -1,0 +1,463 @@
+{
+    "gene_name": "SF3B2",
+    "phenotype": "height",
+    "synonyms": [
+        "stature",
+        "body height",
+        "standing height",
+        "linear growth",
+        "tallness",
+        "vertical measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "34344887",
+            "title": "Haploinsufficiency of SF3B2 causes craniofacial microsomia.",
+            "pubdate": "2021 Aug 3",
+            "abstract": "Craniofacial microsomia (CFM) is the second most common congenital facial anomaly, yet its genetic etiology remains unknown. We perform whole-exome or genome sequencing of 146 kindreds with sporadic (n\u2009=\u2009138) or familial (n\u2009=\u20098) CFM, identifying a highly significant burden of loss of function variants in SF3B2 (P\u2009=\u20093.8 \u00d7 10-10), a component of the U2 small nuclear ribonucleoprotein complex, in probands. We describe twenty individuals from seven kindreds harboring de novo or transmitted haploinsufficient variants in SF3B2. Probands display mandibular hypoplasia, microtia, facial and preauricular tags, epibulbar dermoids, lateral oral clefts in addition to skeletal and cardiac abnormalities. Targeted morpholino knockdown of SF3B2 in Xenopus results in disruption of cranial neural crest precursor formation and subsequent craniofacial cartilage defects, supporting a link between spliceosome mutations and impaired neural crest development in congenital craniofacial disease. The results establish haploinsufficient variants in SF3B2 as the most prevalent genetic cause of CFM, explaining ~3% of sporadic and ~25% of familial cases."
+        },
+        {
+            "pmid": "39305124",
+            "title": "SF3B2 Haploinsufficiency Associated With Hirschprung Disease and Complex Cardiac Defect Without Craniofacial Microsomia.",
+            "pubdate": "2025 Feb",
+            "abstract": "Haploinsufficiency of SF3B2 is associated with craniofacial microsomia, characterized by mandibular hypoplasia and microtia, often with preauricular tags or pits, epibulbar dermoids, and cleft palate. In addition, extracraniofacial anomalies may be present, such as skeletal, cardiac renal, and abnormalities of the central nervous system. Variants have been either de novo or inherited, and both inter- and intrafamilial variability has been observed. Here we describe a patient referred for exome sequencing for a complex congenital heart defect and Hirschsprung disease found by exome sequencing to be heterozygous for a loss of function variant, c.945dup (p.Val316SerfsTer5), in SF3B2. This variant was inherited from a parent with an isolated cardiac defect. Interestingly, neither have the defining craniofacial features or other dysmorphisms. This report further illustrates the degree of phenotypic variability seen in SF3B2-related disease and expands the spectrum to include Hirschsprung disease."
+        },
+        {
+            "pmid": "37555391",
+            "title": "Clinical report and genetic analysis of a Chinese neonate with craniofacial microsomia caused by a splicing variant of the splicing factor 3b subunit 2 gene.",
+            "pubdate": "2023 Dec",
+            "abstract": "Craniofacial microsomia (CFM) is a common congenital malformation with unknown pathogenesis. Although few cases have been reported, it is suggested that variants of the SF3B2 gene may lead to CFM. We herein report the case of a neonate with CFM exhibiting rare features of airway obstruction."
+        },
+        {
+            "pmid": "33712605",
+            "title": "PGC1/PPAR drive cardiomyocyte maturation at single cell level via YAP1 and SF3B2.",
+            "pubdate": "2021 Mar 12",
+            "abstract": "Cardiomyocytes undergo significant structural and functional changes after birth, and these fundamental processes are essential for the heart to pump blood to the growing body. However, due to the challenges of isolating single postnatal/adult myocytes, how individual newborn cardiomyocytes acquire multiple aspects of the mature phenotype remains poorly understood. Here we implement large-particle sorting and analyze single myocytes from neonatal to adult hearts. Early myocytes exhibit wide-ranging transcriptomic and size heterogeneity that is maintained until adulthood with a continuous transcriptomic shift. Gene regulatory network analysis followed by mosaic gene deletion reveals that peroxisome proliferator-activated receptor coactivator-1 signaling, which is active in vivo but inactive in pluripotent stem cell-derived cardiomyocytes, mediates the shift. This signaling simultaneously regulates key aspects of cardiomyocyte maturation through previously unrecognized proteins, including YAP1 and SF3B2. Our study provides a single-cell roadmap of heterogeneous transitions coupled to cellular features and identifies a multifaceted regulator controlling cardiomyocyte maturation."
+        },
+        {
+            "pmid": "40681060",
+            "title": "In silico analysis identified potential interaction between glutathione and spliceosome in Nager Syndrome.",
+            "pubdate": "2025 Nov",
+            "abstract": "Nager syndrome (NS) is a rare congenital disorder characterized by craniofacial anomalies and preaxial limb defects. Its underlying pathogenic mechanisms remain poorly understood. Recent in vivo and in vitro studies have implicated increased reactive oxygen species (ROS) in NS pathogenesis. In this study, we focused on craniofacial development and employed network pharmacology and bioinformatics to investigate the potential pharmacological targets and mechanisms of glutathione (GSH), an antioxidant, in NS. We identified 139 intersecting targets between GSH and NS. Gene Ontology (GO) and Kyoto Encyclopedia of Genes and Genomes (KEGG) enrichment analyses revealed that GSH may influence RNA splicing pathways essential for craniofacial morphogenesis. Additionally, molecular docking using AutoDock Vina indicated potential hydrogen bonding and hydrophobic interactions between GSH and three spliceosomopathy-associated proteins (elongation Factor Tu GTP binding domain containing 2 (EFTUD2), splicing factor 3B subunit 2 (SF3B2) and eukaryotic translation initiation factor 4A3 (EIF4A3)). This study highlights possible molecular mechanisms by which GSH may ameliorate craniofacial abnormalities in NS and related craniofacial spliceosomonpathies, providing new directions for functional validation and therapeutic development."
+        },
+        {
+            "pmid": "35893124",
+            "title": "The Core Splicing Factors EFTUD2, SNRPB and TXNL4A Are Essential for Neural Crest and Craniofacial Development.",
+            "pubdate": "2022 Jul 8",
+            "abstract": "Mandibulofacial dysostosis (MFD) is a human congenital disorder characterized by hypoplastic neural-crest-derived craniofacial bones often associated with outer and middle ear defects. There is growing evidence that mutations in components of the spliceosome are a major cause for MFD. Genetic variants affecting the function of several core splicing factors, namely SF3B4, SF3B2, EFTUD2, SNRPB and TXNL4A, are responsible for MFD in five related but distinct syndromes known as Nager and Rodriguez syndromes (NRS), craniofacial microsomia (CFM), mandibulofacial dysostosis with microcephaly (MFDM), cerebro-costo-mandibular syndrome (CCMS) and Burn-McKeown syndrome (BMKS), respectively. Animal models of NRS and MFDM indicate that MFD results from an early depletion of neural crest progenitors through a mechanism that involves apoptosis. Here we characterize the knockdown phenotype of Eftud2, Snrpb and Txnl4a in Xenopus embryos at different stages of neural crest and craniofacial development. Our results point to defects in cranial neural crest cell formation as the likely culprit for MFD associated with EFTUD2, SNRPB and TXNL4A haploinsufficiency, and suggest a commonality in the etiology of these craniofacial spliceosomopathies."
+        },
+        {
+            "pmid": "40615115",
+            "title": "Haploinsufficiency of SF3B2 revealed by a craniofacial microsomia with atypical presentation: a case report.",
+            "pubdate": "2025 Oct",
+            "abstract": "Otomandibular syndrome is primarily characterised by craniofacial microsomia (CFM). Pathogenic loss-of-function variants of the SF3B2 gene, which encodes the U2 subunit of the spliceosome, can cause CFM through a haploinsufficiency mechanism. This study aims to present the clinical phenotype and maxillofacial management of a patient carrying a novel SF3B2 gene variant. We present the case of a patient with a heterozygous de novo pathogenic variant of the SF3B2 gene who presented with an otomandibular syndrome accompanied by progressive camptodactyly of the extremities, which had not been described previously. Particularly low maxillary and mandibular bone density was observed during bimaxillary osteotomy, necessitating adaptation of the surgical protocol. This case expands the phenotypic spectrum of anomalies associated with the SF3B2 gene by indicating potential subclinical acral and bone involvement. It also emphasises the importance of genetic analysis in complex craniofacial malformations."
+        },
+        {
+            "pmid": "36980839",
+            "title": "Reconstruction of a Comprehensive Interactome and Experimental Data Analysis of FRA10AC1 May Provide Insights into Its Biological Role in Health and Disease.",
+            "pubdate": "2023 Feb 24",
+            "abstract": "FRA10AC1, the causative gene for the manifestation of the FRA10A fragile site, encodes a well-conserved nuclear protein characterized as a non-core spliceosomal component. Pre-mRNA splicing perturbations have been linked with neurodevelopmental diseases. FRA10AC1 variants have been, recently, causally linked with severe neuropathological and growth retardation phenotypes. To further elucidate the participation of FRA10AC1 in spliceosomal multiprotein complexes and its involvement in neurological phenotypes related to splicing, we exploited protein-protein interaction experimental data and explored network information and information deduced from transcriptomics. We confirmed the direct interaction of FRA10AC1with ESS2, a non-core spliceosomal protein, mapped their interacting domains, and documented their tissue co-localization and physical interaction at the level of intracellular protein stoichiometries. Although FRA10AC1 and SF3B2, a major core spliceosomal protein, were shown to interact under in vitro conditions, the endogenous proteins failed to co-immunoprecipitate. A reconstruction of a comprehensive, strictly binary, protein-protein interaction network of FRA10AC1 revealed dense interconnectivity with many disease-associated spliceosomal components and several non-spliceosomal regulatory proteins. The topological neighborhood of FRA10AC1 depicts an interactome associated with multiple severe monogenic and multifactorial neurodevelopmental diseases mainly referring to spliceosomopathies. Our results suggest that FRA10AC1 involvement in pre-mRNA processing might be strengthened by interconnecting splicing with transcription and mRNA export, and they propose the broader role(s) of FRA10AC1 in cell pathophysiology."
+        },
+        {
+            "pmid": "40136557",
+            "title": "Detection of Genetic Variants in Thai Population by Trio-Based Whole-Genome Sequencing Study.",
+            "pubdate": "2025 Mar 17",
+            "abstract": "This trio-based whole-genome sequencing (WGS) study enhances the accuracy of variant detection by leveraging parental genotypes, which facilitates the identification of de novo mutations and population-specific variants. Nonetheless, the comprehensive genetic variation data of the Thai population remain limited, posing challenges to advancing personalized medicine and population-based screening strategies. We establish the genetic variation information of a healthy Thai population by analyzing the sequences of 40 trios, yielding 120 whole genomes (excluding offspring). The resulting dataset encompasses 20.2 million variants, including 1.1 million novel and 19.1 million known variants. Within this dataset, we identify 169 pathogenic variants, of which 56 are classified as rare and 87 are absent from the ClinVar database as of version 2023. These pathogenic variants, particularly the rare and de novo mutations, will likely be of significant interest for genetic association studies. Notably, one pathogenic variant linked to a de novo mutation is found in the SF3B2 gene, which is associated with craniofacial microsomia. With its innovative methodology and comprehensive dataset, our trio-based whole-genome sequencing study provides an invaluable representation of the genetic variations in the Thai population. These data provide a critical foundation for further analyses of the pathogenic variants related to human disease phenotypes in genetic association studies."
+        },
+        {
+            "pmid": "41260215",
+            "title": "Bi-allelic PRMT9 loss-of-function variants cause a syndromic form of intellectual disability.",
+            "pubdate": "2025 Dec 4",
+            "abstract": "Protein arginine methyltransferase 9 (PRMT9) is part of the PRMT family, and it is suspected to function in pathways relevant to neurodevelopment. It is thought to participate in alternative splicing through interactions with the splicing factor SF3B2 (SAP145). In this study, we report 26 families (35 individuals) with bi-allelic loss-of-function variants in PRMT9, implicating PRMT9 in an autosomal-recessive human disease. Individuals primarily present with a neurodevelopmental disorder characterized by global developmental delay, learning disabilities, mild to severe intellectual disability, autism spectrum disorder, epilepsy, and hypotonia. The mutation spectrum includes 26 different variants such as frameshifting indels, nonsense variants, missense variants, and two copy-number variants. Mapping of the disease-causing missense variants onto the crystal structure of PRMT9 revealed that several of the variants reside within the catalytically active module of PRMT9, likely impairing its methyltransferase activity and resulting in a loss of function. In skin fibroblasts derived from affected individuals, we observed reduced expression at the RNA and/or protein level and subsequent aberrant methylation activity. Moreover, transcriptomic analysis of fibroblasts from affected individuals indicated differential expression of genes related to intellectual disability, autism, and cilia, suggesting a role of PRMT9 during ciliogenesis. Under ciliogenesis conditions, the skin-derived fibroblasts exhibited anomalies in the length of primary cilia but normal amounts of cilia. In addition, a prmt9 knockout zebrafish model displayed abnormal social preference in adult animals. Altogether, our findings implicate bi-allelic PRMT9 loss-of-function variants as causal for neurodevelopmental disorders."
+        },
+        {
+            "pmid": "23955554",
+            "title": "Ethoxyquin prevents chemotherapy-induced neurotoxicity via Hsp90 modulation.",
+            "pubdate": "2013 Dec",
+            "abstract": "Peripheral neurotoxicity is a major dose-limiting side effect of many chemotherapeutic drugs. Currently there are no effective disease-modifying therapies for chemotherapy-induced peripheral neuropathies, but these side effects of chemotherapy are potentially ideal targets for development of neuroprotective therapies, because candidate drugs can be co- or preadministered before the injury to peripheral axons takes place."
+        },
+        {
+            "pmid": "41290606",
+            "title": "Cancer-associated snaR-A noncoding RNA interacts with core splicing machinery and disrupts processing of mRNA subpopulations.",
+            "pubdate": "2025 Nov 25",
+            "abstract": "Expansion of RNA polymerase III (Pol III) activity in cancer can activate the transcription of typically silent small RNA genes, including snaR-A (small NF90-associated RNA isoform A), a hominid-specific noncoding RNA that promotes cell proliferation through unclear mechanisms. Here, we show that snaR-A interacts with mRNA splicing factors, including the U2 small nuclear ribonucleoprotein (snRNP) subunit SF3B2, and localizes near subnuclear foci enriched in splicing machinery. Overexpression of snaR-A increases intron retention, a hallmark of inefficient splicing, whereas its depletion enhances splicing of mRNAs characterized by high U2 snRNP occupancy and nuclear speckle proximity. These improvements in splicing coincide with reduced cell proliferation, consistent with tumor-level patterns linking snaR-A to growth in primary cancers. Together, these findings identify snaR-A as a molecular antagonist of splicing and potential disease driver in cancer. We propose that snaR-A-related splicing perturbation may phenocopy splicing defects attributed to U2 snRNP mutations in cancer, eliciting an alternative, non-mutational mechanism of splicing dysregulation during tumorigenesis."
+        },
+        {
+            "pmid": "28622513",
+            "title": "Comprehensive and Integrative Genomic Characterization of Hepatocellular Carcinoma.",
+            "pubdate": "2017 Jun 15",
+            "abstract": "Liver cancer has the second highest worldwide cancer mortality rate and has limited therapeutic options. We analyzed 363 hepatocellular carcinoma (HCC) cases by whole-exome sequencing and DNA copy number analyses, and we analyzed 196 HCC cases by DNA methylation, RNA, miRNA, and proteomic expression also. DNA sequencing and mutation analysis identified significantly mutated genes, including LZTR1, EEF1A1, SF3B1, and SMARCA4. Significant alterations by mutation or downregulation by hypermethylation in genes likely to result in HCC metabolic reprogramming (ALB, APOB, and CPS1) were observed. Integrative molecular HCC subtyping incorporating unsupervised clustering of five data platforms identified three subtypes, one of which was associated with poorer prognosis in three HCC cohorts. Integrated analyses enabled development of a p53 target gene expression signature correlating with poor survival. Potential therapeutic targets for\u00a0which inhibitors exist include WNT signaling, MDM4, MET, VEGFA, MCL1, IDH1, TERT, and immune checkpoint proteins CTLA-4, PD-1, and PD-L1."
+        },
+        {
+            "pmid": "30041243",
+            "title": "Myelodysplastic Syndrome Updated.",
+            "pubdate": "2019",
+            "abstract": "This review highlights the main changes in the revised 2016 WHO Classification of Myeloid Neoplasms (published in 2017) that impact the diagnosis and management of patients with myelodysplastic syndrome (MDS). The revision was based on data accumulated since the 2008 WHO classification of MDS, much of which relates to new molecular genetic information about these neoplasms. The new information has led to some reorganization of the MDS disease categories, including a broadening of the subset of cases classified as MDS with ring sideroblasts, many of which have mutations in the spliceosome gene SF3B1. Other revisions have refined the definitions of some disease categories to improve disease risk stratification. The revised categories in the new classification ensure that MDS patients receive risk-adapted therapies based on the most recently available data."
+        },
+        {
+            "pmid": "37232015",
+            "title": "Progression in Myeloid Neoplasms: Beyond the Myeloblast.",
+            "pubdate": "2024",
+            "abstract": "Disease progression in myelodysplastic syndromes (MDS), myelodysplastic-myeloproliferative neoplasms (MDS/MPN), and myeloproliferative neoplasms (MPN), altogether referred to as myeloid neoplasms (MN), is a major source of mortality. Apart from transformation to acute myeloid leukemia, the clinical progression of MN is mostly due to the overgrowth of pre-existing hematopoiesis by the MN without an additional transforming event. Still, MN may evolve along other recurrent yet less well-known scenarios: (1) acquisition of MPN features in MDS or (2) MDS features in MPN, (3) progressive myelofibrosis (MF), (4) acquisition of chronic myelomonocytic leukemia (CMML)-like characteristics in MPN or MDS, (5) development of myeloid sarcoma (MS), (6) lymphoblastic (LB) transformation, (7) histiocytic/dendritic outgrowths. These MN-transformation types exhibit a propensity for extramedullary sites (e.g., skin, lymph nodes, liver), highlighting the importance of lesional biopsies in diagnosis. Gain of distinct mutations/mutational patterns seems to be causative or at least accompanying several of the above-mentioned scenarios. MDS developing MPN features often acquire MPN driver mutations (usually JAK2), and MF. Conversely, MPN gaining MDS features develop, e.g., ASXL1, IDH1/2, SF3B1, and/or SRSF2 mutations. Mutations of RAS-genes are often detected in CMML-like MPN progression. MS ex MN is characterized by complex karyotypes, FLT3 and/or NPM1 mutations, and often monoblastic phenotype. MN with LB transformation is associated with secondary genetic events linked to lineage reprogramming leading to the deregulation of ETV6, IKZF1, PAX5, PU.1, and RUNX1. Finally, the acquisition of MAPK-pathway gene mutations may shape MN toward histiocytic differentiation. Awareness of all these less well-known MN-progression types is important to guide optimal individual patient management."
+        },
+        {
+            "pmid": "38814537",
+            "title": "Treatment of Anemia in Lower-Risk Myelodysplastic Syndrome.",
+            "pubdate": "2024 Jun",
+            "abstract": "A majority of patients with lower-risk myelodysplastic syndrome (MDS) will present with or develop anemia. Anemia in MDS is associated with decreased quality of life and may correlate with decreased progression-free survival and overall survival. In this state of the art review we summarize current risk stratification approaches to identify lower-risk MDS (LR-MDS), the natural history of the disease, and meaningful clinical endpoints. The treatment landscape of LR-MDS with anemia is also rapidly evolving; we review the role of supportive care, erythropoietin stimulating agents, lenalidomide, luspatercept, hypomethylating agents (HMAs), and immunosuppressive therapy (IST) in the management of LR-MDS with anemia. In patients with deletion 5q (del5q) syndrome lenalidomide has both efficacy and durability of response. For patients without del5q who need treatment, the management approach is impacted by serum erythropoietin (EPO) level, SF3B1 mutation status, and ring sideroblast status. Given the data from the Phase III COMMANDS trial, we utilize luspatercept in those with SF3B1 mutation or ring sideroblasts that have an EPO level\u2009<\u2009500 U/L; in patients without an SF3B1 mutation or ring sideroblasts there is equipoise between luspatercept and use of an erythropoietin stimulating agent (ESA). For patients who have an EPO level\u2009\u2265\u2009500 U/L or have been previously treated there is not a clear standard of care. For those without previous luspatercept exposure it can be considered particularly if there is an SF3B1 mutation or the presence of ring sideroblasts. Other options include HMAs or IST; the Phase III IMERGE trial supports the efficacy of the telomerase inhibitor imetelstat in this setting and this may become a standard option in the future as well."
+        },
+        {
+            "pmid": "38668051",
+            "title": "Myelodysplastic Neoplasms (MDS): The Current and Future Treatment Landscape.",
+            "pubdate": "2024 Apr 3",
+            "abstract": "Myelodysplastic neoplasms (MDS) are a heterogenous clonal disorder of hemopoietic stem cells characterized by cytomorphologic dysplasia, ineffective hematopoiesis, peripheral cytopenias and risk of progression to acute myeloid leukemia (AML). Our understanding of this disease has continued to evolve over the last century. More recently, prognostication and treatment have been determined by cytogenetic and molecular data. Specific genetic abnormalities, such as deletion of the long arm of chromosome 5 (del(5q)), TP53 inactivation and SF3B1 mutation, are increasingly associated with disease phenotype and outcome, as reflected in the recently updated fifth edition of the World Health Organization Classification of Hematolymphoid Tumors (WHO5) and the International Consensus Classification 2022 (ICC 2022) classification systems. Treatment of lower-risk MDS is primarily symptom directed to ameliorate cytopenias. Higher-risk disease warrants disease-directed therapy at diagnosis; however, the only possible cure is an allogenic bone marrow transplant. Novel treatments aimed at rational molecular and cellular pathway targets have yielded a number of candidate drugs over recent years; however few new approvals have been granted. With ongoing research, we hope to increasingly offer our MDS patients tailored therapeutic approaches, ultimately decreasing morbidity and mortality."
+        },
+        {
+            "pmid": "33428785",
+            "title": "Myelodysplastic syndromes with ring sideroblasts (MDS-RS) and MDS/myeloproliferative neoplasm with RS and thrombocytosis (MDS/MPN-RS-T) - \"2021 update on diagnosis, risk-stratification, and management\".",
+            "pubdate": "2021 Mar 1",
+            "abstract": "Ring sideroblasts (RS) are erythroid precursors with abnormal perinuclear mitochondrial iron accumulation. Two myeloid neoplasms defined by the presence of RS, include myelodysplastic syndromes with RS (MDS-RS) and MDS/myeloproliferative neoplasm with RS and thrombocytosis (MDS/MPN-RS-T)."
+        },
+        {
+            "pmid": "33275756",
+            "title": "Genomics of myelodysplastic syndrome/myeloproliferative neoplasm overlap syndromes.",
+            "pubdate": "2020 Dec 4",
+            "abstract": "Myelodysplastic syndrome (MDS)/myeloproliferative neoplasm (MPN) overlap syndromes are uniquely classified neoplasms occurring in both children and adults. This category consists of 5 neoplastic subtypes: chronic myelomonocytic leukemia (CMML), juvenile myelomonocytic leukemia (JMML), BCR-ABL1-negative atypical chronic myeloid leukemia (aCML), MDS/MPN-ring sideroblasts and thrombocytosis (MDS/MPN-RS-T), and MDS/MPN-unclassifiable (U). Cytogenetic abnormalities and somatic copy number variations are uncommon; however, >90% patients harbor gene mutations. Although no single gene mutation is specific to a disease subtype, certain mutational signatures in the context of appropriate clinical and morphological features can be used to establish a diagnosis. In CMML, mutated coexpression of TET2 and SRSF2 results in clonal hematopoiesis skewed toward monocytosis, and the ensuing acquisition of driver mutations including ASXL1, NRAS, and CBL results in overt disease. MDS/MPN-RS-T demonstrates features of SF3B1-mutant MDS with ring sideroblasts (MDS-RS), with the development of thrombocytosis secondary to the acquisition of signaling mutations, most commonly JAK2V617F. JMML, the only pediatric entity, is a bona fide RASopathy, with germline and somatic mutations occurring in the oncogenic RAS pathway giving rise to disease. BCR-ABL1-negative aCML is characterized by dysplastic neutrophilia and is enriched in SETBP1 and ETNK1 mutations, whereas MDS/MPN-U is the least defined and lacks a characteristic mutational signature. Molecular profiling also provides prognostic information, with truncating ASXL1 mutations being universally detrimental and germline CBL mutations in JMML showing spontaneous regression. Sequencing information in certain cases can help identify potential targeted therapies (IDH1, IDH2, and splicing mutations) and should be a mainstay in the diagnosis and management of these neoplasms."
+        },
+        {
+            "pmid": "37568631",
+            "title": "Definitions, Biology, and Current Therapeutic Landscape of Myelodysplastic/Myeloproliferative Neoplasms.",
+            "pubdate": "2023 Jul 27",
+            "abstract": "Myelodysplastic/myeloproliferative neoplasms (MDS/MPN) are hematological disorders characterized by both proliferative and dysplastic features. According to the 2022 International Consensus Classification (ICC), MDS/MPN consists of clonal monocytosis of undetermined significance (CMUS), chronic myelomonocytic leukemia (CMML), atypical chronic myeloid leukemia (aCML), MDS/MPN with SF3B1 mutation (MDS/MPN-T-SF3B1), MDS/MPN with ring sideroblasts and thrombocytosis not otherwise specified (MDS/MPN-RS-T-NOS), and MDS/MPN-NOS. These disorders exhibit a diverse range of genetic alterations involving various transcription factors (e.g., RUNX1), signaling molecules (e.g., NRAS, JAK2), splicing factors (e.g., SF3B, SRSF2), and epigenetic regulators (e.g., TET2, ASXL1, DNMT3A), as well as specific cytogenetic abnormalities (e.g., 8 trisomies, 7 deletions/monosomies). Clinical studies exploring therapeutic options for higher-risk MDS/MPN overlap syndromes mostly involve hypomethylating agents, but other treatments such as lenalidomide and targeted agents such as JAK inhibitors and inhibitors targeting PARP, histone deacetylases, and the Ras pathway are under investigation. While these treatment modalities can provide partial disease control, allogeneic bone marrow transplantation (allo-BMT) is the only potentially curative option for patients. Important prognostic factors correlating with outcomes after allo-BMT include comorbidities, splenomegaly, karyotype alterations, and the bone marrow blasts percentage at the time of transplantation. Future research is imperative to optimizing therapeutic strategies and enhancing patient outcomes in MDS/MPN neoplasms. In this review, we summarize MDS/MPN diagnostic criteria, biology, and current and future treatment options, including bone marrow transplantation."
+        }
+    ],
+    "pubmed_pmids": [
+        "34344887",
+        "39305124",
+        "37555391",
+        "33712605",
+        "40681060",
+        "35893124",
+        "40615115",
+        "36980839",
+        "40136557",
+        "41260215",
+        "23955554",
+        "41290606",
+        "28622513",
+        "30041243",
+        "37232015",
+        "38814537",
+        "38668051",
+        "33428785",
+        "33275756",
+        "37568631"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically for evidence of a genetic association between SF3B2 and height.\n\n## Step-by-step analysis:\n\n**Reviewing all papers for height-related content:**\n\n1. Papers on SF3B2 and craniofacial microsomia (CFM): PMIDs 34344887, 39305124, 37555391, 40615115, 40136557\n   - These describe SF3B2 haploinsufficiency causing craniofacial and skeletal abnormalities\n   - Mention \"mandibular hypoplasia\" and skeletal defects, but do NOT specifically measure or discuss height/stature\n\n2. Papers on cardiomyocyte maturation: PMID 33712605\n   - Mentions SF3B2 in cardiomyocyte development but no height phenotype\n\n3. Papers on spliceosomal proteins and craniofacial development: PMIDs 40681060, 35893124\n   - Discuss SF3B2 in context of neural crest development and craniofacial anomalies, not height\n\n4. Papers on FRA10AC1 and spliceosomal interactions: PMID 36980839\n   - Mentions SF3B2 as a spliceosomal protein but no height association\n\n5. Papers on PRMT9 and neurodevelopment: PMID 41260215\n   - Mentions SF3B2 interaction but focuses on intellectual disability, not height\n\n6. Papers on cancer and splicing: PMIDs 41290606, 28622513\n   - Mention SF3B1 (not SF3B2) in cancer contexts; no height phenotype\n\n7. Papers on myelodysplastic syndromes: PMIDs 30041243, 37232015, 38814537, 38668051, 33428785, 33275756, 37568631\n   - Discuss SF3B1 mutations in hematologic malignancies; no height phenotype\n\n**Critical finding:** None of the papers in this list report any association between SF3B2 variants and height or stature. While several papers document SF3B2's role in craniofacial development and skeletal abnormalities (which could theoretically affect growth), there is no direct evidence linking SF3B2 to height as a phenotype.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence that variants or biological activity of SF3B2 influence height or stature. While multiple papers document SF3B2's role in craniofacial microsomia and skeletal abnormalities through spliceosomal dysfunction, none specifically measure or report height as an outcome. The papers on SF3B2 focus on craniofacial and neural crest development, cardiac maturation, and hematologic malignancies, but do not establish any genetic association with height. The mention of SF3B2 in skeletal contexts is limited to localized craniofacial defects rather than systemic growth or stature.</justification>\n  <pmids>\n    <pmid>34344887</pmid>\n    <pmid>39305124</pmid>\n    <pmid>37555391</pmid>\n    <pmid>40615115</pmid>\n    <pmid>35893124</pmid>\n    <pmid>40681060</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence that variants or biological activity of SF3B2 influence height or stature. While multiple papers document SF3B2's role in craniofacial microsomia and skeletal abnormalities through spliceosomal dysfunction, none specifically measure or report height as an outcome. The papers on SF3B2 focus on craniofacial and neural crest development, cardiac maturation, and hematologic malignancies, but do not establish any genetic association with height. The mention of SF3B2 in skeletal contexts is limited to localized craniofacial defects rather than systemic growth or stature.",
+        "pmids": [
+            "34344887",
+            "39305124",
+            "37555391",
+            "40615115",
+            "35893124",
+            "40681060"
+        ]
+    },
+    "api_response": {
+        "gene_name": "SF3B2",
+        "gene_aliases": [
+            "SAP145",
+            "SF3B145",
+            "CUS1",
+            "SF3B1"
+        ],
+        "phenotype": "height",
+        "synonyms": [
+            "stature",
+            "body height",
+            "standing height",
+            "linear growth",
+            "tallness",
+            "vertical measurement"
+        ],
+        "verdict": "Novel",
+        "justification": "The provided literature contains no evidence that variants or biological activity of SF3B2 influence height or stature. While multiple papers document SF3B2's role in craniofacial microsomia and skeletal abnormalities through spliceosomal dysfunction, none specifically measure or report height as an outcome. The papers on SF3B2 focus on craniofacial and neural crest development, cardiac maturation, and hematologic malignancies, but do not establish any genetic association with height. The mention of SF3B2 in skeletal contexts is limited to localized craniofacial defects rather than systemic growth or stature.",
+        "articles_found": 20,
+        "cited_articles": [
+            {
+                "pmid": "34344887",
+                "title": "Haploinsufficiency of SF3B2 causes craniofacial microsomia.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34344887/"
+            },
+            {
+                "pmid": "39305124",
+                "title": "SF3B2 Haploinsufficiency Associated With Hirschprung Disease and Complex Cardiac Defect Without Craniofacial Microsomia.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39305124/"
+            },
+            {
+                "pmid": "37555391",
+                "title": "Clinical report and genetic analysis of a Chinese neonate with craniofacial microsomia caused by a splicing variant of the splicing factor 3b subunit 2 gene.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37555391/"
+            },
+            {
+                "pmid": "40615115",
+                "title": "Haploinsufficiency of SF3B2 revealed by a craniofacial microsomia with atypical presentation: a case report.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40615115/"
+            },
+            {
+                "pmid": "35893124",
+                "title": "The Core Splicing Factors EFTUD2, SNRPB and TXNL4A Are Essential for Neural Crest and Craniofacial Development.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35893124/"
+            },
+            {
+                "pmid": "40681060",
+                "title": "In silico analysis identified potential interaction between glutathione and spliceosome in Nager Syndrome.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40681060/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "38116116",
+                "title": "Analysis across Taiwan Biobank, Biobank Japan, and UK Biobank identifies hundreds of novel loci for 36 quantitative traits.",
+                "abstract": "",
+                "year": "2023 Dec 13",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.014675000000000002,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.00148,
+                "total_cost": 0.00242
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.00791,
+                "output_cost": 0.004025,
+                "total_cost": 0.011935000000000001
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000295,
+                "output_cost": 2.5e-05,
+                "total_cost": 0.00032
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000087365",
+            "traits_count": 24,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_SF3B2_height.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0015397",
+                    "name": "craniofacial microsomia",
+                    "score": 0.6582575692309466,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.3339113594341474,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.2998720837567904,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.2867574197949896,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.2242131562555422,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.19216841483329927,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.1904505295634818,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.15520268948664398,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.12990076706475556,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010972",
+                    "name": "blood phosphate measurement",
+                    "score": 0.11085729611778605,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.10891911820863334,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000685",
+                    "name": "rheumatoid arthritis",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001066",
+                    "name": "experimental autoimmune encephalomyelitis",
+                    "score": 0.06966580260806629,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004458",
+                    "name": "C-reactive protein measurement",
+                    "score": 0.06366076441611224,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001370",
+                    "name": "Rheumatoid arthritis",
+                    "score": 0.05731197999880565,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.05617613791207468,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022295",
+                    "name": "phospholipids in medium HDL measurement ",
+                    "score": 0.052743641815861865,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020946",
+                    "name": "phospholipids:total lipids ratio",
+                    "score": 0.052728811698171535,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004531",
+                    "name": "urate measurement",
+                    "score": 0.052610828327923874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.05201479806017737,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.05111933595215574,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005680",
+                    "name": "omega-6 polyunsaturated fatty acid measurement",
+                    "score": 0.05035958744281139,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.05035958744281139,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "38116116",
+                    "title": "Analysis across Taiwan Biobank, Biobank Japan, and UK Biobank identifies hundreds of novel loci for 36 quantitative traits.",
+                    "abstract": "",
+                    "year": "2023 Dec 13",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body height",
+                "input_tokens": 295,
+                "output_tokens": 5
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.3339113594341474,
+        "raw_response": "Let me analyze the provided literature systematically for evidence of a genetic association between SF3B2 and height.\n\n## Step-by-step analysis:\n\n**Reviewing all papers for height-related content:**\n\n1. Papers on SF3B2 and craniofacial microsomia (CFM): PMIDs 34344887, 39305124, 37555391, 40615115, 40136557\n   - These describe SF3B2 haploinsufficiency causing craniofacial and skeletal abnormalities\n   - Mention \"mandibular hypoplasia\" and skeletal defects, but do NOT specifically measure or discuss height/stature\n\n2. Papers on cardiomyocyte maturation: PMID 33712605\n   - Mentions SF3B2 in cardiomyocyte development but no height phenotype\n\n3. Papers on spliceosomal proteins and craniofacial development: PMIDs 40681060, 35893124\n   - Discuss SF3B2 in context of neural crest development and craniofacial anomalies, not height\n\n4. Papers on FRA10AC1 and spliceosomal interactions: PMID 36980839\n   - Mentions SF3B2 as a spliceosomal protein but no height association\n\n5. Papers on PRMT9 and neurodevelopment: PMID 41260215\n   - Mentions SF3B2 interaction but focuses on intellectual disability, not height\n\n6. Papers on cancer and splicing: PMIDs 41290606, 28622513\n   - Mention SF3B1 (not SF3B2) in cancer contexts; no height phenotype\n\n7. Papers on myelodysplastic syndromes: PMIDs 30041243, 37232015, 38814537, 38668051, 33428785, 33275756, 37568631\n   - Discuss SF3B1 mutations in hematologic malignancies; no height phenotype\n\n**Critical finding:** None of the papers in this list report any association between SF3B2 variants and height or stature. While several papers document SF3B2's role in craniofacial development and skeletal abnormalities (which could theoretically affect growth), there is no direct evidence linking SF3B2 to height as a phenotype.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>The provided literature contains no evidence that variants or biological activity of SF3B2 influence height or stature. While multiple papers document SF3B2's role in craniofacial microsomia and skeletal abnormalities through spliceosomal dysfunction, none specifically measure or report height as an outcome. The papers on SF3B2 focus on craniofacial and neural crest development, cardiac maturation, and hematologic malignancies, but do not establish any genetic association with height. The mention of SF3B2 in skeletal contexts is limited to localized craniofacial defects rather than systemic growth or stature.</justification>\n  <pmids>\n    <pmid>34344887</pmid>\n    <pmid>39305124</pmid>\n    <pmid>37555391</pmid>\n    <pmid>40615115</pmid>\n    <pmid>35893124</pmid>\n    <pmid>40681060</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "34344887",
+            "39305124",
+            "37555391",
+            "33712605",
+            "40681060",
+            "35893124",
+            "40615115",
+            "36980839",
+            "40136557",
+            "41260215",
+            "23955554",
+            "41290606",
+            "28622513",
+            "30041243",
+            "37232015",
+            "38814537",
+            "38668051",
+            "33428785",
+            "33275756",
+            "37568631"
+        ]
+    }
+}

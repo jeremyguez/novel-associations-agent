@@ -1,0 +1,596 @@
+{
+    "gene_name": "CRISPLD1",
+    "phenotype": "height",
+    "synonyms": [
+        "Stature",
+        "Body height",
+        "Standing height",
+        "Linear growth",
+        "Tallness",
+        "Vertical measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "35052358",
+            "title": "Haplotype-Based Single-Step GWAS for Yearling Temperament in American Angus Cattle.",
+            "pubdate": "2021 Dec 22",
+            "abstract": "Behavior is a complex trait and, therefore, understanding its genetic architecture is paramount for the development of effective breeding strategies. The objective of this study was to perform traditional and weighted single-step genome-wide association studies (ssGWAS and WssGWAS, respectively) for yearling temperament (YT) in North American Angus cattle using haplotypes. Approximately 266 K YT records and 70 K animals genotyped using a 50 K single nucleotide polymorphisms (SNP) panel were used. Linkage disequilibrium thresholds (LD) of 0.15, 0.50, and 0.80 were used to create the haploblocks, and the inclusion of non-LD-clustered SNPs (NCSNP) with the haplotypes in the genomic models was also evaluated. WssGWAS did not perform better than ssGWAS. Cattle YT was found to be a highly polygenic trait, with genes and quantitative trait loci (QTL) broadly distributed across the whole genome. Association studies using LD-based haplotypes should include NCSNPs and different LD thresholds to increase the likelihood of finding the relevant genomic regions affecting the trait of interest. The main candidate genes identified, i.e., ATXN10, ADAM10, VAX2, ATP6V1B1, CRISPLD1, CAPRIN1, FA2H, SPEF2, PLXNA1, and CACNA2D3, are involved in important biological processes and metabolic pathways related to behavioral traits, social interactions, and aggressiveness in cattle. Future studies should further investigate the role of these candidate genes."
+        },
+        {
+            "pmid": "32146539",
+            "title": "CRISPLD1: a novel conserved target in the transition to human heart failure.",
+            "pubdate": "2020 Mar 7",
+            "abstract": "Heart failure is a major health problem worldwide with a significant morbidity and mortality rate. Although studied extensively in animal models, data from patients at the compensated disease stage are lacking. We sampled myocardium biopsies from aortic stenosis patients with compensated hypertrophy and moderate heart failure and used transcriptomics to study the transition to failure. Sequencing and comparative analysis of analogous samples of mice with transverse aortic constriction identified 25 candidate genes with similar regulation in response to pressure overload, reflecting highly conserved molecular processes. The gene cysteine-rich secretory protein LCCL domain containing 1 (CRISPLD1) is upregulated in the transition to failure in human and mouse and its function is unknown. Homology to ion channel regulatory toxins suggests a role in Ca2+ cycling. CRISPR/Cas9-mediated loss-of-function leads to dysregulated Ca2+ handling in human-induced pluripotent stem cell-derived cardiomyocytes. The downregulation of prohypertrophic, proapoptotic and Ca2+-signaling pathways upon CRISPLD1-KO and its upregulation in the transition to failure implicates a contribution to adverse remodeling. These findings provide new pathophysiological data on Ca2+ regulation in the transition to failure and novel candidate genes with promising potential for therapeutic interventions."
+        },
+        {
+            "pmid": "32378701",
+            "title": "The functions of CAP superfamily proteins in mammalian fertility and disease.",
+            "pubdate": "2020 Sep 1",
+            "abstract": "Members of the cysteine-rich secretory proteins (CRISPS), antigen 5 (Ag5) and pathogenesis-related 1 (Pr-1) (CAP) superfamily of proteins are found across the bacterial, fungal, plant and animal kingdoms. Although many CAP superfamily proteins remain poorly characterized, over the past decade evidence has accumulated, which provides insights into the functional roles of these proteins in various processes, including fertilization, immune defence and subversion, pathogen virulence, venom toxicology and cancer biology."
+        },
+        {
+            "pmid": "34285551",
+            "title": "Identification of Underlying Hub Genes Associated with Hypertrophic Cardiomyopathy by Integrated Bioinformatics Analysis.",
+            "pubdate": "2021",
+            "abstract": "Considered as one of the major reasons of sudden cardiac death, hypertrophic cardiomyopathy (HCM) is a common inherited cardiovascular disease. However, effective treatment for HCM is still lacking. Identification of hub gene may be a powerful tool for discovering potential therapeutic targets and candidate biomarkers."
+        },
+        {
+            "pmid": "36467340",
+            "title": "Bioinformatic analysis of potential biomarkers and mechanisms of immune infiltration in mitral regurgitation complicated by atrial fibrillation.",
+            "pubdate": "2022 Nov",
+            "abstract": "Mitral regurgitation (MR) is one of the most prevalent valvular diseases. Degenerated MR-induced volume overload leads to left atrial enlargement and eventually, atrial fibrillation (AF). AF has a negative effect on patient prognosis despite recent advances in minimal invasive transcatheter devices for valve surgery. However, more effective strategies aimed at precisely treating from pathophysiology and genetic perspective are scarce."
+        },
+        {
+            "pmid": "40900789",
+            "title": "Spatial gene expression profiling identifies prognostic features of residual tumors after neoadjuvant chemotherapy in triple-negative breast cancer.",
+            "pubdate": "2025",
+            "abstract": "The standard treatment for early-stage triple-negative breast cancer (TNBC) is neoadjuvant chemotherapy (NAC) followed by surgery, but patients with residual disease have worse outcomes. We investigated genetic alterations related to recurrence using spatial transcriptomic analyses of residual tumors from patients who had and had not relapsed after NAC for early-stage TNBC."
+        },
+        {
+            "pmid": "18824526",
+            "title": "The CAP superfamily: cysteine-rich secretory proteins, antigen 5, and pathogenesis-related 1 proteins--roles in reproduction, cancer, and immune defense.",
+            "pubdate": "2008 Dec",
+            "abstract": "The cysteine-rich secretory proteins, antigen 5, and pathogenesis-related 1 proteins (CAP) superfamily members are found in a remarkable range of organisms spanning each of the animal kingdoms. Within humans and mice, there are 31 and 33 individual family members, respectively, and although many are poorly characterized, the majority show a notable expression bias to the reproductive tract and immune tissues or are deregulated in cancers. CAP superfamily proteins are most often secreted and have an extracellular endocrine or paracrine function and are involved in processes including the regulation of extracellular matrix and branching morphogenesis, potentially as either proteases or protease inhibitors; in ion channel regulation in fertility; as tumor suppressor or prooncogenic genes in tissues including the prostate; and in cell-cell adhesion during fertilization. This review describes mammalian CAP superfamily gene expression profiles, phylogenetic relationships, protein structural properties, and biological functions, and it draws into focus their potential role in health and disease. The nine subfamilies of the mammalian CAP superfamily include: the human glioma pathogenesis-related 1 (GLIPR1), Golgi associated pathogenesis related-1 (GAPR1) proteins, peptidase inhibitor 15 (PI15), peptidase inhibitor 16 (PI16), cysteine-rich secretory proteins (CRISPs), CRISP LCCL domain containing 1 (CRISPLD1), CRISP LCCL domain containing 2 (CRISPLD2), mannose receptor like and the R3H domain containing like proteins. We conclude that overall protein structural conservation within the CAP superfamily results in fundamentally similar functions for the CAP domain in all members, yet the diversity outside of this core region dramatically alters target specificity and, therefore, the biological consequences."
+        },
+        {
+            "pmid": "30096456",
+            "title": "CRISPLD1 rs12115090 polymorphisms alters antiplatelet potency of clopidogrel in coronary artery disease patients in Chinese Han.",
+            "pubdate": "2018 Dec 15",
+            "abstract": "Dual antiplatelet therapy (DAPT) with aspirin and clopidogrel is a recommended treatment for coronary artery disease (CAD) patients undergoing percutaneous coronary intervention (PCI) to reduce the rate of ischemic events and stent thrombosis. However, high on-treatment platelet reactivity (HTPR) during clopidogrel therapy for some patients may lead to outcome failure and occurrence of cardiovascular events. Amounts of studies have proved that genetic factors may contribute to HTPR. In our study, we explored the predictive value of 10 single nucleotide polymorphisms (SNPs) in 8 genes indicated by exome sequencing with clopidogrel efficacy."
+        },
+        {
+            "pmid": "31262291",
+            "title": "MicroRNA-374a, -4680, and -133b suppress cell proliferation through the regulation of genes associated with human cleft palate in cultured human palate cells.",
+            "pubdate": "2019 Jul 1",
+            "abstract": "Cleft palate (CP) is the second most common congenital birth defect; however, the relationship between CP-associated genes and epigenetic regulation remains largely unknown. In this study, we investigated the contribution of microRNAs (miRNAs) to cell proliferation and regulation of genes involved in CP development."
+        },
+        {
+            "pmid": "36595458",
+            "title": "Concurrent de novo ZFHX4 variant and 16q24.1 deletion in a patient with orofacial clefting; a potential role of ZFHX4 and USP10.",
+            "pubdate": "2023 Apr",
+            "abstract": "A girl with a unilateral cleft lip, alveolus and palate, tooth agenesis, and mild dysmorphic features, without a specific underlying syndrome diagnosis, was genotypically characterized and phenotypically described. Cleft gene panel analysis, single-nucleotide polymorphism (SNP) array, whole genome sequencing (WGS), whole exome sequencing, and quantitative PCR (Q-PCR) analysis were used as diagnostic tests. SNP array revealed a maternal deletion at 16q24.1, encompassing the cleft candidate gene USP10. WES revealed an additional de novo Loss-of-Function variant (p.(Asn838fs)) in the Zinc-Finger-Homeobox-4 (ZFHX4) gene. Q-PCR was performed to explore the effect of the ZFHX4 variant and the deletion in 16q24.1. The mRNA expression of a selection of putative target genes involved in orofacial clefting showed a lowered expression of USP10 (52%), CRISPLD2 (31%), and CRISPLD1 (1%) compared to the control. IRF6 showed no difference in gene expression. This case supports ZFHX4 as a novel cleft gene and suggests USP10 may contribute to the etiology of orofacial clefts in humans."
+        },
+        {
+            "pmid": "19552621",
+            "title": "A novel application for Cocoacrisp protein as a biomarker for experimental pulmonary fibrosis.",
+            "pubdate": "2009 Sep",
+            "abstract": "Pulmonary fibrosis is a debilitating disease affecting up to 2 million people worldwide, with a median survival rate of only 3 years after diagnosis. The aim of this study was to evaluate a potential protein biomarker (Cocoacrisp, CC) to identify the onset of pulmonary fibrosis. A model of fibrosis was induced via intratracheal instillation of bleomycin, and samples were collected during the early phase of the disease. Immunohistochemical identification of CC was carried out in lung tissue from the bleomycin model. Quantification by image analysis showed CC levels were doubled (p <0.0003), after a single bleomycin dose, but not after double instillation. Microscopic analysis revealed that CC signal was primarily detected on the alveolar surface. The secretion of the novel protein CC during the early stages of bleomycin-induced injury may have the potential to be utilized as a clinical biomarker for the early stages of fibrosis, particularly as it may be detectable in bronchoalveolar lavage fluid."
+        }
+    ],
+    "pubmed_pmids": [
+        "35052358",
+        "32146539",
+        "32378701",
+        "34285551",
+        "36467340",
+        "40900789",
+        "18824526",
+        "30096456",
+        "31262291",
+        "36595458",
+        "19552621"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically for evidence of a genetic association between CRISPLD1 and Height.\n\n**Step 1: Identify relevant papers**\n\nScanning through the abstracts:\n- PMID 35052358: Mentions CRISPLD1 as a candidate gene for yearling temperament in cattle (animal model, not height-related)\n- PMID 32146539: CRISPLD1 in heart failure transition (cardiac disease, not height)\n- PMID 32378701: CAP superfamily proteins in fertility and disease (general review, no height association)\n- PMID 34285551: Hub genes in hypertrophic cardiomyopathy (cardiac disease, not height)\n- PMID 36467340: Mitral regurgitation and atrial fibrillation (cardiac disease, not height)\n- PMID 40900789: Triple-negative breast cancer (oncology, not height)\n- PMID 18824526: CAP superfamily review including CRISPLD1 (general protein function review, no height)\n- PMID 30096456: CRISPLD1 polymorphism in clopidogrel efficacy (pharmacogenetics, not height)\n- PMID 31262291: MicroRNAs in cleft palate (developmental disorder, not height)\n- PMID 36595458: CRISPLD1 expression in orofacial clefting (developmental disorder, not height)\n- PMID 19552621: Cocoacrisp (CRISPLD1 alias) as biomarker in pulmonary fibrosis (respiratory disease, not height)\n\n**Step 2: Assess for height-related evidence**\n\nNone of the papers discuss height as a phenotype or trait. The papers cover:\n- Behavioral traits in cattle\n- Cardiac disease\n- Cleft palate/orofacial clefting\n- Pulmonary fibrosis\n- Breast cancer\n- Pharmacogenetics\n\nThere is no mention of height, stature, growth, or any height-related phenotype in any of the abstracts.\n\n**Step 3: Determine category**\n\nSince there is no evidence whatsoever\u2014neither direct genetic association studies in humans, nor mechanistic/biological evidence linking CRISPLD1 to height regulation\u2014this falls into the **Novel** category.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided literature discusses any association between CRISPLD1 and height. The papers address CRISPLD1's roles in cardiac disease, behavioral traits in cattle, cleft palate development, pulmonary fibrosis, and pharmacogenetics, but none examine height as a phenotype or trait. There is no evidence\u2014genetic, mechanistic, or biological\u2014supporting a relationship between CRISPLD1 variation and human height. The gene and phenotype are not meaningfully connected in the available literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided literature discusses any association between CRISPLD1 and height. The papers address CRISPLD1's roles in cardiac disease, behavioral traits in cattle, cleft palate development, pulmonary fibrosis, and pharmacogenetics, but none examine height as a phenotype or trait. There is no evidence\u2014genetic, mechanistic, or biological\u2014supporting a relationship between CRISPLD1 variation and human height. The gene and phenotype are not meaningfully connected in the available literature.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "CRISPLD1",
+        "gene_aliases": [
+            "COCOACRISP",
+            "DKFZP762F133",
+            "LCRISP1"
+        ],
+        "phenotype": "height",
+        "synonyms": [
+            "Stature",
+            "Body height",
+            "Standing height",
+            "Linear growth",
+            "Tallness",
+            "Vertical measurement"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided literature discusses any association between CRISPLD1 and height. The papers address CRISPLD1's roles in cardiac disease, behavioral traits in cattle, cleft palate development, pulmonary fibrosis, and pharmacogenetics, but none examine height as a phenotype or trait. There is no evidence\u2014genetic, mechanistic, or biological\u2014supporting a relationship between CRISPLD1 variation and human height. The gene and phenotype are not meaningfully connected in the available literature.",
+        "articles_found": 11,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "34662886",
+                "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                "abstract": "",
+                "year": "2021 Nov",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "36224396",
+                "title": "A saturated map of common genetic variants associated with human height.",
+                "abstract": "",
+                "year": "2022 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39134668",
+                "title": "A Genomics England haplotype reference panel and imputation of UK Biobank.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38116116",
+                "title": "Analysis across Taiwan Biobank, Biobank Japan, and UK Biobank identifies hundreds of novel loci for 36 quantitative traits.",
+                "abstract": "",
+                "year": "2023 Dec 13",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "35399580",
+                "title": "Ancestral diversity improves discovery and fine-mapping of genetic loci for anthropometric traits-The Hispanic/Latino Anthropometry Consortium.",
+                "abstract": "",
+                "year": "2022 Apr 14",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36653562",
+                "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                "abstract": "",
+                "year": "2023 Jan",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37106081",
+                "title": "Participation bias in the UK Biobank distorts genetic associations and downstream analyses.",
+                "abstract": "",
+                "year": "2023 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.010002,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.0015400000000000001,
+                "total_cost": 0.00248
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.003505,
+                "output_cost": 0.00347,
+                "total_cost": 0.006975
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000447,
+                "output_cost": 0.0001,
+                "total_cost": 0.0005470000000000001
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000121005",
+            "traits_count": 46,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_CRISPLD1_Height.txt",
+            "traits": [
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.6445760576931836,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.5422243773101187,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.47705105446827095,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009805",
+                    "name": "whole body water mass",
+                    "score": 0.4508483896332432,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.4506797540716776,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005178",
+                    "name": "osteoarthritis",
+                    "score": 0.43910193486794813,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004685",
+                    "name": "hip geometry",
+                    "score": 0.4250398455720784,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.4071817132544433,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045231",
+                    "name": "height growth attribute",
+                    "score": 0.4005082551481529,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0005763",
+                    "name": "pulse pressure measurement",
+                    "score": 0.384717503978796,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007789",
+                    "name": "BMI-adjusted waist circumference",
+                    "score": 0.3784660656104802,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.37476593216287357,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004980",
+                    "name": "appendicular lean mass",
+                    "score": 0.360541169524719,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.35241859331248154,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_2050078",
+                    "name": "blood metabolite level",
+                    "score": 0.34565131832595775,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004346",
+                    "name": "neuroimaging measurement",
+                    "score": 0.3271884654518777,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0802288",
+                    "name": "armadillo repeat-containing protein 5 measurement",
+                    "score": 0.32215255592791947,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006941",
+                    "name": "grip strength measurement",
+                    "score": 0.3209966259394611,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.31845374297705475,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000400",
+                    "name": "diabetes mellitus",
+                    "score": 0.3145709465246171,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008039",
+                    "name": "BMI-adjusted hip circumference",
+                    "score": 0.29967956157929254,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005921",
+                    "name": "FEV change measurement",
+                    "score": 0.29461372161394456,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006945",
+                    "name": "diastolic blood pressure change measurement",
+                    "score": 0.27817817778024273,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041446",
+                    "name": "level of eukaryotic translation initiation factor 3 subunit B in blood serum",
+                    "score": 0.27521724127918756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003784",
+                    "name": "chromosome, telomeric region length",
+                    "score": 0.27253849253779766,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007777",
+                    "name": "base metabolic rate measurement",
+                    "score": 0.24786666857239262,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.23154489989466023,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.23154489989466023,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006939",
+                    "name": "cup-to-disc ratio measurement",
+                    "score": 0.2228544431263066,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041572",
+                    "name": "level of protein FEV in blood serum",
+                    "score": 0.18749322036947427,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.16440809212495763,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0002590",
+                    "name": "Paralytic ileus",
+                    "score": 0.14086842627771878,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.13201681001073487,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002342",
+                    "name": "chondromalacia",
+                    "score": 0.12829105461238546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050146",
+                    "name": "platelet-derived growth factor C  level",
+                    "score": 0.12829105461238546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009681",
+                    "name": "post term pregnancy",
+                    "score": 0.12617897820487023,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044801",
+                    "name": "level of neurexin-2-beta in blood serum",
+                    "score": 0.12435114262197035,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009595",
+                    "name": "guilt measurement",
+                    "score": 0.11388819410653757,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004329",
+                    "name": "alcohol drinking",
+                    "score": 0.11388819410653757,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0800672",
+                    "name": "fibrinopeptide A measurement",
+                    "score": 0.11371990947856285,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041130",
+                    "name": "level of DNA-directed RNA polymerase III subunit RPC9 in blood serum",
+                    "score": 0.10693954015660842,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007814",
+                    "name": "refractive error measurement",
+                    "score": 0.09990787630794655,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100096",
+                    "name": "COVID-19",
+                    "score": 0.09035724505934503,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000694",
+                    "name": "severe acute respiratory syndrome",
+                    "score": 0.09035724505934503,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002471",
+                    "name": "bursitis",
+                    "score": 0.05837925152378995,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0010482",
+                    "name": "body fat mass",
+                    "score": 0.053020740993901326,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "34662886",
+                    "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2021 Nov",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "36224396",
+                    "title": "A saturated map of common genetic variants associated with human height.",
+                    "abstract": "",
+                    "year": "2022 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39134668",
+                    "title": "A Genomics England haplotype reference panel and imputation of UK Biobank.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38116116",
+                    "title": "Analysis across Taiwan Biobank, Biobank Japan, and UK Biobank identifies hundreds of novel loci for 36 quantitative traits.",
+                    "abstract": "",
+                    "year": "2023 Dec 13",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "35399580",
+                    "title": "Ancestral diversity improves discovery and fine-mapping of genetic loci for anthropometric traits-The Hispanic/Latino Anthropometry Consortium.",
+                    "abstract": "",
+                    "year": "2022 Apr 14",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36653562",
+                    "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                    "abstract": "",
+                    "year": "2023 Jan",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37106081",
+                    "title": "Participation bias in the UK Biobank distorts genetic associations and downstream analyses.",
+                    "abstract": "",
+                    "year": "2023 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body height\nsitting height measurement\nheight growth attribute\nbody weight\nbody mass index",
+                "input_tokens": 447,
+                "output_tokens": 20
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.6445760576931836,
+        "raw_response": "Let me analyze the provided literature systematically for evidence of a genetic association between CRISPLD1 and Height.\n\n**Step 1: Identify relevant papers**\n\nScanning through the abstracts:\n- PMID 35052358: Mentions CRISPLD1 as a candidate gene for yearling temperament in cattle (animal model, not height-related)\n- PMID 32146539: CRISPLD1 in heart failure transition (cardiac disease, not height)\n- PMID 32378701: CAP superfamily proteins in fertility and disease (general review, no height association)\n- PMID 34285551: Hub genes in hypertrophic cardiomyopathy (cardiac disease, not height)\n- PMID 36467340: Mitral regurgitation and atrial fibrillation (cardiac disease, not height)\n- PMID 40900789: Triple-negative breast cancer (oncology, not height)\n- PMID 18824526: CAP superfamily review including CRISPLD1 (general protein function review, no height)\n- PMID 30096456: CRISPLD1 polymorphism in clopidogrel efficacy (pharmacogenetics, not height)\n- PMID 31262291: MicroRNAs in cleft palate (developmental disorder, not height)\n- PMID 36595458: CRISPLD1 expression in orofacial clefting (developmental disorder, not height)\n- PMID 19552621: Cocoacrisp (CRISPLD1 alias) as biomarker in pulmonary fibrosis (respiratory disease, not height)\n\n**Step 2: Assess for height-related evidence**\n\nNone of the papers discuss height as a phenotype or trait. The papers cover:\n- Behavioral traits in cattle\n- Cardiac disease\n- Cleft palate/orofacial clefting\n- Pulmonary fibrosis\n- Breast cancer\n- Pharmacogenetics\n\nThere is no mention of height, stature, growth, or any height-related phenotype in any of the abstracts.\n\n**Step 3: Determine category**\n\nSince there is no evidence whatsoever\u2014neither direct genetic association studies in humans, nor mechanistic/biological evidence linking CRISPLD1 to height regulation\u2014this falls into the **Novel** category.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided literature discusses any association between CRISPLD1 and height. The papers address CRISPLD1's roles in cardiac disease, behavioral traits in cattle, cleft palate development, pulmonary fibrosis, and pharmacogenetics, but none examine height as a phenotype or trait. There is no evidence\u2014genetic, mechanistic, or biological\u2014supporting a relationship between CRISPLD1 variation and human height. The gene and phenotype are not meaningfully connected in the available literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "35052358",
+            "32146539",
+            "32378701",
+            "34285551",
+            "36467340",
+            "40900789",
+            "18824526",
+            "30096456",
+            "31262291",
+            "36595458",
+            "19552621"
+        ]
+    }
+}

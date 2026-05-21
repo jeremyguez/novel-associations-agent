@@ -1,0 +1,430 @@
+{
+    "gene_name": "OSBP",
+    "phenotype": "high density lipoprotein",
+    "synonyms": [
+        "HDL",
+        "HDL cholesterol",
+        "high-density lipoprotein cholesterol",
+        "HDL-C",
+        "alpha-lipoprotein",
+        "good cholesterol"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "23684760",
+            "title": "Biological functions of sphingomyelins.",
+            "pubdate": "2013 Oct",
+            "abstract": "Sphingomyelin (SM) is a dominant sphingolipid in membranes of mammalian cells and this lipid class is specifically enriched in the plasma membrane, the endocytic recycling compartment, and the trans Golgi network. The distribution of SM and cholesterol among cellular compartments correlate. Sphingolipids have extensive hydrogen-bonding capabilities which together with their saturated nature facilitate the formation of sphingolipid and SM-enriched lateral domains in membranes. Cholesterol prefers to interact with SMs and this interaction has many important functional consequences. In this review, the synthesis, regulation, and intracellular distribution of SMs are discussed. The many direct roles played by membrane SM in various cellular functions and processes will also be discussed. These include involvement in the regulation of endocytosis and receptor-mediated ligand uptake, in ion channel and G-protein coupled receptor function, in protein sorting, and functioning as receptor molecules for various bacterial toxins, and for non-bacterial pore-forming toxins. SM is also an important constituent of the eye lens membrane, and is believed to participate in the regulation of various nuclear functions. SM is an independent risk factor in the development of cardiovascular disease, and new studies have shed light on possible mechanism behind its role in atherogenesis."
+        },
+        {
+            "pmid": "17991739",
+            "title": "OSBP-related protein 8 (ORP8) suppresses ABCA1 expression and cholesterol efflux from macrophages.",
+            "pubdate": "2008 Jan 4",
+            "abstract": "ORP8 is a previously unexplored member of the family of oxysterol-binding protein-related proteins (ORP). We now report the expression pattern, the subcellular distribution, and data on the ligand binding properties and the physiological function of ORP8. ORP8 is localized in the endoplasmic reticulum (ER) via its C-terminal transmembrane span and binds 25-hydroxycholesterol, identifying it as a new ER oxysterol-binding protein. ORP8 is expressed at highest levels in macrophages, liver, spleen, kidney, and brain. Immunohistochemical analysis revealed ORP8 in the shoulder regions of human coronary atherosclerotic lesions, where it is present in CD68(+) macrophages. In advanced lesions the ORP8 mRNA was up-regulated 2.7-fold as compared with healthy coronary artery wall. Silencing of ORP8 by RNA interference in THP-1 macrophages increased the expression of ATP binding cassette transporter A1 (ABCA1) and concomitantly cholesterol efflux to lipid-free apolipoprotein A-I but had no significant effect on ABCG1 expression or cholesterol efflux to spherical high density lipoprotein HDL(2). Experiments employing an ABCA1 promoter-luciferase reporter confirmed that ORP8 silencing enhances ABCA1 transcription. The silencing effect was partially attenuated by mutation of the DR4 element in the ABCA1 promoter and synergized with that of the liver X receptor agonist T0901317. Furthermore, inactivation of the E-box in the promoter synergized with ORP8 silencing, suggesting that the suppressive effect of ORP8 involves both the liver X receptor and the E-box functions. Our data identify ORP8 as a negative regulator of ABCA1 expression and macrophage cholesterol efflux. ORP8 may, thus, modulate the development of atherosclerosis."
+        },
+        {
+            "pmid": "40716750",
+            "title": "Oxysterol-binding protein ORP6 regulates lipid metabolism and brain A\u03b2 production.",
+            "pubdate": "2025 Sep",
+            "abstract": "The mammalian brain is the most cholesterol-rich organ of the body, relying on in situ de novo cholesterol synthesis. Maintaining cholesterol homeostasis is crucial for normal brain function. Oxysterol-binding protein (OSBP)-related proteins (ORPs) are highly conserved cytosolic proteins that coordinate lipid homeostasis by regulating cell signaling, interorganelle membrane contact sites, and non-vesicular transport of cholesterol. Here, we show that ORP6 is highly enriched in the mammalian brain, particularly within neurons and astrocytes, with widespread expression across distinct brain regions, including the hippocampus, which is essential for learning and memory. Whole-body ablation of ORP6 (Osbpl6-/-) in mice resulted in dysregulation of systemic and brain lipid homeostasis, with elevated levels of brain desmosterol and amyloid-beta oligomers (A\u03b2Os). Mechanistically, ORP6 knockdown in astrocytes altered the expression of cholesterol metabolism genes, promoting the accumulation of esterified cholesterol in lipid droplets, reducing cholesterol efflux and plasma membrane cholesterol content, and increasing amyloid-beta precursor protein (APP) processing. Our findings underscore the role of ORP6 in systemic and brain lipid homeostasis, highlighting its importance in maintaining overall brain health."
+        },
+        {
+            "pmid": "23830809",
+            "title": "Oxysterol-binding proteins: sterol and phosphoinositide sensors coordinating transport, signaling and metabolism.",
+            "pubdate": "2013 Oct",
+            "abstract": "Oxysterol-binding protein (OSBP) and OSBP-related proteins (ORPs) constitute a family of sterol and phosphoinositide binding proteins conserved in eukaryotes. The mechanisms of ORP function have remained incompletely understood. However, several ORPs are present at membrane contact sites and control the activity of enzymatic effectors or assembly of protein complexes, with impacts on signaling, vesicle transport, and lipid metabolism. An increasing number of protein interaction partners of ORPs have been identified, providing clues of their involvement in multiple aspects of cell regulation. The functions assigned for mammalian ORPs include coordination of sterol and sphingolipid metabolism and mitogenic signaling (OSBP), control of ER-late endosome (LE) contacts and LE motility (ORP1L), neutral lipid metabolism (ORP2), cell adhesion (ORP3), cholesterol eggress from LE (ORP5), macrophage lipid homeostasis, migration and high-density lipoprotein metabolism (ORP8), apolipoprotein B-100 secretion (ORP10), and adipogenesis (ORP11). The anti-proliferative ORPphilin compounds target OSBP and ORP4, revealing a function of ORPs in cell proliferation and survival. The Saccharomyces cerevisiae OSBP homologue (Osh) proteins execute multifaceted functions in sterol and sphingolipid homeostasis, post-Golgi vesicle transport, as well as phosphatidylinositol-4-phosphate and target of rapamycin complex 1 (TORC1) signaling. These observations identify ORPs as coordinators of lipid signals with an unforeseen variety of cellular processes."
+        },
+        {
+            "pmid": "23554939",
+            "title": "Osbpl8 deficiency in mouse causes an elevation of high-density lipoproteins and gender-specific alterations of lipid metabolism.",
+            "pubdate": "2013",
+            "abstract": "OSBP-related protein 8 (ORP8) encoded by Osbpl8 is an endoplasmic reticulum sterol sensor implicated in cellular lipid metabolism. We generated an Osbpl8(-/-) (KO) C57Bl/6 mouse strain. Wild-type and Osbpl8KO animals at the age of 13-weeks were fed for 5 weeks either chow or high-fat diet, and their plasma lipids/lipoproteins and hepatic lipids were analyzed. The chow-fed Osbpl8KO male mice showed a marked elevation of high-density lipoprotein (HDL) cholesterol (+79%) and phospholipids (+35%), while only minor increase of apolipoprotein A-I (apoA-I) was detected. In chow-fed female KO mice a less prominent increase of HDL cholesterol (+27%) was observed, while on western diet the HDL increment was prominent in both genders. The HDL increase was accompanied by an elevated level of HDL-associated apolipoprotein E in male, but not female KO animals. No differences between genotypes were observed in lecithin:cholesterol acyltransferase (LCAT) or hepatic lipase (HL) activity, or in the fractional catabolic rate of fluorescently labeled mouse HDL injected in chow-diet fed animals. The Osbpl8KO mice of both genders displayed reduced phospholipid transfer protein (PLTP) activity, but only on chow diet. These findings are consistent with a model in which Osbpl8 deficiency results in altered biosynthesis of HDL. Consistent with this hypothesis, ORP8 depleted mouse hepatocytes secreted an increased amount of nascent HDL into the culture medium. In addition to the HDL phenotype, distinct gender-specific alterations in lipid metabolism were detected: Female KO animals on chow diet showed reduced lipoprotein lipase (LPL) activity and increased plasma triglycerides, while the male KO mice displayed elevated plasma cholesterol biosynthetic markers cholestenol, desmosterol, and lathosterol. Moreover, modest gender-specific alterations in the hepatic expression of lipid homeostatic genes were observed. In conclusion, we report the first viable OsbplKO mouse model, demonstrating a HDL elevating effect of Osbpl8 knock-out and additional gender- and/or diet-dependent impacts on lipid metabolism."
+        },
+        {
+            "pmid": "19554302",
+            "title": "OSBPL10, a novel candidate gene for high triglyceride trait in dyslipidemic Finnish subjects, regulates cellular lipid metabolism.",
+            "pubdate": "2009 Aug",
+            "abstract": "Analysis of variants in three genes encoding oxysterol-binding protein (OSBP) homologues (OSBPL2, OSBPL9, OSBPL10) in Finnish families with familial low high-density lipoprotein (HDL) levels (N = 426) or familial combined hyperlipidemia (N = 684) revealed suggestive linkage of OSBPL10 single-nucleotide polymorphisms (SNPs) with extreme end high triglyceride (TG; >90th percentile) trait. Prompted by this initial finding, we carried out association analysis in a metabolic syndrome subcohort (Genmets) of Health2000 examination survey (N = 2,138), revealing association of multiple OSBPL10 SNPs with high serum TG levels (>95th percentile). To investigate whether OSBPL10 could be the gene underlying the observed linkage and association, we carried out functional experiments in the human hepatoma cell line Huh7. Silencing of OSBPL10 increased the incorporation of [(3)H]acetate into cholesterol and both [(3)H]acetate and [(3)H]oleate into triglycerides and enhanced the accumulation of secreted apolipoprotein B100 in growth medium, suggesting that the encoded protein ORP10 suppresses hepatic lipogenesis and very-low-density lipoprotein production. ORP10 was shown to associate dynamically with microtubules, consistent with its involvement in intracellular transport or organelle positioning. The data introduces OSBPL10 as a gene whose variation may contribute to high triglyceride levels in dyslipidemic Finnish subjects and provides evidence for ORP10 as a regulator of cellular lipid metabolism."
+        },
+        {
+            "pmid": "36626526",
+            "title": "Nomogram based on clinical features at a single outpatient visit to predict masked hypertension and masked uncontrolled hypertension: A study of diagnostic accuracy.",
+            "pubdate": "2022 Dec 9",
+            "abstract": "Patients with masked hypertension (MH) and masked uncontrolled hypertension (MUCH) are easily overlooked, and both cause target organ damage. We propose a prediction model for MH and MUCH patients based on clinical features at a single outpatient visit. Data collection was planned before the index test and reference standard were after. Thus, we retrospectively collect analyzed 804 subjects who underwent ambulatory blood pressure monitoring (ABPM) at Renmin Hospital of Wuhan University. These patients were divided into normotension/controlled hypertension group (n = 121), MH/MUCH (n = 347), and sustained hypertension (SH)/sustained uncontrolled hypertension group (SUCH) (n = 302) for baseline characteristic analysis. Models were constructed by logistic regression, a nomogram was visualized, and internal validation by bootstrapping. All groups were performed according to the definition proposed by the Chinese Hypertension Association. Compared with normotension/controlled hypertension, patients with MH/MUCH had higher office blood pressure (BP) and were more likely to have poor liver and kidney function, metabolic disorder and myocardial damage. By analysis, [office systolic blood pressure (OSBP)] (P = .004) and [office diastolic blood pressure (ODBP)] (P = .007) were independent predictors of MH and MUCH. By logistic regression backward stepping method, office BP, body mass index (BMI), total cholesterol (Tch), high-density lipoprotein cholesterol (HDL-C), and left ventricular mass index are contained in this model [area under curve (AUC) = 0.755] and its mean absolute error is 0.015. Therefore, the prediction model established by the clinical characteristics or relevant data obtained from a single outpatient clinic can accurately predict MH and MUCH."
+        },
+        {
+            "pmid": "36071159",
+            "title": "A phosphoinositide signalling pathway mediates rapid lysosomal repair.",
+            "pubdate": "2022 Sep",
+            "abstract": "Lysosomal dysfunction has been increasingly linked to disease and normal ageing1,2. Lysosomal membrane permeabilization (LMP), a hallmark of lysosome-related diseases, can be triggered by diverse cellular stressors3. Given the damaging contents of lysosomes, LMP must be rapidly resolved, although the underlying mechanisms are poorly understood. Here, using an unbiased proteomic approach, we show that LMP stimulates a phosphoinositide-initiated membrane tethering and lipid transport (PITT) pathway for rapid lysosomal repair. Upon LMP, phosphatidylinositol-4 kinase type 2\u03b1 (PI4K2A) accumulates rapidly on damaged lysosomes, generating high levels of the lipid messenger phosphatidylinositol-4-phosphate. Lysosomal phosphatidylinositol-4-phosphate in turn recruits multiple oxysterol-binding protein (OSBP)-related protein (ORP) family members, including ORP9, ORP10, ORP11 and OSBP, to orchestrate extensive new membrane contact sites between damaged lysosomes and the endoplasmic reticulum. The ORPs subsequently catalyse robust endoplasmic reticulum-to-lysosome transfer of phosphatidylserine and cholesterol to support rapid lysosomal repair. Finally, the lipid transfer protein ATG2 is also recruited to damaged lysosomes where its activity is potently stimulated by phosphatidylserine. Independent of macroautophagy, ATG2 mediates rapid membrane repair through direct lysosomal lipid transfer. Together, our findings identify that the PITT pathway maintains lysosomal membrane integrity, with important implications for numerous age-related diseases characterized by impaired lysosomal function."
+        },
+        {
+            "pmid": "31548609",
+            "title": "ER-lysosome contacts enable cholesterol sensing by mTORC1 and drive aberrant growth signalling in Niemann-Pick type C.",
+            "pubdate": "2019 Oct",
+            "abstract": "Cholesterol activates the master growth regulator, mTORC1 kinase, by promoting its recruitment to the surface of lysosomes by the Rag guanosine triphosphatases (GTPases). The mechanisms that regulate lysosomal cholesterol content to enable mTORC1 signalling are unknown. Here, we show that oxysterol binding protein (OSBP) and its anchors at the endoplasmic reticulum (ER), VAPA and VAPB, deliver cholesterol across ER-lysosome contacts to activate mTORC1. In cells lacking OSBP, but not other VAP-interacting cholesterol carriers, the recruitment of mTORC1 by the Rag GTPases is inhibited owing to impaired transport of cholesterol to lysosomes. By contrast, OSBP-mediated cholesterol trafficking drives constitutive mTORC1 activation in a disease model caused by the loss of the lysosomal cholesterol transporter, Niemann-Pick C1 (NPC1). Chemical and genetic inactivation of OSBP suppresses aberrant mTORC1 signalling and restores autophagic function in cellular models of Niemann-Pick type C (NPC). Thus, ER-lysosome contacts are signalling hubs that enable cholesterol sensing by mTORC1, and targeting the sterol-transfer activity of these signalling hubs could be beneficial in patients with NPC."
+        },
+        {
+            "pmid": "34999137",
+            "title": "Coordination of inter-organelle communication and lipid fluxes by OSBP-related proteins.",
+            "pubdate": "2022 Apr",
+            "abstract": "Oxysterol-binding protein (OSBP) and OSBP-related proteins (ORPs) constitute one of the largest families of lipid-binding/transfer proteins (LTPs) in eukaryotes. The current view is that many of them mediate inter-organelle lipid transfer over membrane contact sites (MCS). The transfer occurs in several cases in a 'counter-current' fashion: A lipid such as cholesterol or phosphatidylserine (PS) is transferred against its concentration gradient driven by transport of a phosphoinositide in the opposite direction. In this way ORPs are envisioned to maintain the distinct organelle lipid compositions, with impacts on multiple organelle functions. However, the functions of ORPs extend beyond lipid homeostasis to regulation of processes such as cell survival, proliferation and migration. Important expanding areas of mammalian ORP research include their roles in viral and bacterial infections, cancers, and neuronal function. The yeast OSBP homologue (Osh) proteins execute multifaceted functions in sterol and glycerophospholipid homeostasis, post-Golgi vesicle transport, phosphatidylinositol-4-phosphate, sphingolipid and target of rapamycin (TOR) signalling, and cell cycle control. These observations identify ORPs as lipid transporters and coordinators of signals with an unforeseen variety of cellular processes. Understanding their activities not only enlightens the biology of the living cell but also allows their employment as targets of new therapeutic approaches for disease."
+        },
+        {
+            "pmid": "40333988",
+            "title": "Niemann Pick C1 mistargeting disrupts lysosomal cholesterol homeostasis contributing to neurodegeneration in a Batten disease model.",
+            "pubdate": "2025 May 9",
+            "abstract": "Neurodegeneration is a devastating manifestation in most lysosomal storage disorders (LSDs). Loss-of-function mutations in CLN1, encoding palmitoyl-protein thioesterase-1 (PPT1), cause CLN1 disease, a devastating neurodegenerative LSD that has no curative treatment. Numerous proteins in the brain require dynamic S-palmitoylation (palmitoylation-depalmitoylation) for trafficking to their destination. Although PPT1 depalmitoylates S-palmitoylated proteins and its deficiency causes CLN1 disease, the underlying pathogenic mechanism has remained elusive. We report that Niemann-Pick C1 (NPC1), a polytopic membrane protein mediating lysosomal cholesterol egress, requires dynamic S-palmitoylation for trafficking to the lysosome. In Cln1-/- mice, Ppt1 deficiency misroutes NPC1-dysregulating lysosomal cholesterol homeostasis. Along with this defect, increased oxysterol-binding protein (OSBP) promotes cholesterol-mediated activation of mechanistic target of rapamycin C1 (mTORC1), which inhibits autophagy contributing to neurodegeneration. Pharmacological inhibition of OSBP suppresses mTORC1 activation, rescues autophagy, and ameliorates neuropathology in Cln1-/- mice. Our findings reveal a previously unrecognized role of CLN1/PPT1 in lysosomal cholesterol homeostasis and suggest that suppression of mTORC1 activation may be beneficial for CLN1 disease."
+        },
+        {
+            "pmid": "9337870",
+            "title": "Altered regulation of cholesterol and cholesteryl ester synthesis in Chinese-hamster ovary cells overexpressing the oxysterol-binding protein is dependent on the pleckstrin homology domain.",
+            "pubdate": "1997 Aug 15",
+            "abstract": "Oxysterol-binding protein (OSBP) is a high-affinity receptor for a variety of oxysterols, such as 25-hydroxycholesterol, that down-regulate cholesterol synthesis and stimulate cholesterol esterification. To examine a potential role for OSBP in regulating cholesterol metabolism, we stably overexpressed this protein in Chinese-hamster ovary (CHO)-K1 cells. Compared with mock-transfected controls, several cell lines overexpressing wild-type OSBP (CHO-OSBP) displayed a 50% decrease in cholesteryl ester synthesis when cultured in medium with delipidated serum, 25-hydroxycholesterol or low-density lipoprotein (LDL). CHO-OSBP cells showed a 40-60% decrease in acyl-CoA:cholesterol acyltransferase activity and mRNA, a 50% elevation in mRNA for three sterol-regulated genes [LDL receptor, 3-hydroxy-3-methylgluraryl (HMG)-CoA reductase and HMG-CoA synthase], and an 80% increase in [14C]acetate incorporation into cholesterol. CHO-K1 cells overexpressing two OSBP mutants with a complete or N-terminal deletion of the pleckstrin homology (PH) domain had cholesterol esterification and synthesis rates that were similar to those shown by mock-transfected controls. Unlike wild-type OSBP, both PH domain mutants displayed diffuse cytoplasmic immunofluorescence staining and did not translocate to the Golgi apparatus in the presence of 25-hydroxycholesterol. CHO-K1 cells overexpressing OSBP have pronounced alterations in cholesterol esterification and synthesis, indicating a potential role for this receptor in cholesterol homoeostasis. The phenotype observed in cells overexpressing OSBP is dependent on the PH domain, which appears to be necessary for ligand-dependent localization of OSBP to the Golgi apparatus."
+        },
+        {
+            "pmid": "37862470",
+            "title": "Organelles are miscommunicating: Membrane contact sites getting hijacked by pathogens.",
+            "pubdate": "2023 Dec",
+            "abstract": "Membrane Contact Sites (MCS) are areas of close apposition of organelles that serve as hotspots for crosstalk and direct transport of lipids, proteins and metabolites. Contact sites play an important role in Ca2+ signalling, phospholipid synthesis, and micro autophagy. Initially, altered regulation of vesicular trafficking was regarded as the key mechanism for intracellular pathogen survival. However, emerging studies indicate that pathogens hijack MCS elements - a novel strategy for survival and replication in an intracellular environment. Several pathogens exploit MCS to establish direct contact between organelles and replication inclusion bodies, which are essential for their survival within the cell. By establishing this direct control, pathogens gain access to cytosolic compounds necessary for replication, maintenance, escaping endocytic maturation and circumventing lysosome fusion. MCS components such as VAP A/B, OSBP, and STIM1 are targeted by pathogens through their effectors and secretion systems. In this review, we delve into the mechanisms which operate in the evasion of the host immune system when intracellular pathogens hostage MCS. We explore targeting MCS components as a novel therapeutic approach, modifying molecular pathways and signalling to address the disease's mechanisms and offer more effective, tailored treatments for affected individuals."
+        },
+        {
+            "pmid": "31379749",
+            "title": "Oxysterols and Gastrointestinal Cancers Around the Clock.",
+            "pubdate": "2019",
+            "abstract": "This review focuses on the role of oxidized sterols in three major gastrointestinal cancers (hepatocellular carcinoma, pancreatic, and colon cancer) and how the circadian clock affects the carcinogenesis by regulating the lipid metabolism and beyond. While each field of research (cancer, oxysterols, and circadian clock) is well-studied within their specialty, little is known about the intertwining mechanisms and how these influence the disease etiology in each cancer type. Oxysterols are involved in pathology of these cancers, but final conclusions about their protective or damaging effects are elusive, since the effect depends on the type of oxysterol, concentration, and the cell type. Oxysterol concentrations, the expression of key regulators liver X receptors (LXR), farnesoid X receptor (FXR), and oxysterol-binding proteins (OSBP) family are modulated in tumors and plasma of cancer patients, exposing these proteins and selected oxysterols as new potential biomarkers and drug targets. Evidence about how cholesterol/oxysterol pathways are intertwined with circadian clock is building. Identified key contact points are different forms of retinoic acid receptor related orphan receptors (ROR) and LXRs. RORs and LXRs are both regulated by sterols/oxysterols and the circadian clock and in return also regulate the same pathways, representing a complex interplay between sterol metabolism and the clock. With this in mind, in addition to classical therapies to modulate cholesterol in gastrointestinal cancers, such as the statin therapy, the time is ripe also for therapies where time and duration of the drug application is taken as an important factor for successful therapies. The final goal is the personalized approach with chronotherapy for disease management and treatment in order to increase the positive drug effects."
+        },
+        {
+            "pmid": "40319749",
+            "title": "Repurposing oxiconazole to inhibit STING trafficking via OSBP and alleviate autoimmune pathology in Trex1(-/-) mice.",
+            "pubdate": "2025 Jun 5",
+            "abstract": "The cGAS-STING pathway is a critical component of the innate immune response to cytosolic DNA, driving the production of type I interferons (IFNs) and pro-inflammatory cytokines. However, excessive activation of this pathway is associated with various autoimmune and inflammatory diseases. In this study, we evaluated the regulation of FDA-approved azole antifungal drugs on the cGAS-STING pathway. Among these drugs, oxiconazole, miconazole, and itraconazole demonstrate significant inhibitory effects, with oxiconazole showing the strongest activity. Our data demonstrates that oxiconazole significantly suppressed type I IFN production and downstream inflammatory responses in macrophages and fibroblasts stimulated with synthetic DNA or infected with HSV-1. Mechanistically, oxiconazole hindered STING trafficking via oxysterol-binding protein OSBP. Using the Listeria monocytogenes infection model and the Trex1-/- mouse disease model, both representing in vivo models of inflammation driven by excessive cGAS-STING activation, we demonstrate that oxiconazole enhanced bacterial clearance and reduced tissue damage in the Listeria monocytogenes infection model. Moreover, oxiconazole treatment significantly alleviated multi-organ inflammation and normalized aberrant IFN responses in the Trex1-/- autoimmune disease mouse model. These findings highlight the potential of oxiconazole as a promising therapeutic agent for STING-driven autoimmune and inflammatory diseases."
+        },
+        {
+            "pmid": "39660790",
+            "title": "Cost-effectiveness analysis of radiofrequency renal denervation for uncontrolled hypertension in Canada.",
+            "pubdate": "2025 Dec",
+            "abstract": "Catheter-based radiofrequency renal denervation (RF RDN) is an interventional treatment for uncontrolled hypertension. This analysis explored the therapy's lifetime cost-effectiveness in a Canadian healthcare setting."
+        },
+        {
+            "pmid": "37455011",
+            "title": "Oxysterol-Binding Protein: new insights into lipid transport functions and human diseases.",
+            "pubdate": "2023 Sep",
+            "abstract": "Oxysterol-binding protein (OSBP) mediates lipid exchange between organelles at membrane contact sites, thereby regulating lipid dynamics and homeostasis. How OSBP's lipid transfer function impacts health and disease remain to be elucidated. In this review, we first summarize the structural characteristics and lipid transport functions of OSBP, and then focus on recent progresses linking OSBP with fatty liver disease, diabetes, lysosome-related diseases, cancer and viral infections, with the aim of discovering novel therapeutic strategies for common human diseases."
+        },
+        {
+            "pmid": "37991810",
+            "title": "Lipid exchange at ER-trans-Golgi contact sites governs polarized cargo sorting.",
+            "pubdate": "2024 Jan 1",
+            "abstract": "Oxysterol binding protein (OSBP) extracts cholesterol from the ER to deliver it to the TGN via counter exchange and subsequent hydrolysis of the phosphoinositide PI(4)P. Here, we show that this pathway is essential in polarized epithelial cells where it contributes not only to the proper subcellular distribution of cholesterol but also to the trans-Golgi sorting and trafficking of numerous plasma membrane cargo proteins with apical or basolateral localization. Reducing the expression of OSBP, blocking its activity, or inhibiting a PI4Kinase that fuels OSBP with PI(4)P abolishes the epithelial phenotype. Waves of cargo enrichment in the TGN in phase with OSBP and PI(4)P dynamics suggest that OSBP promotes the formation of lipid gradients along the TGN, which helps cargo sorting. During their transient passage through the trans-Golgi, polarized plasma membrane proteins get close to OSBP but fail to be sorted when OSBP is silenced. Thus, OSBP lipid exchange activity is decisive for polarized cargo sorting and distribution in epithelial cells."
+        },
+        {
+            "pmid": "32570981",
+            "title": "ORP5 and ORP8: Sterol Sensors and Phospholipid Transfer Proteins at Membrane Contact Sites?",
+            "pubdate": "2020 Jun 18",
+            "abstract": "Oxysterol binding related proteins 5 and 8 (ORP5 and ORP8) are two close homologs of the larger oxysterol binding protein (OSBP) family of sterol sensors and lipid transfer proteins (LTP). Early studies indicated these transmembrane proteins, anchored to the endoplasmic reticulum (ER), bound and sensed cholesterol and oxysterols. They were identified as important for diverse cellular functions including sterol homeostasis, vesicular trafficking, proliferation and migration. In addition, they were implicated in lipid-related diseases such as atherosclerosis and diabetes, but also cancer, although their mechanisms of action remained poorly understood. Then, alongside the increasing recognition that membrane contact sites (MCS) serve as hubs for non-vesicular lipid transfer, added to their structural similarity to other LTPs, came discoveries showing that ORP5 and 8 were in fact phospholipid transfer proteins that rather sense and exchange phosphatidylserine (PS) for phosphoinositides, including phosphatidylinositol-4-phosphate (PI(4)P) and potentially phosphatidylinositol-(4,5)-bisphosphate (PI(4,5)P2). Evidence now points to their action at MCS between the ER and various organelles including the plasma membrane, lysosomes, mitochondria, and lipid droplets. Dissecting exactly how this unexpected phospholipid transfer function connects with sterol regulation in health or disease remains a challenge for future studies."
+        },
+        {
+            "pmid": "24296264",
+            "title": "NPC1, intracellular cholesterol trafficking and atherosclerosis.",
+            "pubdate": "2014 Feb 15",
+            "abstract": "Post-lysosomal cholesterol trafficking is an important, but poorly understood process that is essential to maintain lipid homeostasis. Niemann-Pick type C1 (NPC1), an integral membrane protein on the limiting membrane of late endosome/lysosome (LE/LY), is known to accept cholesterol from NPC2 and then mediate cholesterol transport from LE/LY to endoplasmic reticulum (ER) and plasma membrane in a vesicle- or oxysterol-binding protein (OSBP)-related protein 5 (ORP5)-dependent manner. Mutations in the NPC1 gene can be found in the majority of NPC patients, who accumulate massive amounts of cholesterol and other lipids in the LE/LY due to a defect in intracellular lipid trafficking. Liver X receptor (LXR) is the major positive regulator of NPC1 expression. Atherosclerosis is the pathological basis of coronary heart disease, one of the major causes of death worldwide. NPC1 has been shown to play a critical role in the atherosclerotic progression. In this review, we have summarized the role of NPC1 in regulating intracellular cholesterol trafficking and atherosclerosis."
+        },
+        {
+            "pmid": "28437138",
+            "title": "Epidemiology of Basil Downy Mildew.",
+            "pubdate": "2017 Oct",
+            "abstract": "Basil downy mildew (BDM) caused by the oomycete Peronospora belbahrii is a destructive disease of sweet basil (Ocimum basilicum) worldwide. It originated in Uganda in the 1930s and recently spread to Europe, the Middle East, Americas, and the Far East. Seed transmission may be responsible for its quick global spread. The pathogen attacks leaf blades, producing chlorotic lesions with ample dark asexual spores on the lower leaf surface. Oospores may form in the mesophyll of infected leaves. The asexual spores germinate on a wet leaf surface within 2 h and penetrate into the epidermis within 4 h. Spore germination and infection occur at a wide range of temperatures from 5 to 28.5\u00b0C. Infection intensity depends on the length of dew period, leaf temperature, and inoculum dose. The duration of latent period (from infection to sporulation) extends from 5 to 10 days, depending on temperature and light regime. The shortest is 5 days at 25\u00b0C under continuous light. Sporulation requires high humidity but not free leaf wetness. Sporulation occurs at 10 to 26\u00b0C. At the optimum temperature of 18\u00b0C, the process of sporulation requires 7.5 h at relative humidity \u2265 85%, with 3 h for sporophores emergence from stomata and 4.5 h for spore formation. Sporophores can emerge under light or darkness, but spore formation occurs in the dark only. Limited data are available on spore dispersal. Spores dispersed from sporulating plants contaminate healthy plants within 2 h of exposure. Settled spores may survive on leaf surface of healthy plants for prolonged periods, depending on temperature. Seed transmission of the disease occurs in Europe, but not in Israel or the United States. P. belbahrii in Israel also attacks species belonging to Rosemarinus, Nepeta, Agastache, Micromeria, and Salvia but not Plectranthus (coleus). A Peronospora species that infects coleus does not infect sweet basil. Control of BDM includes chemical, physical, and genetic means. The fungicide mefenoxam was highly effective in controlling the disease but resistant populations were quickly selected for in Israel and Europe rendering it ineffective. A new compound oxathiapiprolin (OSBP inhibitor) is highly effective. Nocturnal illumination of basil crops controls the disease by preventing sporulation. Daytime solar heating suppressed the disease effectively by reducing spore and mycelium viability. The most effective physical means is fanning. Nocturnal fanning prevents or limits dew deposition on leaf surfaces, and as a result, infection and sporulation diminish and epidemics are prevented. Genetic resistance occurs in wild basil and its transfer to sweet basil is under way."
+        },
+        {
+            "pmid": "36588479",
+            "title": "Legionella- and host-driven lipid flux at LCV-ER membrane contact sites promotes vacuole remodeling.",
+            "pubdate": "2023 Mar 6",
+            "abstract": "Legionella pneumophila replicates in macrophages and amoeba within a unique compartment, the Legionella-containing vacuole (LCV). Hallmarks of LCV formation are the phosphoinositide lipid conversion from PtdIns(3)P to PtdIns(4)P, fusion with ER-derived vesicles and a tight association with the ER. Proteomics of purified\u00a0LCVs indicate the presence of membrane contact sites (MCS)\u00a0proteins possibly implicated in lipid exchange. Using dually\u00a0fluorescence-labeled Dictyostelium discoideum amoeba, we reveal\u00a0that VAMP-associated protein (Vap) and the PtdIns(4)P 4-phosphatase Sac1 localize to the ER, and Vap also localizes to the LCV membrane. Furthermore, Vap as well as Sac1 promote intracellular replication of L.\u00a0pneumophila and LCV remodeling. Oxysterol binding proteins (OSBPs) preferentially localize to the ER (OSBP8) or the LCV membrane (OSBP11), respectively, and restrict (OSBP8) or promote (OSBP11) bacterial replication and LCV expansion. The sterol probes GFP-D4H* and filipin indicate that sterols are rapidly depleted from LCVs, while PtdIns(4)P accumulates. In addition to Sac1, the PtdIns(4)P-subverting L.\u00a0pneumophila effector proteins LepB and SidC also support LCV remodeling. Taken together, the Legionella- and host cell-driven PtdIns(4)P gradient at LCV-ER MCSs promotes Vap-, OSBP- and Sac1-dependent pathogen vacuole maturation."
+        },
+        {
+            "pmid": "40255103",
+            "title": "Anti-SARS-CoV-2 Small Molecule Targeting of Oxysterol-Binding Protein (OSBP) Activates Cellular Antiviral Innate Immunity.",
+            "pubdate": "2025 May 9",
+            "abstract": "Human oxysterol-binding protein (OSBP) is a potentially druggable mediator in the replication of a broad spectrum of positive-sense (+) single-stranded RNA (ssRNA) viruses, including members of the Picornaviridae, Flaviviridae, and Coronaviridae. OSBP is a cytoplasmic lipid transporting protein capable of moving cholesterol and phosphoinositides between the endoplasmic reticulum (ER) and Golgi, and the ER and lysosome. Several structurally diverse antiviral compounds have been reported to function through targeting OSBP, including the natural product compound OSW-1. Our prior work shows that transient OSW-1 treatment induces a reduction in OSBP protein levels over multiple successive cell generations (i.e., multigenerational), with no apparent cellular toxicity, and the OSW-1-induced reduction of OSBP has antiviral activity against multiple (+)ssRNA viruses. This study extends these findings and establishes that OSW-1 has in vitro antiviral activity against multiple pathogenic (+)ssRNA viruses, including human rhinovirus (HRV1B), the feline coronavirus peritonitis virus (FIPV), human coronavirus 229E (HCoV-229E), and severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). We also demonstrate that OSW-1 treatment in human airway epithelial cells alters the expression of multiple antiviral innate immune mediators, including the interferon (IFN) related genes IFNB1, IFNL3, CXCL10, ISG15, and MX1. Furthermore, OSW-1 enhances the induction of specific components of type I and III IFN antiviral responses triggered by the RNA viral mimetic polyinosinic-polycytidylic acid (Poly IC). In summary, this study further demonstrates the importance of OSBP in (+)ssRNA virus replication and presents OSBP as a potential regulator of cellular antiviral innate immune responses."
+        },
+        {
+            "pmid": "31049152",
+            "title": "The TICE Pathway: Mechanisms and Lipid-Lowering Therapies.",
+            "pubdate": "2019 Jan-Mar",
+            "abstract": "Besides the well-known hepatobiliary pathway of cholesterol excretion into the feces, transintestinal cholesterol excretion (TICE) is a second major pathway through which cholesterol is disposed from the body. In the process of TICE, cholesterol is taken up from lipoprotein particles at the basolateral side of the enterocyte and translocates towards the apical side of the enterocyte. At the apical side, the ATP-binding cassette transporters G5 and G8 form a heterodimer that transports cholesterol into the intestinal lumen. A substantial amount of the secreted cholesterol is likely reabsorbed by the cholesterol influx transporter Niemann-Pick C1-Like 1 (NPC1L1) since recent data indicate that inhibition of NPC1L1 increases the efficacy of TICE for disposal of cholesterol via the feces. The pathways and proteins involved in intracellular cholesterol trafficking in the enterocyte have not yet been identified. Therefore, in addition to discussing known mediators of TICE, this review will also examine potential candidates involved in cholesterol translocation in the enterocyte. Both the cholesterol reuptake and efflux pathways can be influenced by pharmaceutical means; thus, the TICE pathway is a very attractive target to increase cholesterol excretion from the body and prevent or mitigate atherosclerotic cardiovascular disease."
+        },
+        {
+            "pmid": "30813555",
+            "title": "Lipid Exchange Factors at Membrane Contact Sites in African Swine Fever Virus Infection.",
+            "pubdate": "2019 Feb 26",
+            "abstract": "African swine fever (ASF) is a hemorrhagic fever of wild and domestic pigs with a high rate of mortality. Originally endemic in Africa, this disease is currently disseminating in Europe and China, causing a large socioeconomic impact. ASF is caused by a DNA virus, African swine fever virus (ASFV). There is no vaccine available against ASFV, limiting the options for disease control. ASFV reorganizes intracellular membranes to generate viral factories (VFs) in order to amplify its genome. However, little is known about the process involved in the formation of these viral replication organelles. Membrane contact sites (MCSs) allow nonvesicular lipids and ion exchange between organelles. Lipid exchange to form VFs apparently requires a number of proteins at MCSs, such as the oxysterol-binding protein (OSBP), the acyl-coenzyme A binding domain containing 3 (ACBD3) and the phosphatidylinositol-phosphate-4-kinase III beta (PI4K\u03b2). Itraconazole (ITZ) is an antifungal agent that targets sterol-transport molecules such as OSBP and OSBP-related protein 4 (ORP4). 25-Hydroxycholesterol (25-HC) inhibits lipid transport by high affinity binding OSBP. In this work, we analyzed the antiviral function of ITZ and 25-HC against ASFV in Vero cell cultures using the cell-adapted Ba71V isolate. ITZ and 25-HC decreased significantly ASFV replication. Our study revealed OSBP distribution in cytoplasmic membranes in uninfected Vero cells and to the periphery of VFs in infected cells. In addition, we showed that OSBP and OSBP-related proteins, PI4K\u03b2 and ACBD3 were recruited to VFs in the context ASFV infection."
+        },
+        {
+            "pmid": "39788156",
+            "title": "The multiple facets of Rab proteins modulating the cellular distribution of cholesterol from the late endosomal compartment.",
+            "pubdate": "2025 Mar",
+            "abstract": "Cholesterol is an essential lipid that ensures the functional integrity of mammalian cells. Most cells acquire cholesterol via endocytosis of low-density lipoproteins (LDL). Upon reaching late endosomes/lysosomes (LE/Lys), incoming ligands, including LDL-derived cholesterol, are distributed to other organelles. Niemann-Pick Type C1/2 (NPC1/2) proteins, members of the steroidogenic acute regulatory-related lipid transfer domain (StARD) and oxysterol-binding protein (OSBP) families facilitate the cellular distribution of cholesterol. NPC disease, a rare neurodegenerative disorder characterized by LE/Lys-cholesterol accumulation due to loss-of-function NPC1/2 mutations, underscores the physiological importance of LE/Lys-cholesterol distribution. Several Rab-GTPase family members, which play fundamental roles in directional membrane and lipid transport, including Rab7, 8 and 9, are critical for the delivery of cholesterol from LE/Lys to other organelles along vesicular and non-vesicular pathways. The insights gained from these regulatory circuits provide a foundation for the development of therapeutic strategies that could effectively address the cellular pathogenesis triggered by NPC1 deficiency and other lysosomal storage disorders."
+        },
+        {
+            "pmid": "18230613",
+            "title": "Oxysterol and diabetes activate STAT3 and control endothelial expression of profilin-1 via OSBP1.",
+            "pubdate": "2008 Apr 11",
+            "abstract": "Endothelial dysfunction plays a central role in diabetic vascular disease, but its molecular bases are not completely defined. We showed previously that the actin-binding protein proflin-1 was increased in the diabetic endothelium and that attenuated expression of profilin-1 protected against atherosclerosis. Also 7-ketocholesterol up-regulated profilin-1 in endothelial cells via transcriptional mechanisms. The present study addressed the pathways responsible for profilin-1 gene expression in 7-ketocholesterol-stimulated endothelial cells and in the diabetic aorta. In luciferase reporter assays, the response to 7-ketocholesterol within the 5'-flanking region of profilin-1 was dependent on a single STAT response element. In aortic endothelial cells, 7-ketocholesterol enhanced STAT3 activation, which required JAK2 and tyrosine 394 phosphorylation of oxysterol-binding protein-1. These changes were recapitulated in the aorta of diabetic rats. Also 7-ketocholesterol in cultured endothelial cells and diabetes in the aorta elicited the recruitment of STAT3 and relevant coregulatory factors to the oxysterol-responsive region of the profilin-1 promoter. These events were required for profilin-1 up-regulation. These studies identify a previously unrecognized oxysterol-binding protein-mediated mode of activation of STAT3 that controls the expression of the proatherogenic protein profilin-1 in response to 7-ketocholesterol and the diabetic milieu."
+        }
+    ],
+    "pubmed_pmids": [
+        "23684760",
+        "17991739",
+        "40716750",
+        "23830809",
+        "23554939",
+        "19554302",
+        "36626526",
+        "36071159",
+        "31548609",
+        "34999137",
+        "40333988",
+        "9337870",
+        "37862470",
+        "31379749",
+        "40319749",
+        "39660790",
+        "37455011",
+        "37991810",
+        "32570981",
+        "24296264",
+        "28437138",
+        "36588479",
+        "40255103",
+        "31049152",
+        "30813555",
+        "39788156",
+        "18230613"
+    ],
+    "llm_raw_response": "Let me analyze the evidence for a genetic association between OSBP and high density lipoprotein (HDL).\n\n## Step-by-step analysis:\n\n**Searching for direct human genetic evidence:**\n- PMID 23554939: \"Osbpl8 deficiency in mouse causes an elevation of high-density lipoproteins...\" - This is a **mouse study**, not human genetic evidence.\n- PMID 19554302: \"OSBPL10, a novel candidate gene for high triglyceride trait in dyslipidemic Finnish subjects...\" - This reports **association of OSBPL10 SNPs with high triglycerides** in Finnish families, but focuses on triglycerides, not HDL directly. However, it does mention \"familial low high-density lipoprotein (HDL) levels\" in the study population.\n- PMID 17991739: ORP8 (OSBP-related protein) study in macrophages showing effects on ABCA1 and cholesterol efflux to HDL - this is **in vitro**, not human genetic evidence.\n\n**Searching for mechanistic/functional evidence relevant to HDL:**\n- PMID 23554939: Osbpl8 KO mice show marked HDL elevation (+79% in males on chow diet), with altered HDL biosynthesis and reduced PLTP activity.\n- PMID 17991739: ORP8 suppresses ABCA1 expression, which is critical for HDL formation.\n- PMID 23830809: Reviews OSBP/ORP functions including \"macrophage lipid homeostasis, migration and high-density lipoprotein metabolism (ORP8).\"\n- PMID 37455011: Reviews OSBP's role in lipid transport and disease, including implications for lipid metabolism.\n\n**Assessment:**\n- The only human genetic study (PMID 19554302) reports OSBPL10 association with triglycerides in dyslipidemic subjects with low HDL, but does not establish a direct causal relationship with HDL levels through genetic variants.\n- Multiple animal model studies (mouse) and in vitro studies demonstrate that OSBP/ORP proteins regulate HDL metabolism and cholesterol efflux pathways.\n- No human studies with genetic variants in OSBP directly causing or strongly associated with HDL phenotype.\n\nThis falls into **Hypothesized** category: there is strong biological evidence that OSBP regulates pathways critical for HDL metabolism (ABCA1, cholesterol efflux, PLTP), and animal models show HDL effects, but human genetic evidence is lacking or indirect.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While multiple studies demonstrate that OSBP and related proteins (ORP8, ORP10) regulate key pathways involved in HDL metabolism\u2014including ABCA1 expression, cholesterol efflux, and PLTP activity\u2014direct human genetic evidence linking OSBP variants to HDL levels is limited. The only human genetic study (PMID 19554302) associates OSBPL10 variants with triglycerides rather than HDL directly. Mouse knockout studies show robust HDL elevation with Osbpl8 deficiency, and mechanistic studies confirm OSBP's role in cholesterol homeostasis and lipoprotein metabolism, but these are animal models rather than human genetic evidence. The biological plausibility is strong, but human variant-phenotype association studies are needed to establish a definitive genetic relationship.</justification>\n  <pmids>\n    <pmid>23554939</pmid>\n    <pmid>19554302</pmid>\n    <pmid>17991739</pmid>\n    <pmid>23830809</pmid>\n    <pmid>37455011</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Hypothesized",
+        "justification": "While multiple studies demonstrate that OSBP and related proteins (ORP8, ORP10) regulate key pathways involved in HDL metabolism\u2014including ABCA1 expression, cholesterol efflux, and PLTP activity\u2014direct human genetic evidence linking OSBP variants to HDL levels is limited. The only human genetic study (PMID 19554302) associates OSBPL10 variants with triglycerides rather than HDL directly. Mouse knockout studies show robust HDL elevation with Osbpl8 deficiency, and mechanistic studies confirm OSBP's role in cholesterol homeostasis and lipoprotein metabolism, but these are animal models rather than human genetic evidence. The biological plausibility is strong, but human variant-phenotype association studies are needed to establish a definitive genetic relationship.",
+        "pmids": [
+            "23554939",
+            "19554302",
+            "17991739",
+            "23830809",
+            "37455011"
+        ]
+    },
+    "api_response": {
+        "gene_name": "OSBP",
+        "gene_aliases": [
+            "OSBP1"
+        ],
+        "phenotype": "high density lipoprotein",
+        "synonyms": [
+            "HDL",
+            "HDL cholesterol",
+            "high-density lipoprotein cholesterol",
+            "HDL-C",
+            "alpha-lipoprotein",
+            "good cholesterol"
+        ],
+        "verdict": "Hypothesized",
+        "justification": "While multiple studies demonstrate that OSBP and related proteins (ORP8, ORP10) regulate key pathways involved in HDL metabolism\u2014including ABCA1 expression, cholesterol efflux, and PLTP activity\u2014direct human genetic evidence linking OSBP variants to HDL levels is limited. The only human genetic study (PMID 19554302) associates OSBPL10 variants with triglycerides rather than HDL directly. Mouse knockout studies show robust HDL elevation with Osbpl8 deficiency, and mechanistic studies confirm OSBP's role in cholesterol homeostasis and lipoprotein metabolism, but these are animal models rather than human genetic evidence. The biological plausibility is strong, but human variant-phenotype association studies are needed to establish a definitive genetic relationship.",
+        "articles_found": 27,
+        "cited_articles": [
+            {
+                "pmid": "23554939",
+                "title": "Osbpl8 deficiency in mouse causes an elevation of high-density lipoproteins and gender-specific alterations of lipid metabolism.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23554939/"
+            },
+            {
+                "pmid": "19554302",
+                "title": "OSBPL10, a novel candidate gene for high triglyceride trait in dyslipidemic Finnish subjects, regulates cellular lipid metabolism.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19554302/"
+            },
+            {
+                "pmid": "17991739",
+                "title": "OSBP-related protein 8 (ORP8) suppresses ABCA1 expression and cholesterol efflux from macrophages.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17991739/"
+            },
+            {
+                "pmid": "23830809",
+                "title": "Oxysterol-binding proteins: sterol and phosphoinositide sensors coordinating transport, signaling and metabolism.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/23830809/"
+            },
+            {
+                "pmid": "37455011",
+                "title": "Oxysterol-Binding Protein: new insights into lipid transport functions and human diseases.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37455011/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "40789849",
+                "title": "European and African ancestry-specific plasma protein-QTL and metabolite-QTL analyses identify ancestry-specific T2D effector proteins and metabolites.",
+                "abstract": "",
+                "year": "2025 Aug 11",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.019601,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00096,
+                "output_cost": 0.0018000000000000002,
+                "total_cost": 0.0027600000000000003
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.012057,
+                "output_cost": 0.004485,
+                "total_cost": 0.016542
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000269,
+                "output_cost": 3e-05,
+                "total_cost": 0.000299
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000110048",
+            "traits_count": 13,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_OSBP_high_density_lipoprotein.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.5342277976322519,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0004322",
+                    "name": "Short stature",
+                    "score": 0.3326218692162316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.31586648600052236,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004976",
+                    "name": "amyotrophic lateral sclerosis",
+                    "score": 0.2750893250986391,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007010",
+                    "name": "drug use measurement",
+                    "score": 0.2750893250986391,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004531",
+                    "name": "urate measurement",
+                    "score": 0.24986127033439548,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.24802907376205272,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_2042453",
+                    "name": "level of myotubularin-related protein 6 in blood serum",
+                    "score": 0.19022482024519932,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2043293",
+                    "name": "level of E3 ubiquitin-protein ligase RNF149 in blood serum",
+                    "score": 0.07608823078859742,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022232",
+                    "name": "cholesterol to total lipids in chylomicrons and extremely large VLDL percentage ",
+                    "score": 0.059626922686845815,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022328",
+                    "name": "triglycerides to total lipids in chylomicrons and extremely large VLDL percentage ",
+                    "score": 0.05784841550497344,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000544",
+                    "name": "infection",
+                    "score": 0.05778229681940034,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019537",
+                    "name": "hemoglobin D disease",
+                    "score": 0.05029981822258791,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40789849",
+                    "title": "European and African ancestry-specific plasma protein-QTL and metabolite-QTL analyses identify ancestry-specific T2D effector proteins and metabolites.",
+                    "abstract": "",
+                    "year": "2025 Aug 11",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "blood protein amount",
+                "input_tokens": 269,
+                "output_tokens": 6
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.24802907376205272,
+        "raw_response": "Let me analyze the evidence for a genetic association between OSBP and high density lipoprotein (HDL).\n\n## Step-by-step analysis:\n\n**Searching for direct human genetic evidence:**\n- PMID 23554939: \"Osbpl8 deficiency in mouse causes an elevation of high-density lipoproteins...\" - This is a **mouse study**, not human genetic evidence.\n- PMID 19554302: \"OSBPL10, a novel candidate gene for high triglyceride trait in dyslipidemic Finnish subjects...\" - This reports **association of OSBPL10 SNPs with high triglycerides** in Finnish families, but focuses on triglycerides, not HDL directly. However, it does mention \"familial low high-density lipoprotein (HDL) levels\" in the study population.\n- PMID 17991739: ORP8 (OSBP-related protein) study in macrophages showing effects on ABCA1 and cholesterol efflux to HDL - this is **in vitro**, not human genetic evidence.\n\n**Searching for mechanistic/functional evidence relevant to HDL:**\n- PMID 23554939: Osbpl8 KO mice show marked HDL elevation (+79% in males on chow diet), with altered HDL biosynthesis and reduced PLTP activity.\n- PMID 17991739: ORP8 suppresses ABCA1 expression, which is critical for HDL formation.\n- PMID 23830809: Reviews OSBP/ORP functions including \"macrophage lipid homeostasis, migration and high-density lipoprotein metabolism (ORP8).\"\n- PMID 37455011: Reviews OSBP's role in lipid transport and disease, including implications for lipid metabolism.\n\n**Assessment:**\n- The only human genetic study (PMID 19554302) reports OSBPL10 association with triglycerides in dyslipidemic subjects with low HDL, but does not establish a direct causal relationship with HDL levels through genetic variants.\n- Multiple animal model studies (mouse) and in vitro studies demonstrate that OSBP/ORP proteins regulate HDL metabolism and cholesterol efflux pathways.\n- No human studies with genetic variants in OSBP directly causing or strongly associated with HDL phenotype.\n\nThis falls into **Hypothesized** category: there is strong biological evidence that OSBP regulates pathways critical for HDL metabolism (ABCA1, cholesterol efflux, PLTP), and animal models show HDL effects, but human genetic evidence is lacking or indirect.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While multiple studies demonstrate that OSBP and related proteins (ORP8, ORP10) regulate key pathways involved in HDL metabolism\u2014including ABCA1 expression, cholesterol efflux, and PLTP activity\u2014direct human genetic evidence linking OSBP variants to HDL levels is limited. The only human genetic study (PMID 19554302) associates OSBPL10 variants with triglycerides rather than HDL directly. Mouse knockout studies show robust HDL elevation with Osbpl8 deficiency, and mechanistic studies confirm OSBP's role in cholesterol homeostasis and lipoprotein metabolism, but these are animal models rather than human genetic evidence. The biological plausibility is strong, but human variant-phenotype association studies are needed to establish a definitive genetic relationship.</justification>\n  <pmids>\n    <pmid>23554939</pmid>\n    <pmid>19554302</pmid>\n    <pmid>17991739</pmid>\n    <pmid>23830809</pmid>\n    <pmid>37455011</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "23684760",
+            "17991739",
+            "40716750",
+            "23830809",
+            "23554939",
+            "19554302",
+            "36626526",
+            "36071159",
+            "31548609",
+            "34999137",
+            "40333988",
+            "9337870",
+            "37862470",
+            "31379749",
+            "40319749",
+            "39660790",
+            "37455011",
+            "37991810",
+            "32570981",
+            "24296264",
+            "28437138",
+            "36588479",
+            "40255103",
+            "31049152",
+            "30813555",
+            "39788156",
+            "18230613"
+        ]
+    }
+}

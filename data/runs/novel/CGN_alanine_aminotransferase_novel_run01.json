@@ -1,0 +1,458 @@
+{
+    "gene_name": "CGN",
+    "phenotype": "alanine aminotransferase",
+    "synonyms": [
+        "ALT",
+        "serum alanine aminotransferase",
+        "alanine transaminase",
+        "SGPT",
+        "serum glutamic-pyruvic transaminase",
+        "glutamic-pyruvic transaminase",
+        "ALT activity",
+        "plasma alanine aminotransferase",
+        "L-alanine:2-oxoglutarate aminotransferase",
+        "ALT enzyme",
+        "serum ALT"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "35757387",
+            "title": "Zhen-Wu-Tang Induced Mitophagy to Protect Mitochondrial Function in Chronic Glomerulonephritis via PI3K/AKT/mTOR and AMPK Pathways.",
+            "pubdate": "2021",
+            "abstract": "Chronic glomerulonephritis (CGN) is one of the major causes of end-stage kidney disease. Zhen-wu-tang (ZWT), as a famous Chinese herbal prescription, is widely used in China for CGN therapy in clinic. However, the mechanism of ZWT in CGN has not been fully understood. The present study explored the therapeutic effect and the underlying mechanism of ZWT on mitochondrial function in cationic bovine serum albumin (C-BSA)-induced CGN model rats and tumor necrosis factor (TNF-\u03b1)-damaged mouse podocytes. The renal functions were measured by serum creatinine (Scr) and blood urea nitrogen (BUN). Renal pathological changes and ultrastructure of kidney tissues were evaluated by periodic acid-Schiff (PAS) staining and transmission electron microscopy. The levels of antioxidases, including mitochondrial catalase (CAT), superoxide dismutase 2 (SOD2), and peroxiredoxin 3 (PRDX3), in CGN rats were examined by real-time PCR. The mitochondrial functions of podocytes were measured by ATP concentration, mitochondrial membrane potential (MMP), and mitochondrial ROS (mtROS). For mitophagy level detection, the expressions of mitophagy-related proteins, including LC3, p62, heat shock protein 60 (HSP60), and translocase of outer mitochondrial membrane 20 (TOMM20), were measured by Western blot, as the colocation of LC3 and mitochondrial marker COX IV were evaluated by immunofluorescence. Our results manifested that ZWT ameliorated CGN model rats by a remarkable decrease in Scr and BUN, inhibition of mesangial matrix proliferation, protection against foot processes fusion, and basement membrane thickening. More importantly, ZWT protected against mitochondrial dysfunction by increasing the expressions of CAT, SOD2, and PRDX3 in CGN model rats, increased ATP content and MMP in podocytes, and decreased excessive mtROS. Furthermore, ZWT induced mitophagy in CGN through increasing the expression of LC3, and decreasing p62, HSP60, TOMM20, and ZWT also enhanced the colocation of LC3 to the mitochondria. We found that ZWT inhibited the PI3K/AKT/mTOR pathway, which could be disturbed by PI3K inhibitor LY294002 and agonist insulin-like growth factor 1. Moreover, ZWT reversed the inhibition of the AMPK pathway in CGN. Overall, ZWT ameliorated renal mitochondrial dysfunction probably by inducing mitophagy via the PI3K/AKT/mTOR and AMPK pathways."
+        },
+        {
+            "pmid": "36913357",
+            "title": "Transcriptional and Clonal Characterization of Cytotoxic T Cells in Crescentic Glomerulonephritis.",
+            "pubdate": "2023 Jun 1",
+            "abstract": "T-cell infiltration is a hallmark of crescentic GN (cGN), often caused by ANCA-associated vasculitis. Pathogenic T-cell subsets, their clonality, and downstream effector mechanisms leading to kidney injury remain to be fully elucidated. Single-cell RNA sequencing and T-cell receptor sequencing revealed activated, clonally expanded cytotoxic CD4 + and CD8 + T cells in kidneys from patients with ANCA-associated cGN. In experimental cGN, kidney-infiltrating CD8 + T cells expressed the cytotoxic molecule, granzyme B (GzmB), which induced apoptosis in renal tissue cells by activation of procaspase-3, and aggravated disease pathology. These findings describe a pathogenic function of (clonally expanded) cytotoxic T cells in cGN and identify GzmB as a mediator and potential therapeutic target in immune-mediated kidney disease."
+        },
+        {
+            "pmid": "35626662",
+            "title": "Pathogenic T-Cell Responses in Immune-Mediated Glomerulonephritis.",
+            "pubdate": "2022 May 12",
+            "abstract": "Glomerulonephritis (GN) comprises a group of immune-mediated kidney diseases affecting glomeruli and the tubulointerstitium. Glomerular crescent formation is a histopathological characteristic of severe forms of GN, also referred to as crescentic GN (cGN). Based on histological findings, cGN includes anti-neutrophil cytoplasmic antibody (ANCA)-associated GN, a severe form of ANCA-associated vasculitis, lupus nephritis associated with systemic lupus erythematosus, Goodpasture's disease, and IgA nephropathy. The immunopathogenesis of cGN is associated with activation of CD4+ and CD8+ T cells, which particularly accumulate in the periglomerular and tubulointerstitial space but also infiltrate glomeruli. Clinical observations and functional studies in pre-clinical animal models provide evidence for a pathogenic role of Th1 and Th17 cell-mediated immune responses in cGN. Emerging evidence further argues that CD8+ T cells have a role in disease pathology and the mechanisms of activation and function of recently identified tissue-resident CD4+ and CD8+ T cells in cGN are currently under investigation. This review summarizes the mechanisms of pathogenic T-cell responses leading to glomerular damage and renal inflammation in cGN. Advanced knowledge of the underlying immune mechanisms involved with cGN will enable the identification of novel therapeutic targets for the replacement or reduction in standard immunosuppressive therapy or the treatment of refractory disease."
+        },
+        {
+            "pmid": "37691516",
+            "title": "Cingulin regulates hair cell cuticular plate morphology and is required for hearing in human and mouse.",
+            "pubdate": "2023 Nov 8",
+            "abstract": "Cingulin (CGN) is a cytoskeleton-associated protein localized at the apical junctions of epithelial cells. CGN interacts with major cytoskeletal filaments and regulates RhoA activity. However, physiological roles of CGN in development and human diseases are currently unknown. Here, we report a multi-generation family presenting with autosomal dominant non-syndromic hearing loss (ADNSHL) that co-segregates with a CGN heterozygous truncating variant, c.3330delG (p.Leu1110Leufs*17). CGN is normally expressed at the apical cell junctions of the organ of Corti, with enriched localization at hair cell cuticular plates and circumferential belts. In mice, the putative disease-causing mutation results in reduced expression and abnormal subcellular localization of the CGN protein, abolishes its actin polymerization activity, and impairs the normal morphology of hair cell cuticular plates and hair bundles. Hair cell-specific Cgn knockout leads to high-frequency hearing loss. Importantly, Cgn mutation knockin mice display noise-sensitive, progressive hearing loss and outer hair cell degeneration. In summary, we identify CGN c.3330delG as a pathogenic variant for ADNSHL and reveal essential roles of CGN in the maintenance of cochlear hair cell structures and auditory function."
+        },
+        {
+            "pmid": "32052153",
+            "title": "Crescentic glomerulonephritis in children.",
+            "pubdate": "2020 May",
+            "abstract": "To date, there is insufficient knowledge about crescentic glomerulonephritis (cGN), the most frequent immunologic cause of acute kidney injury in children."
+        },
+        {
+            "pmid": "37566083",
+            "title": "Knock Out of CGN and CGNL1 in MDCK Cells Affects Claudin-2 but Has a Minor Impact on Tight Junction Barrier Function.",
+            "pubdate": "2023 Aug 5",
+            "abstract": "Cingulin (CGN) and paracingulin (CGNL1) are cytoplasmic proteins of tight junctions (TJs), where they play a role in tethering ZO-1 to the actomyosin and microtubule cytoskeletons. The role of CGN and CGNL1 in the barrier function of epithelia is not completely understood. Here, we analyzed the effect of the knock out (KO) of either CGN or CGNL1 or both on the paracellular permeability of monolayers of kidney epithelial (MDCK) cells. KO cells displayed a modest but significant increase in the transepithelial resistance (TER) of monolayers both in the steady state and during junction assembly by the calcium switch, whereas the permeability of the monolayers to 3 kDa dextran was not affected. The permeability to sodium was slightly but significantly decreased in KO cells. This phenotype correlated with slightly increased mRNA levels of claudin-2, slightly decreased protein levels of claudin-2, and reduced junctional accumulation of claudin-2, which was rescued by CGN or CGNL1 but not by ZO-1 overexpression. These results confirm previous observations indicating that CGN and CGNL1 are dispensable for the barrier function of epithelia and suggest that the increase in the TER in clonal lines of MDCK cells KO for CGN, CGNL1, or both is due to reduced protein expression and junctional accumulation of the sodium pore-forming claudin, claudin-2."
+        },
+        {
+            "pmid": "41091917",
+            "title": "Low-dose glucocorticoids attenuate crescentic glomerulonephritis by inhibiting the local differentiation of proinflammatory neutrophils.",
+            "pubdate": "2025 Oct 15",
+            "abstract": "Glucocorticoids are widely used to treat autoimmune diseases like crescentic glomerulonephritis (cGN), but their immunosuppressive functions are not fully understood. Here, we generated a single immune cell sequencing atlas at different stages of experimental cGN. We identified a proinflammatory neutrophil subset as important for disease progression and as a glucocorticoid target. Such neutrophils produced proinflammatory cytokines known to drive cGN and expressed Siglec-F and decoy tumor necrosis factor-related apoptosis-inducing ligand receptor 1 (dcTRAIL-R1) in mice and SIGLEC8 in humans. Depleting such neutrophils attenuated disease in mice, whereas their adoptive transfer aggravated disease. They differentiated within the inflamed kidney in response to granulocyte-macrophage colony-stimulating factor (GM-CSF) secreted by clonally expanded CD4+ T helper 17 (TH17) cells and persisted locally longer than normal neutrophils. Glucocorticoids decreased intrarenal numbers of TH17 cells and down-regulated GM-CSF receptor expression by neutrophils and reduced their cytokine production. Selective genetic reduction of glucocorticoid receptor expression in neutrophils reenabled their in vivo differentiation during glucocorticoid therapy and aggravated cGN. Low glucocorticoid doses were sufficient to prevent intrarenal neutrophil differentiation in mice, if applied repetitively, even without an initial high-dose steroid pulse. Spatial sequencing of kidney biopsies, especially from patients with high disease activity, uncovered similar neutrophils in intrarenal inflammatory niches, and their abundance was lower after repetitive low-dose glucocorticoid application. These findings identify proinflammatory neutrophils as progression drivers in cGN and suggest that low-dose glucocorticoid therapy may be sufficient to suppress them."
+        },
+        {
+            "pmid": "39986769",
+            "title": "Encapsulated hesperetin modulates inflammatory responses in an in vitro intestinal immune co-culture model.",
+            "pubdate": "2025 Mar",
+            "abstract": "In vitro cell models are an effective way to evaluate the biological activities of functional compounds. Hesperetin (HST) is a flavanone with various potential health-related benefits, and encapsulation improved its stability and bioavailability. This study aimed to investigate the anti-inflammatory effects of encapsulated HST using different delivery systems, including \u03b2-cyclodextrin (CD), nanoliposomes (NL), and NL coated with chitosan (CH) and carrageenan (CGN). A Caco-2 and THP-1 co-culture model characterized by direct cell-to-cell contact was developed, and these delivery systems were digested in vitro and subsequently tested on this model. The addition of lipopolysaccharide (LPS) in the model resulted in high secretion of the pro-inflammatory cytokines (IL-8, TNF-\u03b1, and IL-1\u03b2), the upregulation of the phenotype genes (CD68 and CD80) and the inflammation-related genes (MYD88, NF\u03baB, and COX-2), marking the differentiation of M0 macrophages into M1 macrophages. Among the delivery systems, HST encapsulated in CH and CGN coated NL (CGN-CH-NL-HST) was the most effective in suppressing the production of IL-8 and expression of MYD88 and COX-2 in the inflammatory co-culture model. Metabolomic data showed that the M1 macrophage metabolic profile was changed by applying free HST and encapsulated HST, mostly in glycolysis and amino acid metabolism. Encapsulated HST in the CGN-CH-NL delivery system showed anti-inflammatory activity in the Caco-2 and THP-1 direct co-culture model, suggesting a potential of encapsulated bioactive compounds in treating inflammatory bowel disease."
+        },
+        {
+            "pmid": "40560996",
+            "title": "Podocyte-specific YAP activation triggers crescentic glomerulonephritis through cross-talk with parietal epithelial cells.",
+            "pubdate": "2025 Jun 25",
+            "abstract": "Crescentic glomerulonephritis (cGN) is a severe kidney pathology characterized by the aberrant proliferation of epithelial cells, leading to crescent formation within the Bowman's space. The molecular pathways involved in crescent formation remain poorly understood despite its clinical relevance. Given the mechanical stress experienced by podocytes, likely exacerbated in cGN, we hypothesized that activation of the mechanosensor yes-associated protein 1 (YAP), an effector of the Hippo pathway, may contribute to the development of cGN. Here, we demonstrate activation of YAP and its target genes in the nephrotoxic nephritis model, a murine model of cGN. Mechanistically, podocyte-specific hyperactivation of YAP (YAP5SA) in transgenic mice led to cell-autonomous hypertrophy of podocytes and non-cell-autonomous activation and proliferation of parietal epithelial cells (PECs), culminating in crescents. Transcriptomic profiling in a human podocyte cell line expressing the same YAP5SA isoform revealed the reactivation of developmental programs within differentiated podocytes and identified the phosphoinositide 3-kinase-protein kinase B-mechanistic target of rapamycin (PI3K-Akt-mTOR) signaling pathway as a candidate involved in YAP-induced podocyte hypertrophy. Furthermore, this analysis identified connective tissue growth factor (CTGF) and heparin-binding epidermal growth factor-like growth factor (HB-EGF) as potential mediators in the cross-talk between YAP-activated podocytes and PECs, driving PEC hyperplasia. Collectively, these findings highlight the pivotal role of YAP in the pathogenesis of cGN and indicate that targeting YAP signaling could be a promising therapeutic strategy for this severe kidney disease."
+        },
+        {
+            "pmid": "37968302",
+            "title": "Mucosal-associated invariant T cells contribute to suppression of inflammatory myeloid cells in immune-mediated kidney disease.",
+            "pubdate": "2023 Nov 15",
+            "abstract": "Mucosal-associated invariant T (MAIT) cells have been implicated in various inflammatory diseases of barrier organs, but so far, their role in kidney disease is unclear. Here we report that MAIT cells that recognize their prototypical ligand, the vitamin B2 intermediate 5-OP-RU presented by MR1, reside in human and mouse kidneys. Single cell RNAseq analysis reveals several intrarenal MAIT subsets, and one, carrying the genetic fingerprint of tissue-resident MAIT17 cells, is activated and expanded in a murine model of crescentic glomerulonephritis (cGN). An equivalent subset is also present in kidney biopsies of patients with anti-neutrophil cytoplasmatic antibody (ANCA)-associated cGN. MAIT cell-deficient MR1 mice show aggravated disease, whereas B6-MAITCAST mice, harboring higher MAIT cell numbers, are protected from cGN. The expanded MAIT17 cells express anti-inflammatory mediators known to suppress cGN, such as CTLA-4, PD-1, and TGF-\u03b2. Interactome analysis predicts CXCR6 - CXCL16-mediated cross-talk with renal mononuclear phagocytes, known to drive cGN progression. In line, we find that cGN is aggravated upon CXCL16 blockade. Finally, we present an optimized 5-OP-RU synthesis method which we apply to attenuating cGN in mice. In summary, we propose that CXCR6+ MAIT cells might play a protective role in cGN, implicating them as a potential target for anti-inflammatory therapies."
+        },
+        {
+            "pmid": "38561338",
+            "title": "Genetic associations of protein-coding variants in venous thromboembolism.",
+            "pubdate": "2024 Apr 1",
+            "abstract": "Previous genetic studies of venous thromboembolism (VTE) have been largely limited to common variants, leaving the genetic determinants relatively incomplete. We performed an exome-wide association study of VTE among 14,723 cases and 334,315 controls. Fourteen known and four novel genes (SRSF6, PHPT1, CGN, and MAP3K2) were identified through protein-coding variants, with broad replication in the FinnGen cohort. Most genes we discovered exhibited the potential to predict future VTE events in longitudinal analysis. Notably, we provide evidence for the additive contribution of rare coding variants to known genome-wide polygenic risk in shaping VTE risk. The identified genes were enriched in pathways affecting coagulation and platelet activation, along with liver-specific expression. The pleiotropic effects of these genes indicated the potential involvement of coagulation factors, blood cell traits, liver function, and immunometabolic processes in VTE pathogenesis. In conclusion, our study unveils the valuable contribution of protein-coding variants in VTE etiology and sheds new light on its risk stratification."
+        },
+        {
+            "pmid": "30879039",
+            "title": "Role of CD8+ T cells in crescentic glomerulonephritis.",
+            "pubdate": "2020 Apr 1",
+            "abstract": "Crescentic glomerulonephritis (cGN) comprises three main types according to the pathogenesis and immunofluorescence patterns: anti-glomerular basement membrane antibody cGN, vasculitis-associated cGN and post-infectious immune complex cGN. In this brief review of the immune-pathogenesis of cGN, the focus is mainly on the role of CD8+ T cells in the progression of cGN. Under control conditions, Bowman's capsule (BC) provides a protected immunological niche by preventing access of cytotoxic CD8+ T cells to Bowman's space and thereby podocytes. Even in experimental nephrotoxic nephritis, leukocytes accumulate around the glomeruli, but remain outside of BC, as long as the latter remains intact. However, when and where breaches in BC occur, the inflammatory cells can gain access to and destroy podocytes, thus converting cGN into rapidly progressive glomerulonephritis (RPGN). These conclusions also apply to human cGN, where biopsies show that loss of BC integrity is associated with RPGN and progression to end-stage kidney disease. We propose a two-hit hypothesis for the role of cytotoxic CD8+ T cells in the progression of cGN. The initial insult occurs in response to the immune complex formation or deposition, resulting in local capillary and podocyte injury (first hit). The injured podocytes release neo-epitopes, eventually causing T-cell activation and migration to the glomerulus. Upon generation of breaches in BC, macrophages and CD8+ T cells can now gain access to the glomerular space and destroy neo-epitope expressing podocytes (second hit), resulting in RPGN. While further investigation will be required to test this hypothesis, future therapeutic trials should consider targeting of CD8+ T cells in the therapy of progressive cGN."
+        },
+        {
+            "pmid": "32132388",
+            "title": "The glomerular crescent: triggers, evolution, resolution, and implications for therapy.",
+            "pubdate": "2020 May",
+            "abstract": "Crescents are classical histopathological lesions found in severe forms of rapidly progressive glomerulonephritis, also referred to as crescentic glomerulonephritis (CGN). Crescent formation is a consequence of diverse upstream pathomechanisms and unraveling these mechanisms is of great interest for improving the management of patients affected by CGN. Thus, in this review, we provide an update on the latest insight into the understanding on how crescents develop and how they resolve."
+        },
+        {
+            "pmid": "26688808",
+            "title": "Pauci-Immune Crescentic Glomerulonephritis: An ANCA-Associated Vasculitis.",
+            "pubdate": "2015",
+            "abstract": "Rapidly progressive glomerulonephritis (RPGN) is a syndrome signified by a precipitous loss of renal function, with features of glomerulonephritis including dysmorphic erythrocyturia and glomerular proteinuria. RPGN is associated with extensive crescent formation, and, thus, the clinical term RPGN is often used interchangeably with the pathologic term crescentic glomerulonephritis (CGN). From an immunopathologic standpoint, primary RPGN is divided into pauci-immune GN (PICG), anti-GBM GN, and immune complex GN. PICG, the most common etiology of primary RPGN, refers to a necrotizing glomerulonephritis with few or no immune deposits by immunofluorescence (IF) or electron microscopy (EM). In most patients, pauci-immune CGN is a component of a systemic small vessel vasculitis such as granulomatosis with polyangiitis (GPA). Approximately 90% of patients with PICG have circulating ANCA antibodies, leading to the nomenclature ANCA-associated vasculitis (AAV). Recent research has identified several other antibodies associated with PICG, which is now understood to be a complex spectrum of disease with considerable overlap in terms of clinical phenotype and outcomes. In addition, several genetic and environmental factors have recently been implicated in the pathogenesis of this disorder. With new prognostic classifications, enhanced understanding of immunopathologic mechanisms, and novel treatment paradigms, clinical and experimental interest in PICG remains high."
+        },
+        {
+            "pmid": "36756116",
+            "title": "Tissue-resident memory T cells in renal autoimmune diseases.",
+            "pubdate": "2023",
+            "abstract": "The discovery of tissue-resident memory T cells (TRM cells) reinterpreted the potential of human tissue-specific immunity. Following T cell receptor (TCR) activation and clonal expansion, effector T cells migrate to peripheral tissues where they remain long-term and differentiate to TRM cells after antigen clearance. This allows for prompt immunological responses upon antigen re-encounter. In addition to their protective properties in acute infections, recent studies have revealed that TRM cells might lead to aggravation of autoimmune diseases, such as lupus nephritis (LN) and anti-neutrophil cytoplasmic antibody (ANCA)-associated glomerulonephritis (GN). These diseases present as proliferative and crescentic glomerulonephritis (cGN), which is a life-threatening condition leading to end-stage renal disease (ESRD) if left untreated. A better understanding of renal TRM cells might lead to identifying new therapeutic targets for relapsing autoimmune diseases of the kidney. In this review, we summarize the current knowledge of renal TRM cells and discuss their potential pathophysiological roles in renal autoimmune diseases."
+        },
+        {
+            "pmid": "40081768",
+            "title": "Inhibition of METTL3 promotes mesangial cell mitophagy and attenuates glomerular damage by alleviating FOSL1 m6A modifications via IGF2BP2-dependent mechanisms.",
+            "pubdate": "2025 Jun",
+            "abstract": "Epigenetic changes are involved in many physiological and pathological processes. Mitophagy plays a critical role in chronic kidney disease (CKD); however, the role of N6-methyladenosine (m6A) modification in renal mitophagy remains unclear. In this research, we aim to elucidate the role of RNA methylation in modulating mitophagy and its involvement in the pathophysiology of chronic glomerulonephritis (CGN). We found that Methyltransferase-like 3 (METTL3) was significantly upregulated in biopsies from CKD patients, as well as in CGN mice and cultured mouse mesangial cells (MMCs), and was inversely correlated with glomerular filtration rate. Adeno-associated virus serotype 9 (AAV9)-mediated METTL3 silencing from mouse kidneys attenuated adenine-induced glomerular damage, and promoted renal mitophagy. METTL3 knockdown significantly reduced the oxidative stress and inflammation levels and promoted mitophagy in lipopolysaccharide (LPS)-stimulated MMCs, while its overexpression significantly aggravated these responses in vitro. Moreover, FOSL1 (Fos-like antigen 1) was identified as a target of METTL3 and the stability of FOSL1 was increased through binding of IGF2BP2 (Insulin-like Growth Factor 2 mRNA-binding Protein 2) to its m6A-modified regions. The mitophagy regulatory effects of FOSL1 were then explored both in vitro and in vivo. Mechanistically, METTL3 modulated AMPK (AMP-activated Protein Kinase)/mTOR (Mechanistic Target of Rapamycin) signaling via the m6A modification of FOSL1 in an IGF2BP2-dependent manner and exerted a mitophagy inhibitory effect. In summary, this study suggested that METTL3-mediated m6A modification is an important mechanism of mesangial cell (MCs) injury in CGN. Targeting m6A through the writer enzyme METTL3 is a potential approach for the treatment of CGN."
+        },
+        {
+            "pmid": "35687145",
+            "title": "MicroRNA-339-5p inhibits lipopolysaccharide-induced rat mesangial cells by regulating the Syk/Ras/c-Fos pathway.",
+            "pubdate": "2022 Sep",
+            "abstract": "Chronic glomerulonephritis (CGN) is a disease occurred in glomeruli. The mechanism of CGN is regarded to be involved in a range of inflammatory responses. MicroRNA-339-5p (miR-339-5p) has been reported to be involved in inflammatory responses in many diseases. However, the role of miR-339-5p in CGN remains unclear. The purpose of this study was to investigate the role of miR-339-5p in lipopolysaccharide (LPS)-induced nephritis injury in vitro. The real-time reverse transcriptase-polymerase chain reaction (RT-qPCR) and western blot (WB) were used to detect the expression of miR-339-5p and Syk/Ras/c-Fos pathway. Double luciferase was performed to identify targeted binding of miR-339-5p to Syk. Cell counting kit-8 (CCK-8) and flow cytometry were used to observe cell viability and cell cycle. Enzyme-linked immunosorbent assay (ELISA) was performed to measure the concentrations of inflammatory cytokines IL-1\u03b2, IL-10, IL-6, and TNF-\u03b1. Lipopolysaccharide (LPS) could increase HBZY-1 (rat mesangial cells) cell viability, decrease the G2 phase, and promote cell proliferation and accelerate inflammatory cytokine. However, overexpression of miR-339-5p could inhibit LPS-induced HBZY-1 cell viability, decrease the expression of Syk/Ras/c-Fos signaling pathway, downregulate the expression level of inflammatory cytokines, increase the G2 phase, and inhibit cell proliferation. miR-339-5p could inhibit the proliferation and inflammation of the rat mesangial cells through regulating Syk/Ras/c-Fos signaling pathway."
+        },
+        {
+            "pmid": "37173429",
+            "title": "Celiac ganglia neurolysis suppresses high blood pressure in rats.",
+            "pubdate": "2023 Jul",
+            "abstract": "The efficacy of renal denervation in the treatment of resistant hypertension has been controversial, and new strategies for its therapy are urgently needed. We performed the celiac ganglia neurolysis (CGN) or sham surgery on both spontaneously hypertensive rat (SHR) and Dahl salt-sensitive rat models of hypertension. Following CGN surgery in both strains, systolic blood pressure, diastolic blood pressure and mean arterial pressure were all lower than the levels in the respective sham surgery rats, which were maintained until the end of the study, 18 weeks postoperatively in SHRs and 12 weeks postoperatively in Dahl rats. CGN therapy destroyed ganglion cell structure and significantly inhibited celiac ganglia nerve viability. Four and twelve weeks after CGN, the plasma renin, angiotensin II and aldosterone levels were markedly attenuated, and the nitric oxide content was significantly increased in the CGN group compared with the respective sham surgery rats. However, CGN did not result in statistical difference in malondialdehyde levels compared with sham surgery in both strains. The CGN has efficacy in reducing high blood pressure and may be an alternative for resistant hypertension. Minimally invasive endoscopic ultrasound-guided celiac ganglia neurolysis (EUS-CGN) and percutaneous CGN are safe and convenient treatment approaches. Moreover, for hypertensive patients who need surgery due to abdominal disease or pain relief from pancreatic cancer, intraoperative CGN or EUS-CGN will be a good choice for hypertension therapy. The graphical abstract of antihypertensive effect of CGN."
+        },
+        {
+            "pmid": "37650295",
+            "title": "STING1 deficiency ameliorates immune-mediated crescentic glomerulonephritis in mice.",
+            "pubdate": "2023 Nov",
+            "abstract": "Rapidly progressive/crescentic glomerulonephritis (RPGN/CGN) involves the formation of glomerular crescents by maladaptive differentiation of parietal epithelial cells that leads to rapid loss of renal function. The molecular mechanisms of crescent formation are poorly understood. Therefore, new insights into molecular mechanisms could identify alternative therapeutic targets for RPGN/CGN. Analysis of kidney biopsies from patients with RPGN revealed increased interstitial, glomerular, and tubular expression of STING1, an accessory protein of the c-GAS-dependent DNA-sensing pathway, which was also observed in murine nephrotoxic nephritis induced by an anti-GBM antibody. STING1 was expressed by key cell types involved in RPGN and crescent formation such as glomerular parietal epithelial cells, and tubular cells as well as by inflammation accessory cells. In functional in vivo studies, Sting1-/- mice with nephrotoxic nephritis had lower kidney cytokine expression, milder kidney infiltration by innate and adaptive immune cells, and decreased disease severity. Pharmacological STING1 inhibition mirrored these findings. Direct STING1 agonism in parietal and tubular cells activated the NF-\u03baB-dependent cytokine response and the interferon-induced genes (ISGs) program. These responses were also triggered in a STING1-dependent manner by the pro-inflammatory cytokine TWEAK. These results identify STING1 activation as a pathological mechanism in RPGN/CGN and TWEAK as an activator of STING1. Pharmacological strategies targeting STING1, or upstream regulators may therefore be potential alternatives to treat RPGN. \u00a9 2023 The Pathological Society of Great Britain and Ireland."
+        },
+        {
+            "pmid": "34518958",
+            "title": "Genome-Wide Linkage and Association Study of Childhood Gender Nonconformity in Males.",
+            "pubdate": "2021 Nov",
+            "abstract": "Male sexual orientation is influenced by environmental and complex genetic factors. Childhood gender nonconformity (CGN) is one of the strongest correlates of homosexuality with substantial familiality. We studied brothers in families with two or more homosexual brothers (409 concordant sibling pairs in 384 families, as well as their heterosexual brothers), who self-recalled their CGN. To map loci for CGN, we conducted a genome-wide linkage scan (GWLS) using SNP genotypes. The strongest linkage peaks, each with significant or suggestive two-point LOD scores and multipoint LOD score support, were on chromosomes 5q31 (maximum two-point LOD\u2009=\u20094.45), 6q12 (maximum two-point LOD\u2009=\u20093.64), 7q33 (maximum two-point LOD\u2009=\u20093.09), and 8q24 (maximum two-point LOD\u2009=\u20093.67), with the latter not overlapping with previously reported strongest linkage region for male sexual orientation on pericentromeric chromosome 8. Family-based association analyses were used to identify associated variants in the linkage regions, with a cluster of SNPs (minimum association p\u2009=\u20091.3\u2009\u00d7\u200910-8) found at the 5q31 linkage peak. Genome-wide, clusters of multiple SNPs in the 10-6 to 10-8 p-value range were found at chromosomes 5p13, 5q31, 7q32, 8p22, and 10q23, highlighting glutamate-related genes. This is the first reported GWLS and genome-wide association study on CGN. Further increasing genetic knowledge about CGN and its relationships to male sexual orientation should help advance our understanding of the biology of these associated traits."
+        }
+    ],
+    "pubmed_pmids": [
+        "35757387",
+        "36913357",
+        "35626662",
+        "37691516",
+        "32052153",
+        "37566083",
+        "41091917",
+        "39986769",
+        "40560996",
+        "37968302",
+        "38561338",
+        "30879039",
+        "32132388",
+        "26688808",
+        "36756116",
+        "40081768",
+        "35687145",
+        "37173429",
+        "37650295",
+        "34518958"
+    ],
+    "llm_raw_response": "Let me analyze this systematically.\n\n**Step 1: Identify the gene and phenotype**\n- Gene: CGN (Cingulin)\n- Phenotype: Alanine aminotransferase (ALT)\n\n**Step 2: Review the articles for relevance**\n\nGoing through the abstracts:\n1. Papers about crescentic glomerulonephritis (cGN) - this is an acronym homonym, NOT the CGN gene\n2. Papers about CGN protein (cingulin) - the actual gene:\n   - PMID 37691516: CGN in hearing loss (hair cell cuticular plates)\n   - PMID 37566083: CGN in tight junction barrier function\n3. Papers about CGN in venous thromboembolism (PMID 38561338) - mentions CGN as a protein-coding variant associated with VTE\n4. Papers about celiac ganglia neurolysis (PMID 37173429) - this is an acronym homonym (CGN = celiac ganglia neurolysis), NOT the gene\n5. Papers about childhood gender nonconformity (PMID 34518958) - this is an acronym homonym (CGN = childhood gender nonconformity), NOT the gene\n\n**Step 3: Search for ALT (alanine aminotransferase) mentions**\n\nReviewing all abstracts carefully, I find NO mentions of:\n- Alanine aminotransferase\n- ALT\n- Liver function tests\n- Transaminases\n- Any liver-related phenotypes\n\n**Step 4: Assess the relationship**\n\nThe only paper mentioning the CGN gene (cingulin) in relation to any systemic phenotype is PMID 38561338, which associates CGN variants with venous thromboembolism. There is no mention of alanine aminotransferase in any of the papers, and no biological pathway connecting cingulin (a cytoskeletal/tight junction protein) to ALT levels.\n\n**Conclusion:**\n\nThere is no evidence in the provided literature that CGN (cingulin) variants or biological activity influence alanine aminotransferase levels. The papers either discuss acronym homonyms (cGN for crescentic glomerulonephritis, CGN for celiac ganglia neurolysis, CGN for childhood gender nonconformity) or discuss the CGN gene in contexts unrelated to liver function or ALT.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No evidence exists in the provided literature linking CGN (cingulin) variants or biological activity to alanine aminotransferase levels. While one study (PMID 38561338) identifies CGN as a protein-coding variant associated with venous thromboembolism, there is no mention of ALT or liver function in any of the articles. The CGN gene encodes a cytoskeletal-associated protein involved in tight junctions and hearing, with no established biological pathway to hepatic transaminase levels. Most papers discussing \"CGN\" refer to acronym homonyms (crescentic glomerulonephritis, celiac ganglia neurolysis, childhood gender nonconformity) rather than the gene itself.</justification>\n  <pmids>\n    <pmid>38561338</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "No evidence exists in the provided literature linking CGN (cingulin) variants or biological activity to alanine aminotransferase levels. While one study (PMID 38561338) identifies CGN as a protein-coding variant associated with venous thromboembolism, there is no mention of ALT or liver function in any of the articles. The CGN gene encodes a cytoskeletal-associated protein involved in tight junctions and hearing, with no established biological pathway to hepatic transaminase levels. Most papers discussing \"CGN\" refer to acronym homonyms (crescentic glomerulonephritis, celiac ganglia neurolysis, childhood gender nonconformity) rather than the gene itself.",
+        "pmids": [
+            "38561338"
+        ]
+    },
+    "api_response": {
+        "gene_name": "CGN",
+        "gene_aliases": [
+            "KIAA1319"
+        ],
+        "phenotype": "alanine aminotransferase",
+        "synonyms": [
+            "ALT",
+            "serum alanine aminotransferase",
+            "alanine transaminase",
+            "SGPT",
+            "serum glutamic-pyruvic transaminase",
+            "glutamic-pyruvic transaminase",
+            "ALT activity",
+            "plasma alanine aminotransferase",
+            "L-alanine:2-oxoglutarate aminotransferase",
+            "ALT enzyme",
+            "serum ALT"
+        ],
+        "verdict": "Novel",
+        "justification": "No evidence exists in the provided literature linking CGN (cingulin) variants or biological activity to alanine aminotransferase levels. While one study (PMID 38561338) identifies CGN as a protein-coding variant associated with venous thromboembolism, there is no mention of ALT or liver function in any of the articles. The CGN gene encodes a cytoskeletal-associated protein involved in tight junctions and hearing, with no established biological pathway to hepatic transaminase levels. Most papers discussing \"CGN\" refer to acronym homonyms (crescentic glomerulonephritis, celiac ganglia neurolysis, childhood gender nonconformity) rather than the gene itself.",
+        "articles_found": 20,
+        "cited_articles": [
+            {
+                "pmid": "38561338",
+                "title": "Genetic associations of protein-coding variants in venous thromboembolism.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38561338/"
+            }
+        ],
+        "open_targets_articles": [],
+        "run_price_total": 0.016531999999999998,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000968,
+                "output_cost": 0.0024000000000000002,
+                "total_cost": 0.0033680000000000003
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.008837,
+                "output_cost": 0.0038499999999999997,
+                "total_cost": 0.012686999999999999
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000457,
+                "output_cost": 1.9999999999999998e-05,
+                "total_cost": 0.000477
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000143375",
+            "traits_count": 32,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_CGN_alanine_aminotransferase.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004532",
+                    "name": "serum gamma-glutamyl transferase measurement",
+                    "score": 0.5178312948343072,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004732",
+                    "name": "lipoprotein measurement",
+                    "score": 0.4438598504919492,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.43786806456880123,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.3996188333743948,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022240",
+                    "name": "cholesterol to total lipids in small HDL percentage ",
+                    "score": 0.3996188333743948,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022254",
+                    "name": "cholesteryl esters to total lipids in small HDL percentage ",
+                    "score": 0.3996188333743948,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.3996188333743948,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022311",
+                    "name": "total lipids in small HDL measurement ",
+                    "score": 0.3996188333743948,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.3702663955042422,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022285",
+                    "name": "free cholesterol to total lipids in small HDL percentage ",
+                    "score": 0.3669968877928116,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004838",
+                    "name": "calcium measurement",
+                    "score": 0.3669968877928116,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004614",
+                    "name": "apolipoprotein A 1 measurement",
+                    "score": 0.3669968877928116,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.3669968877928116,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.3669322997149126,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008187",
+                    "name": "interleukin 6 receptor subunit alpha measurement",
+                    "score": 0.3351976617814011,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.3308732626576662,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.312104343218369,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.3082865397622547,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021903",
+                    "name": "cholesterol in medium HDL measurement ",
+                    "score": 0.29359751023424924,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022270",
+                    "name": "free cholesterol in small HDL measurement ",
+                    "score": 0.29359751023424924,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020946",
+                    "name": "phospholipids:total lipids ratio",
+                    "score": 0.29359751023424924,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022226",
+                    "name": "cholesterol in small HDL measurement ",
+                    "score": 0.29359751023424924,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022237",
+                    "name": "cholesterol to total lipids in medium HDL percentage ",
+                    "score": 0.29359751023424924,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022251",
+                    "name": "cholesteryl esters to total lipids in medium HDL percentage ",
+                    "score": 0.29359751023424924,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040672",
+                    "name": "level of ADP-ribosylation factor-like protein 6 in blood serum",
+                    "score": 0.28236702688847143,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040483",
+                    "name": "level of lysophosphatidic acid phosphatase type 6 in blood serum",
+                    "score": 0.22065959488675332,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.20640241552216237,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009076",
+                    "name": "nonsyndromic deafness",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019587",
+                    "name": "autosomal dominant nonsyndromic hearing loss",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.08583245738482409,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000701",
+                    "name": "skin disease",
+                    "score": 0.07722084678904996,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.05026324993861328,
+                    "matched": false
+                }
+            ],
+            "articles": [],
+            "ot_synonym_selection_usage": {
+                "text": "None",
+                "input_tokens": 457,
+                "output_tokens": 4
+            }
+        },
+        "open_targets_verdict": "Novel",
+        "open_targets_max_score": 0.0,
+        "raw_response": "Let me analyze this systematically.\n\n**Step 1: Identify the gene and phenotype**\n- Gene: CGN (Cingulin)\n- Phenotype: Alanine aminotransferase (ALT)\n\n**Step 2: Review the articles for relevance**\n\nGoing through the abstracts:\n1. Papers about crescentic glomerulonephritis (cGN) - this is an acronym homonym, NOT the CGN gene\n2. Papers about CGN protein (cingulin) - the actual gene:\n   - PMID 37691516: CGN in hearing loss (hair cell cuticular plates)\n   - PMID 37566083: CGN in tight junction barrier function\n3. Papers about CGN in venous thromboembolism (PMID 38561338) - mentions CGN as a protein-coding variant associated with VTE\n4. Papers about celiac ganglia neurolysis (PMID 37173429) - this is an acronym homonym (CGN = celiac ganglia neurolysis), NOT the gene\n5. Papers about childhood gender nonconformity (PMID 34518958) - this is an acronym homonym (CGN = childhood gender nonconformity), NOT the gene\n\n**Step 3: Search for ALT (alanine aminotransferase) mentions**\n\nReviewing all abstracts carefully, I find NO mentions of:\n- Alanine aminotransferase\n- ALT\n- Liver function tests\n- Transaminases\n- Any liver-related phenotypes\n\n**Step 4: Assess the relationship**\n\nThe only paper mentioning the CGN gene (cingulin) in relation to any systemic phenotype is PMID 38561338, which associates CGN variants with venous thromboembolism. There is no mention of alanine aminotransferase in any of the papers, and no biological pathway connecting cingulin (a cytoskeletal/tight junction protein) to ALT levels.\n\n**Conclusion:**\n\nThere is no evidence in the provided literature that CGN (cingulin) variants or biological activity influence alanine aminotransferase levels. The papers either discuss acronym homonyms (cGN for crescentic glomerulonephritis, CGN for celiac ganglia neurolysis, CGN for childhood gender nonconformity) or discuss the CGN gene in contexts unrelated to liver function or ALT.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No evidence exists in the provided literature linking CGN (cingulin) variants or biological activity to alanine aminotransferase levels. While one study (PMID 38561338) identifies CGN as a protein-coding variant associated with venous thromboembolism, there is no mention of ALT or liver function in any of the articles. The CGN gene encodes a cytoskeletal-associated protein involved in tight junctions and hearing, with no established biological pathway to hepatic transaminase levels. Most papers discussing \"CGN\" refer to acronym homonyms (crescentic glomerulonephritis, celiac ganglia neurolysis, childhood gender nonconformity) rather than the gene itself.</justification>\n  <pmids>\n    <pmid>38561338</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "35757387",
+            "36913357",
+            "35626662",
+            "37691516",
+            "32052153",
+            "37566083",
+            "41091917",
+            "39986769",
+            "40560996",
+            "37968302",
+            "38561338",
+            "30879039",
+            "32132388",
+            "26688808",
+            "36756116",
+            "40081768",
+            "35687145",
+            "37173429",
+            "37650295",
+            "34518958"
+        ]
+    }
+}

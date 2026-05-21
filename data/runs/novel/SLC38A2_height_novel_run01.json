@@ -1,0 +1,913 @@
+{
+    "gene_name": "SLC38A2",
+    "phenotype": "height",
+    "synonyms": [
+        "stature",
+        "body height",
+        "standing height",
+        "linear growth",
+        "tallness",
+        "vertical measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "38454493",
+            "title": "Betaine addition to the diet alleviates intestinal injury in growing rabbits during the summer heat through the AAT/mTOR pathway.",
+            "pubdate": "2024 Mar 8",
+            "abstract": "The aim of this experiment was to investigate the effect of different levels of betaine (Bet) inclusion in the diet on the intestinal health of growing rabbits under summer heat. A total of 100 weaned Qixing meat rabbits aged 35\u00a0d with body weight of\u00a0748.61\u2009\u00b1\u200938.59\u00a0g were randomly divided into 5 treatment groups: control group (basal diet) and Bet groups (basal diet\u2009+\u20090.75, 1.0, 1.5 or 2.0\u00a0g/kg Bet). The average daily temperature in the rabbitry during the experiment was 30.48\u00a0\u00b0C and the relative humidity was 69.44%."
+        },
+        {
+            "pmid": "37835698",
+            "title": "Maternal Folic Acid Supplementation Improves the Intestinal Health of Offspring Porcine by Promoting the Proliferation and Differentiation of Intestinal Stem Cells.",
+            "pubdate": "2023 Oct 3",
+            "abstract": "Maternal folic acid intake has important effects on offspring growth and development. The mechanism involved in the renewal of intestinal epithelial cells remains unclear. Thus, this study aimed to investigate the potential effect of maternal folic acid supplementation during gestation and lactation on the structural and functional development of the small intestine in piglet offspring. Twenty-four Duroc sows were assigned to a control group (CON) and a folic-acid-supplemented group (CON + FA, supplemented with 15 mg/kg of folic acid). The results showed that maternal folic acid supplementation throughout gestation and lactation significantly increased the body weight, serum folate level, and intestinal folate metabolism in piglets. It also improved the villus length, villus height-to-crypt depth ratio, and transcript levels of nutrient transporters (GLUT4, SNAT2, FABP2, and SLC7A5) in piglets' duodenum and jejunum. In addition, maternal folic acid supplementation increased Ki67-positive cells and the expression of proliferation-related marker genes (C-Myc, CyclinD1, and PCNA) in piglets' intestinal stem cells. It also boosted the expression of genes associated with mature secreted cells (ChrA, Muc2, Lyz, Vil1), indicating enhanced proliferation and differentiation of intestinal stem cells. These findings demonstrate that maternal folic acid supplementation enhances growth performance and gut health in piglet offspring by promoting epithelial cell renewal equilibrium."
+        },
+        {
+            "pmid": "21994404",
+            "title": "Prenatal smoke exposure and genomic DNA methylation in a multiethnic birth cohort.",
+            "pubdate": "2011 Dec",
+            "abstract": "Exposure to prenatal tobacco smoke (PTS) has been associated with a number of health outcomes in the offspring, including some childhood cancers. Lower levels of genomic DNA methylation have also been associated with several types of cancers. We investigated whether PTS was associated with global DNA methylation levels in the offspring."
+        },
+        {
+            "pmid": "33364461",
+            "title": "Imbalanced dietary methionine-to-sulfur amino acid ratio can affect amino acid profiles, antioxidant capacity, and intestinal morphology of piglets.",
+            "pubdate": "2020 Dec",
+            "abstract": "Animal protein sources such as fishmeal and plasma powder are excellent and indispensable sources of energy, amino acids, and minerals in animal production. Amino acid imbalance, especially methionine-to-sulfur amino acid (Met:SAA) ratio, caused by an imbalance of animal protein meal leads to growth restriction. This study was conducted to evaluate the effects of imbalanced Met:SAA ratio supplementation of different animal protein source diets on growth performance, plasma amino acid profiles, antioxidant capacity and intestinal morphology in a piglet model. Twenty-four weaned piglets (castrated males; BW\u00a0=\u00a010.46\u00a0\u00b1\u00a00.34\u00a0kg), assigned randomly into 3 groups (8 piglets/group), were fed for 28\u00a0d. Three experimental diets of equal energy and crude protein levels were as follows: 1) a corn-soybean basal diet with a Met:SAA ratio at 0.51 (BD); 2) a plasma powder diet with a low Met:SAA ratio at 0.41 (L-MR); 3) a fishmeal diet with a high Met:SAA ratio at 0.61 (H-MR). Results revealed that compared to BD, L-MR significantly decreased (P\u00a0<\u00a00.05) the activities of plasma total antioxidant capacity and glutathione peroxidase, plasma amino acid profiles, and significantly reduced (P\u00a0<\u00a00.05) villus height and crypt depth in the duodenum and jejunum. Additionally, L-MR significantly reduced (P\u00a0<\u00a00.05) the mRNA expression level of solute carrier family 7 member 9 (SlC7A9) in the ileum, and significantly increased (P\u00a0<\u00a00.05) mRNA expression levels of zonula occludens-1 (ZO-1) in the duodenum, and Claudin-1, ZO-1, sodium-coupled neutral amino acid transporters 2 (SNAT2) and SlC7A7 in the jejunum. H-MR significantly increased (P\u00a0<\u00a00.05) plasma SAA levels, and significantly reduced (P\u00a0<\u00a00.05) average daily feed intake, villus height, and villus height-to-crypt depth (VH:CD) ratio in the ileum compared to BD. In conclusion, L-MR may result in oxidative stress and villous atrophy but proves beneficial in improving intestinal barrier function and the activity of amino acid transporters for compensatory growth. H-MR may impair intestinal growth and development for weaned piglets. The research provides a guidance on the adequate Met:SAA ratio (0.51) supplementation in diet structure for weaned piglets."
+        },
+        {
+            "pmid": "34209447",
+            "title": "Effects of Dietary Valine Levels on Production Performance, Egg Quality, Antioxidant Capacity, Immunity, and Intestinal Amino Acid Absorption of Laying Hens during the Peak Lay Period.",
+            "pubdate": "2021 Jun 30",
+            "abstract": "The present study aimed to assess the impact of dietary valine levels on layer production performance, egg quality, immunity, and intestinal amino acid absorption of laying hens during the peak lay period. For this purpose, a total of 960 33-week-old Fengda No.1 laying hens were randomly divided into five experimental groups and fed with valine at the following different levels in a feeding trial that lasted 8 weeks: 0.59, 0.64, 0.69, 0.74, and 0.79%, respectively. Productive performances were recorded throughout the whole rearing cycle and the egg quality, serum indexes, and small intestine transporters expression were assessed at the end of the experiment after slaughter (41 weeks) on 12 hens per group. Statistical analysis was conducted by one-way ANOVA followed by LSD multiple comparison tests with SPSS 20.0 (SPSS, Chicago, IL, USA). The linear and quadratic effects were tested by SPSS 20.0. Egg mass, laying rate, broken egg rate, and feed conversion ratio were significantly improved with increasing dietary valine levels. However, the egg weight, eggshell thickness, albumen height, Haugh unit, and egg yolk color were significantly decreased with increasing dietary valine levels. Serum catalase (CAT), immunoglobulin A (IgA) and IgM levels, and malondialdehyde (MDA) levels were negative responses to valine-treated laying hens. Dietary supplemented valine enhanced the trypsin activity of duodenum chime and promoted the mRNA expression levels of ATB0,+, and LAT4 in the jejunum and corresponding serum free Ile, Lys, Phe, Val, and Tyr level. However, valine treatment significantly downregulated the mRNA expression levels of PePT1, B0AT1, LAT1, and SNAT2 in the small intestines and corresponding serum free Arg, His, Met, Thr, Ala, Asp, Glu, Gly, and Ser level. Our results suggest that 0.79% valine dietary supplementation can improve production performance by promoting amino acid nutrient uptake and utilization, and suggest a supplement of 0.79% valine to diet."
+        },
+        {
+            "pmid": "15861873",
+            "title": "An investigation into the source and spread of foot and mouth disease virus from a wildlife conservancy in Zimbabwe.",
+            "pubdate": "2004 Dec",
+            "abstract": "African buffalo were introduced into a wildlife conservancy in the southeast of Zimbabwe in an effortto increase the conservancy's economic viability, which is primarily based on eco-tourism. The buffalo were infected with SAT serotypes (SAT-1, SAT-2 and SAT-3) of foot and mouth disease (FMD) virus, and in order to isolate the conservancy and prevent the transmission of FMD to adjacent populations of domestic livestock, the conservancy was surrounded by a double-fence system, 1.8 m in height. The intention was to prevent the movement of both wildlife and domestic animals across the perimeter. However, two years after the buffalo were introduced, FMD occurred in cattle farmed just outside of the conservancy. Using serological and molecular diagnostic tests, epidemiological investigations showed that it was most likely that antelope (impala or kudu), infected through contact with the buffalo herd within the conservancy, had jumped over the fence and transmitted the virus to the cattle."
+        },
+        {
+            "pmid": "40355365",
+            "title": "Late gestational nutrient restriction decreases placental size and calf birth weight without altering uterine blood flow in primiparous beef females.",
+            "pubdate": "2025 Jan 4",
+            "abstract": "To investigate impacts of late gestational nutrient restriction in first-parity beef females on prenatal nutrient availability to calves, fall-calving heifers [body weight (BW): 472\u2005\u00b1\u200533 (SD) kg; body condition score (BCS): 5.4\u2005\u00b1\u20050.5] were individually-fed 100% (control; CON; n\u2005=\u200513) or 70% (nutrient restricted; NR; n\u2005=\u200513) of metabolizable energy and metabolizable protein requirements for maintenance, pregnancy, and growth from day 160 of gestation to calving. Maternal measures were determined every 21 d (BW and metabolites) or 42 d (BCS, backfat, and longissimus muscle area) during gestation and post-calving. Doppler ultrasonography of both uterine arteries was conducted every 21 d until day 244 of gestation. At birth, calf BW and size were measured, and expelled placentas were dissected and dried. Targeted messenger ribonucleic acid (mRNA) expression was determined for cotyledons. Data were analyzed with nutritional plane, treatment initiation date, heifer's sire, and calf sex (when P\u2005<\u20050.25) as fixed effects. Metabolites and uterine blood flow included day and nutritional plane\u2005\u00d7\u2005day as repeated measures. Circulating glucose was less (P\u2005=\u20050.05) for NR dams than CON. Circulating urea N and triglycerides were less (P\u2005\u2264\u20050.05), but non-esterified fatty acids were greater (P\u2005\u2264\u20050.05), for NR at most timepoints after treatment initiation. Post-calving, NR dams were 62.1\u00a0kg and 2.1 BCS less (P\u2005<\u20050.01) than CON. Moreover, NR had less (P\u2005<\u20050.01) backfat and longissimus muscle area, but similar (P\u2005=\u20050.72) shoulder height compared with CON. Heart rate was less (P\u2005<\u20050.01) for NR dams than CON after treatment initiation. Nutritional plane did not affect (P\u2005\u2265\u20050.15) ipsilateral, contralateral, or total uterine artery blood flow. Number of cotyledons was greater (P\u2005=\u20050.03), average cotyledon weight was less (P\u2005=\u20050.04), and total placental weight tended to be less (P\u2005=\u20050.10) for NR than CON. Cotyledonary relative mRNA expression of GLUT1 was greater (P\u2005=\u20050.04) and SNAT2 tended to be greater (P\u2005=\u20050.07) for NR, but other nutrient transporters, angiogenic factors, and PAG2 were not affected (P\u2005\u2265\u20050.13). Calves born to NR dams weighed 14.4% (P\u2005=\u20050.03) less at birth and had smaller (P\u2005\u2264\u20050.03) heart girth and volume than CON. Despite catabolizing maternal tissue stores, beef heifers experiencing late gestational nutrient restriction had altered circulating metabolites and smaller placentas, independent of a reduction in uterine blood flow, which compromised fetal growth."
+        },
+        {
+            "pmid": "40658600",
+            "title": "Selective Alanine Transporter Utilization Is a Therapeutic Vulnerability in ARID1A-Mutant Ovarian Cancer.",
+            "pubdate": "2025 Sep 15",
+            "abstract": "Subunits of the SWI/SNF chromatin remodeling complex are altered in \u223c20% of human cancers. Exemplifying the alterations is the ARID1A mutation that occurs in \u223c50% of ovarian clear-cell carcinoma (OCCC), a disease with limited therapeutic options. In this study, we showed that ARID1A mutations create a dependence on alanine by regulating alanine transporters to increase intracellular alanine levels. ARID1A directly repressed the alanine importer SLC38A2 and simultaneously promoted the alanine exporter SLC7A8. ARID1A inactivation increased alanine utilization predominantly in protein synthesis and passively through the tricarboxylic acid cycle. Indeed, ARID1A-mutant OCCCs were hypersensitive to the inhibition of SLC38A2. In addition, SLC38A2 inhibition enhanced chimeric antigen receptor T-cell assault in vitro and synergized with immune checkpoint blockade using an anti-PD-L1 antibody in a genetically engineered mouse model of OCCC driven by conditional Arid1a inactivation in a CD8+ T-cell-dependent manner. These findings suggest that targeting alanine transport alone or in combination with immunotherapy may represent an effective therapeutic strategy for ARID1A-mutant cancers."
+        },
+        {
+            "pmid": "40425534",
+            "title": "WNK1 signalling regulates amino acid transport and mTORC1 activity to sustain acute myeloid leukaemia growth.",
+            "pubdate": "2025 May 27",
+            "abstract": "The lack of curative therapies for acute myeloid leukaemia (AML) remains an ongoing challenge despite recent advances in the understanding of the molecular basis of the disease. Here we identify the WNK1-OXSR1/STK39 pathway as a previously uncharacterised dependency in AML. We show that genetic depletion and pharmacological inhibition of WNK1 or its downstream phosphorylation targets OXSR1 and STK39 strongly reduce cell proliferation and induce apoptosis in leukaemia cells in vitro and in vivo. Furthermore, we show that the WNK1-OXSR1/STK39 pathway controls mTORC1 signalling via regulating amino acid uptake through a mechanism involving the phosphorylation of amino acid transporters, such as SLC38A2. Our findings underscore an important role of the WNK1-OXSR1/STK39 pathway in regulating amino acid uptake and driving AML progression."
+        },
+        {
+            "pmid": "34406367",
+            "title": "Placenta-specific Slc38a2/SNAT2 knockdown causes fetal growth restriction in mice.",
+            "pubdate": "2021 Sep 17",
+            "abstract": "Fetal growth restriction (FGR) is a complication of pregnancy that reduces birth weight, markedly increases infant mortality and morbidity and is associated with later-life cardiometabolic disease. No specific treatment is available for FGR. Placentas of human FGR infants have low abundance of sodium-coupled neutral amino acid transporter 2 (Slc38a2/SNAT2), which supplies the fetus with amino acids required for growth. We determined the mechanistic role of placental Slc38a2/SNAT2 deficiency in the development of restricted fetal growth, hypothesizing that placenta-specific Slc38a2 knockdown causes FGR in mice. Using lentiviral transduction of blastocysts with a small hairpin RNA (shRNA), we achieved 59% knockdown of placental Slc38a2, without altering fetal Slc38a2 expression. Placenta-specific Slc38a2 knockdown reduced near-term fetal and placental weight, fetal viability, trophoblast plasma membrane (TPM) SNAT2 protein abundance, and both absolute and weight-specific placental uptake of the amino acid transport System A tracer, 14C-methylaminoisobutyric acid (MeAIB). We also measured human placental SLC38A2 gene expression in a well-defined term clinical cohort and found that SLC38A2 expression was decreased in late-onset, but not early-onset FGR, compared with appropriate for gestational age (AGA) control placentas. The results demonstrate that low placental Slc38a2/SNAT2 causes FGR and could be a target for clinical therapies for late-onset FGR."
+        },
+        {
+            "pmid": "35728354",
+            "title": "Nardosinone regulates the slc38a2 gene to alleviate Parkinson's symptoms in rats through the GABAergic synaptic and cAMP pathways.",
+            "pubdate": "2022 Sep",
+            "abstract": "In a rotenone-induced Parkinson's disease (PD) rat model, behavioral investigation, pathological examination, inflammatory factor analysis, and mitochondrial structure and function investigation verified the anti-PD efficacy of nardosinone. A combined transcriptome and proteome analysis proposed that the anti-PD target of nardosinone is the slc38a2 gene and may involve the GABAergic synaptic pathway and cAMP-signaling pathway. Analysis of targeted slc38a2 knockout cells and expression of key enzyme-encoding genes in both pathways verified the target and pathways proposed by the 'omics analysis. This further confirms that nardosinone can regulate the slc38a2 gene, a potential new target for the treatment of Parkinson's disease, and plays an anti-PD role through the GABAergic synaptic and cAMP pathways."
+        },
+        {
+            "pmid": "38478169",
+            "title": "Analysis and experimental validation of necroptosis-related molecular classification, immune signature and feature genes in Alzheimer's disease.",
+            "pubdate": "2024 Jun",
+            "abstract": "Necroptosis, a programmed cell death pathway, has been demonstrated to be activated in Alzheimer's disease (AD). However,\u00a0the precise role of necroptosis and its correlation with immune cell infiltration in AD remains unclear. In this study, we conducted non-negative matrix factorization clustering analysis to identify three subtypes of AD based on necroptosis-relevant genes. Notably, these subtypes exhibited varying necroptosis scores, clinical characteristics and immune infiltration signatures. Cluster B, characterized by high necroptosis scores, showed higher immune cell infiltration and was associated with a more severe pathology, potentially representing a high-risk subgroup. To identify potential biomarkers for AD within cluster B, we employed two machine learning algorithms: the least absolute shrinkage and selection operator regression and Random Forest. Subsequently, we identified eight feature genes (CARTPT, KLHL35, NRN1, NT5DC3, PCYOX1L, RHOQ, SLC6A12, and SLC38A2) that were utilized to develop a diagnosis model with remarkable predictive capacity for AD. Moreover, we conducted validation using bulk RNA-seq, single-nucleus RNA-seq, and in vivo experiments to confirm the expression of these feature genes. In summary, our study identified a novel necroptosis-related subtype of AD and eight diagnostic biomarkers, explored the roles of necroptosis in AD progression and shed new light for the clinical diagnosis and treatment of this disease."
+        },
+        {
+            "pmid": "40777505",
+            "title": "TGF-\u03b2 Coordinates Alanine Synthesis and Import for Myofibroblast Differentiation in Pulmonary Fibrosis.",
+            "pubdate": "2025 Jul 24",
+            "abstract": "Idiopathic pulmonary fibrosis (IPF) is a progressive interstitial lung disease marked by aberrant fibroblast-to-myofibroblast differentiation, a process that requires metabolic reprogramming. We identify alanine as a critical metabolite that confers metabolic flexibility to support differentiation. TGF-\u03b2 increases alanine by activating both its synthesis and import in normal and IPF lung fibroblasts. Alanine is synthesized primarily by GPT2, which is regulated by a glutamine-glutamate-\u03b1-ketoglutarate axis. Inhibiting GPT2 depletes alanine and suppresses TGF-\u03b2-induced expression of \u03b1-SMA and COL1A1, an effect reversed by alanine supplementation. We also identify SLC38A2 as a key transporter of both alanine and glutamine that is upregulated by TGF-\u03b2 and alanine deprivation. Together, SLC38A2 and GPT2 activities converge to maintain intracellular alanine levels to support myofibroblast differentiation. Mechanistically, alanine deficiency suppresses glycolysis and depletes tricarboxylic acid cycle intermediates, while supplementation provides carbon and nitrogen for intracellular glutamate and proline biosynthesis, particularly in the absence of glutamine. Combined inhibition of GPT2 and SLC38A2 suppresses fibrogenic responses in fibroblasts and in human precision-cut lung slices, highlighting a potential therapeutic strategy for fibrotic lung disease."
+        },
+        {
+            "pmid": "41067488",
+            "title": "ALDH2 deficiency aggravates vascular injury-induced restenosis by enhancing vascular smooth muscle cell proliferation through SLC38A2-mediated upregulation of glutamine uptake.",
+            "pubdate": "2026 Jan",
+            "abstract": "Vascular injury-induced restenosis is an important cause of poor long-term prognosis in patients with coronary artery disease (CAD). Although aldehyde dehydrogenase 2 (ALDH2) deficiency has been linked to poor outcomes in CAD patients, the precise mechanisms through which ALDH2 influences vascular injury-induced restenosis remain elusive. Herein, we attempted to explore the role of ALDH2 in modulating vascular smooth muscle cell (VSMC) proliferation and vascular injury-induced restenosis."
+        },
+        {
+            "pmid": "35965834",
+            "title": "Bioinformatic analysis of the role of solute carrier-glutamine transporters in breast cancer.",
+            "pubdate": "2022 Jul",
+            "abstract": "Breast cancer (BC) is a highly heterogeneous disease. Solute carriers (SLCs) have been involved in the tumor progression of various cancer types. This study aimed to evaluate the role of these SLC-related glutamine transporters in the prognosis of BC patients by bioinformatics analysis."
+        },
+        {
+            "pmid": "34688068",
+            "title": "Characterization, isolation, and in vitro culture of leptomeningeal fibroblasts.",
+            "pubdate": "2021 Dec 15",
+            "abstract": "Meninges, or the membranous coverings of the brain and spinal cord, play host to dozens of morbid pathologies. In this study we provide a method to isolate the leptomeningeal cell layer, identify leptomeninges in histologic slides, and maintain leptomeningeal fibroblasts in in vitro culture. Using an array of transcriptomic, histological, and cytometric analyses, we identified ICAM1 and SLC38A2 as two novel markers of leptomeningeal cells in vivo and in vitro. Our results confirm the fibroblastoid nature of leptomeningeal cells and their ability to form a sheet-like layer that covers the brain and spine parenchyma. These findings will enable researchers in central nervous system barriers to describe leptomeningeal cell functions in health and disease."
+        },
+        {
+            "pmid": "41083281",
+            "title": "Envirotune-CAR-T: a hypoxia-responsive and glutamine-enhanced CAR-T cell therapy for overcoming tumor microenvironment-mediated suppression.",
+            "pubdate": "2025 Oct 13",
+            "abstract": "Chimeric antigen receptor (CAR)-T cell therapy has demonstrated remarkable success in hematologic malignancies; however, its efficacy in solid tumors remains limited. A major barrier is the immunosuppressive tumor microenvironment (TME), which is characterized by hypoxia and nutrient deprivation, leading to impaired CAR-T cell proliferation, persistence, and cytotoxic function. To address these barriers, we designed a dual-regulatory CAR-T strategy that integrates hypoxia-responsive control with metabolic enhancement to improve therapeutic efficacy in solid tumors."
+        },
+        {
+            "pmid": "39606402",
+            "title": "Transcriptome Signatures for Cognitive Resilience Among Individuals with Pathologically Confirmed Alzheimer Disease.",
+            "pubdate": "2024 Nov 13",
+            "abstract": "Limited success to date in development of drugs that target hallmark Alzheimer disease (AD) proteins as a means to slow AD-related cognitive decline has sparked interest in approaches focused on cognitive resilience. We sought to identify transcriptome signatures among brain donors with neuropathologically confirmed AD that distinguish those with cognitive impairment from those that were cognitively intact."
+        },
+        {
+            "pmid": "32937194",
+            "title": "Glucagon acutely regulates hepatic amino acid catabolism and the effect may be disturbed by steatosis.",
+            "pubdate": "2020 Dec",
+            "abstract": "Glucagon is well known to regulate blood glucose but may be equally important for amino acid metabolism. Plasma levels of amino acids are regulated by glucagon-dependent mechanism(s), while amino acids stimulate glucagon secretion from alpha cells, completing the recently described liver-alpha cell axis. The mechanisms underlying the cycle and the possible impact of hepatic steatosis are unclear."
+        },
+        {
+            "pmid": "41321506",
+            "title": "Increased maternal valine intake in low-protein diets accelerates growth performance of suckling piglets by improving mammary gland-fetal intestinal metabolism.",
+            "pubdate": "2025 Dec",
+            "abstract": "Low-protein (LP) diets are increasingly recognized as a cost-effective and efficient strategy in the global livestock industry. Although previous studies have demonstrated that increased valine intake during pregnancy can improve reproductive performance and mammary gland development in gilts, the effect of the standardized ileal digestible valine-to-lysine ratio (Val/Lys) in LP diets during lactation is not well understood. A total of 60 lactating sows (Landrace \u00d7 Large White; 4th parity) were randomized by backfat and weighed into 6 groups (n = 10): a standard protein group (17% crude protein, Val/Lys of 0.87) and 5 LP diet groups (14.3% crude protein, Val/Lys of 0.64, 0.74, 0.84, 0.94 or 1.04). The experiment lasted from day 0 of lactation to day 21 of lactation. The results indicated that LP diets reduced (P < 0.05) weaning weight and average daily gain (ADG) in piglets, as well as sow milk yield; whereas, increasing Val/Lys in LP diets improved (P < 0.05) these parameters. A linear model determined an optimal Val/Lys ratio of 0.94 in LP diets for maximizing piglet ADG. Low-protein diets decreased jejunal trypsin levels in piglets, which increased (P < 0.05) when Val/Lys was increased. Furthermore, LP diets reduced the expression of transporters (solute carrier family 38 member 2, SLC38A2) and metabolic enzymes (branched-chain amino acid transaminase 1 and 2, BCAT1 and BCAT2) in the piglet jejunum; conversely, increasing Val/Lys enhanced these expressions. Levels of L-valine, DL-arginine and L-threonine were found to decrease (P < 0.05) in response to LP diets, as revealed by the results from sow serum metabolites. However, these concentrations rebounded (P < 0.05) when Val/Lys was increased to 0.94. Correlation analysis revealed a positive association between sow serum valine metabolites and jejunal expression of SLC38A2, BCAT1 and BCAT2 in piglets. Low-protein diets also led to a decrease in the protein levels of metabolic enzymes (P < 0.05), which were improved (P < 0.05) by increasing Val/Lys. Finally, correlation analysis revealed a positive correlation between sow serum metabolites, jejunal enzyme expression and piglet growth performance. Collectively, growth performance in piglets may be impaired by LP diets for sows due to valine transport and catabolism being disrupted, whereas growth performance may be enhanced by increasing Val/Lys in LP diets via sow milk metabolites, thereby improving piglet digestion and absorption."
+        },
+        {
+            "pmid": "37038700",
+            "title": "Chronic Obstructive Pulmonary Disease: Novel Genes Detection with Penalized Logistic Regression.",
+            "pubdate": "2023 Mar 7",
+            "abstract": "This study aimed to introduce novel techniques for identifying the genes associated with developing chronic obstructive pulmonary disease (COPD) and to prioritize COPD candidate genes using regression methods."
+        },
+        {
+            "pmid": "31694921",
+            "title": "TFEB controls retromer expression in response to nutrient availability.",
+            "pubdate": "2019 Dec 2",
+            "abstract": "Endosomal recycling maintains the cell surface abundance of nutrient transporters for nutrient uptake, but how the cell integrates nutrient availability with recycling is less well understood. Here, in studying the recycling of human glutamine transporters ASCT2 (SLC1A5), LAT1 (SLC7A5), SNAT1 (SLC38A1), and SNAT2 (SLC38A2), we establish that following amino acid restriction, the adaptive delivery of SNAT2 to the cell surface relies on retromer, a master conductor of endosomal recycling. Upon complete amino acid starvation or selective glutamine depletion, we establish that retromer expression is upregulated by transcription factor EB (TFEB) and other members of the MiTF/TFE family of transcription factors through association with CLEAR elements in the promoters of the retromer genes VPS35 and VPS26A TFEB regulation of retromer expression therefore supports adaptive nutrient acquisition through endosomal recycling."
+        },
+        {
+            "pmid": "40857120",
+            "title": "NaCl and urea modulate CD8+ T cell survival, renal accumulation, and response to BK virus.",
+            "pubdate": "2025 Oct 8",
+            "abstract": "BK virus nephropathy is a severe, graft-threatening complication of kidney transplantation that requires an effective T cell response. It typically emerges in the kidney medulla. Elevated osmolyte concentrations that dynamically respond to loop diuretic therapy characterize this environment. Here, BK viremia development in kidney graft recipients negatively correlated with loop diuretic therapy. The association remained significant in multivariable and propensity score-matched analyses. Kidney function was better preserved and CD8+ T cell abundance higher in loop diuretic-exposed allografts. CD8+ T cell densities in healthy human and murine kidney medulla were lower than in cortex and increased upon loop diuretic therapy in mice. As a potential underlying mechanism, kidney medullary NaCl and urea concentrations decreased primary human CD8+ T cell numbers in vitro by induction of cell death and limitation of proliferation, respectively. Both osmolytes downregulated interferon-related gene expression. NaCl induced p53-dependent apoptosis and upregulated Na+-transporter SLC38A2, which promoted caspase-3 activation. Both decreased T cell response and cytokine secretion in response to viral peptide and allogeneic tubular epithelial cell killing, components of anti-BK virus response in the kidney allograft. Our results propose osmolyte-mediated mitigation of CD8+ T cell function as a what we believe to be novel mechanism that impairs immune response to BK virus, the therapeutic potential of which is testable."
+        },
+        {
+            "pmid": "38426941",
+            "title": "Multi-tissue gene expression profiling of cows with a genetic predisposition for low and high milk urea levels.",
+            "pubdate": "2024 Nov",
+            "abstract": "Milk urea (MU) concentration is proposed as an indicator trait for breeding toward reduced nitrogen (N) emissions and leaching in dairy. We selected 20 German Holstein cows based on MU breeding values, with 10 cows each having low (LMUg) and high (HMUg) MU genetic predisposition. Using RNA-seq, we characterized these cows to unravel molecular pathways governing post-absorptive body N pools focusing on renal filtration and reabsorption of nitrogenous compounds, hepatic urea formation and mammary gland N excretion. While we observed minor adjustments in cellular energy metabolism in different tissues associated with different MU levels, no transcriptional differences in liver ammonia detoxification were detected, despite significant differences in MU between the groups. Differential expression of AQP3 and SLC38A2 in the kidney provides evidence for higher urea concentration in the collecting duct of LMU cows than HMU cows. The mammary gland exhibited the most significant differences, particularly in tricarboxylic acid (TCA) cycle genes, amino acid transport, tRNA binding, and casein synthesis. These findings suggest that selecting for lower MU could lead to altered urinary urea (UU) handling and changes in milk protein synthesis. However, given the genetic variability in N metabolism components, the long-term effectiveness of MU-based selection in reducing N emissions remains uncertain."
+        },
+        {
+            "pmid": "36613847",
+            "title": "SLC38A4 Amino Acid Transporter Expression Is Significantly Lower in Early Preterm Intrauterine Growth Restriction Complicated Placentas.",
+            "pubdate": "2022 Dec 26",
+            "abstract": "Intrauterine growth restriction (IUGR), predominantly caused by placental insufficiency, affects partitioning of nutrients to the fetus. The system A sodium-coupled transporters (SNAT or SLC38), of types A1, A2, and A4, control non-essential amino acid uptake and supply. Here, we aimed to investigate the expression of these transporters across different placental disease cohorts and cells. To determine disease impact, transporter expressions at the gene (qPCR) and protein (western blots) level were assessed in gestationally matched placental tissues. Early (<34 weeks), and late (34\u221236 weeks) onset IUGR cases with/out preeclampsia were compared to preterm controls. We also investigated level of transporter expression in primary trophoblasts under glucose deprivation (n = 6) and hypoxia conditions (n = 7). SLC38A4 protein was significantly downregulated in early preterm pregnancies complicated with IUGR with/out preeclampsia. There were no differences in late preterm IUGR cohorts. Furthermore, we demonstrate for the first time in primary trophoblast cells, that gene expression of the transporters was sensitive to and induced by glucose starvation. SLC38A4 mRNA expression was also significantly upregulated in response to hypoxia. Thus, SLC38A4 expression was persistently low in early preterm IUGR pregnancies, regardless of disease aetiology. This suggests that gestational age at delivery, and consequently IUGR severity, may influence loss of its expression."
+        },
+        {
+            "pmid": "40060644",
+            "title": "PLXNB1 and other signaling drives a pathologic astrocyte state contributing to cognitive decline in Alzheimer's Disease.",
+            "pubdate": "2025 Feb 25",
+            "abstract": "Alzheimer's disease (AD) is marked by the coordinated emergence of disease-associated cell states across multiple cell types. Here, we first performed a meta-analysis of single-nucleus transcriptomic (snRNAseq) data from 869 brains of diverse decedents, confirming the critical role of an SLC38A2 high SMTN high CACNA1D high astrocyte subset, Astrocyte 10 (Ast10), in AD and aging-related cognitive decline. We then investigated the signaling drivers of Ast10's emergence in the aging brain, focusing on interactions among microglial and astrocytic subsets. Analysis of the snRNAseq data prioritized a set of ligands and receptors that are robustly predictive of Ast10 proportions across participants, and we confirm our predictions in multiple studies. Independent validation with spatial transcriptomics reveals striking colocalization of these prioritized ligands with the Ast10 signature in AD brain tissue, but not with other astrocytic states. Genetic ablation of a top receptor PLXNB1 in murine and human iPSC-derived astrocytes decreased the Ast10 signature, confirming its regulatory role. Finally, we find that Ast10 may contribute to cognitive decline through synaptic loss and is associated with cognitive decline independent of AD. Thus, Ast10 and its regulators are potential points of convergence for multiple neurodegenerative mechanisms and may be promising targets for therapeutic development to preserve cognitive function."
+        },
+        {
+            "pmid": "19948659",
+            "title": "Adaptations in placental phenotype support fetal growth during undernutrition of pregnant mice.",
+            "pubdate": "2010 Feb 1",
+            "abstract": "Undernutrition during pregnancy reduces birth weight and programmes adult phenotype with consequences for life expectancy, but its effects on the phenotype of the placenta, responsible for supplying nutrients for fetal growth, remain largely unknown. Using molecular, morphological and functional analyses, placental phenotype was examined in mice during restriction of dietary intake to 80% of control from day 3 of pregnancy. At day 16, undernutrition reduced placental, but not fetal, weight in association with decreased junctional zone volume and placental expression of glucose transporter Slc2a1. At day 19, both placental and fetal weights were reduced in undernourished mice (91% and 87% of control, respectively, P < 0.01), as were the volume and surface area of the labyrinthine zone responsible for placental nutrient transfer (85% and 86%, respectively, P < 0.03). However, unidirectional materno-fetal clearance of tracer glucose was maintained and methyl-aminoisobutyric acid increased 166% (P < 0.005) per gram of undernourished placenta, relative to controls. This was associated with an 18% and 27% increased placental expression of glucose and system A amino acid transporters Slc2a1 and Slc38a2, respectively, at day 19 (P < 0.04). At both ages, undernutrition decreased expression of the placental specific transcript of the Igf2 gene by 35% (P < 0.01), although methylation of its promoter was unaffected. The placenta, therefore, adapts to help maintain fetal growth when its own growth is compromised by maternal undernutrition. Consequently, placental phenotype is responsive to environmental conditions and may help predict the risk of adult disease programmed in utero."
+        }
+    ],
+    "pubmed_pmids": [
+        "38454493",
+        "37835698",
+        "21994404",
+        "33364461",
+        "34209447",
+        "15861873",
+        "40355365",
+        "40658600",
+        "40425534",
+        "34406367",
+        "35728354",
+        "38478169",
+        "40777505",
+        "41067488",
+        "35965834",
+        "34688068",
+        "41083281",
+        "39606402",
+        "32937194",
+        "41321506",
+        "37038700",
+        "31694921",
+        "40857120",
+        "38426941",
+        "36613847",
+        "40060644",
+        "19948659"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically for evidence linking SLC38A2 to height.\n\n## Step-by-step analysis:\n\n**Searching for direct height associations:**\n- No papers explicitly study SLC38A2 variants and human height\n- No genome-wide association studies (GWAS) linking SLC38A2 to height are present\n- No clinical studies measuring height outcomes in SLC38A2-deficient individuals\n\n**Searching for relevant mechanistic connections:**\n- Multiple papers discuss SLC38A2's role in amino acid transport and fetal/placental growth\n- Papers on fetal growth restriction (FGR), birth weight, and placental development mention SLC38A2\n- Papers on nutrient restriction and growth performance in animal models reference SLC38A2\n\n**Evaluating relevant papers:**\n\n1. **PMID 34406367** - \"Placenta-specific Slc38a2/SNAT2 knockdown causes fetal growth restriction in mice\" - Mouse model showing SLC38A2 knockdown reduces fetal weight and placental amino acid uptake. This is mechanistically relevant to growth but in animals, not humans, and measures birth weight, not height.\n\n2. **PMID 40355365** - Late gestational nutrient restriction study in beef cattle showing SNAT2 expression changes and reduced calf birth weight. Animal model, not human height.\n\n3. **PMID 37835698, 34209447, 41321506** - Studies in pigs and chickens showing SLC38A2 expression correlates with growth performance. All animal models, not human height.\n\n4. **PMID 19948659** - Mouse undernutrition study showing increased Slc38a2 expression in placenta during fetal growth restriction. Animal model.\n\n**Critical assessment:**\n- All mechanistic evidence comes from animal models or in vitro studies\n- No human genetic studies link SLC38A2 variants to height\n- No human clinical data on SLC38A2 and height outcomes\n- The connection to growth is biological but indirect (via amino acid transport and fetal development)\n- Birth weight is not the same as adult height\n\n**Conclusion:**\nThe evidence is purely mechanistic and animal-based. While SLC38A2's role in amino acid transport and fetal growth is well-established biologically, there is no human genetic or clinical evidence that variants in SLC38A2 cause or associate with height. This falls into the **Hypothesized** category\u2014the biology suggests a possible relationship, but without direct human evidence.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While SLC38A2 plays a well-documented role in amino acid transport and fetal growth restriction in animal models, there is no direct human genetic or clinical evidence linking SLC38A2 variants to height. Multiple animal studies demonstrate that SLC38A2 expression affects placental amino acid uptake and fetal/birth weight, suggesting a biological mechanism relevant to growth. However, all mechanistic evidence comes from mouse, pig, and cattle models rather than human studies, and no GWAS or clinical association studies connect SLC38A2 variants to human height. The relationship remains biologically plausible but unproven in humans.</justification>\n  <pmids>\n    <pmid>34406367</pmid>\n    <pmid>40355365</pmid>\n    <pmid>19948659</pmid>\n    <pmid>37835698</pmid>\n    <pmid>34209447</pmid>\n    <pmid>41321506</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Hypothesized",
+        "justification": "While SLC38A2 plays a well-documented role in amino acid transport and fetal growth restriction in animal models, there is no direct human genetic or clinical evidence linking SLC38A2 variants to height. Multiple animal studies demonstrate that SLC38A2 expression affects placental amino acid uptake and fetal/birth weight, suggesting a biological mechanism relevant to growth. However, all mechanistic evidence comes from mouse, pig, and cattle models rather than human studies, and no GWAS or clinical association studies connect SLC38A2 variants to human height. The relationship remains biologically plausible but unproven in humans.",
+        "pmids": [
+            "34406367",
+            "40355365",
+            "19948659",
+            "37835698",
+            "34209447",
+            "41321506"
+        ]
+    },
+    "api_response": {
+        "gene_name": "SLC38A2",
+        "gene_aliases": [
+            "SAT2",
+            "SNAT2",
+            "KIAA1382",
+            "ATA2"
+        ],
+        "phenotype": "height",
+        "synonyms": [
+            "stature",
+            "body height",
+            "standing height",
+            "linear growth",
+            "tallness",
+            "vertical measurement"
+        ],
+        "verdict": "Hypothesized",
+        "justification": "While SLC38A2 plays a well-documented role in amino acid transport and fetal growth restriction in animal models, there is no direct human genetic or clinical evidence linking SLC38A2 variants to height. Multiple animal studies demonstrate that SLC38A2 expression affects placental amino acid uptake and fetal/birth weight, suggesting a biological mechanism relevant to growth. However, all mechanistic evidence comes from mouse, pig, and cattle models rather than human studies, and no GWAS or clinical association studies connect SLC38A2 variants to human height. The relationship remains biologically plausible but unproven in humans.",
+        "articles_found": 27,
+        "cited_articles": [
+            {
+                "pmid": "34406367",
+                "title": "Placenta-specific Slc38a2/SNAT2 knockdown causes fetal growth restriction in mice.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34406367/"
+            },
+            {
+                "pmid": "40355365",
+                "title": "Late gestational nutrient restriction decreases placental size and calf birth weight without altering uterine blood flow in primiparous beef females.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40355365/"
+            },
+            {
+                "pmid": "19948659",
+                "title": "Adaptations in placental phenotype support fetal growth during undernutrition of pregnant mice.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19948659/"
+            },
+            {
+                "pmid": "37835698",
+                "title": "Maternal Folic Acid Supplementation Improves the Intestinal Health of Offspring Porcine by Promoting the Proliferation and Differentiation of Intestinal Stem Cells.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37835698/"
+            },
+            {
+                "pmid": "34209447",
+                "title": "Effects of Dietary Valine Levels on Production Performance, Egg Quality, Antioxidant Capacity, Immunity, and Intestinal Amino Acid Absorption of Laying Hens during the Peak Lay Period.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/34209447/"
+            },
+            {
+                "pmid": "41321506",
+                "title": "Increased maternal valine intake in low-protein diets accelerates growth performance of suckling piglets by improving mammary gland-fetal intestinal metabolism.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/41321506/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36653562",
+                "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                "abstract": "",
+                "year": "2023 Jan",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37377600",
+                "title": "Variants in JAZF1 are associated with asthma, type 2 diabetes, and height in the United Kingdom biobank population.",
+                "abstract": "",
+                "year": "2023",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37106081",
+                "title": "Participation bias in the UK Biobank distorts genetic associations and downstream analyses.",
+                "abstract": "",
+                "year": "2023 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39134668",
+                "title": "A Genomics England haplotype reference panel and imputation of UK Biobank.",
+                "abstract": "",
+                "year": "2024 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "30595370",
+                "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                "abstract": "",
+                "year": "2019 Jan 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38351177",
+                "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                "abstract": "",
+                "year": "2024 Feb 13",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.017264,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.00148,
+                "total_cost": 0.00242
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.010007,
+                "output_cost": 0.0041800000000000006,
+                "total_cost": 0.014187000000000002
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000567,
+                "output_cost": 9e-05,
+                "total_cost": 0.000657
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000134294",
+            "traits_count": 71,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_SLC38A2_height.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.5511379175592598,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.5245796045674898,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.5159757641824179,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.5131280350002758,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.5033647742427861,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.47963200222827834,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.4773525794669509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000032",
+                    "name": "hip circumference",
+                    "score": 0.4661315641873712,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009805",
+                    "name": "whole body water mass",
+                    "score": 0.46573863733593346,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009282",
+                    "name": "sodium measurement",
+                    "score": 0.4577859485957648,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009765",
+                    "name": "alanine measurement",
+                    "score": 0.4511260978273816,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004980",
+                    "name": "appendicular lean mass",
+                    "score": 0.45046367830307404,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007777",
+                    "name": "base metabolic rate measurement",
+                    "score": 0.44068503620492466,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006941",
+                    "name": "grip strength measurement",
+                    "score": 0.42379114791555655,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004324",
+                    "name": "body weights and measures",
+                    "score": 0.41705778657957165,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000731",
+                    "name": "uterine fibroid",
+                    "score": 0.4094152790599707,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002313",
+                    "name": "strand of hair color",
+                    "score": 0.39528988035732554,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.3867448128191844,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.37296186712679025,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004344",
+                    "name": "birth weight",
+                    "score": 0.37049952771747974,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050094",
+                    "name": "blood sodium bicarbonate amount",
+                    "score": 0.3692437351288743,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007745",
+                    "name": "lactate measurement",
+                    "score": 0.36170372739105516,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.3368843426874925,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001086",
+                    "name": "QRS duration",
+                    "score": 0.3338009700674928,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.327354859055701,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001754",
+                    "name": "Abruptio Placentae",
+                    "score": 0.31885036928761773,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000131",
+                    "name": "Uterine leiomyoma",
+                    "score": 0.316969131375431,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004327",
+                    "name": "electrocardiography",
+                    "score": 0.2961242434235963,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011015",
+                    "name": "educational attainment",
+                    "score": 0.2921149583138272,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005115",
+                    "name": "metabolic rate measurement",
+                    "score": 0.28936298191284415,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003924",
+                    "name": "hair color",
+                    "score": 0.2874036193013843,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000275",
+                    "name": "atrial fibrillation",
+                    "score": 0.2565687818758184,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045267",
+                    "name": "cerebral cortex area attribute",
+                    "score": 0.2520114205547138,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022196",
+                    "name": "body surface area",
+                    "score": 0.24948623212626805,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0800818",
+                    "name": "X-21471 measurement",
+                    "score": 0.24490131568512874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.23798031013290907,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004329",
+                    "name": "alcohol drinking",
+                    "score": 0.23426617176334316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009595",
+                    "name": "guilt measurement",
+                    "score": 0.23426617176334316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041130",
+                    "name": "level of DNA-directed RNA polymerase III subunit RPC9 in blood serum",
+                    "score": 0.22953193050026482,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042538",
+                    "name": "level of protein NDRG4 in blood serum",
+                    "score": 0.22953193050026482,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002093",
+                    "name": "Respiratory insufficiency",
+                    "score": 0.22953193050026482,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.22297488858353445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004634",
+                    "name": "vein disorder",
+                    "score": 0.22059295814199062,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007352",
+                    "name": "lymphatic system disease",
+                    "score": 0.22059295814199062,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002619",
+                    "name": "Varicose veins",
+                    "score": 0.21726790573604804,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.2138208364939928,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000474",
+                    "name": "epilepsy",
+                    "score": 0.2113180105860858,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007010",
+                    "name": "drug use measurement",
+                    "score": 0.21062504835855198,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009559",
+                    "name": "nerve plexus disease",
+                    "score": 0.19914597140462623,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004302",
+                    "name": "anthropometric measurement",
+                    "score": 0.19719385622755548,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_1000959",
+                    "name": "chloride level",
+                    "score": 0.18718462064802593,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0003124",
+                    "name": "Hypercholesterolemia",
+                    "score": 0.1862658926886625,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000769",
+                    "name": "Abnormality of the breast",
+                    "score": 0.1862658926886625,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000719",
+                    "name": "temporal measurement",
+                    "score": 0.18540232453388938,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.18509894560864235,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021796",
+                    "name": "sexual dimorphism measurement",
+                    "score": 0.17931062462877795,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005180",
+                    "name": "Parkinson disease",
+                    "score": 0.16628604678625167,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015926",
+                    "name": "pneumoconiosis",
+                    "score": 0.16494631981301963,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009767",
+                    "name": "glycine measurement",
+                    "score": 0.14129571957164458,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.09942706471609265,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.09551664217773403,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.08923314439924039,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000495",
+                    "name": "fetal growth restriction",
+                    "score": 0.08795064472031433,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.08435290603323635,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.08120491309021642,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0002095",
+                    "name": "skin pigmentation",
+                    "score": 0.08001762339784808,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.07774789806359625,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005058",
+                    "name": "tyrosine measurement",
+                    "score": 0.07545349547000076,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.07307380135236526,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050065",
+                    "name": "serum urea amount",
+                    "score": 0.07072354953367979,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009768",
+                    "name": "glutamine measurement",
+                    "score": 0.06250352795326777,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36653562",
+                    "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                    "abstract": "",
+                    "year": "2023 Jan",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37377600",
+                    "title": "Variants in JAZF1 are associated with asthma, type 2 diabetes, and height in the United Kingdom biobank population.",
+                    "abstract": "",
+                    "year": "2023",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37106081",
+                    "title": "Participation bias in the UK Biobank distorts genetic associations and downstream analyses.",
+                    "abstract": "",
+                    "year": "2023 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39134668",
+                    "title": "A Genomics England haplotype reference panel and imputation of UK Biobank.",
+                    "abstract": "",
+                    "year": "2024 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "30595370",
+                    "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                    "abstract": "",
+                    "year": "2019 Jan 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38351177",
+                    "title": "Integration of risk factor polygenic risk score with disease polygenic risk score for disease prediction.",
+                    "abstract": "",
+                    "year": "2024 Feb 13",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body height\nsitting height measurement\nbody weights and measures\nanthropometric measurement",
+                "input_tokens": 567,
+                "output_tokens": 18
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.5131280350002758,
+        "raw_response": "Let me analyze the provided literature systematically for evidence linking SLC38A2 to height.\n\n## Step-by-step analysis:\n\n**Searching for direct height associations:**\n- No papers explicitly study SLC38A2 variants and human height\n- No genome-wide association studies (GWAS) linking SLC38A2 to height are present\n- No clinical studies measuring height outcomes in SLC38A2-deficient individuals\n\n**Searching for relevant mechanistic connections:**\n- Multiple papers discuss SLC38A2's role in amino acid transport and fetal/placental growth\n- Papers on fetal growth restriction (FGR), birth weight, and placental development mention SLC38A2\n- Papers on nutrient restriction and growth performance in animal models reference SLC38A2\n\n**Evaluating relevant papers:**\n\n1. **PMID 34406367** - \"Placenta-specific Slc38a2/SNAT2 knockdown causes fetal growth restriction in mice\" - Mouse model showing SLC38A2 knockdown reduces fetal weight and placental amino acid uptake. This is mechanistically relevant to growth but in animals, not humans, and measures birth weight, not height.\n\n2. **PMID 40355365** - Late gestational nutrient restriction study in beef cattle showing SNAT2 expression changes and reduced calf birth weight. Animal model, not human height.\n\n3. **PMID 37835698, 34209447, 41321506** - Studies in pigs and chickens showing SLC38A2 expression correlates with growth performance. All animal models, not human height.\n\n4. **PMID 19948659** - Mouse undernutrition study showing increased Slc38a2 expression in placenta during fetal growth restriction. Animal model.\n\n**Critical assessment:**\n- All mechanistic evidence comes from animal models or in vitro studies\n- No human genetic studies link SLC38A2 variants to height\n- No human clinical data on SLC38A2 and height outcomes\n- The connection to growth is biological but indirect (via amino acid transport and fetal development)\n- Birth weight is not the same as adult height\n\n**Conclusion:**\nThe evidence is purely mechanistic and animal-based. While SLC38A2's role in amino acid transport and fetal growth is well-established biologically, there is no human genetic or clinical evidence that variants in SLC38A2 cause or associate with height. This falls into the **Hypothesized** category\u2014the biology suggests a possible relationship, but without direct human evidence.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While SLC38A2 plays a well-documented role in amino acid transport and fetal growth restriction in animal models, there is no direct human genetic or clinical evidence linking SLC38A2 variants to height. Multiple animal studies demonstrate that SLC38A2 expression affects placental amino acid uptake and fetal/birth weight, suggesting a biological mechanism relevant to growth. However, all mechanistic evidence comes from mouse, pig, and cattle models rather than human studies, and no GWAS or clinical association studies connect SLC38A2 variants to human height. The relationship remains biologically plausible but unproven in humans.</justification>\n  <pmids>\n    <pmid>34406367</pmid>\n    <pmid>40355365</pmid>\n    <pmid>19948659</pmid>\n    <pmid>37835698</pmid>\n    <pmid>34209447</pmid>\n    <pmid>41321506</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "38454493",
+            "37835698",
+            "21994404",
+            "33364461",
+            "34209447",
+            "15861873",
+            "40355365",
+            "40658600",
+            "40425534",
+            "34406367",
+            "35728354",
+            "38478169",
+            "40777505",
+            "41067488",
+            "35965834",
+            "34688068",
+            "41083281",
+            "39606402",
+            "32937194",
+            "41321506",
+            "37038700",
+            "31694921",
+            "40857120",
+            "38426941",
+            "36613847",
+            "40060644",
+            "19948659"
+        ]
+    }
+}

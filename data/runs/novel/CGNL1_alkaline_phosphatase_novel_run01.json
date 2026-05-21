@@ -1,0 +1,801 @@
+{
+    "gene_name": "CGNL1",
+    "phenotype": "alkaline phosphatase",
+    "synonyms": [
+        "ALP",
+        "alkaline phosphatase activity",
+        "serum alkaline phosphatase",
+        "plasma alkaline phosphatase",
+        "bone alkaline phosphatase",
+        "liver alkaline phosphatase",
+        "alkaline phosphatase level",
+        "alkaline phosphatase concentration"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "27077111",
+            "title": "Functional Specialty of CD40 and Dendritic Cell Surface Lectins for Exogenous Antigen Presentation to CD8(+) and CD4(+) T Cells.",
+            "pubdate": "2016 Mar",
+            "abstract": "Dendritic cells (DCs) are major antigen-presenting cells that can efficiently prime and cross-prime antigen-specific T cells. Delivering antigen to DCs via surface receptors is thus an appealing strategy to evoke cellular immunity. Nonetheless, which DC surface receptor to target to yield the optimal CD8(+) and CD4(+) T cell responses remains elusive. Herein, we report the superiority of CD40 over 9 different lectins and scavenger receptors at evoking antigen-specific CD8(+) T cell responses. However, lectins (e.g., LOX-1 and Dectin-1) were more efficient than CD40 at eliciting CD4(+) T cell responses. Common and distinct patterns of subcellular and intracellular localization of receptor-bound \u03b1CD40, \u03b1LOX-1 and \u03b1Dectin-1 further support their functional specialization at enhancing antigen presentation to either CD8(+) or CD4(+) T cells. Lastly, we demonstrate that antigen targeting to CD40 can evoke potent antigen-specific CD8(+) T cell responses in human CD40 transgenic mice. This study provides fundamental information for the rational design of vaccines against cancers and viral infections."
+        },
+        {
+            "pmid": "40204428",
+            "title": "The knock-out of paracingulin attenuates hypertension through modulation of kidney ion transport.",
+            "pubdate": "2025 Jun 1",
+            "abstract": "Hypertension is a major risk factor for human morbidity and mortality, and the junctional protein paracingulin (CGNL1, JACOP) is required for the development of hypertension in a Dahl salt-sensitive rat model and is linked to human hypertension in genome wide association studies. However, the mechanism through which CGNL1 may regulate hypertension is unknown. Here, we address this question using a mouse model, where hypertension is induced by unilateral nephrectomy and angiotensin II infusion (N+A protocol). Although untreated WT and CGNL1-KO mice showed similar blood pressure, the N+A protocol induced hypertension in WT mice but not in CGNL1-KO mice. We show by immunolocalization and transcriptomic analysis that CGNL1 is expressed throughout the kidney tubules and in the endothelium of blood vessels, but not in smooth muscle. The N+A protocol induced decreased potassium urinary excretion in wild-type (WT), but not in CGNL1-KO mice. Immunoblot analysis shows that the KO of CGNL1 blunted the N+A-induced changes in the expression levels and activation of tubular ion transporters, including the Na/H exchanger 3 (NHE3) and the thiazide-sensitive Na-Cl cotransporter (NCC), and blunted the angiotensin II-dependent changes in the levels and/or activation of AMP-activated protein kinase (AMPK), ERK and myosin light chain. In contrast, myography showed comparable vascular reactivity in thoracic aortas and mesenteric arteries isolated from WT or CGNL1-KO mice. Together, these results suggest the KO of CGNL1 attenuates hypertension by uncoupling angiotensin II signaling in kidney tubule cells, indicating a novel pathway of regulation of signaling by a junctional protein.NEW & NOTEWORTHY The knock-out of paracingulin (CGNL1) prevents the development of hypertension in a unilateral nephrectomy/angiotensin II infusion model (N+A) in mice and this antihypertensive effect likely depends on uncoupling of angiotensin II from stimulation of sodium transporter activity in kidney tubules rather than on alteration of resistance blood vessel contractility."
+        },
+        {
+            "pmid": "37566083",
+            "title": "Knock Out of CGN and CGNL1 in MDCK Cells Affects Claudin-2 but Has a Minor Impact on Tight Junction Barrier Function.",
+            "pubdate": "2023 Aug 5",
+            "abstract": "Cingulin (CGN) and paracingulin (CGNL1) are cytoplasmic proteins of tight junctions (TJs), where they play a role in tethering ZO-1 to the actomyosin and microtubule cytoskeletons. The role of CGN and CGNL1 in the barrier function of epithelia is not completely understood. Here, we analyzed the effect of the knock out (KO) of either CGN or CGNL1 or both on the paracellular permeability of monolayers of kidney epithelial (MDCK) cells. KO cells displayed a modest but significant increase in the transepithelial resistance (TER) of monolayers both in the steady state and during junction assembly by the calcium switch, whereas the permeability of the monolayers to 3 kDa dextran was not affected. The permeability to sodium was slightly but significantly decreased in KO cells. This phenotype correlated with slightly increased mRNA levels of claudin-2, slightly decreased protein levels of claudin-2, and reduced junctional accumulation of claudin-2, which was rescued by CGN or CGNL1 but not by ZO-1 overexpression. These results confirm previous observations indicating that CGN and CGNL1 are dispensable for the barrier function of epithelia and suggest that the increase in the TER in clonal lines of MDCK cells KO for CGN, CGNL1, or both is due to reduced protein expression and junctional accumulation of the sodium pore-forming claudin, claudin-2."
+        },
+        {
+            "pmid": "29016873",
+            "title": "Cgnl1, an endothelial junction complex protein, regulates GTPase mediated angiogenesis.",
+            "pubdate": "2017 Dec 1",
+            "abstract": "The formation of cell-cell and cell-extra cellular matrix (ECM) contacts by endothelial cells (ECs) is crucial for the stability and integrity of a vascular network. We previously identified cingulin-like 1 (Cgnl1) in a transcriptomic screen for new angiogenic modulators. Here we aim to study the function of the cell-cell junction associated protein Cgnl1 during vessel formation."
+        },
+        {
+            "pmid": "36300623",
+            "title": "Autoantibody discovery across monogenic, acquired, and COVID-19-associated autoimmunity with scalable PhIP-seq.",
+            "pubdate": "2022 Oct 27",
+            "abstract": "Phage immunoprecipitation sequencing (PhIP-seq) allows for unbiased, proteome-wide autoantibody discovery across a variety of disease settings, with identification of disease-specific autoantigens providing new insight into previously poorly understood forms of immune dysregulation. Despite several successful implementations of PhIP-seq for autoantigen discovery, including our previous work (Vazquez et al., 2020), current protocols are inherently difficult to scale to accommodate large cohorts of cases and importantly, healthy controls. Here, we develop and validate a high throughput extension of PhIP-seq in various etiologies of autoimmune and inflammatory diseases, including APS1, IPEX, RAG1/2 deficiency, Kawasaki disease (KD), multisystem inflammatory syndrome in children (MIS-C), and finally, mild and severe forms of COVID-19. We demonstrate that these scaled datasets enable machine-learning approaches that result in robust prediction of disease status, as well as the ability to detect both known and novel autoantigens, such as prodynorphin (PDYN) in APS1 patients, and intestinally expressed proteins BEST4 and BTNL8 in IPEX patients. Remarkably, BEST4 antibodies were also found in two patients with RAG1/2 deficiency, one of whom had very early onset IBD. Scaled PhIP-seq examination of both MIS-C and KD demonstrated rare, overlapping antigens, including CGNL1, as well as several strongly enriched putative pneumonia-associated antigens in severe COVID-19, including the endosomal protein EEA1. Together, scaled PhIP-seq provides a valuable tool for broadly assessing both rare and common autoantigen overlap between autoimmune diseases of varying origins and etiologies."
+        },
+        {
+            "pmid": "35350199",
+            "title": "Autoantibody discovery across monogenic, acquired, and COVID19-associated autoimmunity with scalable PhIP-Seq.",
+            "pubdate": "2022 Mar 24",
+            "abstract": "Phage Immunoprecipitation-Sequencing (PhIP-Seq) allows for unbiased, proteome-wide autoantibody discovery across a variety of disease settings, with identification of disease-specific autoantigens providing new insight into previously poorly understood forms of immune dysregulation. Despite several successful implementations of PhIP-Seq for autoantigen discovery, including our previous work (Vazquez et al. 2020), current protocols are inherently difficult to scale to accommodate large cohorts of cases and importantly, healthy controls. Here, we develop and validate a high throughput extension of PhIP-seq in various etiologies of autoimmune and inflammatory diseases, including APS1, IPEX, RAG1/2 deficiency, Kawasaki Disease (KD), Multisystem Inflammatory Syndrome in Children (MIS-C), and finally, mild and severe forms of COVID19. We demonstrate that these scaled datasets enable machine-learning approaches that result in robust prediction of disease status, as well as the ability to detect both known and novel autoantigens, such as PDYN in APS1 patients, and intestinally expressed proteins BEST4 and BTNL8 in IPEX patients. Remarkably, BEST4 antibodies were also found in 2 patients with RAG1/2 deficiency, one of whom had very early onset IBD. Scaled PhIP-Seq examination of both MIS-C and KD demonstrated rare, overlapping antigens, including CGNL1, as well as several strongly enriched putative pneumonia-associated antigens in severe COVID19, including the endosomal protein EEA1. Together, scaled PhIP-Seq provides a valuable tool for broadly assessing both rare and common autoantigen overlap between autoimmune diseases of varying origins and etiologies."
+        },
+        {
+            "pmid": "40649943",
+            "title": "Transcriptomic Profiling of Lesional and Perilesional Skin in Atopic Dermatitis Suggests Barrier Dysfunction, Inflammatory Activation, and Alterations to Vitamin D Metabolism.",
+            "pubdate": "2025 Jun 26",
+            "abstract": "Atopic dermatitis (AD) is a chronic inflammatory skin disease marked by impaired barrier function and immune dysregulation. This study explores transcriptomic differences between lesional (IL) and perilesional (PL) skin in patients with AD, focusing on barrier-related and vitamin D-associated pathways. RNA sequencing was performed on matched IL and PL biopsies from 21 adults with moderate-to-severe AD. Differential gene expression, pathway enrichment, and correlation analysis with clinical variables were assessed. A total of 8817 genes were differentially expressed in IL versus PL skin (padj < 0.05). Among genes with the highest level of dysregulation, strong upregulation was observed for inflammatory mediators (IL-19, IL-8, CXCL6), and epidermal remodeling and barrier-disrupting genes (MMP1, GJB2). The vitamin D pathway genes CYP27B1 and CYP24A1 were also significantly upregulated. In contrast, key barrier-related genes such as FLG2 and CGNL1 were markedly downregulated. While some patterns in gene expression showed subgroup-specific trends, no independent clinical predictors emerged in multivariate models. Reactome pathway analysis revealed the enrichment of pathways involved in keratinization, cornified envelope formation, IL-4/IL-13 signaling, chemokine activity, and antimicrobial responses, highlighting coordinated structural and immunologic dysregulation in lesional skin. Lesional skin in AD displays a distinct transcriptomic profile marked by barrier impairment, heightened inflammatory signaling, and activation of vitamin D-related pathways. These findings provide the first RNA-seq-based comparison of IL and adjacent PL skin in AD. We identify subclinical activation in PL skin and vitamin D pathway upregulation with disrupted gene coordination in lesions. These findings enhance our understanding of the molecular mechanisms underlying inflammation in AD."
+        },
+        {
+            "pmid": "25483301",
+            "title": "Epithelial junctions and Rho family GTPases: the zonular signalosome.",
+            "pubdate": "2014",
+            "abstract": "The establishment and maintenance of epithelial cell-cell junctions is crucially important to regulate adhesion, apico-basal polarity and motility of epithelial cells, and ultimately controls the architecture and physiology of epithelial organs. Junctions are supported, shaped and regulated by cytoskeletal filaments, whose dynamic organization and contractility are finely tuned by GTPases of the Rho family, primarily RhoA, Rac1 and Cdc42. Recent research has identified new molecular mechanisms underlying the cross-talk between these GTPases and epithelial junctions. Here we briefly summarize the current knowledge about the organization, molecular evolution and cytoskeletal anchoring of cell-cell junctions, and we comment on the most recent advances in the characterization of the interactions between Rho GTPases and junctional proteins, and their consequences with regards to junction assembly and regulation of cell behavior in vertebrate model systems. The concept of \"zonular signalosome\" is proposed, which highlights the close functional relationship between proteins of zonular junctions (zonulae occludentes and adhaerentes) and the control of cytoskeletal organization and signaling through Rho GTPases, transcription factors, and their effectors."
+        },
+        {
+            "pmid": "40625359",
+            "title": "Barrier genes are associated with preterm birth.",
+            "pubdate": "2025",
+            "abstract": "Biological barriers are essential for maintaining integrity and function and preventing microbial invasion. Maternal barrier dysfunction may play a role in preterm birth (PTB). However, the link between maternal barrier function and PTB is still unknown. This study aims to identify genetic evidence supporting the role of maternal barrier genes in PTB risk."
+        },
+        {
+            "pmid": "39344312",
+            "title": "Comprehensive Analysis of Crucial m(6)A-Related Differentially Expressed Genes in Psoriasis.",
+            "pubdate": "2024 Aug 30",
+            "abstract": "Psoriasis is a common, chronic, and multifactorial inflammatory cutaneous disorder that involves genetic and epigenetic factors. N6-methyladenosine methylation (m6A) is the most prevalent RNA modification implicated in various diseases; however, its role in psoriasis still needs to be further explored. We aimed to explore the mechanisms underlying the effects of m6A in psoriasis pathogenesis, prompting new therapeutic targets."
+        },
+        {
+            "pmid": "26325594",
+            "title": "Virus-encoded microRNA contributes to the molecular profile of EBV-positive Burkitt lymphomas.",
+            "pubdate": "2016 Jan 5",
+            "abstract": "Burkitt lymphoma (BL) is an aggressive neoplasm characterized by consistent morphology and phenotype, typical clinical behavior and distinctive molecular profile. The latter is mostly driven by the MYC over-expression associated with the characteristic translocation (8;14) (q24; q32) or with variant lesions. Additional genetic events can contribute to Burkitt Lymphoma pathobiology and retain clinical significance. A pathogenetic role for Epstein-Barr virus infection in Burkitt lymphomagenesis has been suggested; however, the exact function of the virus is largely unknown.In this study, we investigated the molecular profiles (genes and microRNAs) of Epstein-Barr virus-positive and -negative BL, to identify specific patterns relying on the differential expression and role of Epstein-Barr virus-encoded microRNAs.First, we found significant differences in the expression of viral microRNAs and in selected target genes. Among others, we identified LIN28B, CGNL1, GCET2, MRAS, PLCD4, SEL1L, SXX1, and the tyrosine kinases encoding STK10/STK33, all provided with potential pathogenetic significance. GCET2, also validated by immunohistochemistry, appeared to be a useful marker for distinguishing EBV-positive and EBV-negative cases. Further, we provided solid evidences that the EBV-encoded microRNAs (e.g. BART6) significantly mold the transcriptional landscape of Burkitt Lymphoma clones.In conclusion, our data indicated significant differences in the transcriptional profiles of EBV-positive and EBV-negative BL and highlight the role of virus encoded miRNA."
+        },
+        {
+            "pmid": "33123356",
+            "title": "The genetic map of diabetic nephropathy: evidence from a systematic review and meta-analysis of genetic association studies.",
+            "pubdate": "2020 Oct",
+            "abstract": "Despite the extensive efforts of scientists, the genetic background of diabetic nephropathy (DN) has not yet been clarified. To elucidate the genetic variants that predispose to the development of DN, we conducted a systematic review and meta-analysis of all available genetic association studies (GAS) of DN. We searched in the Human Genome Epidemiology Navigator (HuGE Navigator) and PubMed for available GAS of DN. The threshold for meta-analysis was three studies per genetic variant. The association between genotype distribution and DN was examined using the generalized linear odds ratio (ORG). For variants with available allele frequencies, the examined model was the allele contrast. The pooled OR was estimated using the DerSimonian and Laird random effects model. The publication bias was assessed with Egger's test. We performed pathway analysis of significant genes with DAVID 6.7. Genetic data of 606 variants located in 228 genes were retrieved from 360 GASs and were synthesized with meta-analytic methods. ACACB, angiotensin I-converting enzyme (ACE), ADIPOQ, AGT, AGTR1, AKR1B1, APOC1, APOE, ATP1B2, ATP2A3, CARS, CCR5, CGNL1, Carnosine dipeptidase 1 (CNDP1), CYGB-PRCD, EDN1, Engulfment and cell motility 1 (ELMO1), ENPP1, EPO, FLT4, FTO, GLO1, HMGA2, IGF2/INS/TH cluster, interleukin 1B (IL1B), IL8, IL10, KCNQ1, KNG, LOC101927627, Methylenetetrahydrofolate reductase, nitric oxide synthase 3 (NOS3), SET domain containing\u00a0seven, histone lysine methyltransferase (SETD7), Sirtuin 1 (SIRT1), SLC2A1, SLC2A2, SLC12A3, SLC19A3, TCF7L2, TGFB1, TIMP1, TTC39C, UNC13B, VEGFA, WTAPP1, WWC1 as well as XYLT1 and three intergenic polymorphisms showed significant association with DN. Pathway analysis revealed the overrepresentation of six signalling pathways. The significant findings provide further evidence for genetic factors implication in DN offering new perspectives in discovery of new therapies."
+        },
+        {
+            "pmid": "35058966",
+            "title": "Genome Wide Association Study of Beef Traits in Local Alpine Breed Reveals the Diversity of the Pathways Involved and the Role of Time Stratification.",
+            "pubdate": "2021",
+            "abstract": "Knowledge of the genetic architecture of key growth and beef traits in livestock species has greatly improved worldwide thanks to genome-wide association studies (GWAS), which allow to link target phenotypes to Single Nucleotide Polymorphisms (SNPs) across the genome. Local dual-purpose breeds have rarely been the focus of such studies; recently, however, their value as a possible alternative to intensively farmed breeds has become clear, especially for their greater adaptability to environmental change and potential for survival in less productive areas. We performed single-step GWAS and post-GWAS analysis for body weight (BW), average daily gain (ADG), carcass fleshiness (CF) and dressing percentage (DP) in 1,690 individuals of local alpine cattle breed, Rendena. This breed is typical of alpine pastures, with a marked dual-purpose attitude and good genetic diversity. Moreover, we considered two of the target phenotypes (BW and ADG) at different times in the individuals' life, a potentially important aspect in the study of the traits' genetic architecture. We identified 8 significant and 47 suggestively associated SNPs, located in 14 autosomal chromosomes (BTA). Among the strongest signals, 3 significant and 16 suggestive SNPs were associated with ADG and were located on BTA10 (50-60\u00a0Mb), while the hotspot associated with CF and DP was on BTA18 (55-62\u00a0MB). Among the significant SNPs some were mapped within genes, such as SLC12A1, CGNL1, PRTG (ADG), LOC513941 (CF), NLRP2 (CF and DP), CDC155 (DP). Pathway analysis showed great diversity in the biological pathways linked to the different traits; several were associated with neurogenesis and synaptic transmission, but actin-related and transmembrane transport pathways were also represented. Time-stratification highlighted how the genetic architectures of the same traits were markedly different between different ages. The results from our GWAS of beef traits in Rendena led to the detection of a variety of genes both well-known and novel. We argue that our results show that expanding genomic research to local breeds can reveal hitherto undetected genetic architectures in livestock worldwide. This could greatly help efforts to map genomic complexity of the traits of interest and to make appropriate breeding decisions."
+        },
+        {
+            "pmid": "17584767",
+            "title": "Regional rearrangements in chromosome 15q21 cause formation of cryptic promoters for the CYP19 (aromatase) gene.",
+            "pubdate": "2007 Nov 1",
+            "abstract": "Production of appropriate quantities of estrogen in various tissues is essential for human physiology. A single gene (CYP19), regulated via tissue-specific promoters, encodes the enzyme aromatase, which catalyzes the key step in estrogen biosynthesis. Aromatase excess syndrome is inherited as autosomal dominant and characterized by high systemic estrogen levels, short stature, prepubertal gynecomastia and testicular failure in males, and premature breast development and uterine pathology in females. The underlying genetic mechanism is poorly understood. Here, we characterize five distinct heterozygous rearrangements responsible for aromatase excess syndrome in three unrelated families and two individuals (nine patients). The constitutively active promoter of one of five ubiquitously expressed genes located within the 11.2 Mb region telomeric to the CYP19 gene in chromosome 15q21 cryptically upregulated aromatase expression in several tissues. Four distinct inversions reversed the transcriptional direction of the promoter of a gene (CGNL1, TMOD3, MAPK6 or TLN2), placing it upstream of the CYP19 coding region in the opposite strand, whereas a deletion moved the promoter of a fifth gene (DMXL2), normally transcribed from the same strand, closer to CYP19. The proximal breakpoints of inversions were located 17-185 kb upstream of the CYP19 coding region. Sequences at the breakpoints suggested that the inversions were caused by intrachromosomal nonhomologous recombination. Splicing the untranslated exon downstream of each promoter onto the identical junction upstream of the translation initiation site created CYP19 mRNA encoding functional aromatase protein. Taken together, small rearrangements may create cryptic promoters that direct inappropriate transcription of CYP19 or other critical genes."
+        },
+        {
+            "pmid": "35719192",
+            "title": "miR-149-3p Is a Potential Prognosis Biomarker and Correlated with Immune Infiltrates in Uterine Corpus Endometrial Carcinoma.",
+            "pubdate": "2022",
+            "abstract": "Endocrine disruption is an important factor in the development of endometrial cancer. Expression of miR-149-3p is observed in some cancer types, while its role in uterine corpus endometrial carcinoma (UCEC) is unclear."
+        },
+        {
+            "pmid": "33330027",
+            "title": "Dysregulation of Long Non-coding RNAs and mRNAs in Plasma of Clear Cell Renal Cell Carcinoma Patients Using Microarray and Bioinformatic Analysis.",
+            "pubdate": "2020",
+            "abstract": "Objective: The roles of long non-coding RNAs (lncRNAs) in the diagnosis of clear cell renal cell carcinoma (ccRCC) are still not well-defined. We aimed to identify differentially expressed lncRNAs and mRNAs in plasma of ccRCC patients and health controls systematically. Methods: Expression profile of plasma lncRNAs and mRNAs in ccRCC patients and healthy controls was analyzed based on microarray assay. Gene ontology (GO) and Kyoto Encyclopedia of Genes and Genomes (KEGG) pathway-based approaches were used to investigate biological function and signaling pathways mediated by the differentially expressed mRNAs. SOCS2-AS1 was selected for validation using Real-Time PCR. The differentially expressed lncRNAs and mRNAs were further compared with E-MTAB-1830 datasets using Venn and the NetworkAnalyst website. The GEPIA and ULCAN websites were utilized for the evaluation of the expression level of differentially expressed mRNA and their association with overall survival (OS). Results: A total of 3,664 differentially expressed lncRNAs were identified in the plasma of ccRCC patients, including 1,511 up-regulated and 2,153 down-regulated lncRNAs (fold change \u22652 and P < 0.05), respectively. There were 2,268 differentially expressed mRNAs, including 932 up-regulated mRNAs and 1,336 down-regulated mRNAs, respectively (fold change \u22652 and P < 0.05). Pathway analysis based on deregulated mRNAs was mainly involved in melanogenesis and Hippo signaling pathway (P < 0.05). In line with the lncRNA microarray findings, the SOCS2-AS1 was down-regulated in ccRCC plasma and tissues, as well as in cell lines. Compared with the E-MTAB-1830 gene expression profiles, we identified 18 lncRNAs and 87 mRNAs differently expressed in both plasma and neoplastic tissues of ccRCC. The expression of 10 mRNAs (EPB41L4B, CCND1, GGT1, CGNL1, CYSLTR1, PLAUR, UGT3A1, PROM2, MUC12, and PCK1) was correlated with the overall survival (OS) rate in ccRCC patients based on the GEPIA and ULCAN websites. Conclusions: We firstly reported differentially expressed lncRNAs in ccRCC patients and healthy controls systemically. Several differentially expressed lncRNAs and mRNAs were identified, which might serve as diagnostic or prognostic markers. The biological function of these lncRNAs and mRNAs should be further validated. Our study may contribute to the future treatment of ccRCC and provide novel insights into cancer biology."
+        },
+        {
+            "pmid": "34152937",
+            "title": "The blood-brain and gut-vascular barriers: from the perspective of claudins.",
+            "pubdate": "2021 Jul 3",
+            "abstract": "In some organs, such as the brain, endothelial cells form a robust and highly selective blood-to-tissue barrier. However, in other organs, such as the intestine, endothelial cells provide less stringent permeability, to allow rapid exchange of solutes and nutrients where needed. To maintain the structural and functional integrity of the highly dynamic blood-brain and gut-vascular barriers, endothelial cells form highly specialized cell-cell junctions, known as adherens junctions and tight junctions. Claudins are a family of four-membrane-spanning proteins at tight junctions and they have both barrier-forming and pore-forming properties. Tissue-specific expression of claudins has been linked to different diseases that are characterized by barrier impairment. In this review, we summarize the more recent progress in the field of the claudins, with particular attention to their expression and function in the blood-brain barrier and the recently described gut-vascular barrier, under physiological and pathological conditions.Abbreviations: 22q11DS 22q11 deletion syndrome; ACKR1 atypical chemokine receptor 1; AD Alzheimer disease; AQP aquaporin; ATP adenosine triphosphate; A\u03b2 amyloid \u03b2; BAC bacterial artificial chromosome; BBB blood-brain barrier; C/EBP-\u03b1 CCAAT/enhancer-binding protein \u03b1; cAMP cyclic adenosine monophosphate (or 3',5'-cyclic adenosine monophosphate); CD cluster of differentiation; CNS central nervous system; DSRED discosoma red; EAE experimental autoimmune encephalomyelitis; ECV304 immortalized endothelial cell line established from the vein of an apparently normal human umbilical cord; EGFP enhanced green fluorescent protein; ESAM endothelial cell-selective adhesion molecule; GLUT-1 glucose transporter 1; GVB gut-vascular barrier; H2B histone H2B; HAPP human amyloid precursor protein; HEK human embryonic kidney; JACOP junction-associated coiled coil protein; JAM junctional adhesion molecules; LYVE1 lymphatic vessel endothelial hyaluronan receptor 1; MADCAM1 mucosal vascular addressin cell adhesion molecule 1; MAPK mitogen-activated protein kinase; MCAO middle cerebral artery occlusion; MMP metalloprotease; MS multiple sclerosis; MUPP multi-PDZ domain protein; PATJ PALS-1-associated tight junction protein; PDGFR-\u03b1 platelet-derived growth factor receptor \u03b1 polypeptide; PDGFR-\u03b2 platelet-derived growth factor receptor \u03b2 polypeptide; RHO rho-associated protein kinase; ROCK rho-associated, coiled-coil-containing protein kinase; RT-qPCR real time quantitative polymerase chain reactions; PDGFR-\u03b2 soluble platelet-derived growth factor receptor, \u03b2 polypeptide; T24 human urinary bladder carcinoma cells; TG2576 transgenic mice expressing the human amyloid precursor protein; TNF-\u03b1 tumor necrosis factor \u03b1; WTwild-type; ZO zonula occludens."
+        },
+        {
+            "pmid": "25469537",
+            "title": "The interdependence of the Rho GTPases and apicobasal cell polarity.",
+            "pubdate": "2014",
+            "abstract": "Signaling via the Rho GTPases provides crucial regulation of numerous cell polarization events, including apicobasal (AB) polarity, polarized cell migration, polarized cell division and neuronal polarity. Here we review the relationships between the Rho family GTPases and epithelial AB polarization events, focusing on the 3 best-characterized members: Rho, Rac and Cdc42. We discuss a multitude of processes that are important for AB polarization, including lumen formation, apical membrane specification, cell-cell junction assembly and maintenance, as well as tissue polarity. Our discussions aim to highlight the immensely complex regulatory mechanisms that encompass Rho GTPase signaling during AB polarization. More specifically, in this review we discuss several emerging common themes, that include: 1) the need for Rho GTPase activities to be carefully balanced in both a spatial and temporal manner through a multitude of mechanisms; 2) the existence of signaling feedback loops and crosstalk to create robust cellular responses; and 3) the frequent multifunctionality that exists among AB polarity regulators. Regarding this latter theme, we provide further discussion of the potential plasticity of the cell polarity machinery and as a result the possible implications for human disease."
+        },
+        {
+            "pmid": "18207425",
+            "title": "Detection of changed regional cerebral blood flow in mild cognitive impairment and early Alzheimer's dementia by perfusion-weighted magnetic resonance imaging.",
+            "pubdate": "2008 Apr 1",
+            "abstract": "The utility of perfusion-weighted magnetic resonance imaging (PW-MRI) for detecting changes in regional cerebral blood flow (rCBF) in patients with mild cognitive impairment (MCI) and early Alzheimer's disease (AD) was evaluated. Thirteen cognitively normal (CN) elderly subjects, 35 mostly amnestic MCI subjects and 20 subjects with mild probable AD were enrolled. During i.v. injection of gadopentetate dimeglumine, a dynamic T2*-weighted single-shot EPI sequence was conducted using a 1.5-T scanner. Frontobasal (FROB), temporoparietal (TPAR), mesiotemporal (MTMP), anterior and posterior cingular (ACING, PCING), amygdala (AMYG), thalamus and cerebellar brain regions were studied. rCBF was computed from regional cerebral blood volume and arterial input function and normalised to white matter. Images were analysed by manually placed regions of interest using anatomical coregistration. Significant decreases of rCBF were detected in MCI vs. CN in MTMP (-23%), AMYG (-20%) and ACING (-15%) with no further decline in mild AD. In PCING hypoperfusion (-10%) was confined to AD. These hypoperfusional changes are a possible correlate of localised impairment of CNS function. In FROB no perfusion changes were observed between diagnostic groups, but hyperperfusion was observed in mild dementia stages, possibly reflecting functional compensatory mechanisms. These data suggest that PW-MRI detects specific changes in rCBF not only in AD, but also in amnestic MCI, a disorder suggested to largely represent a pre-dementia stage of AD. This method may thus be useful in both research and clinical applications to detect early functional brain changes in the pathogenesis of dementias."
+        },
+        {
+            "pmid": "17717413",
+            "title": "Cortical brain metabolism as measured by proton spectroscopy is related to memory performance in patients with amnestic mild cognitive impairment and Alzheimer's disease.",
+            "pubdate": "2007",
+            "abstract": "To investigate the relationship between verbal memory performance and brain metabolism as determined by proton spectroscopy ((1)H-MRS) in selected cortical brain regions. To characterize metabolite abnormalities across the continuum of degenerative disease from mild impairment to dementia."
+        }
+    ],
+    "pubmed_pmids": [
+        "27077111",
+        "40204428",
+        "37566083",
+        "29016873",
+        "36300623",
+        "35350199",
+        "40649943",
+        "25483301",
+        "40625359",
+        "39344312",
+        "26325594",
+        "33123356",
+        "35058966",
+        "17584767",
+        "35719192",
+        "33330027",
+        "34152937",
+        "25469537",
+        "18207425",
+        "17717413"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically to evaluate the genetic association between CGNL1 and alkaline phosphatase.\n\n## Step-by-step analysis:\n\n**Searching for direct CGNL1-alkaline phosphatase associations:**\n- None of the abstracts mention alkaline phosphatase (AP) or its measurement\n- No studies report genetic variants in CGNL1 associated with alkaline phosphatase levels or activity\n\n**CGNL1 mentions in the literature:**\n1. PMID 40204428 - CGNL1 knockout affects hypertension via kidney ion transport\n2. PMID 37566083 - CGNL1 knockout affects claudin-2 and tight junction function\n3. PMID 29016873 - CGNL1 regulates GTPase-mediated angiogenesis\n4. PMID 36300623 & 35350199 - CGNL1 identified as autoantigen in autoimmune diseases\n5. PMID 40649943 - CGNL1 downregulated in atopic dermatitis lesional skin\n6. PMID 33123356 - CGNL1 associated with diabetic nephropathy in meta-analysis\n7. PMID 35058966 - CGNL1 associated with beef traits (cattle GWAS)\n8. PMID 17584767 - CGNL1 involved in aromatase excess syndrome\n9. PMID 33330027 - CGNL1 expression correlated with overall survival in renal cell carcinoma\n\n**Alkaline phosphatase mentions:**\n- None of the abstracts mention alkaline phosphatase\n\n**Biological relevance assessment:**\n- CGNL1 is a junctional protein involved in tight junctions, barrier function, and cell polarity\n- Alkaline phosphatase is an enzyme involved in bone metabolism, mineralization, and various metabolic processes\n- No mechanistic link between CGNL1 function and alkaline phosphatase activity is evident from these papers\n- The studies focus on CGNL1's role in junctions, angiogenesis, and immune responses\u2014not on bone metabolism or phosphatase activity\n\n**Conclusion:**\nThere is no evidence in the provided literature that CGNL1 variants or biological activity influence alkaline phosphatase. The two entities are not meaningfully connected in any of the abstracts, and their biological functions appear unrelated.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No studies in the provided literature report any association between CGNL1 variants and alkaline phosphatase levels, activity, or related phenotypes. While CGNL1 is well-characterized as a junctional protein involved in tight junction assembly, barrier function, and angiogenesis, none of these functions have established mechanistic links to alkaline phosphatase regulation. Alkaline phosphatase is not mentioned in any of the abstracts, and the biological roles of CGNL1 (cell-cell junctions, polarity, GTPase signaling) are distinct from alkaline phosphatase function (bone metabolism, mineralization, phosphate metabolism). The co-mention of CGNL1 in various disease contexts does not establish relevance to alkaline phosphatase.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "No studies in the provided literature report any association between CGNL1 variants and alkaline phosphatase levels, activity, or related phenotypes. While CGNL1 is well-characterized as a junctional protein involved in tight junction assembly, barrier function, and angiogenesis, none of these functions have established mechanistic links to alkaline phosphatase regulation. Alkaline phosphatase is not mentioned in any of the abstracts, and the biological roles of CGNL1 (cell-cell junctions, polarity, GTPase signaling) are distinct from alkaline phosphatase function (bone metabolism, mineralization, phosphate metabolism). The co-mention of CGNL1 in various disease contexts does not establish relevance to alkaline phosphatase.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "CGNL1",
+        "gene_aliases": [
+            "KIAA1749",
+            "JACOP",
+            "PCING",
+            "FLJ14957"
+        ],
+        "phenotype": "alkaline phosphatase",
+        "synonyms": [
+            "ALP",
+            "alkaline phosphatase activity",
+            "serum alkaline phosphatase",
+            "plasma alkaline phosphatase",
+            "bone alkaline phosphatase",
+            "liver alkaline phosphatase",
+            "alkaline phosphatase level",
+            "alkaline phosphatase concentration"
+        ],
+        "verdict": "Novel",
+        "justification": "No studies in the provided literature report any association between CGNL1 variants and alkaline phosphatase levels, activity, or related phenotypes. While CGNL1 is well-characterized as a junctional protein involved in tight junction assembly, barrier function, and angiogenesis, none of these functions have established mechanistic links to alkaline phosphatase regulation. Alkaline phosphatase is not mentioned in any of the abstracts, and the biological roles of CGNL1 (cell-cell junctions, polarity, GTPase signaling) are distinct from alkaline phosphatase function (bone metabolism, mineralization, phosphate metabolism). The co-mention of CGNL1 in various disease contexts does not establish relevance to alkaline phosphatase.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [],
+        "run_price_total": 0.017168,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000956,
+                "output_cost": 0.00242,
+                "total_cost": 0.0033759999999999997
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.008957,
+                "output_cost": 0.00392,
+                "total_cost": 0.012877
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000895,
+                "output_cost": 1.9999999999999998e-05,
+                "total_cost": 0.000915
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000128849",
+            "traits_count": 91,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_CGNL1_alkaline_phosphatase.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004617",
+                    "name": "cystatin C measurement",
+                    "score": 0.6993473767599226,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.589540891835046,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.5427111928742092,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020947",
+                    "name": "triglycerides:total lipids ratio",
+                    "score": 0.47065121242747965,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004611",
+                    "name": "low density lipoprotein cholesterol measurement",
+                    "score": 0.4687052868622782,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005144",
+                    "name": "blood VLDL cholesterol amount",
+                    "score": 0.451573841428702,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.448977293723466,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.43572905048250526,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004348",
+                    "name": "hematocrit",
+                    "score": 0.4290134422381012,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.42417025492109767,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009595",
+                    "name": "guilt measurement",
+                    "score": 0.4195489167275955,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004329",
+                    "name": "alcohol drinking",
+                    "score": 0.4195489167275955,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010593",
+                    "name": "cystatin B measurement",
+                    "score": 0.4116269087517034,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.40712670027352704,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007690",
+                    "name": "aromatase excess syndrome",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008052",
+                    "name": "C-C motif chemokine 3-like 1 measurement",
+                    "score": 0.3668516692537497,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045260",
+                    "name": "red blood cell density",
+                    "score": 0.3540129769127357,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.3439328298596084,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004574",
+                    "name": "total cholesterol measurement",
+                    "score": 0.34013731542691733,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022149",
+                    "name": "triglycerides in IDL measurement",
+                    "score": 0.3357268340615196,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000400",
+                    "name": "diabetes mellitus",
+                    "score": 0.3352823966530037,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004532",
+                    "name": "serum gamma-glutamyl transferase measurement",
+                    "score": 0.33389867791549144,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022319",
+                    "name": "triglycerides in large LDL measurement ",
+                    "score": 0.3331361808827115,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022322",
+                    "name": "triglycerides in medium LDL measurement ",
+                    "score": 0.33238146605337593,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050115",
+                    "name": "HDL particle size",
+                    "score": 0.32656295257407253,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008595",
+                    "name": "intermediate density lipoprotein measurement",
+                    "score": 0.3253343709988438,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020945",
+                    "name": "free cholesterol:total lipids ratio",
+                    "score": 0.3253343709988438,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020944",
+                    "name": "cholesteryl esters:total lipids ratio",
+                    "score": 0.3253343709988438,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022324",
+                    "name": "triglycerides in very large HDL measurement ",
+                    "score": 0.3245634508658284,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020943",
+                    "name": "cholesterol:total lipids ratio",
+                    "score": 0.3243474704829659,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2043293",
+                    "name": "level of E3 ubiquitin-protein ligase RNF149 in blood serum",
+                    "score": 0.3185958059082861,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.31670783823559523,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.31620800757818485,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022318",
+                    "name": "triglycerides in large HDL measurement ",
+                    "score": 0.31557913293703227,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0011024",
+                    "name": "Abnormality of the gastrointestinal tract",
+                    "score": 0.3147218870122582,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045216",
+                    "name": "macula attribute",
+                    "score": 0.309321358843899,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009607",
+                    "name": "pituitary gland disease",
+                    "score": 0.299433236924768,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.29285448655101315,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.28759553863347,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007803",
+                    "name": "emotional symptom measurement",
+                    "score": 0.28439994324894374,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009863",
+                    "name": "anxiety measurement",
+                    "score": 0.2836593171346734,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010118",
+                    "name": "sphingomyelin measurement",
+                    "score": 0.2791373366207364,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001073",
+                    "name": "obesity",
+                    "score": 0.26368602678999725,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040057",
+                    "name": "trait in response to citalopram",
+                    "score": 0.25640068104960867,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040055",
+                    "name": "trait in response to escitalopram",
+                    "score": 0.25640068104960867,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004190",
+                    "name": "open-angle glaucoma",
+                    "score": 0.24218216686680535,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.24021106603977865,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.23597344623693664,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004908",
+                    "name": "testosterone measurement",
+                    "score": 0.23448364753380718,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007944",
+                    "name": "allergen exposure measurement",
+                    "score": 0.23359052404757383,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007874",
+                    "name": "gut microbiome measurement",
+                    "score": 0.23359052404757383,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000719",
+                    "name": "temporal measurement",
+                    "score": 0.21196276173457235,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010729",
+                    "name": "sun exposure measurement",
+                    "score": 0.196843611294215,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005041",
+                    "name": "glaucoma",
+                    "score": 0.18948327994087683,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050078",
+                    "name": "blood metabolite level",
+                    "score": 0.18403730661402326,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002248",
+                    "name": "Hematemesis",
+                    "score": 0.17942930412048347,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050094",
+                    "name": "blood sodium bicarbonate amount",
+                    "score": 0.17841801579513542,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011015",
+                    "name": "educational attainment",
+                    "score": 0.16257196998958864,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009804",
+                    "name": "pulse wave reflection index measurement",
+                    "score": 0.16041580318715024,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004761",
+                    "name": "uric acid measurement",
+                    "score": 0.16041580318715024,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001086",
+                    "name": "QRS duration",
+                    "score": 0.1566369490422045,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009282",
+                    "name": "sodium measurement",
+                    "score": 0.146769930594638,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004191",
+                    "name": "androgenetic alopecia",
+                    "score": 0.1423058500078171,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004784",
+                    "name": "self reported educational attainment",
+                    "score": 0.13699064547943754,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007825",
+                    "name": "balding measurement",
+                    "score": 0.13432853613132,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007355",
+                    "name": "male reproductive organ cancer",
+                    "score": 0.13286804073018113,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004614",
+                    "name": "apolipoprotein A 1 measurement",
+                    "score": 0.13243669034235245,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003765",
+                    "name": "sign or symptom",
+                    "score": 0.12867223882110426,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.12566580918416934,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008002",
+                    "name": "physical activity measurement",
+                    "score": 0.12268145228054095,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004907",
+                    "name": "alopecia",
+                    "score": 0.11935470366654985,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004266",
+                    "name": "primary ovarian insufficiency",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004918",
+                    "name": "age at diagnosis",
+                    "score": 0.11316906233780798,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005129",
+                    "name": "cataract",
+                    "score": 0.11316906233780798,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004615",
+                    "name": "apolipoprotein B measurement",
+                    "score": 0.08843002993494882,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041390",
+                    "name": "level of deoxyuridine 5'-triphosphate nucleotidohydrolase, mitochondrial in blood serum",
+                    "score": 0.08714908782235567,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050114",
+                    "name": "VLDL particle size",
+                    "score": 0.08531057468015982,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020695",
+                    "name": "pyruvate kinase pkm measurement",
+                    "score": 0.08396595516125073,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009578",
+                    "name": "placental retention",
+                    "score": 0.07710419883079359,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022320",
+                    "name": "triglycerides in LDL measurement ",
+                    "score": 0.07319722636542648,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022331",
+                    "name": "triglycerides to total lipids in large LDL percentage ",
+                    "score": 0.06600279113497962,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022305",
+                    "name": "saturated fatty acids to total fatty acids percentage ",
+                    "score": 0.057797033618309276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010733",
+                    "name": "polyunsaturated fatty acid measurement",
+                    "score": 0.057797033618309276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022329",
+                    "name": "triglycerides to total lipids in IDL percentage ",
+                    "score": 0.057797033618309276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022304",
+                    "name": "saturated fatty acids measurement ",
+                    "score": 0.057797033618309276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022144",
+                    "name": "triglycerides in very small VLDL measurement",
+                    "score": 0.057797033618309276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022341",
+                    "name": "triglycerides to total lipids in very small VLDL percentage ",
+                    "score": 0.057797033618309276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.05578869503108022,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045210",
+                    "name": "brain attribute",
+                    "score": 0.05552156501406962,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022334",
+                    "name": "triglycerides to total lipids in medium LDL percentage ",
+                    "score": 0.05262131910240497,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022189",
+                    "name": "total lipids in large HDL",
+                    "score": 0.0524034883038003,
+                    "matched": false
+                }
+            ],
+            "articles": [],
+            "ot_synonym_selection_usage": {
+                "text": "None",
+                "input_tokens": 895,
+                "output_tokens": 4
+            }
+        },
+        "open_targets_verdict": "Novel",
+        "open_targets_max_score": 0.0,
+        "raw_response": "Let me analyze the provided literature systematically to evaluate the genetic association between CGNL1 and alkaline phosphatase.\n\n## Step-by-step analysis:\n\n**Searching for direct CGNL1-alkaline phosphatase associations:**\n- None of the abstracts mention alkaline phosphatase (AP) or its measurement\n- No studies report genetic variants in CGNL1 associated with alkaline phosphatase levels or activity\n\n**CGNL1 mentions in the literature:**\n1. PMID 40204428 - CGNL1 knockout affects hypertension via kidney ion transport\n2. PMID 37566083 - CGNL1 knockout affects claudin-2 and tight junction function\n3. PMID 29016873 - CGNL1 regulates GTPase-mediated angiogenesis\n4. PMID 36300623 & 35350199 - CGNL1 identified as autoantigen in autoimmune diseases\n5. PMID 40649943 - CGNL1 downregulated in atopic dermatitis lesional skin\n6. PMID 33123356 - CGNL1 associated with diabetic nephropathy in meta-analysis\n7. PMID 35058966 - CGNL1 associated with beef traits (cattle GWAS)\n8. PMID 17584767 - CGNL1 involved in aromatase excess syndrome\n9. PMID 33330027 - CGNL1 expression correlated with overall survival in renal cell carcinoma\n\n**Alkaline phosphatase mentions:**\n- None of the abstracts mention alkaline phosphatase\n\n**Biological relevance assessment:**\n- CGNL1 is a junctional protein involved in tight junctions, barrier function, and cell polarity\n- Alkaline phosphatase is an enzyme involved in bone metabolism, mineralization, and various metabolic processes\n- No mechanistic link between CGNL1 function and alkaline phosphatase activity is evident from these papers\n- The studies focus on CGNL1's role in junctions, angiogenesis, and immune responses\u2014not on bone metabolism or phosphatase activity\n\n**Conclusion:**\nThere is no evidence in the provided literature that CGNL1 variants or biological activity influence alkaline phosphatase. The two entities are not meaningfully connected in any of the abstracts, and their biological functions appear unrelated.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No studies in the provided literature report any association between CGNL1 variants and alkaline phosphatase levels, activity, or related phenotypes. While CGNL1 is well-characterized as a junctional protein involved in tight junction assembly, barrier function, and angiogenesis, none of these functions have established mechanistic links to alkaline phosphatase regulation. Alkaline phosphatase is not mentioned in any of the abstracts, and the biological roles of CGNL1 (cell-cell junctions, polarity, GTPase signaling) are distinct from alkaline phosphatase function (bone metabolism, mineralization, phosphate metabolism). The co-mention of CGNL1 in various disease contexts does not establish relevance to alkaline phosphatase.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "27077111",
+            "40204428",
+            "37566083",
+            "29016873",
+            "36300623",
+            "35350199",
+            "40649943",
+            "25483301",
+            "40625359",
+            "39344312",
+            "26325594",
+            "33123356",
+            "35058966",
+            "17584767",
+            "35719192",
+            "33330027",
+            "34152937",
+            "25469537",
+            "18207425",
+            "17717413"
+        ]
+    }
+}

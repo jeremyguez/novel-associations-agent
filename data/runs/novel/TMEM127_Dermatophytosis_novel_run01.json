@@ -1,0 +1,865 @@
+{
+    "gene_name": "TMEM127",
+    "phenotype": "Dermatophytosis",
+    "synonyms": [
+        "Dermatophyte infection",
+        "Tinea",
+        "Fungal skin infection",
+        "Dermatophytic infection",
+        "Ringworm"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "20301715",
+            "title": "Hereditary Paraganglioma-Pheochromocytoma Syndromes.",
+            "pubdate": "1993",
+            "abstract": ""
+        },
+        {
+            "pmid": "30536464",
+            "title": "Genetic testing and surveillance guidelines in hereditary pheochromocytoma and paraganglioma.",
+            "pubdate": "2019 Feb",
+            "abstract": "Pheochromocytoma and paraganglioma (PPGL) are rare tumours and at least 30% are part of hereditary syndromes. Approximately 20% of hereditary PPGL are caused by pathogenic germ line variants in genes of the succinate dehydrogenase complex (SDHx), TMEM127 or MAX. Herein we present guidelines regarding genetic testing of family members and their surveillance based on a thorough literature review. All cases of PPGL are recommended genetic testing for germ line variants regardless of patient and family characteristics. At minimum, FH, NF1, RET, SDHB, SDHD and VHL should be tested. In addition, testing of MEN1, SDHA, SDHAF2, SDHC, TMEM127 and MAX is recommended. Healthy first-degree relatives (and second-degree relatives in the case of SDHD and SDHAF2 which are maternally imprinted) should be offered carrier testing. Carriers of pathogenic variants should be offered surveillance with annual biochemical measurements of methoxy-catecholamines and bi-annual rapid whole-body magnetic resonance imaging and clinical examination. Surveillance should start 5\u00a0years before the earliest age of onset in the family and thus only children eligible for surveillance should be offered pre-symptomatic genetic testing. The surveillance of children younger than 15\u00a0years needs to be individually designed. Our guidelines will provide a framework for patient management with the possibility to follow outcome via national registries and/or follow-up studies. Together with improved insights into the disease, this may enable optimisation of the surveillance scheme in order to minimise both anxiety and medical complications while ensuring early disease detection."
+        },
+        {
+            "pmid": "28384794",
+            "title": "Clinical Characterization of the Pheochromocytoma and Paraganglioma Susceptibility Genes SDHA, TMEM127, MAX, and SDHAF2 for Gene-Informed Prevention.",
+            "pubdate": "2017 Sep 1",
+            "abstract": "Effective cancer prevention is based on accurate molecular diagnosis and results of genetic family screening, genotype-informed risk assessment, and tailored strategies for early diagnosis. The expanding etiology for hereditary pheochromocytomas and paragangliomas has recently included SDHA, TMEM127, MAX, and SDHAF2 as susceptibility genes. Clinical management guidelines for patients with germline mutations in these 4 newly included genes are lacking."
+        },
+        {
+            "pmid": "21358191",
+            "title": "Hereditary paragangliomas.",
+            "pubdate": "2011",
+            "abstract": "Paragangliomas (PGL) and pheochromocytomas (PCC) are rare, usually benign tumors that originate from the neuroendocrine tissue along the paravertebral axis. Up to 35% of these tumors may be hereditary; they are associated with germline mutations in genes encoding subunits of the succinate dehydrogenase (SDH) enzyme complex in the context of the familial PGL syndromes, PGL1, 3 and 4 caused by mutations in the SDHD,SDHC and SDHB genes, respectively. Another familial PGL syndrome, PGL2, is caused by mutations in SDHAF2/SDH5, which encodes for a molecule that is an accessory to the function of the SDH enzyme and its SDHA subunit. Less frequently, mutations in the genes responsible for Von Hippel Lindau disease (VHL), multiple endocrine neoplasia type 2 (MEN2), and neurofibromatosis type 1 (NF1) are also found in patients with hereditary PGL and PCC. Recently mutations were found in the SDHA subunit in a limited number of patients with PGL and/or PCC. The SDHB, SDHC and SDHD gene mutations (but not SDHA) can also be found in patients with PGL and/or PCC and gastrointestinal stromal tumors (GISTs), also known as the Carney-Stratakis syndrome; SDHB mutations, in particular, may also predispose to thyroid and renal cancer, and possibly other tumors. A new gene was recently found to predispose to PGL and/or PCC when mutated is TMEM127. In this text, we provide an overview of the genetics of PGLs and related conditions with an emphasis on genetic risk assessment, prevention, and prognosis."
+        },
+        {
+            "pmid": "26960314",
+            "title": "Novel SDHB and TMEM127 Mutations in Patients with Pheochromocytoma/Paraganglioma Syndrome.",
+            "pubdate": "2016 Oct",
+            "abstract": "Pheochromocytomas (Pheo) and paragangliomas (PGL) are rare tumors, with heterogeneous genetic background. In up to 30\u00a0% of all, apparently sporadic Pheo/PGL cases germline mutations can be identified in one of the 15 genes representing genetic susceptibility for Pheo/PGL. Malignancy is rare but it frequently associates with SDHB mutations. Our aim was to determine the prevalence of germline SDHx, SDHAF2, MAX and TMEM127 mutations in Hungarian patients with apparently sporadic Pheo/PGLs. Mutation screening of the SDHx, SDHAF2, MAX and TMEM127 genes was performed in 82 Hungarian patients with apparently sporadic Pheo/PGL using PCR and bidirectional Sanger sequencing. Disease-causing germline mutations were identified in 11 patients, of which 4 SDHB and 2 TMEM127 mutations were novel. Earlier development of Pheo/PGL, more malignant phenotype and multiple tumors were observed in genetically positive cases especially in those with SDHB mutations. The presence of bilateral or multiple tumors was the most predictive for identification of a pathogenic mutation. Together with cases harboring germline RET, VHL and NF1 mutations, Hungarian patients with Pheo/PGL exhibit a heterogeneous mutation spectrum, indicating that all of the Pheo/PGL susceptibility genes should be tested. Novel genotype-phenotype associations revealed by our study may contribute to improvement of diagnostic approaches and may help to achieve a better clinical follow up for patients with Pheo/PGL."
+        },
+        {
+            "pmid": "33764930",
+            "title": "Genetics of pheochromocytoma and paraganglioma.",
+            "pubdate": "2021 Jun 1",
+            "abstract": "This review summarizes our current understanding of germline and somatic genetics and genomics of pheochromocytomas and paragangliomas (PCC/PGL), describes existing knowledge gaps, and discusses future research directions."
+        },
+        {
+            "pmid": "37354038",
+            "title": "Genotype-phenotype associations in paragangliomas of the temporal bone in a multi-ethnic cohort.",
+            "pubdate": "2023 Jul-Aug",
+            "abstract": "Temporal bone paragangliomas are rare tumours with variable presentation that can be hereditary. Identification of clinical and genetic factors of aggressive tumour behaviour is important."
+        },
+        {
+            "pmid": "22481546",
+            "title": "[Genetics of pheochromocytoma].",
+            "pubdate": "2012 Jun",
+            "abstract": "About one third of all patients with a pheochromocytoma are carriers of germ line mutations of 1 of the 10 susceptibility genes. Thus, these patients can be diagnosed and classified with specific tumor syndromes. This group is composed of the entities of multiple endocrine neoplasia type 2 (MEN2) due to mutations in the RET gene, von Hippel-Lindau disease (VHL, VHL gene), the paraganglioma syndromes types 1-4 (PGL1-4) due to mutations of the genes SDHD, SDHAF2, SDHC, SDHB, neurofibromatosis type 1 (NF1) due to mutations of the NF1 gene and familial pheochromocytoma syndromes due to mutations of the SDHA, TMEM127 and MAX genes. Patients with hereditary pheochromocytomas run a lifelong risk of relapse of pheochromocytoma. In addition extraparaganglial tumors are frequent and include medullary thyroid carcinoma in MEN2 or renal cancer or neuroendocrine pancreatic cancer as well as hemangioblastomas of the retina and the central nervous system in VHL. Furthermore, renal cancer may be associated with PGL4 and PGL3. In conclusion, molecular genetic screening is essential for the diagnosis of pheochromocytoma-associated cancer syndromes and is thus the cornerstone for successful lifelong preventive medicine of such patients and their relatives."
+        },
+        {
+            "pmid": "23457139",
+            "title": "Genetic aspects of pheochromocytoma.",
+            "pubdate": "2012 Nov-Dec",
+            "abstract": "Pheochromocytomas are derived from chromaffin cells of the adrenal medulla which synthesize and secrete catecholamines, thus affecting the cardiovascular system and metabolic processes. Pheochromocytoma is a tumor of the following multicarcinoma hereditary syndromes: type 2 multiple endocrine neoplasia, von Hippel-Lindau disease, type 1 neurofibromatosis and the pheochromocytomas/paragangliomas syndrome. Pheochromocytomas are relatively rare, and because of non-specific manifestation of these tumors and the possible lack of signs and symptoms for extended periods of time, the diagnosis may be delayed, which may, in turn, lead to death. Pheochromocytomas may occur sporadically. However, due to the frequent incidence of hereditary forms of these cancers, the presymptomatic genetic testing of family members with a positive family history is indicated, thus allowing for selecting people with higher risk of cancer. Early detection of the syndrome and the coexisting tumors (which may be malignant) may lead to a correct diagnosis, regular surveillance, preventive examinations and implementation of appropriate early treatment. Recent examinations have shown significant involvement of RET, VHL, NF1, SDHB and SDHD as well as the newly discovered KIF1B\u03b2, TMEM127 and MAX genes in pathogenesis of these tumors. The microarray-gene expression studies, based on the analysis of cellular pathways, have revealed two distinct clusters indicating two different routes of tumorgenesis. The genotype-phenotype correlations are still being studied and future research can give us clearer information about the function of these genes, which may prove crucial from the clinical point of view."
+        },
+        {
+            "pmid": "31624249",
+            "title": "The tumor suppressor TMEM127 regulates insulin sensitivity in a tissue-specific manner.",
+            "pubdate": "2019 Oct 17",
+            "abstract": "Understanding the molecular components of insulin signaling is relevant to effectively manage insulin resistance. We investigated the phenotype of the TMEM127 tumor suppressor gene deficiency in vivo. Whole-body Tmem127 knockout mice have decreased adiposity and maintain insulin sensitivity, low hepatic fat deposition and peripheral glucose clearance after a high-fat diet. Liver-specific and adipose-specific Tmem127 deletion partially overlap global Tmem127 loss: liver Tmem127 promotes hepatic gluconeogenesis and inhibits peripheral glucose uptake, while adipose Tmem127 downregulates adipogenesis and hepatic glucose production. mTORC2 is activated in TMEM127-deficient hepatocytes suggesting that it interacts with TMEM127 to control insulin sensitivity. Murine hepatic Tmem127 expression is increased in insulin-resistant states and is reversed by diet or the insulin sensitizer pioglitazone. Importantly, human liver TMEM127 expression correlates with steatohepatitis and insulin resistance. Our results suggest that besides tumor suppression activities, TMEM127 is a nutrient-sensing component of glucose/lipid homeostasis and may be a target in insulin resistance."
+        },
+        {
+            "pmid": "31666924",
+            "title": "Mutational profile and genotype/phenotype correlation of non-familial pheochromocytoma and paraganglioma.",
+            "pubdate": "2019 Oct 15",
+            "abstract": "About 30%-40% of patients with pheochromocytoma (PCC) and paraganglioma (PGL) have underlying germline mutations in certain susceptibility genes despite absent family history of these tumors. Here, we present mutational profile of 101 such patients with PCC/PGL (PPGL) from the highly consanguineous population of Saudi Arabia. Results: Of 101 cases with PPGL, 37/101 (36.6%) had germline mutations. Mutations were detected in 30 cases by PCR and direct Sanger sequencing and in 7 additional cases by NGS. The most commonly mutated gene was SDHB (21/101 cases, 20.8%) and the most common SDHB mutation was c.268C>T, p.R90X occurring in 12/21 (57%) cases. Mutations also occurred in SDHC (4/101, 3.96%), SDHD (3/101, 3%), VHL (2/101, 2%) and MAX (2/101, 2%) genes. The following genes were mutated in 1 patient each (1%), RET, SDHA, SDHAF2, TMEM127 and NF1. Metastatic PPGL occurred in 6/21 cases (28.6%) with SDHB mutations and in 1 case with SDHAF2 mutation. Patients and Methods: DNA was isolated from peripheral blood (53 patients) or from non-tumorous formalin fixed paraffin embedded (FFPE) tissue (48 patients). PCR and direct Sanger sequencing of RET, SDHx, VHL, MAX and TMEM127 genes were performed. Cases without mutations were subjected to whole exome sequencing using next generation sequencing (NGS). Conclusion: About 37% of PPGL without family history of such tumors harbor germline mutations. The most commonly mutated gene is SDHB followed by SDHC, SDHD, VHL, MAX and rarely RET, SDHA, SDHAF2, TMEM127 and NF1. SDHB mutations were associated with metastatic PPGL in more than a quarter of cases."
+        },
+        {
+            "pmid": "30306232",
+            "title": "[Genetics of pheochromocytoma and the relevance in surgery].",
+            "pubdate": "2019 Jan",
+            "abstract": "Chromaffin tumors, e.g. pheochromocytomas and paragangliomas are caused by germline mutations of several susceptibility genes in 30-40% of the patients. The corresponding syndromes are multiple endocrine neoplasia type\u00a02 (MEN2, RET gene), von Hippel-Lindau disease (VHL), neurofibromatosis type\u00a01 (NF1), paraganglioma syndrome types\u00a01-5 (PGL1-5, SDHx gene) and familial pheochromocytoma due to mutations in the MAX and TMEM127 genes. Clinically, screening for such diseases should be carried out by clinical symptoms and mutation analyses. Important indications can be found in the history of patients and their families, young age of manifestation (<30\u00a0years), extra-adrenal localization and the presence of metastatic pheochromocytomas. Organ-preserving endoscopic adrenal operations are nowadays standard for hereditary pheochromocytomas. Previous studies have shown that the reoccurrence of tumors in residual tissue is rare and can occur many years later and that metastatic tumors arising from such recurrences are very rare. When a mutation is detected in a susceptibility gene, a multidisciplinary follow-up care tailored to each individual syndrome is essential."
+        },
+        {
+            "pmid": "22419703",
+            "title": "TMEM127 screening in a large cohort of patients with pheochromocytoma and/or paraganglioma.",
+            "pubdate": "2012 May",
+            "abstract": "TMEM127 is a novel pheochromocytoma (PCC) susceptibility gene."
+        },
+        {
+            "pmid": "25800244",
+            "title": "Familial pheochromocytoma and renal cell carcinoma syndrome: TMEM127 as a novel candidate gene for the association.",
+            "pubdate": "2015 Jun",
+            "abstract": "Germline mutations in Von Hippel-Lindau (VHL), succinate dehydrogenase subunit B (SDHB), SDHC, and SDHD have been detected in individuals with synchronous or metachronous pheochromocytoma/paraganglioma (PHEO/PGL) and renal cell carcinoma (RCC). Most recently, FH and TMEM127 germline mutations, which are known to cause familial PHEO/PGL, have also been identified in familial RCC. We report the first case of an individual with both a PHEO and a multilocular clear cell RCC driven by a novel germline mutation in the TMEM127 gene. Morphologically, both the PHEOs and multilocular RCC were indistinguishable from those associated with VHL disease. However, at the biochemical level, the predominant adrenergic catecholamine profile distinguishes this presentation from SDH- and VHL-related PHEOs. This case justifies the prioritization of genetic testing for germline TMEM127 in individuals with RCC and PHEO with a predominantly adrenergic phenotype."
+        },
+        {
+            "pmid": "33416299",
+            "title": "Identification of a TMEM127 variant in a patient with paraganglioma and acromegaly.",
+            "pubdate": "2020 Sep 23",
+            "abstract": "The coincidence of a pheochromocytoma or paraganglioma and a pituitary adenoma in the same patient is a rare condition. In the last few years SDHx and MAX mutations have been identified and discussed as a potential causal connection in cases of coincidence. We describe a case of a middle-aged female patient which presented with acromegaly, a growth hormone-secreting pituitary adenoma and a symptomatic neck paraganglioma. The patient was cured by surgery from both the pituitary tumour and the paraganglioma and is well after ten years follow-up. Due to the unusual coexistence of two neuroendocrine tumours, further molecular genetic testing was performed which revealed a variant in the TMEM127 gene (c245-10C>G)."
+        },
+        {
+            "pmid": "29547888",
+            "title": "The TMEM127 human tumor suppressor is a component of the mTORC1 lysosomal nutrient-sensing complex.",
+            "pubdate": "2018 May 15",
+            "abstract": "The TMEM127 tumor suppressor gene encodes a transmembrane protein of unknown function mutated in pheochromocytomas and, rarely, in renal cancers. Tumors with inactivating TMEM127 mutations have increased mTORC1 signaling by undefined mechanisms. Here we report that TMEM127 interacts with the lysosome-anchored complex comprised of Rag GTPases, the LAMTOR pentamer (or 'ragulator') and vATPase, which controls amino acid-mediated mTORC1 activation. We found that under nutrient-rich conditions TMEM127 expression reduces mTORC1 recruitment to Rags. In addition, TMEM127 interacts with LAMTOR in an amino acid-dependent manner and decreases the LAMTOR1-vATPase association, while TMEM127-vATPase binding requires intact lysosomal acidification but is amino acid independent. Conversely, both murine and human cells lacking TMEM127 accumulate LAMTOR proteins in the lysosome. Consistent with these findings, pheochromocytomas with TMEM127 mutations have increased levels of LAMTOR proteins. These results suggest that TMEM127 interactions with ragulator and vATPase at the lysosome contribute to restrain mTORC1 signaling in response to amino acids, thus explaining the increased mTORC1 activation seen in TMEM127-deficient tumors."
+        },
+        {
+            "pmid": "28973655",
+            "title": "Clinical and Molecular Features of Renal and Pheochromocytoma/Paraganglioma Tumor Association Syndrome (RAPTAS): Case Series and Literature Review.",
+            "pubdate": "2017 Nov 1",
+            "abstract": "The co-occurrence of pheochromocytoma (PC) and renal tumors was linked to the inherited familial cancer syndrome von Hippel-Lindau (VHL) disease more than six decades ago. Subsequently, other shared genetic causes of predisposition to renal tumors and to PC, paraganglioma (PGL), or head and neck paraganglioma (HNPGL) have been described, but case series of non-VHL-related cases of renal tumor and pheochromocytoma/paraganglioma tumor association syndrome (RAPTAS) are rare."
+        },
+        {
+            "pmid": "26347711",
+            "title": "Pheochromocytomas and Paragangliomas: Clinical and Genetic Approaches.",
+            "pubdate": "2015",
+            "abstract": "Pheochromocytomas (PCCs) and paragangliomas (PGLs) are neuroendocrine tumors derived from the chromaffin tissue. Diagnosis of these tumors is extremely important as they are linked to the hypertension syndrome with great cardiovascular morbidity and mortality. A great majority of PCCs and PGLs are sporadic and benign tumors; however, the classic idea of 10% exception of these features is changing. The description of new genes linked to familial forms of PCC/PGLs, such as succinate dehydrogenase (SDH) complex subunits, KIF1B\u03b2, EGLN1, TMEM127, and MAX, added to the well-known PCC familial syndrome (MEN2, VHL, and neurofibromatosis type 1) presents new challenges for diagnosis. In this review, we discuss the diversity of clinical and genetic approaches to this syndrome as well the diverse criteria that should guide genetic investigation."
+        },
+        {
+            "pmid": "37556141",
+            "title": "Germline Variants Incidentally Detected via Tumor-Only Genomic Profiling of Patients With Mesothelioma.",
+            "pubdate": "2023 Aug 1",
+            "abstract": "Patients with mesothelioma often have next-generation sequencing (NGS) of their tumor performed; tumor-only NGS may incidentally identify germline pathogenic or likely pathogenic (P/LP) variants despite not being designed for this purpose. It is unknown how frequently patients with mesothelioma have germline P/LP variants incidentally detected via tumor-only NGS."
+        },
+        {
+            "pmid": "33051659",
+            "title": "Genotype-Phenotype Features of Germline Variants of the TMEM127 Pheochromocytoma Susceptibility Gene: A 10-Year Update.",
+            "pubdate": "2021 Jan 1",
+            "abstract": "This work aimed to evaluate genotype-phenotype associations in individuals carrying germline variants of transmembrane protein 127 gene (TMEM127), a poorly known gene that confers susceptibility to pheochromocytoma (PHEO) and paraganglioma (PGL)."
+        }
+    ],
+    "pubmed_pmids": [
+        "20301715",
+        "30536464",
+        "28384794",
+        "21358191",
+        "26960314",
+        "33764930",
+        "37354038",
+        "22481546",
+        "23457139",
+        "31624249",
+        "31666924",
+        "30306232",
+        "22419703",
+        "25800244",
+        "33416299",
+        "29547888",
+        "28973655",
+        "26347711",
+        "37556141",
+        "33051659"
+    ],
+    "llm_raw_response": "I will analyze the provided literature to evaluate the genetic association between TMEM127 and Dermatophytosis.\n\n**Step 1: Review the articles**\n\nAll 24 articles in the provided list focus on TMEM127 in relation to:\n- Pheochromocytoma and paraganglioma (PPGL)\n- Renal cell carcinoma\n- Insulin sensitivity\n- mTORC1 signaling\n- Acromegaly (one case)\n\n**Step 2: Search for any mention of Dermatophytosis**\n\nDermatophytosis is a fungal infection of the skin caused by dermatophytes. After careful review of all titles and abstracts, there is:\n- **Zero mentions** of dermatophytosis, fungal infections, or skin infections\n- **Zero mentions** of any phenotype related to dermatophytosis\n- **Zero mechanistic links** between TMEM127 biology (mTORC1 signaling, nutrient sensing, tumor suppression) and dermatophyte susceptibility or infection\n\n**Step 3: Assess for indirect relevance**\n\nTMEM127 is involved in:\n- mTORC1 nutrient sensing\n- Insulin sensitivity\n- Tumor suppression in neuroendocrine tissues\n\nNone of these pathways have established connections to dermatophyte infection susceptibility or immune response to fungal pathogens.\n\n**Step 4: Classify**\n\nThe gene and phenotype are merely co-mentioned incidentally (not even co-mentioned\u2014they are completely separate topics). There is no biological basis, no genetic evidence, and no mechanistic link between TMEM127 and dermatophytosis.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>There is no evidence in the provided literature that TMEM127 variants or biological activity influence dermatophytosis. All 24 articles focus exclusively on TMEM127's role in pheochromocytoma, paraganglioma, renal cancer, and metabolic pathways. Dermatophytosis is not mentioned in any title or abstract. TMEM127's known functions in mTORC1 signaling and tumor suppression have no established connection to dermatophyte infection or fungal immunity. The gene and phenotype are completely unrelated in the available literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "There is no evidence in the provided literature that TMEM127 variants or biological activity influence dermatophytosis. All 24 articles focus exclusively on TMEM127's role in pheochromocytoma, paraganglioma, renal cancer, and metabolic pathways. Dermatophytosis is not mentioned in any title or abstract. TMEM127's known functions in mTORC1 signaling and tumor suppression have no established connection to dermatophyte infection or fungal immunity. The gene and phenotype are completely unrelated in the available literature.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "TMEM127",
+        "gene_aliases": [
+            "FLJ22257",
+            "FLJ20507"
+        ],
+        "phenotype": "Dermatophytosis",
+        "synonyms": [
+            "Dermatophyte infection",
+            "Tinea",
+            "Fungal skin infection",
+            "Dermatophytic infection",
+            "Ringworm"
+        ],
+        "verdict": "Novel",
+        "justification": "There is no evidence in the provided literature that TMEM127 variants or biological activity influence dermatophytosis. All 24 articles focus exclusively on TMEM127's role in pheochromocytoma, paraganglioma, renal cancer, and metabolic pathways. Dermatophytosis is not mentioned in any title or abstract. TMEM127's known functions in mTORC1 signaling and tumor suppression have no established connection to dermatophyte infection or fungal immunity. The gene and phenotype are completely unrelated in the available literature.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [],
+        "run_price_total": 0.012562,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00096,
+                "output_cost": 0.0015799999999999998,
+                "total_cost": 0.0025399999999999997
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006115,
+                "output_cost": 0.002765,
+                "total_cost": 0.008879999999999999
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.001122,
+                "output_cost": 1.9999999999999998e-05,
+                "total_cost": 0.001142
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000135956",
+            "traits_count": 103,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_TMEM127_Dermatophytosis.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0008233",
+                    "name": "pheochromocytoma",
+                    "score": 0.8031089970747826,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017366",
+                    "name": "hereditary pheochromocytoma-paraganglioma",
+                    "score": 0.6621059053378661,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_140162",
+                    "name": "Inherited cancer-predisposing syndrome",
+                    "score": 0.5683817543023808,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015356",
+                    "name": "hereditary neoplastic syndrome",
+                    "score": 0.5683817543023808,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000239",
+                    "name": "adrenal gland pheochromocytoma",
+                    "score": 0.5521281796696574,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005763",
+                    "name": "pulse pressure measurement",
+                    "score": 0.45260610813243346,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003769",
+                    "name": "endocrine neoplasm",
+                    "score": 0.36994943453938645,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000756",
+                    "name": "melanoma",
+                    "score": 0.36994943453938645,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000233",
+                    "name": "Endometrial Endometrioid Adenocarcinoma",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011740",
+                    "name": "Carney-Stratakis syndrome",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018531",
+                    "name": "carcinoma of liver and intrahepatic biliary tract",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002120",
+                    "name": "neuroendocrine carcinoma",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021533",
+                    "name": "intestinal neuroendocrine tumor G1",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008192",
+                    "name": "pheochromocytoma/paraganglioma syndrome 1",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022485",
+                    "name": "paragangliomas with sensorineural hearing loss",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004243",
+                    "name": "carcinoid tumor",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021069",
+                    "name": "malignant endocrine neoplasm",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008170",
+                    "name": "ovarian cancer",
+                    "score": 0.33299144907091627,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000222",
+                    "name": "acute myeloid leukemia",
+                    "score": 0.30697485238681543,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007442",
+                    "name": "placenta praevia",
+                    "score": 0.2866848676623369,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006545",
+                    "name": "brain glioblastoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020638",
+                    "name": "superficial spreading melanoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002892",
+                    "name": "thyroid carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001071",
+                    "name": "lung carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000640",
+                    "name": "central nervous system primitive neuroectodermal neoplasm",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000095",
+                    "name": "chronic lymphocytic leukemia",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000389",
+                    "name": "cutaneous melanoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000417",
+                    "name": "Ovarian Endometrioid Adenocarcinoma with Squamous Differentiation",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000503",
+                    "name": "gastric adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000478",
+                    "name": "esophageal adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002917",
+                    "name": "ovarian serous adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001642",
+                    "name": "lymphoid neoplasm",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000365",
+                    "name": "colorectal adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005922",
+                    "name": "esophageal squamous cell carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002529",
+                    "name": "skin squamous cell carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000571",
+                    "name": "lung adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003193",
+                    "name": "bile duct adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000708",
+                    "name": "squamous cell lung carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000673",
+                    "name": "prostate adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005631",
+                    "name": "rectal adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008550",
+                    "name": "Hepatobiliary Neoplasm",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000178",
+                    "name": "gastric carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001378",
+                    "name": "multiple myeloma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000305",
+                    "name": "breast carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000262",
+                    "name": "Gallbladder Adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000702",
+                    "name": "small cell lung carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006318",
+                    "name": "breast ductal adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000172",
+                    "name": "cervical squamous cell carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001949",
+                    "name": "colon adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005184",
+                    "name": "pancreatic ductal adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000613",
+                    "name": "Uterine Carcinosarcoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000045",
+                    "name": "pancreatic neuroendocrine tumor",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001968",
+                    "name": "soft tissue sarcoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.2766032348392825,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.20634342151408006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000637",
+                    "name": "osteosarcoma",
+                    "score": 0.19070320501730612,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000681",
+                    "name": "renal cell carcinoma",
+                    "score": 0.1896004679832048,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000641",
+                    "name": "papillary thyroid carcinoma",
+                    "score": 0.18534429712437792,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000020",
+                    "name": "cecum adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019472",
+                    "name": "extranodal nasal NK/T cell lymphoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005232",
+                    "name": "endometrium adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000540",
+                    "name": "small intestinal neuroendocrine tumor G1",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000504",
+                    "name": "gastric intestinal type adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005540",
+                    "name": "bile duct carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005341",
+                    "name": "skin basal cell carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000489",
+                    "name": "Poorly Differentiated Thyroid Gland Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006352",
+                    "name": "laryngeal squamous cell carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001663",
+                    "name": "prostate carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000143",
+                    "name": "Breast Carcinoma by Gene Expression Profile",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003865",
+                    "name": "kidney neoplasm",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006544",
+                    "name": "bladder transitional cell carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000096",
+                    "name": "neoplasm of mature B-cells",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002918",
+                    "name": "rhabdomyosarcoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009259",
+                    "name": "skin carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000223",
+                    "name": "Duodenal Adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000199",
+                    "name": "oral squamous cell carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004379",
+                    "name": "female breast carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000640",
+                    "name": "papillary renal cell carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000403",
+                    "name": "diffuse large B-cell lymphoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000094",
+                    "name": "B-cell acute lymphoblastic leukemia",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000402",
+                    "name": "diffuse gastric adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021280",
+                    "name": "mucoepidermoid carcinoma of parotid gland",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000058",
+                    "name": "nasopharyngeal squamous cell carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008515",
+                    "name": "nodular melanoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001512",
+                    "name": "endometrial carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0007716",
+                    "name": "Uveal melanoma",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000224",
+                    "name": "acute promyelocytic leukemia",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000616",
+                    "name": "Uveal Melanoma",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.11156603384822218,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.0992548311214526,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004328",
+                    "name": "exercise test",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004327",
+                    "name": "electrocardiography",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045231",
+                    "name": "height growth attribute",
+                    "score": 0.08158900595405713,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.06148423755944038,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008169",
+                    "name": "interleukin 1 receptor-like 2 measurement",
+                    "score": 0.05663965799799141,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007777",
+                    "name": "base metabolic rate measurement",
+                    "score": 0.05634900063310815,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0033551",
+                    "name": "immunodeficiency 72 with autoinflammation",
+                    "score": 0.05416577749419602,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_169095",
+                    "name": "Alymphoid cystic thymic dysgenesis",
+                    "score": 0.05377756465517095,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014267",
+                    "name": "severe combined immunodeficiency due to IKK2 deficiency",
+                    "score": 0.05081538211987307,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010294",
+                    "name": "X-linked severe congenital neutropenia",
+                    "score": 0.05020003166182305,
+                    "matched": false
+                }
+            ],
+            "articles": [],
+            "ot_synonym_selection_usage": {
+                "text": "None",
+                "input_tokens": 1122,
+                "output_tokens": 4
+            }
+        },
+        "open_targets_verdict": "Novel",
+        "open_targets_max_score": 0.0,
+        "raw_response": "I will analyze the provided literature to evaluate the genetic association between TMEM127 and Dermatophytosis.\n\n**Step 1: Review the articles**\n\nAll 24 articles in the provided list focus on TMEM127 in relation to:\n- Pheochromocytoma and paraganglioma (PPGL)\n- Renal cell carcinoma\n- Insulin sensitivity\n- mTORC1 signaling\n- Acromegaly (one case)\n\n**Step 2: Search for any mention of Dermatophytosis**\n\nDermatophytosis is a fungal infection of the skin caused by dermatophytes. After careful review of all titles and abstracts, there is:\n- **Zero mentions** of dermatophytosis, fungal infections, or skin infections\n- **Zero mentions** of any phenotype related to dermatophytosis\n- **Zero mechanistic links** between TMEM127 biology (mTORC1 signaling, nutrient sensing, tumor suppression) and dermatophyte susceptibility or infection\n\n**Step 3: Assess for indirect relevance**\n\nTMEM127 is involved in:\n- mTORC1 nutrient sensing\n- Insulin sensitivity\n- Tumor suppression in neuroendocrine tissues\n\nNone of these pathways have established connections to dermatophyte infection susceptibility or immune response to fungal pathogens.\n\n**Step 4: Classify**\n\nThe gene and phenotype are merely co-mentioned incidentally (not even co-mentioned\u2014they are completely separate topics). There is no biological basis, no genetic evidence, and no mechanistic link between TMEM127 and dermatophytosis.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>There is no evidence in the provided literature that TMEM127 variants or biological activity influence dermatophytosis. All 24 articles focus exclusively on TMEM127's role in pheochromocytoma, paraganglioma, renal cancer, and metabolic pathways. Dermatophytosis is not mentioned in any title or abstract. TMEM127's known functions in mTORC1 signaling and tumor suppression have no established connection to dermatophyte infection or fungal immunity. The gene and phenotype are completely unrelated in the available literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "20301715",
+            "30536464",
+            "28384794",
+            "21358191",
+            "26960314",
+            "33764930",
+            "37354038",
+            "22481546",
+            "23457139",
+            "31624249",
+            "31666924",
+            "30306232",
+            "22419703",
+            "25800244",
+            "33416299",
+            "29547888",
+            "28973655",
+            "26347711",
+            "37556141",
+            "33051659"
+        ]
+    }
+}

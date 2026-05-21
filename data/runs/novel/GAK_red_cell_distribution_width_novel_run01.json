@@ -1,0 +1,728 @@
+{
+    "gene_name": "GAK",
+    "phenotype": "red cell distribution width",
+    "synonyms": [
+        "RDW",
+        "red cell distribution width-standard deviation",
+        "RDW-SD",
+        "red cell distribution width-coefficient of variation",
+        "RDW-CV",
+        "erythrocyte distribution width",
+        "RBC distribution width",
+        "anisocytosis index",
+        "red cell distribution width index",
+        "coefficient of variation of red blood cell volume",
+        "standard deviation of red blood cell volume"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "25064009",
+            "title": "Large-scale meta-analysis of genome-wide association data identifies six new risk loci for Parkinson's disease.",
+            "pubdate": "2014 Sep",
+            "abstract": "We conducted a meta-analysis of Parkinson's disease genome-wide association studies using a common set of 7,893,274 variants across 13,708 cases and 95,282 controls. Twenty-six loci were identified as having genome-wide significant association; these and 6 additional previously reported loci were then tested in an independent set of 5,353 cases and 5,551 controls. Of the 32 tested SNPs, 24 replicated, including 6 newly identified loci. Conditional analyses within loci showed that four loci, including GBA, GAK-DGKQ, SNCA and the HLA region, contain a secondary independent risk variant. In total, we identified and replicated 28 independent risk variants for Parkinson's disease across 24 loci. Although the effect of each individual locus was small, risk profile analysis showed substantial cumulative risk in a comparison of the highest and lowest quintiles of genetic risk (odds ratio (OR) = 3.31, 95% confidence interval (CI) = 2.55-4.30; P = 2 \u00d7 10(-16)). We also show six risk loci associated with proximal gene expression or DNA methylation."
+        },
+        {
+            "pmid": "37534731",
+            "title": "Shared Genetics and Comorbid Genes of Amyotrophic Lateral Sclerosis and Parkinson's Disease.",
+            "pubdate": "2023 Oct",
+            "abstract": "Comorbidity exists between amyotrophic lateral sclerosis (ALS) and Parkinson's disease (PD), but the role of genetic factors is unclear."
+        },
+        {
+            "pmid": "25975492",
+            "title": "Quantitative assessment of the association between GAK rs1564282 C/T polymorphism and the risk of Parkinson's disease.",
+            "pubdate": "2015 Jul",
+            "abstract": "The aim of this meta-analysis was to evaluate the association between cyclin G-associated kinase (GAK) rs1564282 C/T polymorphism and Parkinson's disease (PD) susceptibility. GAK modifies \u03b1-synuclein expression levels and affects susceptibility to PD. Genetic variation in GAK may influence the risk of occurrence and progression of PD. Many studies have evaluated the association between GAK rs1564282 C/T polymorphism and the risk of PD. However, published data are still controversial. Nine case-control studies with a total of 8159 PD patients and 12,747 controls were included in the meta-analysis. The summary odds ratio with 95% confidence interval was calculated to estimate this association. Both the minor allele frequencies and the genotype distributions of rs1564282 within GAK were different between the two groups when all studies were pooled. Subgroup analysis by ethnicity showed GAK rs1564282 C/T polymorphism was significantly associated with increased risk in both Asian and Caucasian populations. This meta-analysis suggests that GAK rs1564282 C/T polymorphism is associated with increased susceptibility to PD."
+        },
+        {
+            "pmid": "31120186",
+            "title": "DNAJC proteins and pathways to parkinsonism.",
+            "pubdate": "2019 Aug",
+            "abstract": "The DNAJC protein family is a subclass of heat shock proteins that has attracted recent attention due to the identification of mutations that are linked with parkinsonism, a feature of Parkinson's disease and other neurological disorders. In this review, we discuss the current genetic and functional evidence of the association of these DNAJC proteins with disease and how mutations in these proteins may contribute to disease pathogenesis. Although DNAJC6 (Auxilin), DNAJC12, and DNAJC5 (CSP\u03b1) exhibit strong genetic association with disease, DNAJC26 (GAK), DNAJC13 (RME-8), and DNAJC10 (Erdj5) require additional evidence to definitively link reported variants to parkinsonism. Remarkably, multiple DNAJC proteins (Auxilin, GAK, RME-8, CSP\u03b1) functionally converge on pathways of synaptic trafficking and clathrin dynamics, highlighting an important role of those pathways in the pathogenesis of parkinsonism. Further research is required to define the mechanisms through which these mutations contribute to disease etiology."
+        },
+        {
+            "pmid": "37328865",
+            "title": "Shared genetic risk loci between Alzheimer's disease and related dementias, Parkinson's disease, and amyotrophic lateral sclerosis.",
+            "pubdate": "2023 Jun 16",
+            "abstract": "Genome-wide association studies (GWAS) have indicated moderate genetic overlap between Alzheimer's disease (AD) and related dementias (ADRD), Parkinson's disease (PD) and amyotrophic lateral sclerosis (ALS), neurodegenerative disorders traditionally considered etiologically distinct. However, the specific genetic variants and loci underlying this overlap remain almost entirely unknown."
+        },
+        {
+            "pmid": "9299234",
+            "title": "Structure, expression, and chromosomal localization of human GAK.",
+            "pubdate": "1997 Sep 1",
+            "abstract": "We previously cloned a rat cDNA encoding GAK, an association partner of cyclin G and CDK5. Here, we report the cloning of a cDNA encoding human GAK (1311 amino acids) and show that all of the unique motifs that characterize rat GAK, such as the presence of a Ser/Thr kinase domain, a tensin/auxilin homologous domain, and a Tyr phosphorylation target site, are conserved. The expression profiles of GAK and cyclin G during the synchronized HeLa cell cycle showed that GAK expression oscillates slightly, peaking at G1 phase, although the histone H1 kinase activity remains constant throughout the cell cycle. We also found that the kinase activity of immunoprecipitates of anti-cyclin G antibody fluctuates during the cell cycle with a peak at G1 phase, although the expression level of cyclin G remains almost constant. Northern blot analysis showed that GAK is expressed ubiquitously, with the highest level of expression being observed in the testis. By the FISH technique, we assigned the chromosomal localization of GAK to 4p16."
+        },
+        {
+            "pmid": "39017647",
+            "title": "Numb-associated kinases regulate sandfly-borne Toscana virus entry.",
+            "pubdate": "2024 Dec",
+            "abstract": "Sandfly-borne Toscana virus (TOSV) is an enveloped tri-segmented negative single-strand RNA Phlebovirus. It is an emerging virus predominantly endemic in southwestern Europe and Northern Africa. Although TOSV infection is typically asymptomatic or results in mild febrile disease, it is neurovirulent and ranks among the three most common causes of summer meningitis in certain regions. Despite this clinical significance, our understanding of the molecular aspects and host factors regulating phlebovirus infection is limited. This study characterized the early steps of TOSV infection. Our findings reveal that two members of the Numb-associated kinases family of Ser/Thr kinases, namely adaptor-associated kinase 1 (AAK1) and cyclin G-associated kinase (GAK), play a role in regulating the early stages of TOSV entry. FDA-approved inhibitors targeting these kinases demonstrated significant inhibition of TOSV infection. This study suggests that AAK1 and GAK represent druggable targets for inhibiting TOSV infection and, potentially, related Phleboviruses."
+        },
+        {
+            "pmid": "40832425",
+            "title": "Low-frequency genetic variants in GAK enhance Golgi function and protect against Parkinson's disease.",
+            "pubdate": "2025 Aug 15",
+            "abstract": "Genome-wide association studies (GWAS) have contributed significantly to unraveling the genetic bases of complex diseases such as Parkinson's disease (PD); yet experimental evidence for causation is often elusive. Here, we hypothesized that non-manifesting carriers of a PD-causing mutation in the LRRK2 gene could express genetic modifiers conferring disease protection. Using a pluripotent stem cell-based model, we showed that dopaminergic neurons derived from these individuals were partially protected from the disease in vitro, and that this protective effect is genetically driven. Whole-exome sequencing identified a previously unreported low-frequency variant in cyclin G-associated kinase (GAK) that was associated with a nearly nine-year delay in age at onset among LRRK2 mutation carriers in a local cohort, although replication in additional cohorts was inconclusive. To rule out inter-cohort heterogeneity, we used CRISPR/Cas9-mediated gene editing to isolate the effect of the mutation. We found that the candidate protective variant prevented neuron loss in vitro along with an improvement of several indicators endocytic-mediated transport. Together, our findings provide mechanistic insights into PD pathogenesis and actionable genetic information for the prognosis of PD patients."
+        },
+        {
+            "pmid": "37428930",
+            "title": "Cyclin-G-associated kinase GAK/dAux regulates autophagy initiation via ULK1/Atg1 in glia.",
+            "pubdate": "2023 Jul 18",
+            "abstract": "Autophagy is a major means for the elimination of protein inclusions in neurons in neurodegenerative diseases such as Parkinson's disease (PD). Yet, the mechanism of autophagy in the other brain cell type, glia, is less well characterized and remains largely unknown. Here, we present evidence that the PD risk factor, Cyclin-G-associated kinase (GAK)/Drosophila homolog Auxilin (dAux), is a component in glial autophagy. The lack of GAK/dAux increases the autophagosome number and size in adult fly glia and mouse microglia, and generally up-regulates levels of components in the initiation and PI3K class III complexes. GAK/dAux interacts with the master initiation regulator UNC-51like autophagy activating kinase 1/Atg1 via its uncoating domain and regulates the trafficking of Atg1 and Atg9 to autophagosomes, hence controlling the onset of glial autophagy. On the other hand, lack of GAK/dAux impairs the autophagic flux and blocks substrate degradation, suggesting that GAK/dAux might play additional roles. Importantly, dAux contributes to PD-like symptoms including dopaminergic neurodegeneration and locomotor function in flies. Our findings identify an autophagy factor in glia; considering the pivotal role of glia under pathological conditions, targeting glial autophagy is potentially a therapeutic strategy for PD."
+        },
+        {
+            "pmid": "34868266",
+            "title": "Association of GAK rs1564282 With Susceptibility to Parkinson's Disease in Chinese Populations.",
+            "pubdate": "2021",
+            "abstract": "The susceptibility of the GAK rs1564282 variant in Parkinson's disease (PD) in Europeans was identified using a series of published genome-wide association studies. Recently, some studies focused on the association between rs1564282 and PD risk in Chinese populations but with inconsistent results. Thus, we conducted an updated meta-analysis with a total of 7,881 samples (4,055 PD cases and 3,826 controls) from eligible studies. After excluding significant heterogeneity, we showed that the rs1564282 variant was significantly associated with PD in Chinese populations (p = 1.00E-04, odds ratio = 1.28 and 95% confidence interval = 1.16-1.42). The sensitivity analysis showed that the association between rs1564282 and PD was not greatly influenced, and there was no significant publication bias among the included studies. Consequently, this meta-analysis indicates that the GAK rs1564282 variant is significantly associated with susceptibility to PD in Chinese populations."
+        },
+        {
+            "pmid": "33208557",
+            "title": "Inhibiting calpain 1 and 2 in cyclin G associated kinase-knockout mice mitigates podocyte injury.",
+            "pubdate": "2020 Nov 19",
+            "abstract": "Evidence for reduced expression of cyclin G associated kinase (GAK) in glomeruli of patients with chronic kidney disease was observed in the Nephroseq human database, and GAK was found to be associated with the decline in kidney function. To examine the role of GAK, a protein that functions to uncoat clathrin during endocytosis, we generated podocyte-specific Gak-knockout mice (Gak-KO), which developed progressive proteinuria and kidney failure with global glomerulosclerosis. We isolated glomeruli from the mice carrying the mutation to perform messenger RNA profiling and unearthed evidence for dysregulated podocyte calpain protease activity as an important contributor to progressive podocyte damage. Treatment with calpain inhibitor III specifically inhibited calpain-1/-2 activities, mitigated the degree of proteinuria and glomerulosclerosis, and led to a striking increase in survival in the Gak-KO mice. Podocyte-specific deletion of Capns1, essential for calpain-1 and calpain-2 activities, also improved proteinuria and glomerulosclerosis in Gak-KO mice. Increased podocyte calpain activity-mediated proteolysis of I\u03baB\u03b1 resulted in increased NF-\u03baB p65-induced expression of growth arrest and DNA-damage-inducible 45 beta in the Gak-KO mice. Our results suggest that loss of podocyte-associated Gak induces glomerular injury secondary to calcium dysregulation and aberrant calpain activation, which when inhibited, can provide a protective role."
+        },
+        {
+            "pmid": "25701813",
+            "title": "The endosomal pathway in Parkinson's disease.",
+            "pubdate": "2015 May",
+            "abstract": "Parkinson's disease is primarily a movement disorder with predilection for the nigral dopaminergic neurons and is often associated with widespread neurodegeneration and diffuse Lewy body deposition. Recent advances in molecular genetics and studies in model organisms have transformed our understanding of Parkinson's pathogenesis and suggested unifying biochemical pathways despite the clinical heterogeneity of the disease. In this review, we summarized the evidence that a number of Parkinson's associated genetic mutations or polymorphisms (LRRK2, VPS35, GBA, ATP13A2, ATP6AP2, DNAJC13/RME-8, RAB7L1, GAK) disrupt protein trafficking and degradation via the endosomal pathway and discussed how such defects could arise from or contribute to the accumulation and misfolding of \u03b1-synuclein in Lewy bodies. We propose that an age-related pathological depletion of functional endolysosomes due to neuromelanin deposition in dopaminergic neurons may increase their susceptibility to stochastic molecular defects in this pathway and we discuss how enzymes that regulate ubiquitin signaling, as exemplified by the ubiquitin ligase Nedd4, could provide the missing link between genetic and acquired defects in endosomal trafficking. This article is part of a Special Issue entitled 'Neuronal Protein'."
+        },
+        {
+            "pmid": "29479569",
+            "title": "Interaction between SNCA, LRRK2 and GAK increases susceptibility to Parkinson's disease in a Chinese population.",
+            "pubdate": "2015 Mar",
+            "abstract": "PD is a complex disease, and may result from gene-gene and gene-environment interactions. There are limited studies on gene-gene interactions in PD. We and others have previously shown that SNCA rs356219, LRRK2 (rs2046932 and rs7304279) and GAK (rs1564282) are risk factors in sporadic PD. Since the expression of SNCA and neurotoxicity of alpha-synuclein are affected by LRRK2 and GAK, we hypothesize that their genetic risk variants may interact with each other. Here we investigated the interaction of SNCA rs356219, LRRK2rs7304279 and rs2046932 and GAK rs1564282 using the Multifactor Dimensionality Reduction (MDR) in a Chinese PD patient-control series (534 patients and 435 controls) and the cumulative risk effect of SNCA, LRRK2 and GAK. The MDR analysis showed a significant gene-gene interaction between the rs356219 of SNCA, rs2046932 of LRRK2 and rs1564282 of GAK. Moreover, individuals with increasing numbers of variants had an increasing likelihood of having PD, compared with those carrying none of the variants. The estimated OR for developing PD in individuals carrying 3 variants was 5.89. We demonstrated for the first time that SNPs in SNCA, LRRK2 and GAK interacted with each other to confer an increased risk of PD. In addition, PD risk increased cumulatively with the increasing number of variants."
+        },
+        {
+            "pmid": "9013862",
+            "title": "GAK: a cyclin G associated kinase contains a tensin/auxilin-like domain.",
+            "pubdate": "1997 Jan 27",
+            "abstract": "We have cloned a cDNA encoding a novel association partner of cyclin G by West-Western blotting. The cDNA encodes a protein that harbors a Ser/Thr protein kinase-like catalytic domain at the N-terminal. Hence, we named it GAK (cyclin G-associated kinase). The long C-terminal extension shares homology with tensin and auxilin, and contains a leucine zipper region. Co-immunoprecipitation and Western blotting showed that GAK and cyclin G associate together in vivo. GAK also co-precipitated with CDK5, and CDK5 was found to be associated with cyclin G. We also showed by BIAcore analysis that the GAK-cyclin G interaction was direct."
+        },
+        {
+            "pmid": "29241837",
+            "title": "Kinases in synaptic development and neurological diseases.",
+            "pubdate": "2018 Jun 8",
+            "abstract": "Neuronal morphogenesis and synapse development is essential for building a functioning nervous system, and defects in these processes are associated with neurological disorders. Our understanding of molecular components and signalling events that contribute to neuronal development and pathogenesis is limited. Genes associated with neurodevelopmental and neurodegenerative diseases provide entry points for elucidating molecular events that contribute to these conditions. Several protein kinases, enzymes that regulate protein function by phosphorylating their substrates, are genetically linked to neurological disorders. Identifying substrates of these kinases is key to discovering their function and providing insight for possible therapies. In this review, we describe how various methods for kinase-substrate identification helped elucidate kinase signalling pathways important for neuronal development and function. We describe recent advances on roles of kinases TAOK2, TNIK and CDKL5 in neuronal development and the converging pathways of LRRK2, PINK1 and GAK in Parkinson's Disease."
+        },
+        {
+            "pmid": "22198721",
+            "title": "GWAS-linked GAK locus in Parkinson's disease in Han Chinese and meta-analysis.",
+            "pubdate": "2012 Jul",
+            "abstract": "Genome-wide association studies of Parkinson's disease (PD) have recently identified a new susceptibility locus GAK (PARK17) (rs1564282 variant) in subjects of European ancestry. Its role in other races is still unclear. The potential differences of the clinical characteristics between carriers and non-carriers have not been examined in detail. Using a case-control methodology, we analyzed the GAK rs1564282 variant in an ethnic Han Chinese population and conducted a meta-analysis combining our result and available published data. A total of 1,574 ethnic Han Chinese study subjects comprising 812 sporadic PD patients and 762 control individuals were included. The minor allele frequency was significantly different at SNP rs1564282 between the cases and the controls (OR = 1.59, 95% CI = 1.09, 1.69, P = 0.007) in the overall PD population. Subjects with CT + TT genotypes have an increased risk (OR = 1.34, 95% CI = 1.05, 1.72, P = 0.017) compared to those with CC genotype. A meta-analysis revealed that the frequency of carrier's genotypes was significantly higher in PD than in control subjects (OR = 1.31, 95% CI = 1.19, 1.44, P < 0.00001). The gender, age of onset, Hoehn-Yahr stage and UPDRS scores and clinical features were similar between carriers and non-carriers. In conclusion, we demonstrated that the rs1564282 variant in GAK (PARK17) increases the risk of PD in Han Chinese patients from mainland China and the meta-analysis with European populations revealed a similar finding. However, carriers cannot be distinguished from non-carriers based on their clinical features or motor severity. Functional studies of GAK to unravel its role in the pathophysiologic pathway of PD will be useful."
+        },
+        {
+            "pmid": "21058943",
+            "title": "Replication of GWAS associations for GAK and MAPT in Parkinson's disease.",
+            "pubdate": "2011 Mar",
+            "abstract": "In the investigation of disease aetiology, the genome-wide association study (GWAS) provides a hypothesis-free investigation of the broader human genome and, as with all scientific investigations, replication is essential to validate any findings. To date, six GWAS have been performed to investigate the influence of common genetic variation in Parkinson's disease (PD) and only two associations have been replicated: alpha synuclein (SNCA) and microtubule-associated protein tau (MAPT), both PD candidate genes before GWAS. In our population-based study, we genotyped four of the top single-nucleotide polymorphisms (SNPs) from a previous study. By using the identical analytic method and genetic model in our independent sample, we provide evidence for replication of rs1724425 near MAPT (OR = 0.74, P= 0.0163) and rs1564282 in cyclin G-associated kinase (GAK; OR = 1.61, P= 0.0151); rs3775478 of multimerin 1 (MMRN1) (P= 0.30) and rs356229 of SNCA (P= 0.14) did not replicate in our study population. While MAPT has been considered a PD candidate gene and has been observed in association with PD in other GWAS, GAK is a new candidate for investigation in future studies."
+        },
+        {
+            "pmid": "32247367",
+            "title": "Endosomal sorting pathways in the pathogenesis of Parkinson's disease.",
+            "pubdate": "2020",
+            "abstract": "The identification of Parkinson's disease (PD)-associated genes has created a powerful platform to begin to understand and nominate pathophysiological disease mechanisms. Herein, we discuss the genetic and experimental evidence supporting endolysosomal dysfunction as a major pathway implicated in PD. Well-studied familial PD-linked gene products, including LRRK2, VPS35, and \u03b1-synuclein, demonstrate how disruption of different aspects of endolysosomal sorting pathways by disease-causing mutations may manifest into PD-like phenotypes in many disease models. Newly-identified PD-linked genes, including auxilin, synaptojanin-1 and Rab39b, as well as putative risk genes for idiopathic PD (endophilinA1, Rab29, GAK), further support endosomal sorting deficits as being central to PD. LRRK2 may represent a nexus by regulating many distinct features of endosomal sorting, potentially via phosphorylation of key endocytosis machinery (i.e., auxilin, synaptojanin-1, endoA1) and Rab GTPases (i.e., Rab29, Rab8A, Rab10) that function within these pathways. In turn, LRRK2 kinase activity is critically regulated by Rab29 at the Golgi complex and retromer-associated VPS35 at endosomes. Taken together, the known functions of PD-associated gene products, the impact of disease-linked mutations, and the emerging functional interactions between these proteins points to endosomal sorting pathways as a key point of convergence in the pathogenesis of PD."
+        },
+        {
+            "pmid": "31041581",
+            "title": "SNCA but not DNM3 and GAK modifies age at onset of LRRK2-related Parkinson's disease in Chinese population.",
+            "pubdate": "2019 Jul",
+            "abstract": "Recently, rs2421947 in DNM3 (dynamin 3) was reported as a genetic modifier of age at onset (AAO) of LRRK2 G2019S-related Parkinson's disease (PD) in a genome-wide association study in Arab-Berber population. Rs356219 in SNCA (\u03b1-synuclein) was also reported to regulate the AAO of LRRK2-related PD in European populations, and GAK (Cyclin G-associated kinase) rs1524282 was reported to be associated with an increased PD risk with an interaction with SNCA rs356219. G2019S variant is rare in Asian populations, whereas two other Asian-specific LRRK2 variants, G2385R and R1628P, are more frequent with a twofold increased risk of PD."
+        },
+        {
+            "pmid": "26738859",
+            "title": "Association of Parkinson's Disease GWAS-Linked Loci with Alzheimer's Disease in Han Chinese.",
+            "pubdate": "2017 Jan",
+            "abstract": "Alzheimer's disease (AD) and Parkinson's disease (PD) have overlapping pathological mechanisms and genetic background, suggesting it would be meaningful to replicate PD-related genetic variants in AD population to identify new loci of AD. Here, in order to discover potential AD-related loci, we investigated the association between late-onset AD (LOAD) susceptibility and nine single-nucleotide polymorphisms (SNPs) (rs11724635 of BST1, rs12637471 of MCCC1, rs15553999 of TMEM229, rs17649553 of MAPT, rs34311866 of TMEM175-GAK-DGKQ, rs356182 of SNCA, rs6430538 of ACMSD-TMEM163, rs76904798 of LRRK2 and rs823118 of RAB7L1-NUCKS1) which were reported to have genome-wide significant associations with PD risk in a recent Genome Wide Association Study performed among white population. We included 2350 samples comprising with 992 sporadic LOAD patients and 1358 gender- and age-matched control subjects who were unrelated northern Han Chinese residents. Finally, among these included genetic variants, only rs76904798 of LRRK2 was proved to significantly reduce LOAD risk in a multivariate analysis in a dominant model after adjusting for age, sex, and apolipoprotein E (APOE) \u03b54 status (OR\u2009=\u20090.616; 95\u00a0% CI 0.446-0.849; Bonferroni corrected P\u2009=\u20090.027). In addition, when these data were stratified by APOE \u03b54 status, rs76904798 was still evident among subjects without APOE \u03b54 allele. Our results first time indicated rs76904798 of LRRK2 is also a common risk genetic variant for LOAD susceptibility in a northern Han Chinese people."
+        }
+    ],
+    "pubmed_pmids": [
+        "25064009",
+        "37534731",
+        "25975492",
+        "31120186",
+        "37328865",
+        "9299234",
+        "39017647",
+        "40832425",
+        "37428930",
+        "34868266",
+        "33208557",
+        "25701813",
+        "29479569",
+        "9013862",
+        "29241837",
+        "22198721",
+        "21058943",
+        "32247367",
+        "31041581",
+        "26738859"
+    ],
+    "llm_raw_response": "I'll analyze the provided literature systematically to evaluate the genetic association between GAK and red cell distribution width (RDW).\n\n## Step-by-step analysis:\n\n1. **Scanning for RDW mentions**: I reviewed all 24 article titles and abstracts for any mention of \"red cell distribution width,\" \"RDW,\" or related hematological phenotypes.\n\n2. **Results**: None of the articles mention red cell distribution width, RDW, or any hematological parameters related to red blood cell distribution.\n\n3. **GAK content verification**: The articles extensively discuss GAK in relation to:\n   - Parkinson's disease (multiple GWAS studies)\n   - Kidney disease (podocyte injury)\n   - Viral entry (Toscana virus)\n   - Autophagy and endosomal pathways\n   - Neurological disorders\n\n4. **Relevance assessment**: While GAK is involved in endocytosis, clathrin dynamics, and cellular trafficking pathways, there is no biological mechanism discussed that would directly connect GAK to erythrocyte distribution width, nor any empirical evidence linking GAK variants to RDW.\n\n5. **Conclusion**: The co-mention of GAK and any RDW-related phenotype is entirely absent from this literature set. The articles discuss GAK in completely different disease contexts (primarily neurodegeneration) with no connection to hematological traits.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles mention red cell distribution width, RDW, or any hematological parameters. While GAK is extensively studied in relation to Parkinson's disease, endosomal trafficking, and kidney disease, there is no evidence\u2014direct, indirect, or mechanistic\u2014linking GAK variants or function to red cell distribution width. The co-mention of GAK and RDW is entirely absent, and no biological pathway discussed in these articles provides a logical basis for such an association.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles mention red cell distribution width, RDW, or any hematological parameters. While GAK is extensively studied in relation to Parkinson's disease, endosomal trafficking, and kidney disease, there is no evidence\u2014direct, indirect, or mechanistic\u2014linking GAK variants or function to red cell distribution width. The co-mention of GAK and RDW is entirely absent, and no biological pathway discussed in these articles provides a logical basis for such an association.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "GAK",
+        "gene_aliases": [
+            "DNAJC26"
+        ],
+        "phenotype": "red cell distribution width",
+        "synonyms": [
+            "RDW",
+            "red cell distribution width-standard deviation",
+            "RDW-SD",
+            "red cell distribution width-coefficient of variation",
+            "RDW-CV",
+            "erythrocyte distribution width",
+            "RBC distribution width",
+            "anisocytosis index",
+            "red cell distribution width index",
+            "coefficient of variation of red blood cell volume",
+            "standard deviation of red blood cell volume"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles mention red cell distribution width, RDW, or any hematological parameters. While GAK is extensively studied in relation to Parkinson's disease, endosomal trafficking, and kidney disease, there is no evidence\u2014direct, indirect, or mechanistic\u2014linking GAK variants or function to red cell distribution width. The co-mention of GAK and RDW is entirely absent, and no biological pathway discussed in these articles provides a logical basis for such an association.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "32888493",
+                "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.013555,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.002395,
+                "total_cost": 0.003347
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.007059,
+                "output_cost": 0.0023049999999999998,
+                "total_cost": 0.009364
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000809,
+                "output_cost": 3.5e-05,
+                "total_cost": 0.000844
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000178950",
+            "traits_count": 71,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_GAK_red_cell_distribution_width.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0005180",
+                    "name": "Parkinson disease",
+                    "score": 0.502972335223514,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.4749520626549154,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.391070804672794,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.3319782371134957,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.3316530486106906,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002561",
+                    "name": "lysosomal storage disease",
+                    "score": 0.3306519587405314,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005301",
+                    "name": "multiple sclerosis",
+                    "score": 0.3306519587405314,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020092",
+                    "name": "neuroinflammatory disorder",
+                    "score": 0.29210138587133677,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020523",
+                    "name": "kremen protein 2 measurement",
+                    "score": 0.2860541426124042,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.28354188473634157,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004529",
+                    "name": "lipid measurement",
+                    "score": 0.278780436469546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000110",
+                    "name": "bone tissue density",
+                    "score": 0.2693027804102389,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.26181968141008266,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004574",
+                    "name": "total cholesterol measurement",
+                    "score": 0.24842586834722366,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005144",
+                    "name": "blood VLDL cholesterol amount",
+                    "score": 0.24842586834722366,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050078",
+                    "name": "blood metabolite level",
+                    "score": 0.2400230433663017,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020946",
+                    "name": "phospholipids:total lipids ratio",
+                    "score": 0.23492526898683358,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0011024",
+                    "name": "Abnormality of the gastrointestinal tract",
+                    "score": 0.2312034444030256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004680",
+                    "name": "primary thrombocytopenia",
+                    "score": 0.2312034444030256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009268",
+                    "name": "family history of Alzheimer\u2019s disease",
+                    "score": 0.23024154023879106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.22686020456578443,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022248",
+                    "name": "cholesteryl esters to total lipids in large HDL percentage ",
+                    "score": 0.22407716497812086,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007789",
+                    "name": "BMI-adjusted waist circumference",
+                    "score": 0.2239645103292889,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.21796507521963754,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007785",
+                    "name": "femoral neck bone mineral density",
+                    "score": 0.21447909738886883,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.2140704603264322,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004614",
+                    "name": "apolipoprotein A 1 measurement",
+                    "score": 0.2104450071486018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004732",
+                    "name": "lipoprotein measurement",
+                    "score": 0.20501174344991252,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044518",
+                    "name": "level of noncompact myelin-associated protein in blood serum",
+                    "score": 0.19999207081936732,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022273",
+                    "name": "free cholesterol in very large HDL measurement ",
+                    "score": 0.19658826589688694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022282",
+                    "name": "free cholesterol to total lipids in medium HDL percentage ",
+                    "score": 0.19658826589688694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022307",
+                    "name": "total lipids in HDL measurement ",
+                    "score": 0.19658826589688694,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022169",
+                    "name": "phospholipids in large VLDL measurement",
+                    "score": 0.19494976089420576,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022330",
+                    "name": "triglycerides to total lipids in large HDL percentage ",
+                    "score": 0.19152510690077282,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022230",
+                    "name": "cholesterol in very large VLDL measurement ",
+                    "score": 0.18870879368647586,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022327",
+                    "name": "triglycerides to phosphoglycerides ratio ",
+                    "score": 0.18834860280594182,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022318",
+                    "name": "triglycerides in large HDL measurement ",
+                    "score": 0.18730053554089918,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022158",
+                    "name": "triglycerides in small HDL measurement",
+                    "score": 0.18727029946216114,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022317",
+                    "name": "triglycerides in HDL measurement ",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022189",
+                    "name": "total lipids in large HDL",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021900",
+                    "name": "cholesterol in large HDL measurement ",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022148",
+                    "name": "total lipids in small VLDL",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022283",
+                    "name": "free cholesterol to total lipids in medium LDL percentage ",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022237",
+                    "name": "cholesterol to total lipids in medium HDL percentage ",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022251",
+                    "name": "cholesteryl esters to total lipids in medium HDL percentage ",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022265",
+                    "name": "free cholesterol in large VLDL measurement ",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022145",
+                    "name": "triglycerides in small VLDL measurement",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022336",
+                    "name": "triglycerides to total lipids in small HDL percentage ",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022333",
+                    "name": "triglycerides to total lipids in medium HDL percentage ",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021902",
+                    "name": "cholesterol in large VLDL measurement ",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022339",
+                    "name": "triglycerides to total lipids in very large HDL percentage ",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022321",
+                    "name": "triglycerides in medium HDL measurement ",
+                    "score": 0.18251696450000107,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.1754794996960359,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0003418",
+                    "name": "Back pain",
+                    "score": 0.17021163596836938,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022264",
+                    "name": "free cholesterol in HDL measurement ",
+                    "score": 0.17002710174989752,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004343",
+                    "name": "waist-hip ratio",
+                    "score": 0.16855687487367207,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007788",
+                    "name": "BMI-adjusted waist-hip ratio",
+                    "score": 0.16855687487367207,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022267",
+                    "name": "free cholesterol in medium HDL measurement ",
+                    "score": 0.16624080191247909,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007805",
+                    "name": "HDL cholesterol change measurement",
+                    "score": 0.16624080191247909,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003931",
+                    "name": "bone fracture",
+                    "score": 0.1623084651094963,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.14255952789403634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004248",
+                    "name": "male infertility",
+                    "score": 0.13990130131728298,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.10953743698362689,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004532",
+                    "name": "serum gamma-glutamyl transferase measurement",
+                    "score": 0.0876728251003458,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007800",
+                    "name": "body fat percentage",
+                    "score": 0.0609182997373456,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.05655081084069743,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.05322226138244706,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005178",
+                    "name": "osteoarthritis",
+                    "score": 0.05170221114838128,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.05106557205283535,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.0510611656637638,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022229",
+                    "name": "cholesterol in very large HDL measurement ",
+                    "score": 0.05077554735850515,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "32888493",
+                    "title": "Trans-ethnic and Ancestry-Specific Blood-Cell Genetics in 746,667 Individuals from 5 Global Populations.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "Red cell distribution width",
+                "input_tokens": 809,
+                "output_tokens": 7
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.21796507521963754,
+        "raw_response": "I'll analyze the provided literature systematically to evaluate the genetic association between GAK and red cell distribution width (RDW).\n\n## Step-by-step analysis:\n\n1. **Scanning for RDW mentions**: I reviewed all 24 article titles and abstracts for any mention of \"red cell distribution width,\" \"RDW,\" or related hematological phenotypes.\n\n2. **Results**: None of the articles mention red cell distribution width, RDW, or any hematological parameters related to red blood cell distribution.\n\n3. **GAK content verification**: The articles extensively discuss GAK in relation to:\n   - Parkinson's disease (multiple GWAS studies)\n   - Kidney disease (podocyte injury)\n   - Viral entry (Toscana virus)\n   - Autophagy and endosomal pathways\n   - Neurological disorders\n\n4. **Relevance assessment**: While GAK is involved in endocytosis, clathrin dynamics, and cellular trafficking pathways, there is no biological mechanism discussed that would directly connect GAK to erythrocyte distribution width, nor any empirical evidence linking GAK variants to RDW.\n\n5. **Conclusion**: The co-mention of GAK and any RDW-related phenotype is entirely absent from this literature set. The articles discuss GAK in completely different disease contexts (primarily neurodegeneration) with no connection to hematological traits.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles mention red cell distribution width, RDW, or any hematological parameters. While GAK is extensively studied in relation to Parkinson's disease, endosomal trafficking, and kidney disease, there is no evidence\u2014direct, indirect, or mechanistic\u2014linking GAK variants or function to red cell distribution width. The co-mention of GAK and RDW is entirely absent, and no biological pathway discussed in these articles provides a logical basis for such an association.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "25064009",
+            "37534731",
+            "25975492",
+            "31120186",
+            "37328865",
+            "9299234",
+            "39017647",
+            "40832425",
+            "37428930",
+            "34868266",
+            "33208557",
+            "25701813",
+            "29479569",
+            "9013862",
+            "29241837",
+            "22198721",
+            "21058943",
+            "32247367",
+            "31041581",
+            "26738859"
+        ]
+    }
+}

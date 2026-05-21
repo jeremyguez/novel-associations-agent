@@ -1,0 +1,1126 @@
+{
+    "gene_name": "HNRNPA1",
+    "phenotype": "Albumin [Mass/volume] in Serum or Plasma",
+    "synonyms": [
+        "Serum albumin concentration",
+        "Plasma albumin concentration",
+        "Serum albumin level",
+        "Albumin concentration in blood",
+        "Blood albumin",
+        "Serum albumin",
+        "Plasma albumin"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "33458580",
+            "title": "Panorama of the distal myopathies.",
+            "pubdate": "2020 Dec",
+            "abstract": "Distal myopathies are genetic primary muscle disorders with a prominent weakness at onset in hands and/or feet. The age of onset (from early childhood to adulthood), the distribution of muscle weakness (upper versus lower limbs) and the histological findings (ranging from nonspecific myopathic changes to myofibrillar disarrays and rimmed vacuoles) are extremely variable. However, despite being characterized by a wide clinical and genetic heterogeneity, the distal myopathies are a category of muscular dystrophies: genetic diseases with progressive loss of muscle fibers. Myopathic congenital arthrogryposis is also a form of distal myopathy usually caused by focal amyoplasia. Massive parallel sequencing has further expanded the long list of genes associated with a distal myopathy, and contributed identifying as distal myopathy-causative rare variants in genes more often related with other skeletal or cardiac muscle diseases. Currently, almost 20 genes (ACTN2, CAV3, CRYAB, DNAJB6, DNM2, FLNC, HNRNPA1, HSPB8, KHLH9, LDB3, MATR3, MB, MYOT, PLIN4, TIA1, VCP, NOTCH2NLC, LRP12, GIPS1) have been associated with an autosomal dominant form of distal myopathy. Pathogenic changes in four genes (ADSSL, ANO5, DYSF, GNE) cause an autosomal recessive form; and disease-causing variants in five genes (DES, MYH7, NEB, RYR1 and TTN) result either in a dominant or in a recessive distal myopathy. Finally, a digenic mechanism, underlying a Welander-like form of distal myopathy, has been recently elucidated. Rare pathogenic mutations in SQSTM1, previously identified with a bone disease (Paget disease), unexpectedly cause a distal myopathy when combined with a common polymorphism in TIA1. The present review aims at describing the genetic basis of distal myopathy and at summarizing the clinical features of the different forms described so far."
+        },
+        {
+            "pmid": "29472250",
+            "title": "Tau protein liquid-liquid phase separation can initiate tau aggregation.",
+            "pubdate": "2018 Apr 3",
+            "abstract": "The transition between soluble intrinsically disordered tau protein and aggregated tau in neurofibrillary tangles in Alzheimer's disease is unknown. Here, we propose that soluble tau species can undergo liquid-liquid phase separation (LLPS) under cellular conditions and that phase-separated tau droplets can serve as an intermediate toward tau aggregate formation. We demonstrate that phosphorylated or mutant aggregation prone recombinant tau undergoes LLPS, as does high molecular weight soluble phospho-tau isolated from human Alzheimer brain. Droplet-like tau can also be observed in neurons and other cells. We found that tau droplets become gel-like in minutes, and over days start to spontaneously form thioflavin-S-positive tau aggregates that are competent of seeding cellular tau aggregation. Since analogous LLPS observations have been made for FUS, hnRNPA1, and TDP43, which aggregate in the context of amyotrophic lateral sclerosis, we suggest that LLPS represents a biophysical process with a role in multiple different neurodegenerative diseases."
+        },
+        {
+            "pmid": "28041848",
+            "title": "Spatiotemporal Control of Intracellular Phase Transitions Using Light-Activated optoDroplets.",
+            "pubdate": "2017 Jan 12",
+            "abstract": "Phase transitions driven by intrinsically disordered protein regions (IDRs) have emerged as a ubiquitous mechanism for assembling liquid-like RNA/protein (RNP) bodies and other membrane-less organelles. However, a lack of tools to control intracellular phase transitions limits our ability to understand their role in cell physiology and disease. Here, we introduce an optogenetic platform that uses light to activate IDR-mediated phase transitions in living cells. We use this \"optoDroplet\" system to study condensed phases driven by the IDRs of various RNP body proteins, including FUS, DDX4, and HNRNPA1. Above a concentration threshold, these constructs undergo light-activated phase separation, forming spatiotemporally definable liquid optoDroplets. FUS optoDroplet assembly is fully reversible even after multiple activation cycles. However, cells driven deep within the phase boundary form solid-like gels that undergo aging into irreversible aggregates. This system can thus elucidate not only physiological phase transitions but also their link to pathological aggregates."
+        },
+        {
+            "pmid": "36200440",
+            "title": "PHB2 Maintains the Contractile Phenotype of VSMCs by Counteracting PKM2 Splicing.",
+            "pubdate": "2022 Oct 28",
+            "abstract": "Phenotypic transition of vascular smooth muscle cells (VSMCs) accounts for the pathogenesis of a variety of vascular diseases during the early stage. Recent studies indicate the metabolic reprogramming may be involved in VSMC phenotypic transition. However, the definite molecules that link energy metabolism to distinct VSMC phenotype remain elusive."
+        },
+        {
+            "pmid": "36958328",
+            "title": "Capture RIC-seq reveals positional rules of PTBP1-associated RNA loops in splicing regulation.",
+            "pubdate": "2023 Apr 20",
+            "abstract": "RNA-binding proteins (RBPs) bind at different positions of the pre-mRNA molecules to promote or reduce the usage of a particular exon. Seeking to understand the working principle of these positional effects, we develop a capture RIC-seq (CRIC-seq) method to enrich specific RBP-associated in situ proximal RNA-RNA fragments for deep sequencing. We determine hnRNPA1-, SRSF1-, and PTBP1-associated proximal RNA-RNA contacts and regulatory mechanisms in HeLa cells. Unexpectedly, the 3D RNA map analysis shows that PTBP1-associated loops in individual introns preferentially promote cassette exon splicing by accelerating asymmetric intron removal, whereas the loops spanning across cassette exon primarily repress splicing. These \"positional rules\" can faithfully predict PTBP1-regulated splicing outcomes. We further demonstrate that cancer-related splicing quantitative trait loci can disrupt RNA loops by reducing PTBP1 binding on pre-mRNAs to cause aberrant splicing in tumors. Our study presents a powerful method for exploring the functions of RBP-associated RNA-RNA proximal contacts in gene regulation and disease."
+        },
+        {
+            "pmid": "26406374",
+            "title": "Phase separation by low complexity domains promotes stress granule assembly and drives pathological fibrillization.",
+            "pubdate": "2015 Sep 24",
+            "abstract": "Stress granules are membrane-less organelles composed of RNA-binding proteins (RBPs) and RNA. Functional impairment of stress granules has been implicated in amyotrophic lateral sclerosis, frontotemporal dementia, and multisystem proteinopathy-diseases that are characterized by fibrillar inclusions of RBPs. Genetic evidence suggests a link between persistent stress granules and the accumulation of pathological inclusions. Here, we demonstrate that the disease-related RBP hnRNPA1 undergoes liquid-liquid phase separation (LLPS) into protein-rich droplets mediated by a low complexity sequence domain (LCD). While the LCD of hnRNPA1 is sufficient to mediate LLPS, the RNA recognition motifs contribute to LLPS in the presence of RNA, giving rise to several mechanisms for regulating assembly. Importantly, while not required for LLPS, fibrillization is enhanced in protein-rich droplets. We suggest that LCD-mediated LLPS contributes to the assembly of stress granules and their liquid properties and provides a mechanistic link between persistent stress granules and fibrillar protein pathology in disease."
+        },
+        {
+            "pmid": "23455423",
+            "title": "Mutations in prion-like domains in hnRNPA2B1 and hnRNPA1 cause multisystem proteinopathy and ALS.",
+            "pubdate": "2013 Mar 28",
+            "abstract": "Algorithms designed to identify canonical yeast prions predict that around 250 human proteins, including several RNA-binding proteins associated with neurodegenerative disease, harbour a distinctive prion-like domain (PrLD) enriched in uncharged polar amino acids and glycine. PrLDs in RNA-binding proteins are essential for the assembly of ribonucleoprotein granules. However, the interplay between human PrLD function and disease is not understood. Here we define pathogenic mutations in PrLDs of heterogeneous nuclear ribonucleoproteins (hnRNPs) A2B1 and A1 in families with inherited degeneration affecting muscle, brain, motor neuron and bone, and in one case of familial amyotrophic lateral sclerosis. Wild-type hnRNPA2 (the most abundant isoform of hnRNPA2B1) and hnRNPA1 show an intrinsic tendency to assemble into self-seeding fibrils, which is exacerbated by the disease mutations. Indeed, the pathogenic mutations strengthen a 'steric zipper' motif in the PrLD, which accelerates the formation of self-seeding fibrils that cross-seed polymerization of wild-type hnRNP. Notably, the disease mutations promote excess incorporation of hnRNPA2 and hnRNPA1 into stress granules and drive the formation of cytoplasmic inclusions in animal models that recapitulate the human pathology. Thus, dysregulated polymerization caused by a potent mutant steric zipper motif in a PrLD can initiate degenerative disease. Related proteins with PrLDs should therefore be considered candidates for initiating and perhaps propagating proteinopathies of muscle, brain, motor neuron and bone."
+        },
+        {
+            "pmid": "32812023",
+            "title": "Phosphorylated tau interactome in the human Alzheimer's disease brain.",
+            "pubdate": "2020 Sep 1",
+            "abstract": "Accumulation of phosphorylated tau is a key pathological feature of Alzheimer's disease. Phosphorylated tau accumulation causes synaptic impairment, neuronal dysfunction and formation of neurofibrillary tangles. The pathological actions of phosphorylated tau are mediated by surrounding neuronal proteins; however, a comprehensive understanding of the proteins that phosphorylated tau interacts with in Alzheimer's disease is surprisingly limited. Therefore, the aim of this study was to determine the phosphorylated tau interactome. To this end, we used two complementary proteomics approaches: (i) quantitative proteomics was performed on neurofibrillary tangles microdissected from patients with advanced Alzheimer's disease; and (ii) affinity purification-mass spectrometry was used to identify which of these proteins specifically bound to phosphorylated tau. We identified 542 proteins in neurofibrillary tangles. This included the abundant detection of many proteins known to be present in neurofibrillary tangles such as tau, ubiquitin, neurofilament proteins and apolipoprotein E. Affinity purification-mass spectrometry confirmed that 75 proteins present in neurofibrillary tangles interacted with PHF1-immunoreactive phosphorylated tau. Twenty-nine of these proteins have been previously associated with phosphorylated tau, therefore validating our proteomic approach. More importantly, 34 proteins had previously been associated with total tau, but not yet linked directly to phosphorylated tau (e.g. synaptic protein VAMP2, vacuolar-ATPase subunit ATP6V0D1); therefore, we provide new evidence that they directly interact with phosphorylated tau in Alzheimer's disease. In addition, we also identified 12 novel proteins, not previously known to be physiologically or pathologically associated with tau (e.g. RNA binding protein HNRNPA1). Network analysis showed that the phosphorylated tau interactome was enriched in proteins involved in the protein ubiquitination pathway and phagosome maturation. Importantly, we were able to pinpoint specific proteins that phosphorylated tau interacts with in these pathways for the first time, therefore providing novel potential pathogenic mechanisms that can be explored in future studies. Combined, our results reveal new potential drug targets for the treatment of tauopathies and provide insight into how phosphorylated tau mediates its toxicity in Alzheimer's disease."
+        },
+        {
+            "pmid": "20301623",
+            "title": "Amyotrophic Lateral Sclerosis Overview.",
+            "pubdate": "1993",
+            "abstract": ""
+        },
+        {
+            "pmid": "39341825",
+            "title": "Epigenetic reader ZMYND11 noncanonical function restricts HNRNPA1-mediated stress granule formation and oncogenic activity.",
+            "pubdate": "2024 Sep 28",
+            "abstract": "Epigenetic readers frequently affect gene regulation, correlate with disease prognosis, and hold significant potential as therapeutic targets for cancer. Zinc finger MYND-type containing 11 (ZMYND11) is notably recognized for reading the epigenetic marker H3.3K36me3; however, its broader functions and mechanisms of action in cancer remain underexplored. Here, we report that ZMYND11 downregulation is prevalent across various cancers and profoundly correlates with poorer outcomes in prostate cancer patients. Depletion of ZMYND11 promotes tumor cell growth, migration, and invasion in vitro, as well as tumor formation and metastasis in vivo. Mechanistically, we discover that ZMYND11 exhibits tumor suppressive roles by recognizing arginine-194-methylated HNRNPA1 dependent on its MYND domain, thereby retaining HNRNPA1 in the nucleus and preventing the formation of stress granules in the cytoplasm. Furthermore, ZMYND11 counteracts the HNRNPA1-driven increase in the PKM2/PKM1 ratio, thus mitigating the aggressive tumor phenotype promoted by PKM2. Remarkably, ZMYND11 recognition of HNRNPA1 can be disrupted by pharmaceutical inhibition of the arginine methyltransferase PRMT5. Tumors with low ZMYND11 expression show sensitivity to PRMT5 inhibitors. Taken together, our findings uncover a previously unexplored noncanonical role of ZMYND11 as a nonhistone methylation reader and underscore the critical importance of arginine methylation in the ZMYND11-HNRNPA1 interaction for restraining tumor progression, thereby proposing novel therapeutic targets and potential biomarkers for cancer treatment."
+        },
+        {
+            "pmid": "36314424",
+            "title": "Clinical heterogeneity in a family with flail arm syndrome and review of hnRNPA1-related spectrum.",
+            "pubdate": "2022 Dec",
+            "abstract": "Flail arm syndrome (FAS) is one of the atypical subtypes of amyotrophic lateral sclerosis (ALS). Mutations in hnRNPA1 encoding heterogeneous nuclear ribonucleoprotein (hnRNP) A1 are a rare genetic cause of ALS. Herein, marked clinical heterogeneity of FAS in a pedigree with a known hnRNPA1 variant was described to raise early awareness of the ALS variant. Furtherly, a literature review of the hnRNPA1-related spectrum was made to summarize the clinical and genetic characteristics."
+        },
+        {
+            "pmid": "38717009",
+            "title": "Genotype-phenotype association and functional analysis of hnRNPA1 mutations in amyotrophic lateral sclerosis.",
+            "pubdate": "2024 Aug",
+            "abstract": "Pathogenic variants in hnRNPA1 have been reported in amyotrophic lateral sclerosis (ALS) patients. However, studies on hnRNPA1 mutant spectrum and pathogenicity of variants were rare."
+        },
+        {
+            "pmid": "35688133",
+            "title": "Counteracting chromatin effects of a splicing-correcting antisense oligonucleotide improves its therapeutic efficacy in spinal muscular atrophy.",
+            "pubdate": "2022 Jun 9",
+            "abstract": "Spinal muscular atrophy (SMA) is a motor-neuron disease caused by mutations of the SMN1 gene. The human paralog SMN2, whose exon 7 (E7) is predominantly skipped, cannot compensate for the lack of SMN1. Nusinersen is an antisense oligonucleotide (ASO) that upregulates E7 inclusion and SMN protein levels by displacing the splicing repressors hnRNPA1/A2 from their target site in intron 7. We show that by promoting transcriptional elongation, the histone deacetylase inhibitor VPA cooperates with a nusinersen-like ASO to promote E7 inclusion. Surprisingly, the ASO promotes the deployment of the silencing histone mark H3K9me2 on the SMN2 gene, creating a roadblock to RNA polymerase II elongation that inhibits E7 inclusion. By removing the roadblock, VPA counteracts the chromatin effects of the ASO, resulting in higher E7 inclusion without large pleiotropic effects. Combined administration of the nusinersen-like ASO and VPA in SMA mice strongly synergizes SMN expression, growth, survival, and neuromuscular function."
+        },
+        {
+            "pmid": "39497094",
+            "title": "PTBP1 crotonylation promotes colorectal cancer progression through alternative splicing-mediated upregulation of the PKM2 gene.",
+            "pubdate": "2024 Nov 4",
+            "abstract": "Aerobic glycolysis is a tumor cell phenotype and a hallmark in cancer research. The alternative splicing of the pyruvate kinase M (PKM) gene regulates the expressions of PKM1/2 isoforms and the aerobic glycolysis of tumors. Polypyrimidine tract binding protein (PTBP1) is critical in this process; however, its impact and underlying mechanisms in colorectal cancer (CRC) remain unclear. This study aimed to investigate the role of PTBP1 crotonylation in CRC progression."
+        },
+        {
+            "pmid": "29677512",
+            "title": "Nuclear-Import Receptors Reverse Aberrant Phase Transitions of RNA-Binding Proteins with Prion-like Domains.",
+            "pubdate": "2018 Apr 19",
+            "abstract": "RNA-binding proteins (RBPs) with prion-like domains (PrLDs) phase transition to functional liquids, which can mature into aberrant hydrogels composed of pathological fibrils that underpin fatal neurodegenerative disorders. Several nuclear RBPs with PrLDs, including TDP-43, FUS, hnRNPA1, and hnRNPA2, mislocalize to cytoplasmic inclusions in neurodegenerative disorders, and mutations in their PrLDs can accelerate fibrillization and cause disease. Here, we\u00a0establish that nuclear-import receptors (NIRs) specifically chaperone and potently disaggregate wild-type and disease-linked RBPs bearing a NLS. Karyopherin-\u03b22 (also called Transportin-1) engages PY-NLSs to inhibit and reverse FUS, TAF15, EWSR1, hnRNPA1, and hnRNPA2 fibrillization, whereas Importin-\u03b1 plus Karyopherin-\u03b21 prevent and reverse TDP-43 fibrillization. Remarkably, Karyopherin-\u03b22 dissolves phase-separated liquids and aberrant fibrillar hydrogels formed by FUS and hnRNPA1. In\u00a0vivo, Karyopherin-\u03b22 prevents RBPs with PY-NLSs accumulating in stress granules, restores nuclear RBP localization and function, and rescues degeneration caused by disease-linked FUS and hnRNPA2. Thus, NIRs therapeutically restore RBP homeostasis and mitigate neurodegeneration."
+        },
+        {
+            "pmid": "39017652",
+            "title": "Current advance on distal myopathy genetics.",
+            "pubdate": "2024 Oct 1",
+            "abstract": "Distal myopathies are a clinically heterogenous group of rare, genetic muscle diseases, that present with weakness in hands and/or feet at onset. Some of these diseases remain accentuated in the distal muscles whereas others may later progress to the proximal muscles. In this review, the latest findings related to genetic and clinical features of distal myopathies are summarized."
+        },
+        {
+            "pmid": "29996671",
+            "title": "Complex interaction between mutant HNRNPA1 and gE of varicella zoster virus in pathogenesis of multiple sclerosis.",
+            "pubdate": "2018 Jun",
+            "abstract": "Multiple sclerosis (MS) is a demyelinating disease of the central nervous system causing axonal injury, neuronal loss, and atrophy of the central nervous system leading to permanent neurological and clinical disability. Presence of mutations in M9 domain of HNRNPA1 and detection of autoantibodies against this domain in HNRNPA1 qualifies it as a strong candidate for causing MS. These two aspects indicate the presence of a facilitator in associating them. Varicella zoster virus (VZV), known to cause chicken pox infection in humans, is a significant contender in sensitizing the infected people towards MS. Reactivation of latent herpes viruses by other infectious agents and cross-recognition of common viral antigens with antigens found in the myelin sheath induces molecular mimicry or superantigens. Mutations in HNRNPA1 cause mislocalization to the cytoplasm, and co-localize with stress granules (SG) causing cellular apoptosis, this creates the first step toward MS pathogenesis. Mutant HNRNPA1 accumulates in SG allowing the cells to display peptides of HNRNPA1 on surfaces of major histocompatibility complex (MHC) I triggering a cascade of immune reactions. Since glycoprotein E (gE) of VZV shares >62% amino acids sequence similarity with Prion-like domain (PrLD) of HNRNPA1, signifying the reason behind autoantibodies against M9 and PrLD of HNRNPA1. This review attempts to delineate the interactions of VZV, gE of VZV, with M9 domain and PrLD of HNRNPA1 in a step-by-step process. This supports the tripartite model that an environmental trigger in genetically susceptible individuals causes an autoimmune response to self-CNS antigens that result in the pathology observed in the brain and spinal cord of MS patients."
+        },
+        {
+            "pmid": "39219022",
+            "title": "CircSMAD3 represses VSMC phenotype switching and neointima formation via promoting hnRNPA1 ubiquitination degradation.",
+            "pubdate": "2025 Jan",
+            "abstract": "Circular RNAs (circRNAs) are novel regulatory RNAs with high evolutionary conservation and stability, which makes them effective therapeutic agents for various vascular diseases. The SMAD family is a downstream mediator of the canonical transforming growth factor beta (TGF-\u03b2) signalling pathway and has been considered as a critical regulator in vascular injury. However, the role of circRNAs derived from the SMAD family members in vascular physiology remains unclear. In this study, we initially identified potential functional circRNAs originating from the SMAD family using integrated transcriptome screening. circSMAD3, derived from the SMAD3 gene, was identified to be significantly downregulated in vascular injury and atherosclerosis. Transcriptome analysis was conducted to comprehensively illustrate the pathways modulated by circRNAs. Functionally, circSMAD3 repressed vascular smooth muscle cell (VSMC) proliferation and phenotype switching in vitro evidenced by morphological assays, and ameliorated arterial injury-induced neointima formation in vivo. Mechanistically, circSMAD3 interacted with heterogeneous nuclear ribonucleoprotein A1 (hnRNPA1) within the nucleus, enhanced its interaction with E3 ligase WD repeat domain 76 to promote hnRNPA1 ubiquitination degradation, facilitated p53 pre-RNA splicing, activated the p53\u03b3 signalling pathway, and finally suppressed VSMC proliferation and phenotype switching. Our study identifies circSMAD3 as a novel epigenetic regulator that suppresses VSMC proliferation and phenotype switching, thereby attenuating vascular remodelling and providing a new circRNA-based therapeutic strategy for cardiovascular diseases."
+        },
+        {
+            "pmid": "33809384",
+            "title": "Multiple Sclerosis-Associated hnRNPA1 Mutations Alter hnRNPA1 Dynamics and Influence Stress Granule Formation.",
+            "pubdate": "2021 Mar 12",
+            "abstract": "Evidence indicates that dysfunctional heterogeneous ribonucleoprotein A1 (hnRNPA1; A1) contributes to the pathogenesis of neurodegeneration in multiple sclerosis. Understanding molecular mechanisms of neurodegeneration in multiple sclerosis may result in novel therapies that attenuate neurodegeneration, thereby improving the lives of MS patients with multiple sclerosis. Using an in vitro, blue light induced, optogenetic protein expression system containing the optogene Cryptochrome 2 and a fluorescent mCherry reporter, we examined the effects of multiple sclerosis-associated somatic A1 mutations (P275S and F281L) in A1 localization, cluster kinetics and stress granule formation in real-time. We show that A1 mutations caused cytoplasmic mislocalization, and significantly altered the kinetics of A1 cluster formation/dissociation, and the quantity and size of clusters. A1 mutations also caused stress granule formation to occur more quickly and frequently in response to blue light stimulation. This study establishes a live cell optogenetics imaging system to probe localization and association characteristics of A1. It also demonstrates that somatic mutations in A1 alter its function and promote stress granule formation, which supports the hypothesis that A1 dysfunction may exacerbate neurodegeneration in multiple sclerosis."
+        },
+        {
+            "pmid": "20301649",
+            "title": "Inclusion Body Myopathy with Paget Disease of Bone and/or Frontotemporal Dementia.",
+            "pubdate": "1993",
+            "abstract": ""
+        }
+    ],
+    "pubmed_pmids": [
+        "33458580",
+        "29472250",
+        "28041848",
+        "36200440",
+        "36958328",
+        "26406374",
+        "23455423",
+        "32812023",
+        "20301623",
+        "39341825",
+        "36314424",
+        "38717009",
+        "35688133",
+        "39497094",
+        "29677512",
+        "39017652",
+        "29996671",
+        "39219022",
+        "33809384",
+        "20301649"
+    ],
+    "llm_raw_response": "Let me analyze this systematically.\n\n**Step 1: Identify relevant articles**\n\nI need to find articles that discuss:\n- HNRNPA1 (the gene)\n- Albumin [Mass/volume] in Serum or Plasma (the phenotype)\n- A genetic association between them\n\n**Step 2: Review each article**\n\nGoing through the abstracts:\n\n1. **Distal myopathies** (33458580) - Mentions HNRNPA1 as a gene associated with distal myopathy, but no mention of albumin levels.\n\n2. **Tau protein LLPS** (29472250) - Mentions hnRNPA1 in context of phase separation and neurodegeneration, no albumin.\n\n3. **optoDroplets** (28041848) - Studies HNRNPA1 phase separation, no albumin.\n\n4. **PHB2 and VSMCs** (36200440) - About vascular smooth muscle cells and metabolism, no HNRNPA1 or albumin mentioned.\n\n5. **Capture RIC-seq** (36958328) - Studies hnRNPA1 RNA binding and splicing, no albumin.\n\n6. **Phase separation and stress granules** (26406374) - hnRNPA1 and phase separation, no albumin.\n\n7. **Mutations in prion-like domains** (23455423) - hnRNPA1 mutations in ALS/multisystem proteinopathy, no albumin.\n\n8. **Phosphorylated tau interactome** (32812023) - Identifies HNRNPA1 as interacting with phosphorylated tau in Alzheimer's disease, no albumin.\n\n9. **ALS Overview** (20301623) - General ALS review, no specific HNRNPA1-albumin link.\n\n10. **ZMYND11 and HNRNPA1** (39341825) - Studies HNRNPA1 in cancer context, no albumin.\n\n11. **Flail arm syndrome** (36314424) - hnRNPA1 mutations in ALS variant, no albumin.\n\n12. **Genotype-phenotype of hnRNPA1** (38717009) - hnRNPA1 mutations in ALS, no albumin.\n\n13. **SMA and antisense oligonucleotides** (35688133) - hnRNPA1 in splicing context, no albumin.\n\n14. **PTBP1 crotonylation** (39497094) - About PTBP1, not HNRNPA1, no albumin.\n\n15. **Nuclear-Import Receptors** (29677512) - hnRNPA1 phase transitions and neurodegeneration, no albumin.\n\n16. **Distal myopathy genetics** (39017652) - General review, mentions HNRNPA1, no albumin.\n\n17. **VZV and HNRNPA1 in MS** (29996671) - HNRNPA1 mutations in multiple sclerosis, no albumin.\n\n18. **circSMAD3 and hnRNPA1** (39219022) - hnRNPA1 in vascular smooth muscle cells, no albumin.\n\n19. **MS-associated hnRNPA1 mutations** (33809384) - hnRNPA1 mutations in MS, no albumin.\n\n20. **Inclusion Body Myopathy** (20301649) - Title only, no abstract provided.\n\n**Step 3: Conclusion**\n\nNone of the provided articles discuss any relationship between HNRNPA1 variants/function and serum or plasma albumin levels. There is no evidence of genetic association, no mechanistic pathway linking HNRNPA1 to albumin production or metabolism, and no relevant biological connection mentioned in any of the abstracts.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles establish, suggest, or discuss any relationship between HNRNPA1 and albumin [Mass/volume] in serum or plasma. While the articles extensively document HNRNPA1's role in neurodegeneration, phase separation, RNA splicing, and muscle disease, there is no evidence of genetic association with albumin levels, no mechanistic pathway linking HNRNPA1 to albumin metabolism or production, and no relevant biological connection. The gene and phenotype are not meaningfully connected in the literature provided.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles establish, suggest, or discuss any relationship between HNRNPA1 and albumin [Mass/volume] in serum or plasma. While the articles extensively document HNRNPA1's role in neurodegeneration, phase separation, RNA splicing, and muscle disease, there is no evidence of genetic association with albumin levels, no mechanistic pathway linking HNRNPA1 to albumin metabolism or production, and no relevant biological connection. The gene and phenotype are not meaningfully connected in the literature provided.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "HNRNPA1",
+        "gene_aliases": [
+            "HNRPA1",
+            "HNRNP-A1",
+            "ALS20"
+        ],
+        "phenotype": "Albumin [Mass/volume] in Serum or Plasma",
+        "synonyms": [
+            "Serum albumin concentration",
+            "Plasma albumin concentration",
+            "Serum albumin level",
+            "Albumin concentration in blood",
+            "Blood albumin",
+            "Serum albumin",
+            "Plasma albumin"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles establish, suggest, or discuss any relationship between HNRNPA1 and albumin [Mass/volume] in serum or plasma. While the articles extensively document HNRNPA1's role in neurodegeneration, phase separation, RNA splicing, and muscle disease, there is no evidence of genetic association with albumin levels, no mechanistic pathway linking HNRNPA1 to albumin metabolism or production, and no relevant biological connection. The gene and phenotype are not meaningfully connected in the literature provided.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "34648354",
+                "title": "Mapping the proteo-genomic convergence of human diseases.",
+                "abstract": "",
+                "year": "2021 Nov 12",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.016870999999999997,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000996,
+                "output_cost": 0.00208,
+                "total_cost": 0.0030759999999999997
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006888,
+                "output_cost": 0.005385,
+                "total_cost": 0.012273
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.001497,
+                "output_cost": 2.5e-05,
+                "total_cost": 0.0015220000000000001
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000135486",
+            "traits_count": 143,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_HNRNPA1_Albumin_Mass_volume_in_Serum_or_Plasma.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0004976",
+                    "name": "amyotrophic lateral sclerosis",
+                    "score": 0.6745473979687969,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000507",
+                    "name": "inclusion body myopathy with Paget disease of bone and frontotemporal dementia",
+                    "score": 0.5844032154200052,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003840",
+                    "name": "chronic progressive multiple sclerosis",
+                    "score": 0.5113249718096721,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012410",
+                    "name": "Finnish upper limb-onset distal myopathy",
+                    "score": 0.4806591332316038,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001356",
+                    "name": "familial amyotrophic lateral sclerosis",
+                    "score": 0.43146266486685586,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0007354",
+                    "name": "Amyotrophic lateral sclerosis",
+                    "score": 0.3734260251103849,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000694",
+                    "name": "severe acute respiratory syndrome",
+                    "score": 0.36994943453938645,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004842",
+                    "name": "eosinophil count",
+                    "score": 0.3610557118138753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.3604004535030838,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.3593459010579674,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.3576901307964628,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.3502362967587243,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.3491344184328087,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.34648483444756156,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.3446938337405446,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003929",
+                    "name": "relapsing-remitting multiple sclerosis",
+                    "score": 0.34447922288736577,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.3380889344403157,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.3237400770898728,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010701",
+                    "name": "mean reticulocyte volume",
+                    "score": 0.3237400770898728,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007991",
+                    "name": "eosinophil percentage of leukocytes",
+                    "score": 0.3148923695360786,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.3148923695360786,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.28057951517934876,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0018949",
+                    "name": "distal myopathy",
+                    "score": 0.26897829020176367,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.26649125428180814,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021995",
+                    "name": "noggin measurement",
+                    "score": 0.22803193186848672,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006312",
+                    "name": "mitochondrial DNA measurement",
+                    "score": 0.22803193186848672,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803548",
+                    "name": "neutrophil measurement",
+                    "score": 0.22803193186848672,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.2264085378873585,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002272",
+                    "name": "reticulocyte amount",
+                    "score": 0.2211926888448552,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007997",
+                    "name": "granulocyte percentage of myeloid white cells",
+                    "score": 0.2211926888448552,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045260",
+                    "name": "red blood cell density",
+                    "score": 0.2211926888448552,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007990",
+                    "name": "neutrophil percentage of leukocytes",
+                    "score": 0.2211926888448552,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003907",
+                    "name": "deep vein thrombosis",
+                    "score": 0.19537483284749094,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.1825634578048273,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.1798556760275464,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.15897154614401893,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.15273338888861,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.14872210140988848,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0802834",
+                    "name": "ornithine decarboxylase antizyme 1 measurement",
+                    "score": 0.1463721477785874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011015",
+                    "name": "educational attainment",
+                    "score": 0.13904400185058813,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001085",
+                    "name": "waist circumference",
+                    "score": 0.13565675025427237,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009805",
+                    "name": "whole body water mass",
+                    "score": 0.13069478548832475,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000840",
+                    "name": "alcohol consumption quality",
+                    "score": 0.13035234279840469,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.12519313789704087,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004784",
+                    "name": "self reported educational attainment",
+                    "score": 0.12498036765674979,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.1106524795773749,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.10431586135264286,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.1040413062753597,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005241",
+                    "name": "employment status",
+                    "score": 0.10375275073529502,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007777",
+                    "name": "base metabolic rate measurement",
+                    "score": 0.10139454724294267,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007825",
+                    "name": "balding measurement",
+                    "score": 0.09998429412539984,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004191",
+                    "name": "androgenetic alopecia",
+                    "score": 0.09998429412539984,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004875",
+                    "name": "mathematical ability",
+                    "score": 0.09998429412539984,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.0994888908583611,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045267",
+                    "name": "cerebral cortex area attribute",
+                    "score": 0.09608744337770314,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001052",
+                    "name": "myeloid sarcoma",
+                    "score": 0.0958297197699655,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010155",
+                    "name": "taste liking measurement",
+                    "score": 0.09530874069704523,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.09437203497136763,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004617",
+                    "name": "cystatin C measurement",
+                    "score": 0.09415677311667422,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_871",
+                    "name": "Familial progressive cardiac conduction defect",
+                    "score": 0.09223976477086487,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_101016",
+                    "name": "Romano-Ward syndrome",
+                    "score": 0.09088122377119809,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001066",
+                    "name": "experimental autoimmune encephalomyelitis",
+                    "score": 0.08890026554422265,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018054",
+                    "name": "familial atrial fibrillation",
+                    "score": 0.08685278728797338,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008903",
+                    "name": "lung cancer",
+                    "score": 0.08679947972150434,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.08592015693979291,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.08295775502256257,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_247",
+                    "name": "Arrhythmogenic right ventricular dysplasia",
+                    "score": 0.08250953817757306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008315",
+                    "name": "prostate cancer",
+                    "score": 0.08226998557319203,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015263",
+                    "name": "Brugada syndrome",
+                    "score": 0.08224382672972858,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000538",
+                    "name": "hypertrophic cardiomyopathy",
+                    "score": 0.08086716914330233,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_51083",
+                    "name": "Familial short QT syndrome",
+                    "score": 0.0806757404707297,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_99739",
+                    "name": "Rare familial disorder with hypertrophic cardiomyopathy",
+                    "score": 0.0803738476990272,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017990",
+                    "name": "catecholaminergic polymorphic ventricular tachycardia",
+                    "score": 0.07840451827208608,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.076741370016314,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000095",
+                    "name": "chronic lymphocytic leukemia",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000275",
+                    "name": "atrial fibrillation",
+                    "score": 0.0736059345032882,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004278",
+                    "name": "sudden cardiac arrest",
+                    "score": 0.07299941289732231,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005543",
+                    "name": "glioma",
+                    "score": 0.07088255139020021,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000407",
+                    "name": "dilated cardiomyopathy",
+                    "score": 0.07087312659269808,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000855",
+                    "name": "Insulin resistance",
+                    "score": 0.06981486648278912,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000222",
+                    "name": "acute myeloid leukemia",
+                    "score": 0.06934755328875447,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005670",
+                    "name": "smoking initiation",
+                    "score": 0.06807341783510173,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_228140",
+                    "name": "Idiopathic ventricular fibrillation, not Brugada type",
+                    "score": 0.06709907051728105,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.06543849809819663,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001497",
+                    "name": "cardiac conduction defect",
+                    "score": 0.06430689471513812,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1344",
+                    "name": "Atrial stand still",
+                    "score": 0.06274459854052927,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000641",
+                    "name": "papillary thyroid carcinoma",
+                    "score": 0.06262325315490781,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001450",
+                    "name": "Wolff-Parkinson-White Syndrome",
+                    "score": 0.06219289794634162,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018901",
+                    "name": "left ventricular noncompaction",
+                    "score": 0.06147181479830914,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013960",
+                    "name": "sinoatrial node dysfunction and deafness",
+                    "score": 0.06075153651307128,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003780",
+                    "name": "Behcet's syndrome",
+                    "score": 0.06061109616829109,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012061",
+                    "name": "familial sick sinus syndrome",
+                    "score": 0.05916234313792707,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_844",
+                    "name": "Atrial tachyarrhythmia with short PR interval",
+                    "score": 0.058940595225116243,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007174",
+                    "name": "Lown-Ganong-Levine syndrome",
+                    "score": 0.058940595225116243,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014621",
+                    "name": "Brugada syndrome 9",
+                    "score": 0.05843057502565136,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012738",
+                    "name": "long QT syndrome 11",
+                    "score": 0.05819404391865315,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000339",
+                    "name": "chronic myelogenous leukemia",
+                    "score": 0.057960468967680194,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012736",
+                    "name": "long QT syndrome 9",
+                    "score": 0.05766184892790718,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011459",
+                    "name": "arrhythmogenic right ventricular dysplasia 5",
+                    "score": 0.05682659845631975,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_300751",
+                    "name": "Familial dilated cardiomyopathy with conduction defect due to LMNA mutation",
+                    "score": 0.05663441693188371,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012314",
+                    "name": "short QT syndrome type 3",
+                    "score": 0.05659006734932155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012742",
+                    "name": "Brugada syndrome 3",
+                    "score": 0.05630179506266748,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013513",
+                    "name": "atrial fibrillation, familial, 9",
+                    "score": 0.05613917992660621,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011376",
+                    "name": "ventricular fibrillation, paroxysmal familial, type 1",
+                    "score": 0.05576220847482782,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011001",
+                    "name": "Brugada syndrome 1",
+                    "score": 0.05569568410098456,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005318",
+                    "name": "axial length measurement",
+                    "score": 0.055600771430567714,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012737",
+                    "name": "long QT syndrome 10",
+                    "score": 0.05491956640614669,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957545",
+                    "name": "cardiomyopathy, dilated, 2I",
+                    "score": 0.05487521682358452,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859368",
+                    "name": "short QT syndrome 7",
+                    "score": 0.05487521682358452,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011857",
+                    "name": "atrial fibrillation, familial, 3",
+                    "score": 0.054609119328211525,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013372",
+                    "name": "long QT syndrome 5",
+                    "score": 0.05432823863865116,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100316",
+                    "name": "long QT syndrome 1",
+                    "score": 0.05431345544446378,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024540",
+                    "name": "Jervell and Lange-Nielsen syndrome 1",
+                    "score": 0.05417301509968359,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012313",
+                    "name": "short QT syndrome type 2",
+                    "score": 0.05383300163337366,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017989",
+                    "name": "His bundle tachycardia",
+                    "score": 0.05375908566243673,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013062",
+                    "name": "long QT syndrome 12",
+                    "score": 0.05344124698740788,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011484",
+                    "name": "catecholaminergic polymorphic ventricular tachycardia 1",
+                    "score": 0.0532860234484403,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008648",
+                    "name": "ventricular tachycardia, familial",
+                    "score": 0.05324167386587815,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013279",
+                    "name": "long QT syndrome 13",
+                    "score": 0.053189932686222276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024562",
+                    "name": "sick sinus syndrome 1",
+                    "score": 0.05315297470075381,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013197",
+                    "name": "hypertrophic cardiomyopathy 14",
+                    "score": 0.05311601671528535,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008111",
+                    "name": "diet measurement",
+                    "score": 0.05306699570196152,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010946",
+                    "name": "hypertrophic cardiomyopathy 6",
+                    "score": 0.05301253435597362,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014548",
+                    "name": "long QT syndrome 14",
+                    "score": 0.052909051996661904,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013966",
+                    "name": "catecholaminergic polymorphic ventricular tachycardia 4",
+                    "score": 0.05280556963735018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012684",
+                    "name": "arrhythmogenic right ventricular dysplasia 12",
+                    "score": 0.052679912486757394,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013148",
+                    "name": "Brugada syndrome 8",
+                    "score": 0.05254686373907091,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005304",
+                    "name": "atrial conduction disease",
+                    "score": 0.05233250742335377,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012871",
+                    "name": "Jervell and Lange-Nielsen syndrome 2",
+                    "score": 0.05205162673379341,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.051990362751374704,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011400",
+                    "name": "dilated cardiomyopathy 1G",
+                    "score": 0.05190379479191951,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004138",
+                    "name": "bundle branch block",
+                    "score": 0.05188901159773214,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007240",
+                    "name": "progressive familial heart block, type 1A",
+                    "score": 0.05188901159773214,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013291",
+                    "name": "glycogen storage disease XV",
+                    "score": 0.05184466201516997,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_263297",
+                    "name": "Glycogen storage disease due to glycogenin deficiency",
+                    "score": 0.05184466201516997,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011003",
+                    "name": "dilated cardiomyopathy 1E",
+                    "score": 0.05174117965585824,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008925",
+                    "name": "cataract 46 juvenile-onset",
+                    "score": 0.051445515772110484,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007152",
+                    "name": "arrhythmogenic right ventricular dysplasia 1",
+                    "score": 0.05120159306801858,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005138",
+                    "name": "acquired long QT syndrome",
+                    "score": 0.05087636279589605,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032756",
+                    "name": "long QT syndrome 8",
+                    "score": 0.05087636279589605,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1479",
+                    "name": "Atrial septal defect - atrioventricular conduction defects",
+                    "score": 0.05052156613539874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012804",
+                    "name": "hypertrophic cardiomyopathy 12",
+                    "score": 0.05040330058189963,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012434",
+                    "name": "arrhythmogenic right ventricular dysplasia 10",
+                    "score": 0.05023329384874467,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "34648354",
+                    "title": "Mapping the proteo-genomic convergence of human diseases.",
+                    "abstract": "",
+                    "year": "2021 Nov 12",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "protein measurement",
+                "input_tokens": 1497,
+                "output_tokens": 5
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.28057951517934876,
+        "raw_response": "Let me analyze this systematically.\n\n**Step 1: Identify relevant articles**\n\nI need to find articles that discuss:\n- HNRNPA1 (the gene)\n- Albumin [Mass/volume] in Serum or Plasma (the phenotype)\n- A genetic association between them\n\n**Step 2: Review each article**\n\nGoing through the abstracts:\n\n1. **Distal myopathies** (33458580) - Mentions HNRNPA1 as a gene associated with distal myopathy, but no mention of albumin levels.\n\n2. **Tau protein LLPS** (29472250) - Mentions hnRNPA1 in context of phase separation and neurodegeneration, no albumin.\n\n3. **optoDroplets** (28041848) - Studies HNRNPA1 phase separation, no albumin.\n\n4. **PHB2 and VSMCs** (36200440) - About vascular smooth muscle cells and metabolism, no HNRNPA1 or albumin mentioned.\n\n5. **Capture RIC-seq** (36958328) - Studies hnRNPA1 RNA binding and splicing, no albumin.\n\n6. **Phase separation and stress granules** (26406374) - hnRNPA1 and phase separation, no albumin.\n\n7. **Mutations in prion-like domains** (23455423) - hnRNPA1 mutations in ALS/multisystem proteinopathy, no albumin.\n\n8. **Phosphorylated tau interactome** (32812023) - Identifies HNRNPA1 as interacting with phosphorylated tau in Alzheimer's disease, no albumin.\n\n9. **ALS Overview** (20301623) - General ALS review, no specific HNRNPA1-albumin link.\n\n10. **ZMYND11 and HNRNPA1** (39341825) - Studies HNRNPA1 in cancer context, no albumin.\n\n11. **Flail arm syndrome** (36314424) - hnRNPA1 mutations in ALS variant, no albumin.\n\n12. **Genotype-phenotype of hnRNPA1** (38717009) - hnRNPA1 mutations in ALS, no albumin.\n\n13. **SMA and antisense oligonucleotides** (35688133) - hnRNPA1 in splicing context, no albumin.\n\n14. **PTBP1 crotonylation** (39497094) - About PTBP1, not HNRNPA1, no albumin.\n\n15. **Nuclear-Import Receptors** (29677512) - hnRNPA1 phase transitions and neurodegeneration, no albumin.\n\n16. **Distal myopathy genetics** (39017652) - General review, mentions HNRNPA1, no albumin.\n\n17. **VZV and HNRNPA1 in MS** (29996671) - HNRNPA1 mutations in multiple sclerosis, no albumin.\n\n18. **circSMAD3 and hnRNPA1** (39219022) - hnRNPA1 in vascular smooth muscle cells, no albumin.\n\n19. **MS-associated hnRNPA1 mutations** (33809384) - hnRNPA1 mutations in MS, no albumin.\n\n20. **Inclusion Body Myopathy** (20301649) - Title only, no abstract provided.\n\n**Step 3: Conclusion**\n\nNone of the provided articles discuss any relationship between HNRNPA1 variants/function and serum or plasma albumin levels. There is no evidence of genetic association, no mechanistic pathway linking HNRNPA1 to albumin production or metabolism, and no relevant biological connection mentioned in any of the abstracts.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles establish, suggest, or discuss any relationship between HNRNPA1 and albumin [Mass/volume] in serum or plasma. While the articles extensively document HNRNPA1's role in neurodegeneration, phase separation, RNA splicing, and muscle disease, there is no evidence of genetic association with albumin levels, no mechanistic pathway linking HNRNPA1 to albumin metabolism or production, and no relevant biological connection. The gene and phenotype are not meaningfully connected in the literature provided.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "33458580",
+            "29472250",
+            "28041848",
+            "36200440",
+            "36958328",
+            "26406374",
+            "23455423",
+            "32812023",
+            "20301623",
+            "39341825",
+            "36314424",
+            "38717009",
+            "35688133",
+            "39497094",
+            "29677512",
+            "39017652",
+            "29996671",
+            "39219022",
+            "33809384",
+            "20301649"
+        ]
+    }
+}

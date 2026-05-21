@@ -1,0 +1,1178 @@
+{
+    "gene_name": "PDX1",
+    "phenotype": "blood glucose",
+    "synonyms": [
+        "plasma glucose",
+        "serum glucose",
+        "blood sugar",
+        "glucose concentration",
+        "glycemia",
+        "glucose level",
+        "blood glucose level",
+        "glucose homeostasis",
+        "fasting glucose",
+        "postprandial glucose"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "28235195",
+            "title": "Fasting-Mimicking Diet Promotes Ngn3-Driven \u03b2-Cell Regeneration to Reverse Diabetes.",
+            "pubdate": "2017 Feb 23",
+            "abstract": "Stem-cell-based therapies can potentially reverse organ dysfunction and diseases, but the removal of impaired tissue and activation of a program leading to organ regeneration pose major challenges. In mice, a 4-day fasting mimicking diet (FMD) induces a stepwise expression of Sox17 and Pdx-1, followed by Ngn3-driven generation of insulin-producing \u03b2\u00a0cells, resembling that observed during pancreatic development. FMD cycles restore insulin secretion and glucose homeostasis in both type 2 and type 1 diabetes mouse models. In human type 1 diabetes pancreatic islets, fasting conditions reduce PKA and mTOR activity and induce Sox2 and Ngn3 expression and insulin production. The effects of the FMD are reversed by IGF-1 treatment and recapitulated by PKA and mTOR inhibition. These results indicate that a FMD promotes the reprogramming of\u00a0pancreatic cells to restore insulin generation in islets from T1D patients and reverse both T1D and T2D phenotypes in mouse models. PAPERCLIP."
+        },
+        {
+            "pmid": "38307325",
+            "title": "Intermittent fasting protects \u03b2-cell identity and function in a type-2 diabetes model.",
+            "pubdate": "2024 Apr",
+            "abstract": "Type 2 diabetes (T2DM) is caused by the interaction of multiple genes and environmental factors. T2DM is characterized by hyperglycemia, insulin secretion deficiency and insulin resistance. Chronic hyperglycemia induces \u03b2-cell dysfunction, loss of \u03b2-cell mass/identity and \u03b2-cell dedifferentiation. Intermittent fasting (IF) a commonly used dietary regimen for weight-loss, also induces metabolic benefits including reduced blood glucose, improved insulin sensitivity, reduced adiposity, inflammation, oxidative-stress and increased fatty-acid oxidation; however, the mechanisms underlying these effects in pancreatic \u03b2-cells remain elusive. KK and KKAy, mouse models of polygenic T2DM spontaneously develop hyperglycemia, glucose intolerance, glucosuria, impaired insulin secretion and insulin resistance. To determine the long-term effects of IF on T2DM, 6-weeks old KK and KKAy mice were subjected to IF for 16\u00a0weeks. While KKAy mice fed ad-libitum demonstrated severe hyperglycemia (460\u00a0mg/dL) at 6\u00a0weeks of age, KK mice showed blood glucose levels of 230\u00a0mg/dL, but progressively became severely diabetic by 22-weeks. Strikingly, both KK and KKAy mice subjected to IF showed reduced blood glucose and plasma insulin levels, decreased body weight gain, reduced plasma triglycerides and cholesterol, and improved insulin sensitivity. They also demonstrated enhanced expression of the \u03b2-cell transcription factors NKX6.1, MAFA and PDX1, and decreased expression of ALDH1a3 suggesting protection from loss of \u03b2-cell identity by IF. IF normalized glucose stimulated insulin secretion in islets from KK and KKAy mice, demonstrating improved \u03b2-cell function. In addition, hepatic steatosis, gluconeogenesis and inflammation was decreased particularly in KKAy-IF mice, indicating peripheral benefits of IF. These results have important implications as an optional intervention for preservation of \u03b2-cell identity and function in T2DM."
+        },
+        {
+            "pmid": "35108512",
+            "title": "Autonomous sensing of the insulin peptide by an olfactory G protein-coupled receptor modulates glucose metabolism.",
+            "pubdate": "2022 Feb 1",
+            "abstract": "Along with functionally intact insulin, diabetes-associated insulin peptides are secreted by \u03b2 cells. By screening the expression and functional characterization of olfactory receptors (ORs) in pancreatic islets, we identified Olfr109 as the receptor that detects insulin peptides. The engagement of one insulin peptide, insB:9-23, with Olfr109 diminished insulin secretion through Gi-cAMP signaling and promoted islet-resident macrophage proliferation through a \u03b2 cell-macrophage circuit and a \u03b2-arrestin-1-mediated CCL2 pathway, as evidenced by \u03b2-arrestin-1-/- mouse models. Systemic Olfr109 deficiency or deficiency induced by Pdx1-Cre+/-Olfr109fl/fl specifically alleviated intra-islet inflammatory responses and improved glucose homeostasis in Akita- and high-fat diet (HFD)-fed mice. We further determined the binding mode between insB:9-23 and Olfr109. A pepducin-based Olfr109 antagonist improved glucose homeostasis in diabetic and obese mouse models. Collectively, we found that pancreatic \u03b2 cells use Olfr109 to autonomously detect self-secreted insulin peptides, and this detection arrests insulin secretion and crosstalks with macrophages to increase intra-islet inflammation."
+        },
+        {
+            "pmid": "39934105",
+            "title": "Transgenerational inheritance of diabetes susceptibility in male offspring with maternal androgen exposure.",
+            "pubdate": "2025 Feb 12",
+            "abstract": "Androgen exposure (AE) poses a profound health threat to women, yet its transgenerational impacts on male descendants remain unclear. Here, employing a large-scale mother-child cohort, we show that maternal hyperandrogenism predisposes sons to \u03b2-cell dysfunction. Male offspring mice with prenatal AE exhibited hyperglycemia and glucose intolerance across three generations, which were further exacerbated by aging and a high-fat diet. Mechanistically, compromised insulin secretion underlies this transgenerational susceptibility to diabetes. Integrated analyses of methylome and transcriptome revealed differential DNA methylation of \u03b2-cell functional genes in AE-F1 sperm, which was transmitted to AE-F2 islets and further retained in AE-F2 sperm, leading to reduced expression of genes related to insulin secretion, including Pdx1, Irs1, Ptprn2, and Cacna1c. The methylation signatures in AE-F1 sperm were corroborated in diabetic humans and the blood of sons with maternal hyperandrogenism. Moreover, caloric restriction and metformin treatments normalized hyperglycemia in AE-F1 males and blocked their inheritance to offspring by restoring the aberrant sperm DNA methylations. Our findings highlight the transgenerational inheritance of impaired glucose homeostasis in male offspring from maternal AE via DNA methylation changes, providing methylation biomarkers and therapeutic strategies to safeguard future generations' metabolic health."
+        },
+        {
+            "pmid": "32712220",
+            "title": "Dapagliflozin promotes beta cell regeneration by inducing pancreatic endocrine cell phenotype conversion in type 2 diabetic mice.",
+            "pubdate": "2020 Oct",
+            "abstract": "Clinical trials and animal studies have shown that sodium-glucose co-transporter type 2 (SGLT2) inhibitors improve pancreatic beta cell function. Our study aimed to investigate the effect of dapagliflozin on islet morphology and cell phenotype, and explore the origin and possible reason of the regenerated beta cells."
+        },
+        {
+            "pmid": "35279781",
+            "title": "TAZ promotes PDX1-mediated insulinogenesis.",
+            "pubdate": "2022 Mar 13",
+            "abstract": "Transcriptional co-activator with PDZ-binding motif (TAZ) is a key mediator of the Hippo signaling pathway and regulates structural and functional homeostasis in various tissues. TAZ activation is associated with the development of pancreatic cancer in humans, but it is unclear whether TAZ directly affects the structure and function of the pancreas. So we sought to identify the TAZ function in the normal pancreas. TAZ defect caused structural changes in the pancreas, particularly islet cell shrinkage and decreased insulin production and \u03b2-cell markers expression, leading to hyperglycemia. Interestingly, TAZ physically interacted with the pancreatic and duodenal homeobox 1 (PDX1), a key insulin transcription factor, through the N-terminal domain of TAZ and the homeodomain of PDX1. TAZ deficiency decreased the DNA-binding and transcriptional activity of PDX1, whereas TAZ overexpression promoted PDX1 activity and increased insulin production even in a low glucose environment. Indeed, high glucose increased insulin production by turning off the Hippo pathway and inducing TAZ activation in pancreatic \u03b2-cells. Ectopic TAZ overexpression along with PDX1 activation was sufficient to produce insulin in non-\u03b2-cells. TAZ deficiency impaired the mesenchymal stem cell differentiation into insulin-producing cells (IPCs), whereas TAZ recovery restored normal IPCs differentiation. Compared to WT control, body weight increased in TAZ-deficient mice with age and even more with a high-fat diet (HFD). TAZ deficiency significantly exacerbated HFD-induced glucose intolerance and insulin resistance. Therefore, TAZ deficiency impaired pancreatic insulin production, causing hyperglycemia and exacerbating HFD-induced insulin resistance, indicating that TAZ may have a beneficial effect in treating insulin deficiency in diabetes."
+        },
+        {
+            "pmid": "17141044",
+            "title": "Insulin-producing cells.",
+            "pubdate": "2006",
+            "abstract": "Embryonic stem (ES) cells offer great potential for cell replacement and tissue engineering therapies because of their almost unlimited proliferation capacity and the potential to differentiate into cellular derivatives of all three primary germ layers. This chapter describes a strategy for the in vitro differentiation of mouse ES cells into insulin-producing cells. The three-step protocol does not select for nestin-expressing cells as performed in previous differentiation systems. It includes (1) the spontaneous differentiation of ES cells via embryoid bodies and (2) the formation of progenitor cells of all three primary germ layers (multilineage progenitors) followed by (3) directed differentiation into the pancreatic lineage. The application of growth and extracellular matrix factors, including laminin, nicotinamide, and insulin, leads to the development of committed pancreatic progenitors, which subsequently differentiate into islet-like clusters that release insulin in response to glucose. During differentiation, transcript levels of pancreas-specific transcription factors (i.e., Pdx1, Pax4) and of genes specific for early and mature beta cells, including insulin, islet amyloid pancreatic peptide, somatostatin, and glucagon, are upregulated. C-peptide/insulin-positive islet-like clusters are formed, which release insulin in response to high glucose concentrations at terminal stages. The differentiated cells reveal functional properties with respect to voltage-activated Na+ and ATP-modulated K+ channels and normalize blood glucose levels in streptozotocin-treated diabetic mice. In conclusion, we demonstrate the efficient differentiation of murine ES cells into insulin-producing cells, which may help in the future to establish ES cell-based therapies in diabetes mellitus."
+        },
+        {
+            "pmid": "31867565",
+            "title": "m(6)A mRNA Methylation Regulates Human \u03b2-Cell Biology in Physiological States and in Type 2 Diabetes.",
+            "pubdate": "2019 Aug",
+            "abstract": "The regulation of islet cell biology is critical for glucose homeostasis1.N6 -methyladenosine (m6A) is the most abundant internal messenger RNA (mRNA) modification in mammals2. Here we report that the m6A landscape segregates human type 2 diabetes (T2D) islets from controls significantly better than the transcriptome and that m6A is vital for \u03b2-cell biology. m6A-sequencing in human T2D islets reveals several hypomethylated transcripts involved in cell-cycle progression, insulin secretion, and the Insulin/IGF1-AKT-PDX1 pathway. Depletion of m6A levels in EndoC-\u03b2H1 induces cell-cycle arrest and impairs insulin secretion by decreasing AKT phosphorylation and PDX1 protein levels. \u03b2-cell specific Mettl14 knock-out mice, which display reduced m6A levels, mimic the islet phenotype in human T2D with early diabetes onset and mortality due to decreased \u03b2-cell proliferation and insulin degranulation. Our data underscore the significance of RNA methylation in regulating human \u03b2-cell biology, and provide a rationale for potential therapeutic targeting of m6A modulators to preserve \u03b2-cell survival and function in diabetes."
+        },
+        {
+            "pmid": "28420858",
+            "title": "Transcriptional regulation of pancreas development and \u03b2-cell function [Review].",
+            "pubdate": "2017 May 30",
+            "abstract": "A small number of cells in the adult pancreas are endocrine cells. They are arranged in clusters called islets of Langerhans. The islets make insulin, glucagon, and other endocrine hormones, and release them into the blood circulation. These hormones help control the level of blood glucose. Therefore, a dysfunction of endocrine cells in the pancreas results in impaired glucose homeostasis, or diabetes mellitus. The pancreas is an organ that originates from the evaginations of pancreatic progenitor cells in the epithelium of the foregut endoderm. Pancreas organogenesis and maturation of the islets of Langerhans occurs via a coordinated and complex interplay of transcriptional networks and signaling molecules, which guide a stepwise and repetitive process of the propagation of progenitor cells and their maturation, eventually resulting in a fully functional organ. Increasing our understanding of the extrinsic, as well as intrinsic mechanisms that control these processes should facilitate the efforts to generate surrogate \u03b2 cells from ES or iPS cells, or to reactivate the function of important cell types within pancreatic islets that are lost in diabetes."
+        },
+        {
+            "pmid": "28115692",
+            "title": "ATF5 regulates \u03b2-cell survival during stress.",
+            "pubdate": "2017 Feb 7",
+            "abstract": "The stress response and cell survival are necessary for normal pancreatic \u03b2-cell function, glucose homeostasis, and prevention of diabetes. The homeodomain transcription factor and human diabetes gene pancreas/duodenum homeobox protein 1 (Pdx1) regulates \u03b2-cell survival and endoplasmic reticulum stress susceptibility, in part through direct regulation of activating transcription factor 4 (Atf4). Here we show that Atf5, a close but less-studied relative of Atf4, is also a target of Pdx1 and is critical for \u03b2-cell survival under stress conditions. Pdx1 deficiency led to decreased Atf5 transcript, and primary islet ChIP-sequencing localized PDX1 to the Atf5 promoter, implicating Atf5 as a PDX1 target. Atf5 expression was stress inducible and enriched in \u03b2 cells. Importantly, Atf5 deficiency decreased survival under stress conditions. Loss-of-function and chromatin occupancy experiments positioned Atf5 downstream of and parallel to Atf4 in the regulation of eIF4E-binding protein 1 (4ebp1), a mammalian target of rapamycin (mTOR) pathway component that inhibits protein translation. Accordingly, Atf5 deficiency attenuated stress suppression of global translation, likely enhancing the susceptibility of \u03b2 cells to stress-induced apoptosis. Thus, we identify ATF5 as a member of the transcriptional network governing pancreatic \u03b2-cell survival during stress."
+        },
+        {
+            "pmid": "37175791",
+            "title": "PIMT Controls Insulin Synthesis and Secretion through PDX1.",
+            "pubdate": "2023 Apr 29",
+            "abstract": "Pancreatic beta cell function is an important component of glucose homeostasis. Here, we investigated the function of PIMT (PRIP-interacting protein with methyl transferase domain), a transcriptional co-activator binding protein, in the pancreatic beta cells. We observed that the protein levels of PIMT, along with key beta cell markers such as PDX1 (pancreatic and duodenal homeobox 1) and MafA (MAF bZIP transcription factor A), were reduced in the beta cells exposed to hyperglycemic and hyperlipidemic conditions. Consistently, PIMT levels were reduced in the pancreatic islets isolated from high fat diet (HFD)-fed mice. The RNA sequencing analysis of PIMT knockdown beta cells identified that the expression of key genes involved in insulin secretory pathway, Ins1 (insulin 1), Ins2 (insulin 2), Kcnj11 (potassium inwardly-rectifying channel, subfamily J, member 11), Kcnn1 (potassium calcium-activated channel subfamily N member 1), Rab3a (member RAS oncogene family), Gnas (GNAS complex locus), Syt13 (synaptotagmin 13), Pax6 (paired box 6), Klf11 (Kruppel-Like Factor 11), and Nr4a1 (nuclear receptor subfamily 4, group A, member 1) was attenuated due to PIMT depletion. PIMT ablation in the pancreatic beta cells and in the rat pancreatic islets led to decreased protein levels of PDX1 and MafA, resulting in the reduction in glucose-stimulated insulin secretion (GSIS). The results from the immunoprecipitation and ChIP experiments revealed the interaction of PIMT with PDX1 and MafA, and its recruitment to the insulin promoter, respectively. Importantly, PIMT ablation in beta cells resulted in the nuclear translocation of insulin. Surprisingly, forced expression of PIMT in beta cells abrogated GSIS, while Ins1 and Ins2 transcript levels were subtly enhanced. On the other hand, the expression of genes, PRIP/Asc2/Ncoa6 (nuclear receptor coactivator 6), Pax6, Kcnj11, Syt13, Stxbp1 (syntaxin binding protein 1), and Snap25 (synaptosome associated protein 25) associated with insulin secretion, was significantly reduced, providing an explanation for the decreased GSIS upon PIMT overexpression. Our findings highlight the importance of PIMT in the regulation of insulin synthesis and secretion in beta cells."
+        },
+        {
+            "pmid": "37106062",
+            "title": "Stomach-derived human insulin-secreting organoids restore glucose homeostasis.",
+            "pubdate": "2023 May",
+            "abstract": "Gut stem cells are accessible by biopsy and propagate robustly in culture, offering an invaluable resource for autologous cell therapies. Insulin-producing cells can be induced in mouse gut, but it has not been possible to generate abundant and durable insulin-secreting cells from human gut tissues to evaluate their potential as a cell therapy for diabetes. Here we describe a protocol to differentiate cultured human gastric stem cells into pancreatic islet-like organoids containing gastric insulin-secreting (GINS) cells that resemble \u03b2-cells in molecular hallmarks and function. Sequential activation of the inducing factors NGN3 and PDX1-MAFA led human gastric stem cells onto a distinctive differentiation path, including a SOX4High endocrine and GalaninHigh GINS precursor, before adopting \u03b2-cell identity, at efficiencies close to 70%. GINS organoids acquired glucose-stimulated insulin secretion in 10\u2009days and restored glucose homeostasis for over 100\u2009days in diabetic mice after transplantation, providing proof of concept for a promising approach to treat diabetes."
+        },
+        {
+            "pmid": "39580550",
+            "title": "Conserved glucokinase regulation in zebrafish confirms therapeutic utility for pharmacologic modulation in diabetes.",
+            "pubdate": "2024 Nov 23",
+            "abstract": "Glucokinase (GCK) is an essential enzyme for blood glucose homeostasis. Because of its importance in glucose metabolism, GCK is considered an attractive target for the development of antidiabetic drugs. However, a viable therapeutic agent has still to emerge, prompting efforts to improve understanding of the complex regulation and biological effects of GCK. Using the vertebrate organism zebrafish, an attractive model to study metabolic diseases and pharmacological responses, we dissected the complexities of gck regulation and unraveled effects of Gck modulation. We found that while gck expression in zebrafish islet cells is constitutive, gck expression in the liver is regulated by nutritional status, confirming similarity to the mammalian system. A combination of transgenic gck reporter lines and our diabetes model, the pdx1 mutant, allowed monitoring of gck expression under pathological conditions, revealing reduced gck expression and activity in the liver, which was unresponsive to nutrient stimulation, and decreased expression in the islet due to the reduced number of \u03b2-cells. Gck activation substantially ameliorated hyperglycemia in pdx1 mutants, without inducing oxidative stress responses in liver or islet. In-depth characterization of Gck activity and regulation at the cellular level in a whole-organism diabetes model clarifies its applicability as a drug target for therapies."
+        },
+        {
+            "pmid": "21824252",
+            "title": "Transcriptional regulation of \u03b1-cell differentiation.",
+            "pubdate": "2011 Oct",
+            "abstract": "The development of the endocrine pancreas and the differentiation of its five cell types, \u03b1, \u03b2, \u03b4, \u03b5 and pancreatic polypeptide (PP) cells, are a highly complex and tightly regulated process. Proper differentiation and function of \u03b1- and \u03b2-cells are critical for blood glucose homeostasis. These processes are governed by multiple transcription factors and other signalling systems, and its dysregulation results in diabetes. The differentiation of \u03b1-cells and the maintenance of \u03b1-cell function can be influenced at several stages during development and in the maturing islet. Many transcription factors, such as neurogenin 3 (Ngn3), pancreatic duodenal homeobox 1 (Pdx1) and regulatory factor x6 (Rfx6), play a crucial role in the determination of the endocrine cell fate, while other transcription factors, such as aristaless-related homeobox (Arx) and forkhead box A2 (Foxa2), are implicated in the initial or terminal differentiation of \u03b1-cells. In vivo and in vitro studies have shown that preproglucagon transcription, and therefore the maintenance of \u03b1-cell function, is regulated by several factors, including forkhead box A1 (Foxa1), paired box 6 (Pax6), brain4 (Brn4) and islet-1 (Isl-1). Detailed information about the regulation of normal and abnormal \u03b1-cell differentiation gives insight into the pathogenesis of diabetes, identifies further targets for diabetes treatment and provides clues for the reprogramming of \u03b1- to \u03b2-cells for replacement therapy."
+        },
+        {
+            "pmid": "25791577",
+            "title": "Role of transcription factors in the transdifferentiation of pancreatic islet cells.",
+            "pubdate": "2015 Apr",
+            "abstract": "The \u03b1 and \u03b2 cells act in concert to maintain blood glucose. The \u03b1 cells release glucagon in response to low levels of glucose to stimulate glycogenolysis in the liver. In contrast, \u03b2 cells release insulin in response to elevated levels of glucose to stimulate peripheral glucose disposal. Despite these opposing roles in glucose homeostasis, \u03b1 and \u03b2 cells are derived from a common progenitor and share many proteins important for glucose sensing and hormone secretion. Results from recent work have underlined these similarities between the two cell types by revealing that \u03b2-to-\u03b1 as well as \u03b1-to-\u03b2 transdifferentiation can take place under certain experimental circumstances. These exciting findings highlight unexpected plasticity of adult islets and offer hope of novel therapeutic paths to replenish \u03b2 cells in diabetes. In this review, we focus on the transcription factor networks that establish and maintain pancreatic endocrine cell identity and how they may be perturbed to facilitate transdifferentiation."
+        },
+        {
+            "pmid": "40887321",
+            "title": "Trifolium pratense-Derived Exosome Improved Serum Biochemical Parameters and Pancreatic Genes in STZ-Induced Diabetic Rats.",
+            "pubdate": "2025 Sep",
+            "abstract": "Plant-derived exosomes (PDEs) are promising nanotherapeutics for improving chronic diseases, such as diabetes mellitus. Trifolium pratense (TP) is a flowering herb with potent antioxidant and antidiabetic properties. The present study aimed to explore the diabetic-healing effects of TP-derived exosomes (TPDEs) in streptozotocin (STZ)-induced diabetic rats."
+        },
+        {
+            "pmid": "35623230",
+            "title": "Amino acids control blood glucose levels through mTOR signaling.",
+            "pubdate": "2022 Jun-Aug",
+            "abstract": "Amino Acids are not only major nutrient sources, but also serve as chemical signals to control cellular growth. Rab1A recently emerged as a key component in amino acid sensing and signaling to activate the mTOR complex1 (mTORC1). In a recently published study [1], we generated tamoxifen-inducible, conditional whole-body Rab1A knockout in adult mice. These mice are viable but develop hyperglycemia and glucose intolerance. Interestingly, Rab1A ablation selectively reduces insulin expression and pancreatic beta-cell population. Mechanistically, branched chain amino acids (BCAA), through the Rab1A-mTORC1 complex, promote the stability and nuclear localization of Pdx1, a master transcription factor that controls growth, function and identity of pancreatic beta-cells. These findings reveal a role and underlying mechanism by which amino acids control body's glucose level through a beta-cell specific function by the Rab1A-mTORC1-Pdx1 signaling axis, which has implications in both diabetes and cancer."
+        },
+        {
+            "pmid": "39696686",
+            "title": "Microfluidic chip systems for characterizing glucose-responsive insulin-secreting cells equipped with FailSafe kill-switch.",
+            "pubdate": "2024 Dec 18",
+            "abstract": "Pluripotent cell-derived islet replacement therapy offers promise for treating Type 1 diabetes (T1D), but concerns about uncontrolled cell proliferation and tumorigenicity present significant safety challenges. To address the safety concern, this study aims to establish a proof-of-concept for a glucose-responsive, insulin-secreting cell line integrated with a built-in FailSafe kill-switch."
+        },
+        {
+            "pmid": "33730578",
+            "title": "Amino acids-Rab1A-mTORC1 signaling controls whole-body glucose homeostasis.",
+            "pubdate": "2021 Mar 16",
+            "abstract": "Rab1A is a small GTPase known for its role in vesicular trafficking. Recent evidence indicates that Rab1A is essential for amino acids (aas) sensing and signaling to regulate mTORC1 in normal and cancer cells. However, Rab1A's in\u00a0vivo function in mammals is not known. Here, we report the generation of tamoxifen (TAM)-induced whole body Rab1A knockout (Rab1A-/-) in adult mice. Rab1A-/- mice are viable but become hyperglycemic and glucose intolerant due to impaired insulin transcription and \u03b2-cell proliferation and maintenance. Mechanistically, Rab1A mediates AA-mTORC1 signaling, particularly branched chain amino acids (BCAA), to regulate the stability and localization of the insulin transcription factor Pdx1. Collectively, these results reveal a physiological role of aa-Rab1A-mTORC1 signaling in the control of whole-body glucose homeostasis in mammals. Intriguingly, Rab1A expression is reduced in \u03b2-cells of type 2 diabetes (T2D) patients, which is correlated with loss of insulin expression, suggesting that Rab1A downregulation contributes to T2D progression."
+        },
+        {
+            "pmid": "15671479",
+            "title": "Diabetes outfoxed by GLP-1?",
+            "pubdate": "2005 Jan 25",
+            "abstract": "Foxo1, a member of the Fox0 subfamily of winged-helix forkhead transcription factors, is a target of insulin and insulin-like growth factor-1 (IGF-1) signal transduction pathways that activate protein kinase B (PKB) in pancreatic beta cells. Foxo1 is a substrate for PKB, and its phosphorylation results in nuclear exclusion with concomitant alterations in gene expression that are important to cellular growth and differentiation. Because activation of PKB can require insulin receptor substrate proteins (IRS-1 and IRS-2) and phosphatidylinositol 3-kinase (PI3K), it is of interest to determine whether the activity of Foxo1 is also regulated by heterotrimeric G protein-coupled receptors (GPCRs) with IRS-1 or -2, PI3K, or PKB signaling potential. Indeed, studies of beta cells have demonstrated that activation of a GPCR for the blood glucose-lowering hormone GLP-1 leads to major alterations of IRS-2, PI3K, and PKB activity. By promoting nuclear exclusion of Foxo1 in a PKB-mediated manner, GLP-1 may up-regulate the expression of a homeodomain transcription factor (PDX-1) that serves as a master regulator of beta-cell growth and differentiation. This STKE Perspective summarizes signaling properties of GLP-1 that may explain its ability to increase beta-cell mass, to increase pancreatic insulin secretory capacity, and to lower levels of blood glucose in type 2 diabetic subjects."
+        },
+        {
+            "pmid": "26272056",
+            "title": "Transcriptional Regulation of the Pancreatic Islet: Implications for Islet Function.",
+            "pubdate": "2015 Sep",
+            "abstract": "Islets of Langerhans contain multiple hormone-producing endocrine cells controlling glucose homeostasis. Transcription establishes and maintains islet cellular fates and identities. Genetic and environmental disruption of islet transcription triggers cellular dysfunction and disease. Early transcriptional regulation studies of specific islet genes, including insulin (INS) and the transcription factor PDX1, identified the first cis-regulatory DNA sequences and trans-acting factors governing islet function. Here, we review how human islet \"omics\" studies are reshaping our understanding of transcriptional regulation in islet (dys)function and diabetes. First, we highlight the expansion of islet transcript number, form, and function and\u00a0of DNA transcriptional regulatory elements controlling their production. Next, we cover islet transcriptional effects of genetic and environmental perturbation. Finally, we discuss how these studies' emerging insights should empower our diabetes research community to build mechanistic understanding of diabetes pathophysiology and to equip clinicians with tailored, precision medicine options to prevent and treat islet dysfunction and diabetes."
+        },
+        {
+            "pmid": "37536498",
+            "title": "The SSBP3 co-regulator is required for glucose homeostasis, pancreatic islet architecture, and beta-cell identity.",
+            "pubdate": "2023 Oct",
+            "abstract": "Transcriptional complex activity drives the development and function of pancreatic islet cells to allow for proper glucose regulation. Prior studies from our lab and others highlighted that the LIM-homeodomain transcription factor (TF), Islet-1 (Isl1), and its interacting co-regulator, Ldb1, are vital effectors of developing and adult \u03b2-cells. We further found that a member of the Single Stranded DNA-Binding Protein (SSBP) co-regulator family, SSBP3, interacts with Isl1 and Ldb1 in \u03b2-cells and primary islets (mouse and human) to impact \u03b2-cell target genes MafA and Glp1R in\u00a0vitro. Members of the SSBP family stabilize TF complexes by binding directly to Ldb1 and protecting the complex from ubiquitin-mediated turnover. In this study, we hypothesized that SSBP3 has critical roles in pancreatic islet cell function in\u00a0vivo, similar to the Isl1::Ldb1 complex."
+        },
+        {
+            "pmid": "32698150",
+            "title": "ACE2 modulates glucose homeostasis through GABA signaling during metabolic stress.",
+            "pubdate": "2020 Sep",
+            "abstract": "The angiotensin-converting enzyme 2 (ACE2)/angiotensin 1-7 (A1-7)/MAS axis and glutamate decarboxylase 67 (GAD67)/gamma-aminobutyric acid (GABA) signal both exist in the islet and play important roles in regulating blood glucose metabolism. It has been reported that the activation of ACE2 in the brain increases GABA expression to improve biological effects; however, it is unclear whether there is functional correlation between the ACE2/A1-7/MAS axis and GAD67/GABA signal in the islet. In this study, we showed that the ACE2/A1-7/MAS and GABA signaling systems decreased in the islet of different metabolic stress models. In ACE2-knockout mice, we found that GAD67 and GABA expression decreased significantly, which was reversed by exogenous administration of A1-7. Furthermore, A1-7 mediated PDX1 and AKT activation was inhibited by allylglycine (a specific GAD67 inhibitor) in MIN6 cells. Moreover, giving A1-7 and GABA could significantly reduce beta-cell dedifferentiation and improved glucose metabolism during metabolic stress in vivo and in vitro. In conclusion, our study reveals that the ACE2/A1-7/MAS axis improves beta-cell function through regulating GAD67/GABA signal in beta cells and that up-regulating the ACE2/A1-7/MAS axis and GABA signals delays the development of obesity-induced diabetes."
+        },
+        {
+            "pmid": "30090444",
+            "title": "Epigenetic disruption and glucose homeostasis changes following low-dose maternal bisphenol A exposure.",
+            "pubdate": "2016 Sep 1",
+            "abstract": "Developmental exposure to bisphenol A (BPA) has been linked to impaired glucose homeostasis and pancreatic function in adulthood, which has been hypothesized to result from the disruption of pancreatic \u03b2-cell development at early life. Here we evaluated whether maternal BPA exposure disrupts \u03b2-cell development and glucose tolerance and the role of epigenetic modifications of key regulator in this process. We found that maternal exposure to BPA (10 \u03bcg kg-1 d-1) reduced the pancreatic \u03b2-cell mass and the expression of pancreatic and duodenal homeobox 1 (Pdx1) at birth, as well as the expression of Pdx1 at gestational day (GD) 15.5. In parallel with the decreased expression of Pdx1, histones H3 and H4 deacetylation, along with demethylation of histone 3 lysine 4 (H3K4) and methylation of histone 3 lysine 9 (H3K9), were found at the promoter of Pdx1, while no significant changes in DNA methylation status were detected at this region. Moreover, these alterations were observed in adult life along with impaired glucose tolerance. We conclude that maternal exposure to BPA reduces pancreatic \u03b2-cell mass at birth by reducing PDX1+ progenitors during fetal development through altering the histone modifications of Pdx1, which can be propagated to later life and increase the susceptibility to glucose intolerance."
+        },
+        {
+            "pmid": "18708284",
+            "title": "Taurine supplementation modulates glucose homeostasis and islet function.",
+            "pubdate": "2009 Jul",
+            "abstract": "Taurine is a conditionally essential amino acid for human that is involved in the control of glucose homeostasis; however, the mechanisms by which the amino acid affects blood glucose levels are unknown. Using an animal model, we have studied these mechanisms. Mice were supplemented with taurine for 30 d. Blood glucose homeostasis was assessed by intraperitoneal glucose tolerance tests (IPGTT). Islet cell function was determined by insulin secretion, cytosolic Ca2+ measurements and glucose metabolism from isolated islets. Islet cell gene expression and translocation was examined via immunohistochemistry and quantitative real-time polymerase chain reaction. Insulin signaling was studied by Western blot. Islets from taurine-supplemented mice had: (i) significantly higher insulin content, (ii) increased insulin secretion at stimulatory glucose concentrations, (iii) significantly displaced the dose-response curve for glucose-induced insulin release to the left, (iv) increased glucose metabolism at 5.6 and 11.1-mmol/L concentrations; (v) slowed cytosolic Ca2+ concentration ([Ca2+]i) oscillations in response to stimulatory glucose concentrations; (vi) increased insulin, sulfonylurea receptor-1, glucokinase, Glut-2, proconvertase and pancreas duodenum homeobox-1 (PDX-1) gene expression and (vii) increased PDX-1 expression in the nucleus. Moreover, taurine supplementation significantly increased both basal and insulin stimulated tyrosine phosphorylation of the insulin receptor in skeletal muscle and liver tissues. Finally, taurine supplemented mice showed an improved IPGTT. These results indicate that taurine controls glucose homeostasis by regulating the expression of genes required for glucose-stimulated insulin secretion. In addition, taurine enhances peripheral insulin sensitivity."
+        },
+        {
+            "pmid": "30359670",
+            "title": "Bisphenol A: What lies beneath its induced diabetes and the epigenetic modulation?",
+            "pubdate": "2018 Dec 1",
+            "abstract": "Nowadays, endocrine disrupting chemical pollution has become one of the major concerns due to the potential role of these chemicals in provoking endocrine disorders especially type 2 diabetes. As a widespread endocrine disrupting chemical, Bisphenol A, with modest estrogenic activity can exert its detrimental effects in the different organs involved in type 2 diabetes such as pancreas, liver, adipocyte and skeletal muscles. Obesity, hepatic steatosis, impaired insulin signaling and pancreatic islet function could be the main results of Bisphenol A exposure. Epigenetic dysregulations can be suggested as an important underlying mechanism for Bisphenol A toxicity in the endocrine system. The most studied genes in this respect, which are responsible for glucose homeostasis include Pdx1, Gck, Igf2, Srebf1 and Srebf2. Aberrant DNA methylation, histone demethylation and deacetylation and impaired miRNAs result in epigenetically dysfunctional genes that finally distract the normal glucose regulation. The present study aimed to summarize the general effects of prenatal and postnatal Bisphenol A exposure on glucose metabolism focusing on animal studies and review the recent investigations on Bisphenol A -induced epigenetic perturbations that affect the normal glucose and lipid homeostasis and lead to type 2 diabetes."
+        },
+        {
+            "pmid": "40136201",
+            "title": "Maternal diabetes on fetal endocrine pancreas development in rats.",
+            "pubdate": "2025",
+            "abstract": "To evaluate if an unfavorable maternal environment induced by hyperglycemia, hypoxia, and oxidative stress status impairs the morphological development of pancreatic islets in the fetuses on days 18 and 21 of pregnancy. Wistar rats were injected with streptozotocin for diabetes induction. At adulthood (3 months), all animals underwent an oral glucose tolerance test (OGTT) for glucose assessment as an inclusion criterion. Following, the animals were mated. On day 18 and 21 of pregnancy, the mothers were killed for blood biochemical data and, fetal pancreas was collected for immunohistochemical analysis. On the GD18/21, the diabetic (D) dams showed higher glycemia, erythropoietin and TBARS levels, and a disorganized cell distribution in fetal pancreatic islets compared to control (C) rat mothers. The fetal endocrine pancreas of D dams presented a higher ratio of insulin-stained cells on GD18. No difference in the immunostaining for PDX-1 was observed. Fetuses of D dams showed a lower ratio of cells immunostained for Ki-67 in GD18 and greater cell proliferation in GD21. At the GD21, the D group showed a higher ratio of cells undergoing apoptosis. Maternal hyperglycemia impairs fetal pancreatic islet structure, which causes functional changes contributing to fetal hyperglycemia at birth."
+        },
+        {
+            "pmid": "38243869",
+            "title": "LINC MIR503HG Controls SC-\u03b2 Cell Differentiation and Insulin Production by Targeting CDH1 and HES1.",
+            "pubdate": "2024 Apr",
+            "abstract": "Stem cell-derived pancreatic progenitors (SC-PPs), as an unlimited source of SC-derived \u03b2 (SC-\u03b2) cells, offers a robust tool for diabetes treatment in stem cell-based transplantation, disease modeling, and drug screening. Whereas, PDX1+/NKX6.1+ PPs enhances the subsequent endocrine lineage specification and gives rise to glucose-responsive SC-\u03b2 cells in vivo and in vitro. To identify the regulators that promote induction efficiency and cellular function maturation, single-cell RNA-sequencing is performed to decipher the transcriptional landscape during PPs differentiation. The comprehensive evaluation of functionality demonstrated that manipulating LINC MIR503HG using CRISPR in PP cell fate decision can improve insulin synthesis and secretion in mature SC-\u03b2 cells, without effects on liver lineage specification. Importantly, transplantation of MIR503HG-/- SC-\u03b2 cells in recipients significantly restored blood glucose homeostasis, accompanied by serum C-peptide release and an increase in body weight. Mechanistically, by releasing CtBP1 occupying the CDH1 and HES1 promoters, the decrease in MIR503HG expression levels provided an excellent extracellular niche and appropriate Notch signaling activation for PPs following differentiation. Furthermore, this exhibited higher crucial transcription factors and mature epithelial markers in CDH1High expressed clusters. Altogether, these findings highlighted MIR503HG as an essential and exclusive PP cell fate specification regulator with promising therapeutic potential for patients with diabetes."
+        },
+        {
+            "pmid": "29730292",
+            "title": "Altered expression of PGC-1\u03b1 and PDX1 and their methylation status are associated with fetal glucose metabolism in gestational diabetes mellitus.",
+            "pubdate": "2018 Jun 18",
+            "abstract": "To investigate the effect of gestational diabetes mellitus (GDM) on the expression and methylation of PGC-1\u03b1 and PDX1 in placenta and their effects on fetal glucose metabolism."
+        },
+        {
+            "pmid": "35787695",
+            "title": "Deducing Insulin-Producing Cells from Goat Adipose Tissue-Derived Mesenchymal Stem Cells.",
+            "pubdate": "2022 Aug",
+            "abstract": "Mesenchymal stem cell is a potent tool for regenerative medicine against control of incurable diseases in human and animals. Diabetes mellitus is one such condition marked with the blood glucose is high due to lack of insulin (INS) hormone secreted by the pancreatic cells. Rare, but sporadic, cases of dysfunctional pancreatic cells in goat as well as the promises of stem cell therapy as an off-the-shelf medicine prompted us to explore the potential of adipose-derived goat mesenchymal stem cells (AD-MSCs) to transdifferentiate into pancreatic islet-like cells. We isolated, in vitro cultured, and characterized the AD-MSCs by expression of MSC-specific markers and differentiation into multiple mesodermal lineage cells. The characterized AD-MSCs were in vitro transdifferentiated into INS-producing islet-like cells using a cocktail of glucose, nicotinamide, activin-A, exendin-4, pentagastrin, retinoic acid, and mercaptoethanol in 3 weeks. The transdifferentiated islet-like cells demonstrated the expression of pancreatic endoderm-specific transcripts PDX1, NGN3, PAX6, PAX4, ISL1, and GLUT2 as well as protein expression of pancreatic and duodenal homeobox 1 (PDX1), INS, and Islets 1 (ISL1). The islet-like cells also demonstrated the significant glucose-dependent INS release with respect to the course of transdifferentiation regime. The study envisaged to create the building material for basic research into mechanism of glucose homeostasis, which may pave road for developments in diabetes drug discovery and regenerative therapies."
+        },
+        {
+            "pmid": "36589234",
+            "title": "PDX1 is the cornerstone of pancreatic \u03b2-cell functions and identity.",
+            "pubdate": "2022",
+            "abstract": "Diabetes has been a worldwide healthcare problem for many years. Current methods of treating diabetes are still largely directed at symptoms, aiming to control the manifestations of the pathology. This creates an overall need to find alternative measures that can impact on the causes of the disease, reverse diabetes, or make it more manageable. Understanding the role of key players in the pathogenesis of diabetes and the related \u03b2-cell functions is of great importance in combating diabetes. PDX1 is a master regulator in pancreas organogenesis, the maturation and identity preservation of \u03b2-cells, and of their role in normal insulin function. Mutations in the PDX1 gene are correlated with many pancreatic dysfunctions, including pancreatic agenesis (homozygous mutation) and MODY4 (heterozygous mutation), while in other types of diabetes, PDX1 expression is reduced. Therefore, alternative approaches to treat diabetes largely depend on knowledge of PDX1 regulation, its interaction with other transcription factors, and its role in obtaining \u03b2-cells through differentiation and transdifferentiation protocols. In this article, we review the basic functions of PDX1 and its regulation by genetic and epigenetic factors. Lastly, we summarize different variations of the differentiation protocols used to obtain \u03b2-cells from alternative cell sources, using PDX1 alone or in combination with various transcription factors and modified culture conditions. This review shows the unique position of PDX1 as a potential target in the genetic and cellular treatment of diabetes."
+        },
+        {
+            "pmid": "35428659",
+            "title": "Macrophages direct cancer cells through a LOXL2-mediated metastatic cascade in pancreatic ductal adenocarcinoma.",
+            "pubdate": "2023 Feb",
+            "abstract": "The lysyl oxidase-like protein 2 (LOXL2) contributes to tumour progression and metastasis in different tumour entities, but its role in pancreatic ductal adenocarcinoma (PDAC) has not been evaluated in immunocompetent in vivo PDAC models."
+        },
+        {
+            "pmid": "38975886",
+            "title": "ROR2 Regulates Cellular Plasticity in Pancreatic Neoplasia and Adenocarcinoma.",
+            "pubdate": "2024 Nov 1",
+            "abstract": "Cellular plasticity is a hallmark of pancreatic ductal adenocarcinoma (PDAC) starting from the conversion of normal cells into precancerous lesions, to the progression of carcinoma subtypes associated with aggressiveness and therapeutic response. We discovered that normal acinar cell differentiation, maintained by the transcription factor PDX1, suppresses a broad gastric cell identity that is maintained in metaplasia, neoplasia, and the classical subtype of PDAC in a mouse and human. We identified the receptor tyrosine kinase ROR2 as marker of a gastric metaplasia-like identity in pancreas neoplasms. Ablation of Ror2 in a mouse model of pancreatic tumorigenesis promoted a switch to a gastric pit cell identity that largely persisted through progression to the classical subtype of PDAC. In both human and mouse pancreatic cancer, ROR2 activity continued to antagonize the gastric pit cell identity, strongly promoting an epithelial to mesenchymal transition, conferring resistance to KRAS inhibition, and vulnerability to AKT inhibition. Significance: We discovered the receptor tyrosine kinase ROR2 as an important regulator of cellular identity in pancreatic precancerous lesions and pancreatic cancer. ROR2 drives an aggressive PDAC phenotype and confers resistance to KRAS inhibitors, suggesting that targeting ROR2 will enhance sensitivity to this new generation of targeted therapies. See related commentary by Marasco and Misale, p. 2018."
+        },
+        {
+            "pmid": "30185628",
+            "title": "Cholinergic Signaling via Muscarinic Receptors Directly and Indirectly Suppresses Pancreatic Tumorigenesis and Cancer Stemness.",
+            "pubdate": "2018 Nov",
+            "abstract": "In many solid tumors, parasympathetic input is provided by the vagus nerve, which has been shown to modulate tumor growth. However, whether cholinergic signaling directly regulates progression of pancreatic ductal adenocarcinoma (PDAC) has not been defined. Here, we found that subdiaphragmatic vagotomy in LSL-Kras +/G12D;Pdx1-Cre (KC) mice accelerated PDAC development, whereas treatment with the systemic muscarinic agonist bethanechol restored the normal KC phenotype, thereby suppressing the accelerated tumorigenesis caused by vagotomy. In LSL-Kras +/G12D;LSL-Trp53 +/R172H;Pdx1-Cre mice with established PDAC, bethanechol significantly extended survival. These effects were mediated in part through CHRM1, which inhibited downstream MAPK/EGFR and PI3K/AKT pathways in PDAC cells. Enhanced cholinergic signaling led to a suppression of the cancer stem cell (CSC) compartment, CD11b+ myeloid cells, TNF\u03b1 levels, and metastatic growth in the liver. Therefore, these data suggest that cholinergic signaling directly and indirectly suppresses growth of PDAC cells, and therapies that stimulate muscarinic receptors may be useful in the treatment of PDAC.Significance: Subdiaphragmatic vagotomy or Chrm1 knockout accelerates pancreatic tumorigenesis, in part via expansion of the CSC compartment. Systemic administration of a muscarinic agonist suppresses tumorigenesis through MAPK and PI3K/AKT signaling, in early stages of tumor growth and in more advanced, metastatic disease. Therefore, CHRM1 may represent a potentially attractive therapeutic target. Cancer Discov; 8(11); 1458-73. \u00a92018 AACR. This article is highlighted in the In This Issue feature, p. 1333."
+        },
+        {
+            "pmid": "38467382",
+            "title": "Genetic Deletion of Galectin-3 Inhibits Pancreatic Cancer Progression and Enhances the Efficacy of Immunotherapy.",
+            "pubdate": "2024 Jul",
+            "abstract": "Pancreatic ductal adenocarcinoma (PDAC) has a desmoplastic tumor stroma and immunosuppressive microenvironment. Galectin-3 (GAL3) is enriched in PDAC, highly expressed by cancer cells and myeloid cells. However, the functional roles of GAL3 in the PDAC microenvironment remain\u00a0elusive."
+        },
+        {
+            "pmid": "38299270",
+            "title": "What Do We Know about Neonatal Diabetes caused by PDX1 Mutations?",
+            "pubdate": "2024",
+            "abstract": "Neonatal diabetes mellitus (NDM) is characterized by severe hyperglycemia, usually diagnosed in the first few months of an individual's life. It is a genetic disease and one of the main forms of monogenic diabetes. Changes in different genes have already been associated with NDM, including changes in the gene PDX1."
+        },
+        {
+            "pmid": "39147030",
+            "title": "ARX, PDX1, ISL1, and CDX2 Expression Distinguishes 5 Subgroups of Pancreatic Neuroendocrine Tumors With Correlations to Histology, Hormone Expression, and Outcome.",
+            "pubdate": "2024 Nov",
+            "abstract": "Many pancreatic neuroendocrine tumors (PanNETs) fall into 2 major prognostic subtypes based on DAXX/ATRX-induced alternative lengthening of telomerase phenotype and alpha- and beta-cell-like epigenomic profiles. However, these PanNETs are still flanked by other PanNETs that do not fit into either subtype. Furthermore, despite advanced genotyping, PanNETs are generally not well-characterized in terms of their histologic and hormonal phenotypes. We aimed to identify new subgroups of PanNETs by extending the currently used transcription factor signatures and investigating their correlation with histologic, hormonal, molecular, and prognostic findings. One hundred eighty-five PanNETs (nonfunctioning 165 and functioning 20), resected between 1996 and 2023, were classified into 5 subgroups (A1, A2, B, C, and D) by cluster analysis based on ARX, PDX1, islet-1 (ISL1), and CDX2 expressions and correlated with trabecular vs solid histology, expression of insulin, glucagon, polypeptide (PP), somatostatin, serotonin, gastrin, calcitonin, adrenocorticotropic hormone (ACTH), DAXX/ATRX, MEN1, and alternative lengthening of telomerase status by fluorescence in situ hybridization, and disease-free survival. A1 (46%, ARX+/ISL1+/PDX1-/CDX2-) and A2 (15%, ARX+/ISL1+/PDX1+/CDX2-) showed trabecular histology and glucagon/PP expression, with A2 also showing gastrin expression. B (18%, PDX1+/ISL1+/ARX-/CDX2-) showed solid histology, insulin, and somatostatin expression (P < .001). It included all insulinomas and had the best outcome (P < .01). C (15%, ARX-/PDX1-/ISL1-/CDX2-) showed solid histology and frequent expression of serotonin, calcitonin, and ACTH. D (5%, PDX1+/CDX2+/ISL1-/ARX-) showed solid histology, expressed ACTH/serotonin, and was an independent poor prognosticator (P\u00a0<\u00a0.01). Differential expressions of ARX, PDX1, ISL1, and CDX2 stratified PanNETs into 5 subgroups with different histologies, hormone expressions, and outcomes. Subgroups A1 and A2 resembled the alpha-cell-like type, and subgroup B, the beta-cell-like type. Subgroup C\u00a0with almost no transcription factor signature was unclear in cell lineage, whereas the PDX+/CDX2+ signature of subgroup D suggested a pancreatic/intestinal cell lineage. Assigning PanNETs to the subgroups may help establish the diagnosis, predict the outcome, and guide the treatment."
+        },
+        {
+            "pmid": "28436541",
+            "title": "PDX1 -MODY and dorsal pancreatic agenesis: New phenotype of a rare disease.",
+            "pubdate": "2018 Feb",
+            "abstract": "Maturity-Onset Diabetes of the Young (MODY) type 4 or PDX1 -MODY is a rare form of monogenic diabetes caused by heterozygous variants in PDX1 . Pancreatic developmental anomalies related to PDX1 are reported only in neonatal diabetes cases. Here, we describe dorsal pancreatic agenesis in 2 patients with PDX1 -MODY. The proband presented with diabetes since 14 years of age and maintained regular glycemic control with low doses of basal insulin and detectable C-peptide levels after 38 years with diabetes. A diagnosis of MODY was suspected. Targeted next-generation sequencing identified a heterozygous variant in PDX1 : c.188delC/p.Pro63Argfs*60. Computed tomography revealed caudal pancreatic agenesis. Low fecal elastase indicated exocrine insufficiency. His son had impaired glucose tolerance, presented similar pancreatic agenesis, and harbored the same allelic variant. The unusual presentation in this Brazilian family enabled expansion upon a rare disease phenotype, demonstrating the possibility of detecting pancreatic malformation even in cases of PDX1 -related diabetes diagnosed after the first year of life. This finding can improve the management of MODY4 patients, leading to precocious investigation of pancreatic dysgenesis and exocrine dysfunction."
+        },
+        {
+            "pmid": "40016740",
+            "title": "AG73-GelMA/AlgMA hydrogels provide a stable microenvironment for the generation of pancreatic progenitor organoids.",
+            "pubdate": "2025 Feb 27",
+            "abstract": "Patient specific induced pluripotent stem cells (iPSCs) derived \u03b2 cells represent an effective means for disease modeling and autologous diabetes cell replacement therapy. In this study, an AG73-5%gelatin methacryloyl (GelMA) /2% alginate methacrylate (AlgMA) hydrogel was employed to generate pancreatic progenitor (PP) organoids and improve stem cell-derived \u03b2 (SC-\u03b2) cell differentiation protocol. The laminin-derived homolog AG73, which mimics certain cell\u2012matrix interactions, facilitates AKT signaling pathway activation to promote PDX1+/NKX6.1+ PP organoid formation and effectively modulates subsequent epithelial-mesenchymal transition (EMT) in the endocrine lineage. The 5%GelMA/2%AlgMA hydrogel mimics the physiological stiffness of the pancreas, providing the optimal mechanical stress and spatial structure for PP organoid differentiation. The Syndecan-4 (SDC4)-ITGAV complex plays a pivotal role in the early stages of pancreatic development by facilitating the formation of SOX9+/PDX1+ bipotent PPs. Our findings demonstrate that AG73-GelMA/AlgMA hydrogel-derived SC-\u03b2 cells exhibit enhanced insulin secretion and accelerated hyperglycemia reversal in vivo. This study presents a cost-effective, stable, and efficient alternative for the comprehensive 3D culture of SC-\u03b2 cells in vitro by mitigating the uncertainties associated with conventional culture methods."
+        },
+        {
+            "pmid": "39003281",
+            "title": "PDX1+ cell budding morphogenesis in a stem cell-derived islet spheroid system.",
+            "pubdate": "2024 Jul 13",
+            "abstract": "Remarkable advances in protocol development have been achieved to manufacture insulin-secreting islets from human pluripotent stem cells (hPSCs). Distinct from current approaches, we devised a tunable strategy to generate islet spheroids enriched for major islet cell types by incorporating PDX1+ cell budding morphogenesis into staged differentiation. In this process that appears to mimic normal islet morphogenesis, the differentiating islet spheroids organize with endocrine cells that are intermingled or arranged in a core-mantle architecture, accompanied with functional heterogeneity. Through in vitro modelling of human pancreas development, we illustrate the importance of PDX1 and the requirement for EphB3/4 signaling in eliciting cell budding morphogenesis. Using this new approach, we model Mitchell-Riley syndrome with RFX6 knockout hPSCs illustrating unexpected morphogenesis defects in the differentiation towards islet cells. The tunable differentiation system and stem cell-derived islet models described in this work may facilitate addressing fundamental questions in islet biology and probing human pancreas diseases."
+        },
+        {
+            "pmid": "40485586",
+            "title": "Neonatal diabetes-associated missense PDX1 variant disrupts chromatin association and protein-protein interaction.",
+            "pubdate": "2025 Jun 9",
+            "abstract": "PDX1 mutations are associated with multiple forms of diabetes, including syndromic, neonatal, mature onset diabetes of the young (MODY), and type 2 diabetes. Two PDX1 missense mutations (Thr151Met and Asn196Thr) were identified in a pediatric female patient that cause permanent neonatal diabetes, pancreas hypoplasia, and a malformed gallbladder. We found that the mouse Pdx1 Asn197Thr variant (homologous to human PDX1 Asn196Thr), but not Pdx1 Thr152Met (homologous to human PDX1 Thr151Met), altered its nuclear localization and disrupted the PDX1-ONECUT1 interaction. Neither variant substantially affected PDX1 protein stability, but both reduced PDX1 binding to the Pdx1 gene promoter. Importantly, the Pdx1 Asn197Thr variant caused pancreas agenesis and reduced enteroendocrine cells in the duodenum in genetically engineered mice, due at least in part to reduced Pdx1 promoter binding and disrupted PDX1-ONECUT1 interaction."
+        },
+        {
+            "pmid": "27386488",
+            "title": "PDX1 associated therapy in translational medicine.",
+            "pubdate": "2016 Jun",
+            "abstract": "Pancreatic ductal adenocarcinoma (PDAC) is characterized by an extremely poor prognosis and a low median survival due to lack of the early and reliable detection and effective therapeutic options, despite improvements observed for many other cancers in last decade. Pancreatic and duodenal homeobox 1 (PDX1), which is a homeodomain-containing transcription factor and a key regulator for insulin gene expression, \u03b2 cell maturation and proper \u03b2 cell function maintenance in the pancreas. Our previous studies revealed that PDX1 promotes tumorigenesis and it is a promising therapeutic target for PDAC. For translational purposes, we developed three therapeutic platforms utilizing RNA interference (RNAi), gene therapy and small inhibitory drug targeting PDX1, and further validated them in PDAC preclinical models both in vitro and in vivo. These PDX1 targeted therapies significantly inhibited PDX1 expression in PDAC cells, ablated PDX1-expressing human PDAC xenograft tumor growth, and prolonged survival in the PDAC mouse models. The data from these preclinical studies proved the translational potentials of PDX1 targeted therapies in PDAC and suggest that the strategy of developing PDX1 targeted therapies would permit a rapid bench-to-bedside translation of other relevant gene therapies, which would eventually benefit the patients suffering from this deadly disease."
+        },
+        {
+            "pmid": "39002386",
+            "title": "Transcriptome-wide association study and Mendelian randomization in pancreatic cancer identifies susceptibility genes and causal relationships with type 2 diabetes and venous thromboembolism.",
+            "pubdate": "2024 Aug",
+            "abstract": "Two important questions regarding the genetics of pancreatic adenocarcinoma (PDAC) are 1. Which germline genetic variants influence the incidence of this cancer; and 2. Whether PDAC causally predisposes to associated non-malignant phenotypes, such as type 2 diabetes (T2D) and venous thromboembolism (VTE)."
+        },
+        {
+            "pmid": "31500828",
+            "title": "The dynamic methylome of islets in health and disease.",
+            "pubdate": "2019 Sep",
+            "abstract": "Epigenetic processes control timing and level of gene expression throughout life, during development, differentiation, and aging, and are the link to adapting gene expression profiles to environmental cues. To qualify for the definition of 'epigenetic', a change to a gene's activity must be inherited through at least one mitotic division. Epigenetic mechanisms link changes in the environment to adaptions of the genome that do not rely on changes in the DNA sequence. In the past two decades, multiple studies have aimed to identify epigenetic mechanisms, and to define their role in development, differentiation and disease."
+        },
+        {
+            "pmid": "36049835",
+            "title": "Prognostic and Predictive Biomarkers for Pancreatic Neuroendocrine Tumors.",
+            "pubdate": "2022 Sep",
+            "abstract": "Pancreatic neuroendocrine tumors (PanNETs) represent a clinically challenging disease because these tumors vary in clinical presentation, natural history, and prognosis. Novel prognostic biomarkers are needed to improve patient stratification and treatment options. Several putative prognostic and/or predictive biomarkers (eg, alternative lengthening of telomeres, alpha-thalassemia/mental retardation, X-linked (ATRX)/Death Domain Associated Protein (DAXX) loss) have been independently validated. Additionally, recent transcriptomic and epigenetic studies focusing on endocrine differentiation have identified PanNET subtypes that display similarities to either \u03b1-cells or \u03b2-cells and differ in clinical outcomes. Thus, future prospective studies that incorporate genomic and epigenetic biomarkers are warranted and have translational potential for individualized therapeutic and surveillance strategies."
+        },
+        {
+            "pmid": "36779771",
+            "title": "Aggressive versus indolent insulinomas: new clinicopathological insights.",
+            "pubdate": "2023 May 1",
+            "abstract": "Insulinomas are rare functional pancreatic neuroendocrine tumors. While most insulinomas are indolent and cured after surgery, 10-15% of cases show aggressive or malignant tumor behavior and metastasize locally or to distant organs. Patients with metastatic insulinoma survive significantly shorter. Recognizing aggressive insulinomas can help to predict prognosis, guide therapy and determine follow-up intensity after surgery. This review offers a summary of the literature on the significant clinical, pathological, genetic and epigenetic differences between indolent and aggressive insulinomas. Aggressive insulinomas are characterized by rapid onset of symptoms, larger size, expression of ARX and alpha-1-antitrypsin and decreased or absent immunohistochemical expression of insulin, PDX1 and GLP-1R. Moreover, aggressive insulinomas often harbor ATRX or DAXX mutations, the alternative lengthening of telomeres phenotype and chromosomal instability. Tumor grade and MEN1 and YY1 mutations are less useful for predicting behavior. Aggressive insulinomas have similarities to normal alpha-cells and non-functional pancreatic neuroendocrine tumors, while indolent insulinomas remain closely related to normal beta-cells. In conclusion, indolent and aggressive insulinoma are different entities, and distinguishing these will have future clinical value in determining prognosis and treatment."
+        },
+        {
+            "pmid": "35562869",
+            "title": "Role of the Transcription Factor MAFA in the Maintenance of Pancreatic \u03b2-Cells.",
+            "pubdate": "2022 Apr 19",
+            "abstract": "Pancreatic \u03b2-cells are specialized to properly regulate blood glucose. Maintenance of the mature \u03b2-cell phenotype is critical for glucose metabolism, and \u03b2-cell failure results in diabetes mellitus. Recent studies provide strong evidence that the mature phenotype of \u03b2-cells is maintained by several transcription factors. These factors are also required for \u03b2-cell differentiation from endocrine precursors or maturation from immature \u03b2-cells during pancreatic development. Because the reduction or loss of these factors leads to \u03b2-cell failure and diabetes, inducing the upregulation or inhibiting downregulation of these transcription factors would be beneficial for studies in both diabetes and stem cell biology. Here, we discuss one such factor, i.e., the transcription factor MAFA. MAFA is a basic leucine zipper family transcription factor that can activate the expression of insulin in \u03b2-cells with PDX1 and NEUROD1. MAFA is indeed indispensable for the maintenance of not only insulin expression but also function of adult \u03b2-cells. With loss of MAFA in type 2 diabetes, \u03b2-cells cannot maintain their mature phenotype and are dedifferentiated. In this review, we first briefly summarize the functional roles of MAFA in \u03b2-cells and then mainly focus on the molecular mechanism of cell fate conversion regulated by MAFA."
+        },
+        {
+            "pmid": "39331358",
+            "title": "Glucagon-Producing Pancreatic Neuroendocrine Tumors (Glucagonomas) are Enriched in Aggressive Neoplasms with ARX and PDX1 Co-expression, DAXX/ATRX Mutations, and ALT (Alternative Lengthening of Telomeres).",
+            "pubdate": "2024 Dec",
+            "abstract": "Glucagonomas are functioning pancreatic neuroendocrine tumors (PanNETs) responsible for glucagonoma syndrome. This study aims to shed light on the clinicopathological and molecular features of these neoplasms. Six patients with glucagonomas were identified. All neoplasms were investigated with immunohistochemistry for neuroendocrine markers (Synaptophysin, Chromogranin-A), ATRX, DAXX, ARX, and PDX1 transcription factors. Fluorescent in situ hybridization (FISH) for assessing alternative lengthening of telomeres (ALT), and next-generation sequencing (NGS) for molecular profiling were performed. All cases were large single masses (mean size of 8.2\u00a0cm), with necrolytic migratory erythema as the most common symptom (6/6 cases, 100%). All neoplasms were well-differentiated G1 tumors, except one case that was G2. The tumors consistently showed classic/conventional histomorphology, with solid-trabecular and nested architecture. Lymphatic and vascular invasion (6/6, 100%), perineural infiltration (4/6, 66.6%), and nodal metastasis (4/6, 66.6%) were frequently observed. Transcription factors expression showed strong ARX expression in all tumors, and PDX1 expression in 5/6 cases (83.3%), indicating co-occurring alpha- and beta-cell differentiation. NGS showed recurrent somatic MEN1 and ATRX/DAXX biallelic inactivation. Cases with ATRX or DAXX mutations also showed matched loss of ATRX or DAXX protein expression and ALT. One case harbored somatic MUTYH inactivation and showed a high tumor mutational burden (TMB, 41.0 mut/Mb). During follow-up, one patient died of the disease, and four patients developed distant metastasis. Pancreatic glucagonomas are distinct PanNETs with specific clinicopathological and molecular features, including histological aspects of biological aggressiveness, co-occurring alpha- and beta-cell differentiation, MEN1 and DAXX/ATRX mutations enrichment, and the possible presence of high-TMB as an actionable marker."
+        },
+        {
+            "pmid": "37777506",
+            "title": "STAT5 promotes PD-L1 expression by facilitating histone lactylation to drive immunosuppression in acute myeloid leukemia.",
+            "pubdate": "2023 Sep 30",
+            "abstract": "Immunotherapy is a revolutionized therapeutic strategy for tumor treatment attributing to the rapid development of genomics and immunology, and immune checkpoint inhibitors have successfully achieved responses in numbers of tumor types, including hematopoietic malignancy. However, acute myeloid leukemia (AML) is a heterogeneous disease and there is still a lack of systematic demonstration to apply immunotherapy in AML based on PD-1/PD-L1 blockage. Thus, the identification of molecules that drive tumor immunosuppression and stratify patients according to the benefit from immune checkpoint inhibitors is urgently needed. Here, we reported that STAT5 was highly expressed in the AML cohort and activated the promoter of glycolytic genes to promote glycolysis in AML cells. As a result, the increased-lactate accumulation promoted E3BP nuclear translocation and facilitated histone lactylation, ultimately inducing PD-L1 transcription. Immune checkpoint inhibitor could block the interaction of PD-1/PD-L1 and reactive CD8+ T cells in the microenvironment when co-culture with STAT5 constitutively activated AML cells. Clinically, lactate accumulation in bone marrow was positively correlated with STAT5 as well as PD-L1 expression in newly diagnosed AML patients. Therefore, we have illustrated a STAT5-lactate-PD-L1 network in AML progression, which demonstrates that AML patients with STAT5 induced-exuberant glycolysis and lactate accumulation may be benefited from PD-1/PD-L-1-based immunotherapy."
+        },
+        {
+            "pmid": "36196855",
+            "title": "Clinical and genomic delineation of the new proximal 19p13.3 microduplication syndrome.",
+            "pubdate": "2023 Jan",
+            "abstract": "A small but growing body of scientific literature is emerging about clinical findings in patients with 19p13.3 microdeletion or duplication. Recently, a proximal 19p13.3 microduplication syndrome was described, associated with growth delay, microcephaly, psychomotor delay and dysmorphic features. The aim of our study was to better characterize the syndrome associated with duplications in the proximal 19p13.3 region (prox 19p13.3 dup), and to propose a comprehensive analysis of the underlying genomic mechanism. We report the largest cohort of patients with prox 19p13.3 dup through a collaborative study. We collected 24 new patients with terminal or interstitial 19p13.3 duplication characterized by array-based Comparative Genomic Hybridization (aCGH). We performed mapping, phenotype-genotype correlations analysis, critical region delineation and explored three-dimensional chromatin interactions by analyzing Topologically Associating Domains (TADs). We define a new 377\u2009kb critical region (CR 1) in chr19: 3,116,922-3,494,377, GRCh37, different from the previously described critical region (CR 2). The new 377\u2009kb CR 1 includes a TAD boundary and two enhancers whose common target is PIAS4. We hypothesize that duplications of CR 1 are responsible for tridimensional structural abnormalities by TAD disruption and misregulation of genes essentials for the control of head circumference during development, by breaking down the interactions between enhancers and the corresponding targeted gene."
+        }
+    ],
+    "pubmed_pmids": [
+        "28235195",
+        "38307325",
+        "35108512",
+        "39934105",
+        "32712220",
+        "35279781",
+        "17141044",
+        "31867565",
+        "28420858",
+        "28115692",
+        "37175791",
+        "37106062",
+        "39580550",
+        "21824252",
+        "25791577",
+        "40887321",
+        "35623230",
+        "39696686",
+        "33730578",
+        "15671479",
+        "26272056",
+        "37536498",
+        "32698150",
+        "30090444",
+        "18708284",
+        "30359670",
+        "40136201",
+        "38243869",
+        "29730292",
+        "35787695",
+        "36589234",
+        "35428659",
+        "38975886",
+        "30185628",
+        "38467382",
+        "38299270",
+        "39147030",
+        "28436541",
+        "40016740",
+        "39003281",
+        "40485586",
+        "27386488",
+        "39002386",
+        "31500828",
+        "36049835",
+        "36779771",
+        "35562869",
+        "39331358",
+        "37777506",
+        "36196855"
+    ],
+    "llm_raw_response": "# Analysis\n\nLet me systematically evaluate the evidence for PDX1 and blood glucose association:\n\n## Evidence Assessment:\n\n### Human Studies (Established/Existing criteria):\n1. **PMID 38299270** - \"What Do We Know about Neonatal Diabetes caused by PDX1 Mutations?\" - Directly addresses PDX1 mutations causing neonatal diabetes with severe hyperglycemia in humans.\n2. **PMID 28436541** - \"PDX1-MODY and dorsal pancreatic agenesis\" - Documents PDX1 variants causing MODY4 (maturity-onset diabetes of the young) in human patients with impaired glucose control.\n3. **PMID 40485586** - \"Neonatal diabetes-associated missense PDX1 variant disrupts chromatin association\" - Reports PDX1 mutations in a pediatric patient causing permanent neonatal diabetes with pancreas hypoplasia.\n4. **PMID 31867565** - m6A mRNA methylation study showing PDX1 pathway involvement in human T2D islets with mechanistic evidence.\n\n### Animal/Mechanistic Studies (Hypothesized level):\nMultiple studies demonstrate PDX1's critical role in glucose homeostasis through:\n- Beta-cell function and identity maintenance\n- Insulin synthesis and secretion regulation\n- Glucose-stimulated insulin secretion\n- Pancreatic development and islet architecture\n\n### Key Observations:\n- Multiple human genetic studies directly link PDX1 mutations to diabetes phenotypes\n- The relationship is causal (mutations cause disease), not merely associative\n- Evidence spans neonatal diabetes, MODY4, and type 2 diabetes contexts\n- Mechanistic studies in humans and animals support the genetic findings\n\n## Verdict Determination:\n\nThe evidence clearly meets **Established** criteria because:\n1. Multiple human studies document PDX1 mutations causing diabetes with hyperglycemia\n2. The causal relationship is well-established through clinical genetics\n3. Neonatal diabetes and MODY4 are recognized monogenic forms of diabetes directly caused by PDX1 variants\n4. The evidence is replicated across multiple independent studies and patient cohorts\n\n<response>\n  <verdict>Established</verdict>\n  <justification>Multiple human genetic studies definitively establish that PDX1 mutations cause diabetes with impaired blood glucose homeostasis. PDX1 variants are documented as causative of neonatal diabetes mellitus and MODY4 (maturity-onset diabetes of the young type 4), both characterized by severe hyperglycemia and glucose intolerance. The relationship is causal rather than merely associative, with specific PDX1 mutations directly leading to pancreatic dysfunction and insulin deficiency in human patients. These findings are replicated across independent clinical cohorts and supported by mechanistic studies demonstrating PDX1's essential role in beta-cell identity, insulin synthesis, and glucose-stimulated insulin secretion.</justification>\n  <pmids>\n    <pmid>38299270</pmid>\n    <pmid>28436541</pmid>\n    <pmid>40485586</pmid>\n    <pmid>31867565</pmid>\n    <pmid>36589234</pmid>\n    <pmid>35279781</pmid>\n    <pmid>37175791</pmid>\n    <pmid>28115692</pmid>\n    <pmid>33730578</pmid>\n    <pmid>35623230</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Established",
+        "justification": "Multiple human genetic studies definitively establish that PDX1 mutations cause diabetes with impaired blood glucose homeostasis. PDX1 variants are documented as causative of neonatal diabetes mellitus and MODY4 (maturity-onset diabetes of the young type 4), both characterized by severe hyperglycemia and glucose intolerance. The relationship is causal rather than merely associative, with specific PDX1 mutations directly leading to pancreatic dysfunction and insulin deficiency in human patients. These findings are replicated across independent clinical cohorts and supported by mechanistic studies demonstrating PDX1's essential role in beta-cell identity, insulin synthesis, and glucose-stimulated insulin secretion.",
+        "pmids": [
+            "38299270",
+            "28436541",
+            "40485586",
+            "31867565",
+            "36589234",
+            "35279781",
+            "37175791",
+            "28115692",
+            "33730578",
+            "35623230"
+        ]
+    },
+    "api_response": {
+        "gene_name": "PDX1",
+        "gene_aliases": [
+            "PROX",
+            "PDX1",
+            "E3BP",
+            "OPDX",
+            "DLDBP"
+        ],
+        "phenotype": "blood glucose",
+        "synonyms": [
+            "plasma glucose",
+            "serum glucose",
+            "blood sugar",
+            "glucose concentration",
+            "glycemia",
+            "glucose level",
+            "blood glucose level",
+            "glucose homeostasis",
+            "fasting glucose",
+            "postprandial glucose"
+        ],
+        "verdict": "Established",
+        "justification": "Multiple human genetic studies definitively establish that PDX1 mutations cause diabetes with impaired blood glucose homeostasis. PDX1 variants are documented as causative of neonatal diabetes mellitus and MODY4 (maturity-onset diabetes of the young type 4), both characterized by severe hyperglycemia and glucose intolerance. The relationship is causal rather than merely associative, with specific PDX1 mutations directly leading to pancreatic dysfunction and insulin deficiency in human patients. These findings are replicated across independent clinical cohorts and supported by mechanistic studies demonstrating PDX1's essential role in beta-cell identity, insulin synthesis, and glucose-stimulated insulin secretion.",
+        "articles_found": 50,
+        "cited_articles": [
+            {
+                "pmid": "38299270",
+                "title": "What Do We Know about Neonatal Diabetes caused by PDX1 Mutations?",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38299270/"
+            },
+            {
+                "pmid": "28436541",
+                "title": "PDX1 -MODY and dorsal pancreatic agenesis: New phenotype of a rare disease.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28436541/"
+            },
+            {
+                "pmid": "40485586",
+                "title": "Neonatal diabetes-associated missense PDX1 variant disrupts chromatin association and protein-protein interaction.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40485586/"
+            },
+            {
+                "pmid": "31867565",
+                "title": "m(6)A mRNA Methylation Regulates Human \u03b2-Cell Biology in Physiological States and in Type 2 Diabetes.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/31867565/"
+            },
+            {
+                "pmid": "36589234",
+                "title": "PDX1 is the cornerstone of pancreatic \u03b2-cell functions and identity.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36589234/"
+            },
+            {
+                "pmid": "35279781",
+                "title": "TAZ promotes PDX1-mediated insulinogenesis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35279781/"
+            },
+            {
+                "pmid": "37175791",
+                "title": "PIMT Controls Insulin Synthesis and Secretion through PDX1.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37175791/"
+            },
+            {
+                "pmid": "28115692",
+                "title": "ATF5 regulates \u03b2-cell survival during stress.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28115692/"
+            },
+            {
+                "pmid": "33730578",
+                "title": "Amino acids-Rab1A-mTORC1 signaling controls whole-body glucose homeostasis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/33730578/"
+            },
+            {
+                "pmid": "35623230",
+                "title": "Amino acids control blood glucose levels through mTOR signaling.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35623230/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "41044249",
+                "title": "A genetic map of human metabolism across the allele frequency spectrum.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37679419",
+                "title": "GWAS of random glucose in 476,326 individuals provide insights into diabetes pathophysiology, complications and treatment stratification.",
+                "abstract": "",
+                "year": "2023 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "33462484",
+                "title": "Genetics of 35 blood and urine biomarkers in the UK Biobank.",
+                "abstract": "",
+                "year": "2021 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39789286",
+                "title": "A scalable variational inference approach for increased mixed-model association power.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36764567",
+                "title": "Metabolomic Investigation of Major Depressive Disorder Identifies a Potentially Causal Association With Polyunsaturated Fatty Acids.",
+                "abstract": "",
+                "year": "2023 Oct 15",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38584764",
+                "title": "Comprehensive Sex-Stratified Genetic Analysis of 28 Blood Biomarkers and Depression Reveals a Significant Association between Depression and Low Levels of Total Protein in Females.",
+                "abstract": "",
+                "year": "2024 Jan-Dec",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.026043,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000944,
+                "output_cost": 0.0019249999999999998,
+                "total_cost": 0.002869
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.018045,
+                "output_cost": 0.004095,
+                "total_cost": 0.02214
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000909,
+                "output_cost": 0.000125,
+                "total_cost": 0.001034
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000139515",
+            "traits_count": 79,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_PDX1_blood_glucose.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0024547",
+                    "name": "pancreatic agenesis 1",
+                    "score": 0.7232596725319465,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011667",
+                    "name": "maturity-onset diabetes of the young type 4",
+                    "score": 0.7112732025768571,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_552",
+                    "name": "MODY",
+                    "score": 0.706360874013642,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_2805",
+                    "name": "Partial pancreatic agenesis",
+                    "score": 0.6411852710510698,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.5630684820479774,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0100164",
+                    "name": "permanent neonatal diabetes mellitus",
+                    "score": 0.4992029307667471,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004468",
+                    "name": "glucose measurement",
+                    "score": 0.4969649670247778,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_VT0000188",
+                    "name": "blood glucose amount",
+                    "score": 0.48851966458741203,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.4863242856776045,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004532",
+                    "name": "serum gamma-glutamyl transferase measurement",
+                    "score": 0.4789942350953518,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018911",
+                    "name": "maturity-onset diabetes of the young",
+                    "score": 0.47565551212419405,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.4684062780159033,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004344",
+                    "name": "birth weight",
+                    "score": 0.42069846256864796,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002618",
+                    "name": "pancreatic carcinoma",
+                    "score": 0.4122712697995305,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.4111802656137763,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004736",
+                    "name": "aspartate aminotransferase measurement",
+                    "score": 0.39708276208857185,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050062",
+                    "name": "serum alanine aminotransferase amount",
+                    "score": 0.38505032488208135,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004273",
+                    "name": "scoliosis",
+                    "score": 0.3801025456577196,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004533",
+                    "name": "alkaline phosphatase measurement",
+                    "score": 0.365930752143313,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0802260",
+                    "name": "alanine aminotransferase 1 measurement",
+                    "score": 0.3470046307581385,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.327681432799936,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004607",
+                    "name": "duodenal ulcer",
+                    "score": 0.3076407911553209,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004247",
+                    "name": "peptic ulcer disease",
+                    "score": 0.3076407911553209,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.30404604166966587,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007629",
+                    "name": "hemoglobin A1 measurement",
+                    "score": 0.2911701263734575,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.28270146624681447,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000941",
+                    "name": "frozen shoulder",
+                    "score": 0.276933103247365,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001880",
+                    "name": "Increased total eosinophil count",
+                    "score": 0.2685768554541184,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010934",
+                    "name": "aspartate aminotransferase to alanine aminotransferase ratio",
+                    "score": 0.2545418793438817,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001511",
+                    "name": "monogenic diabetes",
+                    "score": 0.2290080605641155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002594",
+                    "name": "Pancreatic hypoplasia",
+                    "score": 0.21037297305557445,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016391",
+                    "name": "neonatal diabetes mellitus",
+                    "score": 0.12667281820434978,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005147",
+                    "name": "type 1 diabetes mellitus",
+                    "score": 0.12379160028186297,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011668",
+                    "name": "maturity-onset diabetes of the young type 6",
+                    "score": 0.10094699017804408,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007453",
+                    "name": "maturity-onset diabetes of the young type 2",
+                    "score": 0.10057741032335939,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.1001530126797948,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000400",
+                    "name": "diabetes mellitus",
+                    "score": 0.09779577899471552,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012480",
+                    "name": "diabetes mellitus, transient neonatal, 2",
+                    "score": 0.09565855911018288,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009749",
+                    "name": "age at first sexual intercourse measurement",
+                    "score": 0.08813852232436448,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010894",
+                    "name": "maturity-onset diabetes of the young type 3",
+                    "score": 0.08688272880595324,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004799",
+                    "name": "cholelithiasis",
+                    "score": 0.0867441567009578,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011153",
+                    "name": "hyperinsulinemic hypoglycemia, familial, 2",
+                    "score": 0.0839086294864671,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0002496",
+                    "name": "actinic keratosis",
+                    "score": 0.08063197563437756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001643",
+                    "name": "Patent ductus arteriosus",
+                    "score": 0.08054441998231228,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012396",
+                    "name": "exercise-induced hyperinsulinism",
+                    "score": 0.08007554206390398,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004593",
+                    "name": "gestational diabetes",
+                    "score": 0.07784891242532899,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013240",
+                    "name": "maturity-onset diabetes of the young type 10",
+                    "score": 0.07652278674948096,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000342",
+                    "name": "chronic pancreatitis",
+                    "score": 0.07651912539320228,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.07496262345393424,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018582",
+                    "name": "GCGR-related hyperglucagonemia",
+                    "score": 0.07359674633745646,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014406",
+                    "name": "pancreatic agenesis 2",
+                    "score": 0.0730888107109924,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000906",
+                    "name": "dry eye syndrome",
+                    "score": 0.07271838014771079,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000897",
+                    "name": "diabetic ketoacidosis",
+                    "score": 0.0718413332913009,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009734",
+                    "name": "hyperinsulinemic hypoglycemia, familial, 1",
+                    "score": 0.07148848375514456,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0008185",
+                    "name": "hereditary chronic pancreatitis",
+                    "score": 0.06981313164660881,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000549",
+                    "name": "insulinoma",
+                    "score": 0.06902737398679173,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007834",
+                    "name": "islet cell adenomatosis",
+                    "score": 0.06842928675940681,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011236",
+                    "name": "hyperinsulinism due to glucokinase deficiency",
+                    "score": 0.06767786336803851,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011717",
+                    "name": "hyperinsulinism-hyperammonemia syndrome",
+                    "score": 0.06629775774246073,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000280",
+                    "name": "Barrett's esophagus",
+                    "score": 0.06602523571728049,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001901",
+                    "name": "neuroendocrine neoplasm",
+                    "score": 0.0655442288904184,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_293864",
+                    "name": "Hypoplastic pancreas-intestinal atresia-hypoplastic gallbladder syndrome",
+                    "score": 0.0648696332390912,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017400",
+                    "name": "hypoplastic pancreas-intestinal atresia-hypoplastic gallbalder syndrome",
+                    "score": 0.06215934214875767,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007669",
+                    "name": "renal cysts and diabetes syndrome",
+                    "score": 0.06202501835057252,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000178",
+                    "name": "gastric carcinoma",
+                    "score": 0.06165012886530884,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005922",
+                    "name": "esophageal squamous cell carcinoma",
+                    "score": 0.06116546595031816,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000191",
+                    "name": "MALT lymphoma",
+                    "score": 0.06103241720263164,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008183",
+                    "name": "annular pancreas",
+                    "score": 0.06025276319828872,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012192",
+                    "name": "permanent neonatal diabetes mellitus-pancreatic and cerebellar agenesis syndrome",
+                    "score": 0.06002526076808047,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_65288",
+                    "name": "Permanent neonatal diabetes mellitus - pancreatic and cerebellar agenesis",
+                    "score": 0.06002526076808047,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009635",
+                    "name": "microvillus inclusion disease",
+                    "score": 0.05516805752788678,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019334",
+                    "name": "autosomal recessive hyperinsulinism due to Kir6.2 deficiency",
+                    "score": 0.054796937757140875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017574",
+                    "name": "chronic intestinal pseudoobstruction",
+                    "score": 0.053189932686222276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_79084",
+                    "name": "Familial partial lipodystrophy, K\u00f6bberling type",
+                    "score": 0.05281990317604771,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012072",
+                    "name": "familial partial lipodystrophy, Kobberling type",
+                    "score": 0.05281990317604771,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_411",
+                    "name": "Hyperlipoproteinemia type 1",
+                    "score": 0.0526725208896637,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001036",
+                    "name": "Meckel's diverticulum",
+                    "score": 0.05233989902044747,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_332",
+                    "name": "Congenital intrinsic factor deficiency",
+                    "score": 0.051977710762856455,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009126",
+                    "name": "duodenal atresia",
+                    "score": 0.051440793362856174,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "41044249",
+                    "title": "A genetic map of human metabolism across the allele frequency spectrum.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37679419",
+                    "title": "GWAS of random glucose in 476,326 individuals provide insights into diabetes pathophysiology, complications and treatment stratification.",
+                    "abstract": "",
+                    "year": "2023 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "33462484",
+                    "title": "Genetics of 35 blood and urine biomarkers in the UK Biobank.",
+                    "abstract": "",
+                    "year": "2021 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39789286",
+                    "title": "A scalable variational inference approach for increased mixed-model association power.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36764567",
+                    "title": "Metabolomic Investigation of Major Depressive Disorder Identifies a Potentially Causal Association With Polyunsaturated Fatty Acids.",
+                    "abstract": "",
+                    "year": "2023 Oct 15",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38584764",
+                    "title": "Comprehensive Sex-Stratified Genetic Analysis of 28 Blood Biomarkers and Depression Reveals a Significant Association between Depression and Low Levels of Total Protein in Females.",
+                    "abstract": "",
+                    "year": "2024 Jan-Dec",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "blood glucose amount\nglucose measurement\nHbA1c measurement\nhemoglobin A1 measurement",
+                "input_tokens": 909,
+                "output_tokens": 25
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.4969649670247778,
+        "raw_response": "# Analysis\n\nLet me systematically evaluate the evidence for PDX1 and blood glucose association:\n\n## Evidence Assessment:\n\n### Human Studies (Established/Existing criteria):\n1. **PMID 38299270** - \"What Do We Know about Neonatal Diabetes caused by PDX1 Mutations?\" - Directly addresses PDX1 mutations causing neonatal diabetes with severe hyperglycemia in humans.\n2. **PMID 28436541** - \"PDX1-MODY and dorsal pancreatic agenesis\" - Documents PDX1 variants causing MODY4 (maturity-onset diabetes of the young) in human patients with impaired glucose control.\n3. **PMID 40485586** - \"Neonatal diabetes-associated missense PDX1 variant disrupts chromatin association\" - Reports PDX1 mutations in a pediatric patient causing permanent neonatal diabetes with pancreas hypoplasia.\n4. **PMID 31867565** - m6A mRNA methylation study showing PDX1 pathway involvement in human T2D islets with mechanistic evidence.\n\n### Animal/Mechanistic Studies (Hypothesized level):\nMultiple studies demonstrate PDX1's critical role in glucose homeostasis through:\n- Beta-cell function and identity maintenance\n- Insulin synthesis and secretion regulation\n- Glucose-stimulated insulin secretion\n- Pancreatic development and islet architecture\n\n### Key Observations:\n- Multiple human genetic studies directly link PDX1 mutations to diabetes phenotypes\n- The relationship is causal (mutations cause disease), not merely associative\n- Evidence spans neonatal diabetes, MODY4, and type 2 diabetes contexts\n- Mechanistic studies in humans and animals support the genetic findings\n\n## Verdict Determination:\n\nThe evidence clearly meets **Established** criteria because:\n1. Multiple human studies document PDX1 mutations causing diabetes with hyperglycemia\n2. The causal relationship is well-established through clinical genetics\n3. Neonatal diabetes and MODY4 are recognized monogenic forms of diabetes directly caused by PDX1 variants\n4. The evidence is replicated across multiple independent studies and patient cohorts\n\n<response>\n  <verdict>Established</verdict>\n  <justification>Multiple human genetic studies definitively establish that PDX1 mutations cause diabetes with impaired blood glucose homeostasis. PDX1 variants are documented as causative of neonatal diabetes mellitus and MODY4 (maturity-onset diabetes of the young type 4), both characterized by severe hyperglycemia and glucose intolerance. The relationship is causal rather than merely associative, with specific PDX1 mutations directly leading to pancreatic dysfunction and insulin deficiency in human patients. These findings are replicated across independent clinical cohorts and supported by mechanistic studies demonstrating PDX1's essential role in beta-cell identity, insulin synthesis, and glucose-stimulated insulin secretion.</justification>\n  <pmids>\n    <pmid>38299270</pmid>\n    <pmid>28436541</pmid>\n    <pmid>40485586</pmid>\n    <pmid>31867565</pmid>\n    <pmid>36589234</pmid>\n    <pmid>35279781</pmid>\n    <pmid>37175791</pmid>\n    <pmid>28115692</pmid>\n    <pmid>33730578</pmid>\n    <pmid>35623230</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "28235195",
+            "38307325",
+            "35108512",
+            "39934105",
+            "32712220",
+            "35279781",
+            "17141044",
+            "31867565",
+            "28420858",
+            "28115692",
+            "37175791",
+            "37106062",
+            "39580550",
+            "21824252",
+            "25791577",
+            "40887321",
+            "35623230",
+            "39696686",
+            "33730578",
+            "15671479",
+            "26272056",
+            "37536498",
+            "32698150",
+            "30090444",
+            "18708284",
+            "30359670",
+            "40136201",
+            "38243869",
+            "29730292",
+            "35787695",
+            "36589234",
+            "35428659",
+            "38975886",
+            "30185628",
+            "38467382",
+            "38299270",
+            "39147030",
+            "28436541",
+            "40016740",
+            "39003281",
+            "40485586",
+            "27386488",
+            "39002386",
+            "31500828",
+            "36049835",
+            "36779771",
+            "35562869",
+            "39331358",
+            "37777506",
+            "36196855"
+        ]
+    }
+}

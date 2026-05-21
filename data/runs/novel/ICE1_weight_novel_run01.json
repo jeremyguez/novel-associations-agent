@@ -1,0 +1,852 @@
+{
+    "gene_name": "ICE1",
+    "phenotype": "weight",
+    "synonyms": [
+        "body weight",
+        "body mass",
+        "BW",
+        "body weight measurement",
+        "corporal weight",
+        "total body weight"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "39604637",
+            "title": "ZmICE1a regulates the defence-storage trade-off in maize endosperm.",
+            "pubdate": "2024 Dec",
+            "abstract": "The endosperm of cereal grains feeds the entire world as a major food supply; however, little is known about its defence response during endosperm development. The Inducer of CBF Expression 1 (ICE1) is a well-known regulator of cold tolerance in plants. ICE1 has a monocot-specific homologue that is preferentially expressed in cereal endosperms but with an unclear regulatory function. Here we characterized the function of monocot-specific ZmICE1a, which is expressed in the entire endosperm, with a predominant expression in its peripheral regions, including the aleurone layer, subaleurone layer and basal endosperm transfer layer in maize (Zea mays). Loss of function of ZmICE1a reduced starch content and kernel weight. RNA sequencing and CUT&Tag-seq analyses revealed that ZmICE1a positively regulates genes in starch synthesis while negatively regulating genes in aleurone layer-specific defence and the synthesis of indole-3-acetic acid and jasmonic acid (JA). Exogenous indole-3-acetic acid and JA both induce the expression of numerous defence genes, which show distinct spatial-specific expression in the basal endosperm transfer layer and subaleurone layer, respectively. Moreover, we dissected a JA-ZmJAZ9-ZmICE1a-MPI signalling axis involved in JA-mediated defence regulation. Overall, our study revealed ZmICE1a as a key regulator of endosperm defence response and a coordinator of the defence-storage trade-off in endosperm development."
+        },
+        {
+            "pmid": "36605954",
+            "title": "Cloning of TaeRF1 gene from Caucasian clover and its functional analysis responding to low-temperature stress.",
+            "pubdate": "2022",
+            "abstract": "Low temperature (LT) is an important threat to the normal growth of plants. In this study, based on the full-length transcriptome sequencing results, the cold resistance genes were cloned from Caucasian clover with strong cold resistance. We cloned the CDS of TaeRF1, which is 1311 bp in length and encodes 436 amino acids. The molecular weight of the protein is 48.97 kDa, which had no transmembrane structure, and its isoelectric point (pI) was 5.42. We predicted the structure of TaeRF1 and found 29 phosphorylation sites. Subcellular localization showed that TaeRF1 was localized and expressed in cell membrane and chloroplasts. The TaeRF1 gene was induced by stress due to cold, salt, alkali and drought and its expression level was higher in roots and it was more sensitive to LT. Analysis of transgenic A. thaliana plants before and after LT treatment showed that the TaeRF1 gene enhanced the removal of excess H2O2, and increased the activity of antioxidant enzymes, thus improving the plant's ability to resist stress. Additionally, the OE lines showed increased cold tolerance by upregulating the transcription level of cold-responsive genes (CBF1, CBF2, COR15B, COR47, ICE1, and RD29A). This study demonstrates that TaeRF1 is actively involved in the responses of plants to LT stress. We also provide a theoretical basis for breeding and a potential mechanism underlying the responses of Caucasian clover to abiotic stress."
+        },
+        {
+            "pmid": "27264882",
+            "title": "Pre-cooling with intermittent ice ingestion lowers the core temperature in a hot environment as compared with the ingestion of a single bolus.",
+            "pubdate": "2016 Jul",
+            "abstract": "The timing in which ice is ingested may be important for optimizing its success. However, the effects of differences in the timing of ice ingestion has not been studied in resting participants. Therefore, the purpose of this study was to investigate the effects of differences in the timing of ice ingestion on rectal temperature (Tre) and rating of perceptual sensation in a hot environment. Seven males ingested 1.25gkg(-1) of crushed ice (ICE1.25: 0.5\u00b0C) or cold water (CON: 4\u00b0C) every 5min for 30min, or were given 7.5gkgBM(-1) of crushed ice (ICE7.5) to consume for 30min in a hot environment (35\u00b0C, 30% relative humidity). The participants then remained at rest for 1h. As physiological indices, Tre, body mass and urine specific gravity were measured. Rating of thermal sensation was measured at 5-min intervals throughout the experiment. ICE1.25 continued to decrease Tre until approximately 50min, and resulted in a greater reduction in Tre (-0.56\u00b10.20\u00b0C) than ICE7.5 (-0.41\u00b10.14\u00b0C). Tre was reduced from 40 to 75min by ICE1.25, which is a significant reduction in comparison to ICE7.5 (p<.05). Mean RTS with ICE1.25 at 50-65min was significantly lower than that with ICE7.5 (p<.05). These results suggest that pre-cooling with intermittent ice ingestion is a more effective strategy both for lowering the Tre and for the rating of thermal sensation."
+        },
+        {
+            "pmid": "20660063",
+            "title": "Interleukin-1beta may mediate insulin resistance in liver-derived cells in response to adipocyte inflammation.",
+            "pubdate": "2010 Sep",
+            "abstract": "Central obesity is frequently associated with adipose tissue inflammation and hepatic insulin resistance. To identify potential individual mediators in this process, we used in vitro systems and assessed if insulin resistance in liver cells could be induced by secreted products from adipocytes preexposed to an inflammatory stimulus. Conditioned medium from 3T3-L1 adipocytes pretreated without (CM) or with TNFalpha (CM-TNFalpha) was used to treat Fao hepatoma cells. ELISAs were used to assess the concentration of several inflammatory mediators in CM-TNFalpha. CM-TNFalpha-treated Fao cells exhibited about 45% diminution in insulin-stimulated phosphorylation of insulin receptor, insulin receptor substrate proteins, protein kinase B, and glycogen synthase kinase-3 as compared with CM-treated cells, without changes in the total abundance of these protein. Insulin increased glycogenesis by 2-fold in CM-treated Fao cells but not in cells exposed to CM-TNFalpha. Expression of IL-1beta mRNA was elevated 3-fold in TNFalpha-treated adipocytes, and CM-TNFalpha had 10-fold higher concentrations of IL-1beta but not TNFalpha or IL-1alpha. IL-1beta directly induced insulin resistance in Fao, HepG2, and in primary rat hepatocytes. Moreover, when TNFalpha-induced secretion/production of IL-1beta from adipocytes was inhibited by the IL-1 converting enzyme (ICE-1) inhibitor II (Ac-YVAD-CMK), insulin resistance was prevented. Furthermore, liver-derived cells treated with IL-1 receptor antagonist were protected against insulin resistance induced by CM-TNFalpha. Finally, IL-1beta secretion from human omental fat explants correlated with body mass index (R(2) = 0.639, P < 0.01), and the resulting CM induced insulin resistance in HepG2 cells, inhibitable by IL-1 receptor antagonist. Our results suggest that adipocyte-derived IL-1beta may constitute a mediator in the perturbed cross talk between adipocytes and liver cells in response to adipose tissue inflammation."
+        },
+        {
+            "pmid": "30005407",
+            "title": "Role of carbon ion beams irradiation in mitigating cold stress in Arabidopsis thaliana.",
+            "pubdate": "2018 Oct 30",
+            "abstract": "Carbon ion beams irradiation as an important type of ionizing radiation is one of the major approaches used to create mutants in plants. This study investigated the role of carbon ion beams irradiation in mitigating cold stress in Arabidopsis thaliana seedlings. The results showed that 50-Gy carbon ion beam irradiation appeared stimulatory effects on root length and fresh weight in Arabidopsis seedlings under cold stress. In comparison with control, the content of hydrogen peroxide, the production rate of superoxide anion radical, hydroxyl radical generation activity, and malondialdehyde content were obviously decreased in 50-Gy carbon ion beam irradiated seedlings in response to cold stress. Moreover, irradiated 50-Gy carbon ion beam in Arabidopsis seedlings were significantly triggered the efficiency of antioxidant under cold stress. Furthermore, we investigated the expression of cold-related genes in irradiated and non-irradiated samples. Carbon ion beams irradiation up-regulated the expression levels of C-REPEAT BINDING FACTORS (CBFs), INDUCER OF CBF EXPRESSION 1 (ICE1), ICE2, CALMODULIN-BINDING TRANSCRIPTION ACTIVATOR 3 (CAMTA3) and cold-regulated COR genes, in response to cold stress. This study suggests that low-dose carbon ion beams irradiation can modulate the physiological responses and up-regulate cold signaling genes in mitigating cold stress in the growth of Arabidopsis seedlings."
+        },
+        {
+            "pmid": "38536743",
+            "title": "INDUCER OF CBF EXPRESSION 1 promotes cold-enhanced immunity by directly activating salicylic acid signaling.",
+            "pubdate": "2024 Jul 2",
+            "abstract": "Cold stress affects plant immune responses, and this process may involve the salicylic acid (SA) signaling pathway. However, the underlying mechanism by which low-temperature signals coordinate with SA signaling to regulate plant immunity remains unclear. Here, we found that low temperatures enhanced the disease resistance of Arabidopsis thaliana against Pseudomonas syringae pv. tomato DC3000. This process required INDUCER OF CBF EXPRESSION 1 (ICE1), the core transcription factor in cold-signal cascades. ICE1 physically interacted with NONEXPRESSER OF PATHOGENESIS-RELATED GENES 1 (NPR1), the master regulator of the SA signaling pathway. Enrichment of ICE1 on the PATHOGENESIS-RELATED GENE 1 (PR1) promoter and its ability to transcriptionally activate PR1 were enhanced by NPR1. Further analyses revealed that cold stress signals cooperate with SA signals to facilitate plant immunity against pathogen attack in an ICE1-dependent manner. Cold treatment promoted interactions of NPR1 and TGACG-BINDING FACTOR 3 (TGA3) with ICE1 and increased the ability of the ICE1-TGA3 complex to transcriptionally activate PR1. Together, our results characterize a critical role of ICE1 as an indispensable regulatory node linking low-temperature-activated and SA-regulated immunity. Understanding this crucial role of ICE1 in coordinating multiple signals associated with immunity broadens our understanding of plant-pathogen interactions."
+        },
+        {
+            "pmid": "37565524",
+            "title": "CALMODULIN6 negatively regulates cold tolerance by attenuating ICE1-dependent stress responses in tomato.",
+            "pubdate": "2023 Oct 26",
+            "abstract": "Chilling temperatures induce an increase in cytoplasmic calcium (Ca2+) ions to transmit cold signals, but the precise role of Calmodulins (CaMs), a type of Ca2+ sensor, in plant tolerance to cold stress remains elusive. In this study, we characterized a tomato (Solanum lycopersicum) CaM gene, CALMODULIN6 (CaM6), which responds to cold stimulus. Overexpressing CaM6 increased tomato sensitivity to cold stress whereas silencing CaM6 resulted in a cold-insensitive phenotype. We showed that CaM6 interacts with Inducer of CBF expression 1 (ICE1) in a Ca2+-independent process and ICE1 contributes to cold tolerance in tomato plants. By integrating RNA-sequencing (RNA-seq) and chromatin immunoprecipitation-sequencing (ChIP-seq) assays, we revealed that ICE1 directly altered the expression of 76 downstream cold-responsive (COR) genes that potentially confer cold tolerance to tomato plants. Moreover, the physical interaction of CaM6 with ICE1 attenuated ICE1 transcriptional activity during cold stress. These findings reveal that CaM6 attenuates the cold tolerance of tomato plants by suppressing ICE1-dependent COR gene expression. We propose a CaM6/ICE1 module in which ICE1 is epistatic to CaM6 under cold stress. Our study sheds light on the mechanism of plant response to cold stress and reveals CaM6 is involved in the regulation of ICE1."
+        },
+        {
+            "pmid": "29528287",
+            "title": "ICE1 promotes the link between splicing and nonsense-mediated mRNA decay.",
+            "pubdate": "2018 Mar 12",
+            "abstract": "The nonsense-mediated mRNA decay (NMD) pathway detects aberrant transcripts containing premature termination codons (PTCs) and regulates expression of 5-10% of non-aberrant human mRNAs. To date, most proteins involved in NMD have been identified by genetic screens in model organisms; however, the increased complexity of gene expression regulation in human cells suggests that additional proteins may participate in the human NMD pathway. To identify proteins required for NMD, we performed a genome-wide RNAi screen against >21,000 genes. Canonical members of the NMD pathway were highly enriched as top hits in the siRNA screen, along with numerous candidate NMD factors, including the conserved ICE1/KIAA0947 protein. RNAseq studies reveal that depletion of ICE1 globally enhances accumulation and stability of NMD-target mRNAs. Further, our data suggest that ICE1 uses a putative MIF4G domain to interact with exon junction complex (EJC) proteins and promotes the association of the NMD protein UPF3B with the EJC."
+        },
+        {
+            "pmid": "30570804",
+            "title": "ICE1 and ZOU determine the depth of primary seed dormancy in Arabidopsis independently of their role in endosperm development.",
+            "pubdate": "2019 Apr",
+            "abstract": "Seed dormancy is a widespread and key adaptive trait that is essential for the establishment of soil seed banks and prevention of pre-harvest sprouting. Herein we demonstrate that the endosperm-expressed transcription factors ZHOUPI (ZOU) and INDUCER OF CBF EXPRESSION1 (ICE1) play a role in determining the depth of primary dormancy in Arabidopsis. We show that ice1 or zou increases seed dormancy and the double mutant has an additive phenotype. This increased dormancy is associated with increased ABA levels, and can be separated genetically from any role in endosperm maturation because loss of ABA biosynthesis or DELAY OF GERMINATION 1 reverses the dormancy phenotype without affecting the aberrant seed morphology. Consistent with these results, ice1 endosperms had an increased capacity for preventing embryo greening, a phenotype previously associated with an increase in endospermic ABA levels. Although ice1 changes the expression of many genes, including some in ABA biosynthesis, catabolism and/or signalling, only ABA INSENSITIVE 3 is significantly misregulated in ice1 mutants. We also demonstrate that ICE1 binds to and inhibits expression of ABA INSENSITIVE 3. Our data demonstrate that Arabidopsis ICE1 and ZOU determine the depth of primary dormancy during maturation independently of their effect on endosperm development."
+        },
+        {
+            "pmid": "40320726",
+            "title": "Inducer of CBF Expression1 (ICE1) Interacts With WRKY46 to Modulate\u00a0Salicylic Acid-Induced Leaf Senescence in Arabidopsis.",
+            "pubdate": "2025 Aug",
+            "abstract": "Leaf senescence is triggered by various endogenous signals and exogenous cues. The plant hormone salicylic acid (SA) is a key signaling molecule that induces leaf senescence, but the underlying mechanism has not been fully clarified. Here, we found that INDUCER OF CBF EXPRESSION1 (ICE1) negatively regulates SA-induced leaf senescence in Arabidopsis. Upon treatment with SA, the ice1-2 mutant displayed an accelerated-leaf senescence phenotype compared with that of the wild type (Col-0), including severe leaf yellowing, lower chlorophyll content, and higher expression levels of senescence-associated genes, whereas ICE1-overexpressing plants exhibited delayed leaf senescence. ICE1 interacts with WRKY46, a positive regulator of SA-induced leaf senescence, to suppress its ability to activate WRKY6 expression. Phenotypic assays indicated that the accelerated-leaf senescence of ice1-2 was largely recovered by wrky46, indicating that ICE1 functions genetically upstream of WRKY46 during SA-induced leaf senescence. Further analyses suggested that the accelerated-leaf senescence phenotype of ice1-2 is dependent on WRKY6. Collectively, our results demonstrate the negative regulatory role of ICE1 in SA-induced leaf senescence. Given the importance of SA in leaf senescence, the discovery of the role of ICE1 reveals new details of how the onset of senescence is regulated."
+        },
+        {
+            "pmid": "39568458",
+            "title": "Understanding cold stress response mechanisms in plants: an overview.",
+            "pubdate": "2024",
+            "abstract": "Low-temperature stress significantly impacts plant growth, development, yield, and geographical distribution. However, during the long-term process of evolution, plants have evolved complicated mechanisms to resist low-temperature stress. The cold tolerance trait is regulated by multiple pathways, such as the Ca2+ signaling cascade, mitogen-activated protein kinase (MAPK) cascade, inducer of CBF expression 1 (ICE1)-C-repeat binding factor (CBF)-cold-reulated gene (COR) transcriptional cascade, reactive oxygen species (ROS) homeostasis regulation, and plant hormone signaling. However, the specific responses of these pathways to cold stress and their interactions are not fully understood. This review summarizes the response mechanisms of plants to cold stress from four aspects, including cold signal perception and transduction, ICE1-CBF-COR transcription cascade regulation, ROS homeostasis regulation and plant hormone signal regulation. It also elucidates the mechanism of cold stress perception and Ca2+ signal transduction in plants, and proposes the important roles of transcription factors (TFs), post-translational modifications (PTMs), light signals, circadian clock factors, and interaction proteins in the ICE1-CBF-COR transcription cascade. Additionally, we analyze the importance of ROS homeostasis and plant hormone signaling pathways in plant cold stress response, and explore the cross interconnections among the ICE1-CBF-COR cascade, ROS homeostasis, and plant hormone signaling. This comprehensive review enhances our understanding of the mechanism of plant cold tolerance and provides a molecular basis for genetic strategies to improve plant cold tolerance."
+        },
+        {
+            "pmid": "32034036",
+            "title": "DREB1A/CBF3 Is Repressed by Transgene-Induced DNA Methylation in the Arabidopsis ice1 -1 Mutant.",
+            "pubdate": "2020 Apr",
+            "abstract": "DREB1/CBFs are key transcription factors involved in plant cold stress adaptation. The expression of DREB1/CBFs triggers a cold-responsive transcriptional cascade, after which many stress tolerance genes are expressed. Thus, elucidating the mechanisms of cold stress-inducible DREB1/CBF expression is important to understand the molecular mechanisms of plant cold stress responses and tolerance. We analyzed the roles of a transcription factor, INDUCER OF CBF EXPRESSION1 (ICE1), that is well known as an important transcriptional activator in the cold-inducible expression of DREB1A/CBF3 in Arabidopsis (Arabidopsis thaliana). ice1-1 is a widely accepted mutant allele known to abolish cold-inducible DREB1A expression, and this evidence has strongly supported ICE1-DREB1A regulation for many years. However, in ice1-1 outcross descendants, we unexpectedly discovered that ice1-1 DREB1A repression was genetically independent of the ice1-1 allele ICE1(R236H). Moreover, neither ICE1 overexpression nor double loss-of-function mutation of ICE1 and its homolog SCRM2 altered DREB1A expression. Instead, a transgene locus harboring a reporter gene in the ice1-1 genome was responsible for altering DREB1A expression. The DREB1A promoter was hypermethylated due to the transgene. We showed that DREB1A repression in ice1-1 results from transgene-induced silencing and not genetic regulation by ICE1. The ICE1(R236H) mutation has also been reported as scrm-D, which confers constitutive stomatal differentiation. The scrm-D phenotype and the expression of a stomatal differentiation marker gene were confirmed to be linked to the ICE1(R236H) mutation. We propose that the current ICE1-DREB1 regulatory model should be revalidated without the previous assumptions."
+        },
+        {
+            "pmid": "26048037",
+            "title": "Identification of ICE1 as a negative regulator of ABA-dependent pathways in seeds and seedlings of Arabidopsis.",
+            "pubdate": "2015 Jul",
+            "abstract": "Inducer of CBF expression\u00a01 (ICE1) mediates the cold stress signal via an abscisic acid (ABA)-independent pathway. A possible role of ICE1 in ABA-dependent pathways was examined in this study. Seedling growth was severely reduced in a T-DNA insertion mutant of ICE1, ice1-2, when grown on 1/2 MS medium lacking sugars, but was restored to wild-type (WT) levels by supplementation with 56\u00a0mM glucose. In addition to this sugar-dependent phenotype, germination and establishment of ice1-2 were more sensitive to high glucose concentrations than in the WT. Hypersensitivity to ABA was also observed in ice1-2, suggesting its sensitivity to glucose might be mediated through the ABA signaling pathway. Glucose and ABA induced much higher expression of two genes related to ABA signal transduction, ABA-INSENSITIVE 3 (ABI3) and ABA-INSENSITIVE 4 (ABI4), in ice1-2 than in the WT during establishment. In summary, in addition to its known roles in regulating cold responses, stomatal development, and endosperm breakdown, ICE1 is a negative regulator of ABA-dependent responses."
+        },
+        {
+            "pmid": "39248548",
+            "title": "MYB Transcription Factor CDC5 Activates CBF3 Expression to Positively Regulate Freezing Tolerance via Cooperating With ICE1 and Histone Modification in Arabidopsis.",
+            "pubdate": "2025 Jan",
+            "abstract": "The freezing temperature greatly limits the growth, development and productivity of plants. The C-repeat/DRE binding factor (CBF) plays a major role in cold acclimation, enabling plants to increase their freezing tolerance. Notably, the INDUCER OF CBF EXPRESSION1 (ICE1) protein has garnered attention for its pivotal role in bolstering plants' resilience against freezing through transcriptional upregulation of DREB1A/CBF3. However, the research on the interaction between ICE1 and other transcription factors and its function in regulating cold stress tolerance is largely inadequate. In this study, we found that a R2R3 MYB transcription factor CDC5 interacts with ICE1 and regulates the expression of CBF3 by recruiting RNA polymerase II, overexpression of ICE1 can complements the freezing deficient phenotype of cdc5 mutant. CDC5 increases the expression of CBF3 in response to freezing. Furthermore, CDC5 influences the expression of CBF3 by altering the chromatin status through H3K4me3 and H3K27me3 modifications. Our work identified a novel component that regulates CBF3 transcription in both ICE1-dependent and ICE1-independent manner, improving the understanding of the freezing signal transduction in plants."
+        },
+        {
+            "pmid": "38140417",
+            "title": "Comparative Physiology and Transcriptome Analysis Provides Insights into the Regulatory Mechanism of Albinotic Bambusa oldhamii.",
+            "pubdate": "2023 Dec 6",
+            "abstract": "Albinism is a unique problem encountered in tissue culture experiments, but the underlying mechanism remains unclear in most bamboo species. In this study, we identified the putative regulatory genes in an albino mutant of Bambusa oldhamii using comparative physiology and transcriptome analysis. The degeneration of chloroplasts, low chlorophyll (Chl) content and reduced photosynthetic capacity were observed in albinotic B. oldhamii compared to normal lines. A total of 6191 unigenes were identified that were clearly differentially expressed between albino and normal lines by transcriptome sequencing. Most genes related to chloroplast development (such as Psa, Psb) and pigment biosynthesis (such as LHC, GUN4, ZEP) were downregulated significantly in albinotic lines, which might be responsible for the albino phenotype. Moreover, some transcription factors (TFs) such as PIF and GLK1 were identified to be involved in chloroplast development and Chl synthesis, indicating the involvement of putative regulatory pathways PIF-LHC and GLK1-LHC/Psa/Psb in albinotic B. oldhamii. Finally, the downregulation of some stress responsive TFs (like ICE1 and EREB1) suggested a reduction in stress resistance of albinotic B. oldhamii. The above findings provided new insights into the molecular mechanism of albinism in bamboo."
+        },
+        {
+            "pmid": "32963085",
+            "title": "Network Analysis Prioritizes DEWAX and ICE1 as the Candidate Genes for Major eQTL Hotspots in Seed Germination of Arabidopsis thaliana.",
+            "pubdate": "2020 Nov 5",
+            "abstract": "Seed germination is characterized by a constant change of gene expression across different time points. These changes are related to specific processes, which eventually determine the onset of seed germination. To get a better understanding on the regulation of gene expression during seed germination, we performed a quantitative trait locus mapping of gene expression (eQTL) at four important seed germination stages (primary dormant, after-ripened, six-hour after imbibition, and radicle protrusion stage) using Arabidopsis thaliana Bay x Sha recombinant inbred lines (RILs). The mapping displayed the distinctness of the eQTL landscape for each stage. We found several eQTL hotspots across stages associated with the regulation of expression of a large number of genes. Interestingly, an eQTL hotspot on chromosome five collocates with hotspots for phenotypic and metabolic QTL in the same population. Finally, we constructed a gene co-expression network to prioritize the regulatory genes for two major eQTL hotspots. The network analysis prioritizes transcription factors DEWAX and ICE1 as the most likely regulatory genes for the hotspot. Together, we have revealed that the genetic regulation of gene expression is dynamic along the course of seed germination."
+        },
+        {
+            "pmid": "35388069",
+            "title": "Association mapping of autumn-seeded rye (Secale cereale L.) reveals genetic linkages between genes controlling winter hardiness and plant development.",
+            "pubdate": "2022 Apr 6",
+            "abstract": "Winter field survival (WFS) in autumn-seeded winter cereals is a complex trait associated with low temperature tolerance (LTT), prostrate growth habit (PGH), and final leaf number (FLN). WFS and the three sub-traits were analyzed by a genome-wide association study of 96 rye (Secale cereal L.) genotypes of different origins and winter-hardiness levels. A total of 10,244 single nucleotide polymorphism (SNP) markers were identified by genotyping by sequencing and 259 marker-trait-associations (MTAs; p\u2009<\u20090.01) were revealed by association mapping. The ten most significant SNPs (p\u2009<\u20091.49e-04) associated with WFS corresponded to nine strong candidate genes: Inducer of CBF Expression 1 (ICE1), Cold-regulated 413-Plasma Membrane Protein 1 (COR413-PM1), Ice Recrystallization Inhibition Protein 1 (IRIP1), Jasmonate-resistant 1 (JAR1), BIPP2C1-like protein phosphatase, Chloroplast Unusual Positioning Protein-1 (CHUP1), FRIGIDA-like 4 (FRL4-like) protein, Chalcone Synthase 2 (CHS2), and Phenylalanine Ammonia-lyase 8 (PAL8). Seven of the candidate genes were also significant for one or several of the sub-traits supporting the hypothesis that WFS, LTT, FLN, and PGH are genetically interlinked. The winter-hardy rye genotypes generally carried additional allele variants for the strong candidate genes, which suggested allele diversity was a major contributor to cold acclimation efficiency and consistent high WFS under varying field conditions."
+        },
+        {
+            "pmid": "34437813",
+            "title": "An insight into understanding the coupling between homologous recombination mediated DNA repair and chromatin remodeling mechanisms in plant genome: an update.",
+            "pubdate": "2021 Sep",
+            "abstract": "Plants, with their obligatory immobility, are vastly exposed to a wide range of environmental agents and also various endogenous processes, which frequently cause damage to DNA and impose genotoxic stress. These factors subsequently increase genome instability, thus affecting plant growth and productivity. Therefore, to survive under frequent and extreme environmental stress conditions, plants have developed highly efficient and powerful defense mechanisms to repair the damages in the genome for maintaining genome stability. Such multi-dimensional signaling response, activated in presence of damage in the DNA, is collectively known as DNA Damage Response (DDR). DDR plays a crucial role in the remarkably efficient detection, signaling, and repair of damages in the genome for maintaining plant genome stability and normal growth responses. Like other highly advanced eukaryotic systems, chromatin dynamics play a key role in regulating cell cycle progression in plants through remarkable orchestration of environmental and developmental signals. The regulation of chromatin architecture and nucleosomal organization in DDR is mainly modulated by the ATP dependent chromatin remodelers (ACRs), chromatin modifiers, and histone chaperones. ACRs are mainly responsible for transcriptional regulation of several homologous recombination (HR) repair genes in plants under genotoxic stress. The HR-based repair of DNA damage has been considered as the most error-free mechanism of repair and represents one of the essential sources of genetic diversity and new allelic combinations in plants. The initiation of DDR signaling and DNA damage repair pathway requires recruitment of epigenetic modifiers for remodeling of the damaged chromatin while accumulating evidence has shown that chromatin remodeling and DDR share part of the similar signaling pathway through the altered epigenetic status of the associated chromatin region. In this review, we have integrated information to provide an overview on the association between chromatin remodeling mediated regulation of chromatin structure stability and DDR signaling in plants, with emphasis on the scope of the utilization of the available knowledge for the improvement of plant health and productivity.Abbreviation: ADH: Alcohol Dehydrogenase; AGO2: Argonaute 2; ARP: Actin-Related Protein; ASF:1- Anti-Silencing Function-1; ATM: Ataxia Telangiectasia Mutated; ATR: ATM and Rad3- Related; AtSWI3c: Arabidopsis thaliana Switch 3c; ATXR5: Arabidopsis Trithorax-Related5; ATXR6: Arabidopsis Trithorax-Related6; BER: Base Excision Repair; BRCA1: Breast Cancer Associated 1; BRM: BRAHMA; BRU1: BRUSHY1; CAF:1- Chromatin Assembly Factor-1; CHD: Chromodomain Helicase DNA; CHR5: Chromatin Remodeling Protein 5; CHR11/17: Chromatin Remodeling Protein 11/17; CIPK11- CBL- Interacting Protein Kinase 11; CLF: Curly Leaf; CMT3: Chromomethylase 3; COR15A: Cold Regulated 15A; COR47: Cold Regulated 47; CRISPR: Clustered Regulatory Interspaced Short Palindromic Repeats; DDM1: Decreased DNA Methylation1; DRR: DNA Repair and Recombination; DSBs: Double-Strand Breaks; DDR: DNA Damage Response; EXO1: Exonuclease 1; FAS1/2: Fasciata1/2; FACT: Facilitates Chromatin Transcription; FT: Flowering Locus T; GMI1: Gamma-Irradiation And Mitomycin C Induced 1; HAC1: Histone Acetyltransferase of the CBP Family 1; HAM1: Histone Acetyltransferase of the MYST Family 1; HAM2: Histone Acetyltransferase of the MYST Family 2; HAF1: Histone Acetyltransferase of the TAF Family 1; HAT: Histone Acetyl Transferase; HDA1: Histone Deacetylase 1; HDA6: Histone Deacetylase 6; HIRA: Histone Regulatory Homolog A; HR- Homologous recombination; HAS: Helicase SANT Associated; HSS: HAND-SLANT-SLIDE; ICE1: Inducer of CBF Expression 1; INO80: Inositol Requiring Mutant 80; ISW1: Imitation Switch 1; KIN1/2: Kinase 1 /2; MET1: Methyltransferase 1; MET2: Methyltransferase 2; MINU: MINUSCULE; MMS: Methyl Methane Sulfonate; MMS21: Methyl Methane Sulfonate Sensitivity 21; MRN: MRE11, RAD50 and NBS1; MSI1: Multicopy Suppressor Of Ira1; NAP1: Nucleosome Assembly Protein 1; NRP1/NRP2: NAP1-Related Protein; NER: Nucleotide Excision Repair; NHEJ: Non-Homologous End Joining; PARP1: Poly-ADP Ribose Polymerase; PIE1: Photoperiod Independent Early Flowering 1; PIKK: Phosphoinositide 3-Kinase-Like Kinase; PKL: PICKLE; PKR1/2: PICKLE Related 1/2; RAD: Radiation Sensitive Mutant; RD22: Responsive To Desiccation 22; RD29A: Responsive To Desiccation 29A; ROS: Reactive Oxygen Species; ROS1: Repressor of Silencing 1; RPA1E: Replication Protein A 1E; SANT: Swi3, Ada2, N-Cor and TFIIIB; SEP3: SEPALLATA3; SCC3: Sister Chromatid Cohesion Protein 3; SMC1: Structural Maintenance of Chromosomes Protein 1; SMC3: Structural Maintenance of Chromosomes Protein 3; SOG1: Suppressor of Gamma Response 1; SWC6: SWR1 Complex Subunit 6; SWR1: SWI2/SNF2-Related 1; SYD: SPLAYED; SMC5: Structural Maintenance of Chromosome 5; SWI/SNF: Switch/Sucrose Non-Fermentable; TALENs: Transcription Activators Like Effector Nucleases; TRRAP: Transformation/Transactivation Domain-Associated Protein; ZFNs: Zinc Finger Nucleases."
+        },
+        {
+            "pmid": "26601658",
+            "title": "Multigenerational autosomal dominant inheritance of 5p chromosomal deletions.",
+            "pubdate": "2016 Mar",
+            "abstract": "Deletion of the short arm of chromosome 5 (5p-) is associated with phenotypic features including a cat-like cry in infancy, dysmorphic facial features, microcephaly, and intellectual disability, and when encompassing a minimal critical region, may be defined as Cri-du-Chat syndrome (CdCS). Most 5p deletions are de novo in origin, and familial cases are often associated with translocation and inversion. Herein, we report three multigenerational families carrying 5p terminal deletions of different size transmitted in an autosomal dominant manner causing variable clinical findings. Terminal 5p deletions and the mode of inheritance were clinically characterized and molecularly analyzed by a combination of microarray and fluorescence in situ hybridization analyses. Shared phenotypic features documented in this cohort included neuropsychiatric findings, poor growth, and dysmorphic facial features. This study supports newly recognized effects of aberrant SEMA5A and CTNND2 dosage on severity of autistic and cognitive phenotypes. Comparative analysis of the breakpoints narrows the critical region for the cat-like cry down to an interval less than 1\u2009Mb encompassing a candidate gene ICE1, which regulates small nuclear RNA transcription. This study also indicates that familial terminal 5p deletion is a rare presentation displaying intra- and inter-familial phenotypic variability, the latter of which may be attributed to size and gene content of the deletion. The observed intra-familial phenotypic heterogeneity suggests that additional modifying elements including genetic and environmental factors may have an impact on the clinical manifestations observed in 5p deletion carriers, and in time, further high resolution studies of 5p deletion breakpoints will continue to aid in defining genotype-phenotype correlations."
+        },
+        {
+            "pmid": "30160638",
+            "title": "bHLH093/NFL and bHLH061 are required for apical meristem function in Arabidopsis thaliana.",
+            "pubdate": "2018",
+            "abstract": "The basic Helix-Loop-Helix (bHLH) transcription factors SCREAM/ICE1 and SCREAM2 have well-characterized roles in the terminal differentiation of stomatal guard cells in Arabidopsis thaliana. Here we report on the characterization of the functional roles of the remaining members of sub-group IIIB, bHLH093 and bHLH061. The bhlh093/bhlh061 double mutant failed to produce a primary inflorescence shoot and displayed greater phenotypic severity than bhlh093 and bhlh061 single mutants. An ultrastructural investigation revealed structural defects that develop in tissues surrounding the meristem prior to inflorescence emergence. The transition to flowering was restored in bhlh093/bhlh061 with the application of gibberellin to the apex. We also demonstrate that gibberellin application alleviates structural defects that develop in tissues surrounding the meristem and restore meristem activity. Furthermore, the bhlh093/bhlh061 double mutant was affected by delayed flowering, and the severity of the phenotype correlated with photoperiod and light intensity. Our results indicate that bHLH093 and bHLH061 function in the gibberellin-mediated establishment of functional apical meristems during the transition from vegetative to reproductive growth."
+        },
+        {
+            "pmid": "31123050",
+            "title": "The Transcription Factor INDUCER OF CBF EXPRESSION1 Interacts with ABSCISIC ACID INSENSITIVE5 and DELLA Proteins to Fine-Tune Abscisic Acid Signaling during Seed Germination in Arabidopsis.",
+            "pubdate": "2019 Jul",
+            "abstract": "ABSCISIC ACID INSENSITIVE5 (ABI5) is a crucial regulator of abscisic acid (ABA) signaling pathways involved in repressing seed germination and postgerminative growth in Arabidopsis (Arabidopsis thaliana). ABI5 is precisely modulated at the posttranslational level; however, the transcriptional regulatory mechanisms underlying ABI5 and its interacting transcription factors remain largely unknown. Here, we found that INDUCER OF CBF EXPRESSION1 (ICE1) physically associates with ABI5. ICE1 negatively regulates ABA responses during seed germination and directly suppresses ABA-responsive LATE EMBRYOGENESIS ABUNDANT6 (EM6) and EM1 expression. Genetic analysis demonstrated that the ABA-hypersensitive phenotype of the ice1 mutant requires ABI5. ICE1 interferes with the transcriptional activity of ABI5 to mediate downstream regulons. Importantly, ICE1 also interacts with DELLA proteins, which stimulate ABI5 during ABA signaling. Disruption of ICE1 partially restored the ABA-hyposensitive phenotype of the della mutant, gai-t6 rga-t2 rgl1-1 rgl2-1, indicating that ICE1 functions antagonistically with DELLA in ABA signaling. Consistently, DELLA proteins repress ICE1's transcriptional function and the antagonistic effect of ICE1 on ABI5. Collectively, our study demonstrates that ICE1 antagonizes ABI5 and DELLA activity to maintain the appropriate level of ABA signaling during seed germination, providing a mechanistic understanding of how ABA signaling is fine-tuned by a transcriptional complex involving ABI5 and its interacting partners."
+        },
+        {
+            "pmid": "25019620",
+            "title": "Chinese wild-growing Vitis amurensis ICE1 and ICE2 encode MYC-type bHLH transcription activators that regulate cold tolerance in Arabidopsis.",
+            "pubdate": "2014",
+            "abstract": "Winter hardiness is an important trait for grapevine breeders and producers, so identification of the regulatory mechanisms involved in cold acclimation is of great potential value. The work presented here involves the identification of two grapevine ICE gene homologs, VaICE1 and VaICE2, from an extremely cold-tolerant accession of Chinese wild-growing Vitis amurnensis, which are phylogenetically related to other plant ICE1 genes. These two structurally different ICE proteins contain previously reported ICE-specific amino acid motifs, the bHLH-ZIP domain and the S-rich motif. Expression analysis revealed that VaICE1 is constitutively expressed but affected by cold stress, unlike VaICE2 that shows not such changed expression as a consequence of cold treatment. Both genes serve as transcription factors, potentiating the transactivation activities in yeasts and the corresponding proteins localized to the nucleus following transient expression in onion epidermal cells. Overexpression of either VaICE1 or VaICE2 in Arabidopsis increase freezing tolerance in nonacclimated plants. Moreover, we show that they result in multiple biochemical changes that were associated with cold acclimation: VaICE1/2-overexpressing plants had evaluated levels of proline, reduced contents of malondialdehyde (MDA) and decreased levels of electrolyte leakage. The expression of downstream cold responsive genes of CBF1, COR15A, and COR47 were significantly induced in Arabidopsis transgenically overexpressing VaICE1 or VaICE2 upon cold stress. VaICE2, but not VaICE1 overexpression induced KIN1 expression under cold-acclimation conditions. Our results suggest that VaICE1 and VaICE2 act as key regulators at an early step in the transcriptional cascade controlling freezing tolerance, and modulate the expression levels of various low-temperature associated genes involved in the C-repeat binding factor (CBF) pathway."
+        },
+        {
+            "pmid": "16365758",
+            "title": "Mapping of barley homologs to genes that regulate low temperature tolerance in Arabidopsis.",
+            "pubdate": "2006 Mar",
+            "abstract": "We investigated the allelic nature and map locations of Hordeum vulgare (barley) homologs to three classes of Arabidopsis low temperature (LT) regulatory genes-CBFs, ICE1, and ZAT12-to determine if there were any candidates for winterhardiness-related quantitative trait loci (QTL). We phenotyped the Dicktoo x Morex (DxM) mapping population under controlled freezing conditions and in addition to the previously reported 5H-L Fr-H1 QTL, observed three additional LT tolerance QTLs on 1H-L, 4H-S, and 4H-L. We identified and assigned either linkage map or chromosome locations to 1 ICE1 homolog, 2 ZAT12 homologs, and 17 of 20 CBF homologs. Twelve of the CBF genes were located on 5H-L and the 11 with assigned linkage map positions formed 2 tandem clusters on 5H-L. A subset of these CBF genes was confirmed to be physically linked, validating the map position clustering. The tandem CBF clusters are not candidates for the DxM LT tolerance Fr-H1 QTL, as they are approximately 30 cM distal to the QTL peak. No LT tolerance QTL was detected in conjunction with the CBF gene clusters in Dicktoo x Morex. However, comparative mapping using common markers and BIN positions established the CBF clusters are coincident with reported Triticeae LT tolerance and COR gene accumulation QTLs and suggest one or more of the CBF genes may be candidates for Fr-H2 in some germplasm combinations. These results suggest members of the CBF gene family may function as components of winter-hardiness in the Triticeae and underscore both the importance of extending results from model systems to economically important crop species and in viewing QTL mapping results in the context of multiple germplasm combinations."
+        },
+        {
+            "pmid": "20878383",
+            "title": "QTL analysis of seed germination and pre-emergence growth at extreme temperatures in Medicago truncatula.",
+            "pubdate": "2011 Feb",
+            "abstract": "Enhancing the knowledge on the genetic basis of germination and heterotrophic growth at extreme temperatures is of major importance for improving crop establishment. A quantitative trait loci (QTL) analysis was carried out at sub- and supra-optimal temperatures at these early stages in the model Legume Medicago truncatula. On the basis of an ecophysiological model framework, two populations of recombinant inbred lines were chosen for the contrasting behaviours of parental lines: LR5 at sub-optimal temperatures (5 or 10\u00b0C) and LR4 at a supra-optimal temperature (20\u00b0C). Seed masses were measured in all lines. For LR5, germination rates and hypocotyl growth were measured by hand, whereas for LR4, imbibition and germination rates as well as early embryonic axis growth were measured using an automated image capture and analysis device. QTLs were found for all traits. The phenotyping framework we defined for measuring variables, distinguished stages and enabled identification of distinct QTLs for seed mass (chromosomes 1, 5, 7 and 8), imbibition (chromosome 4), germination (chromosomes 3, 5, 7 and 8) and heterotrophic growth (chromosomes 1, 2, 3 and 8). The three QTL identified for hypocotyl length at sub-optimal temperature explained the largest part of the phenotypic variation (60% together). One digenic interaction was found for hypocotyl width at sub-optimal temperature and the loci involved were linked to additive QTLs for hypocotyl elongation at low temperature. Together with working on a model plant, this approach facilitated the identification of genes specific to each stage that could provide reliable markers for assisting selection and improving crop establishment. With this aim in view, an initial set of putative candidate genes was identified in the light of the role of abscissic acid/gibberellin balance in regulating germination at high temperatures (e.g. ABI4, ABI5), the molecular cascade in response to cold stress (e.g. CBF1, ICE1) and hypotheses on changes in cell elongation (e.g. GASA1, AtEXPA11) with changes in temperatures based on studies at the whole plant scale."
+        },
+        {
+            "pmid": "34185092",
+            "title": "Poplar PsnICE1 enhances cold tolerance by binding to different cis-acting elements to improve reactive oxygen species-scavenging capability.",
+            "pubdate": "2021 Dec 4",
+            "abstract": "Low temperature is a major stress that severely affects plant growth and development. Inducer of CBF expression 1 (ICE1) plays a key role in plant cold tolerance by regulating the expression of cold stress-responsive genes. In the present study, we characterized the function and underlying regulatory mechanism of PsnICE1 from Xiaohei poplar (Populus simonii \u00d7 Populus nigra). PsnICE1 was significantly induced in response to cold stress in the roots, stems and leaves. PsnICE1 proteins were found to localize to the nucleus and exert transactivation activity via their N-terminal transactivation domain. Compared with non-transgenic poplar, transgenic poplar overexpressing PsnICE1 showed substantially enhanced tolerance to cold stress, with higher survival rates and antioxidant enzyme activity levels and reduced reactive oxygen species (ROS) accumulation. In contrast, plants with RNA inhibition-mediated silencing of PsnICE1 showed the opposite phenotype. PsnICE1 can bind to H-box element and abscisic acid-responsive element (ABRE), and more importantly, it mainly binds to IBS1 (a newly discovered cis-acting element) and E-box elements to regulate stress-related genes involved in ROS scavenging. Overall, these results indicated that PsnICE1 functions as a positive regulator of cold tolerance and serves as a potential candidate gene for plant cold tolerance improvement via molecular breeding."
+        }
+    ],
+    "pubmed_pmids": [
+        "39604637",
+        "36605954",
+        "27264882",
+        "20660063",
+        "30005407",
+        "38536743",
+        "37565524",
+        "29528287",
+        "30570804",
+        "40320726",
+        "39568458",
+        "32034036",
+        "26048037",
+        "39248548",
+        "38140417",
+        "32963085",
+        "35388069",
+        "34437813",
+        "26601658",
+        "30160638",
+        "31123050",
+        "25019620",
+        "16365758",
+        "20878383",
+        "34185092"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nI need to filter out papers that mention \"ICE1\" as a homonym (not the gene):\n- PMID 27264882: \"ICE1\" refers to ice ingestion protocol (homonym) - DISMISS\n- PMID 20660063: \"ICE-1\" refers to IL-1 converting enzyme inhibitor (homonym) - DISMISS\n- PMID 26601658: \"ICE1\" refers to a small nuclear RNA transcription regulator in humans with 5p deletion - this is a HUMAN gene but unrelated to weight\n\n**Step 2: Analyze remaining ICE1 gene papers**\n\nThe remaining papers discuss ICE1 (Inducer of CBF Expression 1) in:\n- Plants (maize, Arabidopsis, tomato, poplar, grapevine, barley, etc.)\n- Cold stress response\n- Seed dormancy and germination\n- Leaf senescence\n- Endosperm development\n- ABA signaling\n\n**Step 3: Assess weight-related evidence**\n\nPapers mentioning weight:\n- PMID 39604637: ZmICE1a in maize - \"Loss of function of ZmICE1a reduced starch content and **kernel weight**\" - This is in plants, not humans\n- PMID 30570804: ICE1 in Arabidopsis seed dormancy - mentions seed development but not weight as a primary phenotype\n- PMID 26048037: ICE1 in ABA-dependent pathways - discusses seedling growth but in plants\n\n**Step 4: Determine category**\n\nAll papers discussing ICE1 and weight are in **plant systems** (maize endosperm, Arabidopsis seeds), not humans. The one human paper (PMID 26601658) about ICE1 does not discuss weight. There is no evidence from human genetic studies linking ICE1 variants to weight. The plant biology is interesting but does not establish a human genetic association.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No evidence exists linking ICE1 variants to weight in humans. While one plant study (maize) shows that ICE1 loss-of-function reduces kernel weight, this is in a plant endosperm development context and does not translate to human weight genetics. The one human paper mentioning ICE1 (PMID 26601658) concerns 5p deletions and small nuclear RNA transcription, with no weight phenotype reported. All other ICE1 papers focus on plant cold stress, seed dormancy, and development\u2014processes unrelated to human body weight regulation. The gene and phenotype are not meaningfully connected in human genetics literature.</justification>\n  <pmids>\n    <pmid>39604637</pmid>\n    <pmid>26601658</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "No evidence exists linking ICE1 variants to weight in humans. While one plant study (maize) shows that ICE1 loss-of-function reduces kernel weight, this is in a plant endosperm development context and does not translate to human weight genetics. The one human paper mentioning ICE1 (PMID 26601658) concerns 5p deletions and small nuclear RNA transcription, with no weight phenotype reported. All other ICE1 papers focus on plant cold stress, seed dormancy, and development\u2014processes unrelated to human body weight regulation. The gene and phenotype are not meaningfully connected in human genetics literature.",
+        "pmids": [
+            "39604637",
+            "26601658"
+        ]
+    },
+    "api_response": {
+        "gene_name": "ICE1",
+        "gene_aliases": [
+            "KIAA0947"
+        ],
+        "phenotype": "weight",
+        "synonyms": [
+            "body weight",
+            "body mass",
+            "BW",
+            "body weight measurement",
+            "corporal weight",
+            "total body weight"
+        ],
+        "verdict": "Novel",
+        "justification": "No evidence exists linking ICE1 variants to weight in humans. While one plant study (maize) shows that ICE1 loss-of-function reduces kernel weight, this is in a plant endosperm development context and does not translate to human weight genetics. The one human paper mentioning ICE1 (PMID 26601658) concerns 5p deletions and small nuclear RNA transcription, with no weight phenotype reported. All other ICE1 papers focus on plant cold stress, seed dormancy, and development\u2014processes unrelated to human body weight regulation. The gene and phenotype are not meaningfully connected in human genetics literature.",
+        "articles_found": 25,
+        "cited_articles": [
+            {
+                "pmid": "39604637",
+                "title": "ZmICE1a regulates the defence-storage trade-off in maize endosperm.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39604637/"
+            },
+            {
+                "pmid": "26601658",
+                "title": "Multigenerational autosomal dominant inheritance of 5p chromosomal deletions.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/26601658/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38538606",
+                "title": "New role of fat-free mass in cancer risk linked with genetic predisposition.",
+                "abstract": "",
+                "year": "2024 Mar 27",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "33097823",
+                "title": "The genetic architecture of appendicular lean mass characterized by association analysis in the UK Biobank study.",
+                "abstract": "",
+                "year": "2020 Oct 23",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.019174,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00094,
+                "output_cost": 0.00134,
+                "total_cost": 0.00228
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.01257,
+                "output_cost": 0.0034000000000000002,
+                "total_cost": 0.015969999999999998
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000774,
+                "output_cost": 0.00015000000000000001,
+                "total_cost": 0.0009239999999999999
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000164151",
+            "traits_count": 68,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_ICE1_weight.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.5333527437858467,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.4713203863648951,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.46735440033190623,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009805",
+                    "name": "whole body water mass",
+                    "score": 0.42961147352040185,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0000023",
+                    "name": "Inguinal hernia",
+                    "score": 0.42863520102377545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.42739048611515174,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007814",
+                    "name": "refractive error measurement",
+                    "score": 0.41929144965382953,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2043293",
+                    "name": "level of E3 ubiquitin-protein ligase RNF149 in blood serum",
+                    "score": 0.3842719434450804,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007777",
+                    "name": "base metabolic rate measurement",
+                    "score": 0.3681055965607767,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001866",
+                    "name": "ventral hernia",
+                    "score": 0.355753649843656,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008052",
+                    "name": "C-C motif chemokine 3-like 1 measurement",
+                    "score": 0.3394179933095495,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004980",
+                    "name": "appendicular lean mass",
+                    "score": 0.33624357298978474,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0022039",
+                    "name": "ultraviolet radiation exposure measurement",
+                    "score": 0.33489754929576043,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005265",
+                    "name": "blood urea nitrogen amount",
+                    "score": 0.3314929127907628,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004324",
+                    "name": "body weights and measures",
+                    "score": 0.3226113097981687,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0100790",
+                    "name": "Hernia",
+                    "score": 0.3206972479724843,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003893",
+                    "name": "ovarian neoplasm",
+                    "score": 0.3135393216009862,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000666",
+                    "name": "portal hypertension",
+                    "score": 0.3033919882518971,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.28577393785426136,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0800672",
+                    "name": "fibrinopeptide A measurement",
+                    "score": 0.2781903758535988,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045295",
+                    "name": "brain connectivity attribute",
+                    "score": 0.2623594819526858,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010554",
+                    "name": "retinal vasculature measurement",
+                    "score": 0.2532702740244011,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.2407008057393521,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000538",
+                    "name": "hypertrophic cardiomyopathy",
+                    "score": 0.21905165574279759,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.20311653560923607,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008561",
+                    "name": "diaphragmatic hernia",
+                    "score": 0.20061349594362426,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044333",
+                    "name": "level of myocardial zonula adherens protein in blood serum",
+                    "score": 0.19776858438321157,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000409",
+                    "name": "disease free survival",
+                    "score": 0.19776858438321157,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.1957994410396279,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009534",
+                    "name": "biliary tract disease",
+                    "score": 0.1931729620055583,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001179",
+                    "name": "sialadenitis",
+                    "score": 0.1931729620055583,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000334",
+                    "name": "multinodular goiter",
+                    "score": 0.1931729620055583,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009804",
+                    "name": "pulse wave reflection index measurement",
+                    "score": 0.1931729620055583,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009606",
+                    "name": "macular degeneration",
+                    "score": 0.1931729620055583,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044020",
+                    "name": "level of ubiquitin recognition factor in ER-associated degradation protein 1 in blood serum",
+                    "score": 0.1931729620055583,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009569",
+                    "name": "trigeminal nerve disease",
+                    "score": 0.1931729620055583,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007010",
+                    "name": "drug use measurement",
+                    "score": 0.1931729620055583,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041416",
+                    "name": "level of early endosome antigen 1 in blood serum",
+                    "score": 0.19182562209814574,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020116",
+                    "name": "3-phosphoinositide-dependent protein kinase 1 measurement",
+                    "score": 0.1907601831569245,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.19048264474971924,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009003",
+                    "name": "ovarian dysfunction",
+                    "score": 0.1895586951130075,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042852",
+                    "name": "level of 6-phosphofructo-2-kinase/fructose-2,6-bisphosphatase 3 in blood serum",
+                    "score": 0.1895586951130075,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042870",
+                    "name": "level of membrane-associated progesterone receptor component 2 in blood serum",
+                    "score": 0.1895586951130075,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009268",
+                    "name": "family history of Alzheimer\u2019s disease",
+                    "score": 0.1895586951130075,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041752",
+                    "name": "level of guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit gamma-11 in blood serum",
+                    "score": 0.1895586951130075,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004517",
+                    "name": "arterial stiffness measurement",
+                    "score": 0.18696140407457776,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005576",
+                    "name": "pernicious anemia",
+                    "score": 0.18454358065915036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041042",
+                    "name": "level of claudin-1 in blood serum",
+                    "score": 0.1842589371228027,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0007686",
+                    "name": "Abnormal pupillary function",
+                    "score": 0.1842589371228027,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050135",
+                    "name": "growth differentiation factor 15  level",
+                    "score": 0.18203311564699579,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042310",
+                    "name": "level of muscleblind-like protein 2 in blood serum",
+                    "score": 0.1794158005421233,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042309",
+                    "name": "level of muscleblind-like protein 1 in blood serum",
+                    "score": 0.1794158005421233,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050009",
+                    "name": "brain volume",
+                    "score": 0.17808774674050903,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041227",
+                    "name": "level of D-amino-acid oxidase in blood serum",
+                    "score": 0.17310471705317979,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002428",
+                    "name": "protozoa infectious disease",
+                    "score": 0.168498664097462,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001073",
+                    "name": "obesity",
+                    "score": 0.1648368593222011,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004346",
+                    "name": "neuroimaging measurement",
+                    "score": 0.16483470051195756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010967",
+                    "name": "urinary microalbumin measurement",
+                    "score": 0.16483470051195756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0004299",
+                    "name": "Hernia of the abdominal wall",
+                    "score": 0.1646421590227531,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044834",
+                    "name": "level of uncharacterized protein C5orf46 in blood serum",
+                    "score": 0.1644083685318698,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004725",
+                    "name": "metabolite measurement",
+                    "score": 0.14429439480179398,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007874",
+                    "name": "gut microbiome measurement",
+                    "score": 0.14366850229264877,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006864",
+                    "name": "breastfeeding duration",
+                    "score": 0.14366850229264877,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.1322507091152288,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0802288",
+                    "name": "armadillo repeat-containing protein 5 measurement",
+                    "score": 0.12044170868153069,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006527",
+                    "name": "smoking status measurement",
+                    "score": 0.11798811069635297,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.10677875285081563,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000668",
+                    "name": "preeclampsia",
+                    "score": 0.05029303674756411,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38538606",
+                    "title": "New role of fat-free mass in cancer risk linked with genetic predisposition.",
+                    "abstract": "",
+                    "year": "2024 Mar 27",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "33097823",
+                    "title": "The genetic architecture of appendicular lean mass characterized by association analysis in the UK Biobank study.",
+                    "abstract": "",
+                    "year": "2020 Oct 23",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "lean body mass\nbody composition measurement\nwhole body water mass\nappendicular lean mass\nbody weights and measures\nobesity\nbody height",
+                "input_tokens": 774,
+                "output_tokens": 30
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.5333527437858467,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nI need to filter out papers that mention \"ICE1\" as a homonym (not the gene):\n- PMID 27264882: \"ICE1\" refers to ice ingestion protocol (homonym) - DISMISS\n- PMID 20660063: \"ICE-1\" refers to IL-1 converting enzyme inhibitor (homonym) - DISMISS\n- PMID 26601658: \"ICE1\" refers to a small nuclear RNA transcription regulator in humans with 5p deletion - this is a HUMAN gene but unrelated to weight\n\n**Step 2: Analyze remaining ICE1 gene papers**\n\nThe remaining papers discuss ICE1 (Inducer of CBF Expression 1) in:\n- Plants (maize, Arabidopsis, tomato, poplar, grapevine, barley, etc.)\n- Cold stress response\n- Seed dormancy and germination\n- Leaf senescence\n- Endosperm development\n- ABA signaling\n\n**Step 3: Assess weight-related evidence**\n\nPapers mentioning weight:\n- PMID 39604637: ZmICE1a in maize - \"Loss of function of ZmICE1a reduced starch content and **kernel weight**\" - This is in plants, not humans\n- PMID 30570804: ICE1 in Arabidopsis seed dormancy - mentions seed development but not weight as a primary phenotype\n- PMID 26048037: ICE1 in ABA-dependent pathways - discusses seedling growth but in plants\n\n**Step 4: Determine category**\n\nAll papers discussing ICE1 and weight are in **plant systems** (maize endosperm, Arabidopsis seeds), not humans. The one human paper (PMID 26601658) about ICE1 does not discuss weight. There is no evidence from human genetic studies linking ICE1 variants to weight. The plant biology is interesting but does not establish a human genetic association.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No evidence exists linking ICE1 variants to weight in humans. While one plant study (maize) shows that ICE1 loss-of-function reduces kernel weight, this is in a plant endosperm development context and does not translate to human weight genetics. The one human paper mentioning ICE1 (PMID 26601658) concerns 5p deletions and small nuclear RNA transcription, with no weight phenotype reported. All other ICE1 papers focus on plant cold stress, seed dormancy, and development\u2014processes unrelated to human body weight regulation. The gene and phenotype are not meaningfully connected in human genetics literature.</justification>\n  <pmids>\n    <pmid>39604637</pmid>\n    <pmid>26601658</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "39604637",
+            "36605954",
+            "27264882",
+            "20660063",
+            "30005407",
+            "38536743",
+            "37565524",
+            "29528287",
+            "30570804",
+            "40320726",
+            "39568458",
+            "32034036",
+            "26048037",
+            "39248548",
+            "38140417",
+            "32963085",
+            "35388069",
+            "34437813",
+            "26601658",
+            "30160638",
+            "31123050",
+            "25019620",
+            "16365758",
+            "20878383",
+            "34185092"
+        ]
+    }
+}

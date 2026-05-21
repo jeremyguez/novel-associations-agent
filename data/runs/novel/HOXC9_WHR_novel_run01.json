@@ -1,0 +1,675 @@
+{
+    "gene_name": "HOXC9",
+    "phenotype": "WHR",
+    "synonyms": [
+        "waist-to-hip ratio",
+        "waist hip ratio",
+        "abdominal obesity index",
+        "central adiposity measure",
+        "body shape index",
+        "waist-hip measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "30205370",
+            "title": "miR-26a/HOXC9 Dysregulation Promotes Metastasis and Stem Cell-Like Phenotype of Gastric Cancer.",
+            "pubdate": "2018",
+            "abstract": "Previous studies demonstrated that HOXC9 acts as an oncogene in several tumors. The aim of this study was to explore whether HOXC9 promotes gastric cancer (GC) progression and elucidate the underlying molecular mechanisms."
+        },
+        {
+            "pmid": "39895798",
+            "title": "HOXC-AS1 and EZH2 interaction increase HOXC9 expression and promote the malignant transformation of oral leukoplakia.",
+            "pubdate": "2025",
+            "abstract": "Objective: To investigate the role of HOXC9 in the transformation of oral leukoplakia (OLK) to oral squamous cell carcinoma (OSCC) and its effectiveness as a new molecular marker for oral leukoplakia carcinogenesis. Materials and Methods: We assessed HOXC9 in OLK and OSCC using immunohistochemistry (IHC). Colony formation and transwell experiment were employed to appraise the function of HOXC9 in the malignant transformation of OLK. ChIP-qPCR, CO-IP, RIP-qPCR, RNA pull down and mass spectrometry were using to evaluate the molecular mechanism of HOXC9. Results: HOXC9 expression was higher in patients with OSCC than in those with OLK, which is associated with increased malignant transformation of OLK. Functional experiments suggested that HOXC9 induces the acquisition of cancer stem cells (CSCs) and epithelial-to-mesenchymal transition (EMT). Subsequently, we found that the HOXC9-mediated malignant phenotype was reversed by HOXC-AS1 depletion. Mechanistically, HOXC-AS1 regulates H3K27me3 methylation and EZH2 as a potential HOXC-AS1-HOXC9 interacting protein. Finally, we found that the 251-619nt nucleotide of HOXC-AS1 competitively binds to EZH2. Conclusion: HOXC-AS1 competitively binds to EZH2, inhibiting its binding to H3 in the HOXC9 promoter region, resulting in a decrease in H3K27me3 and enhanced expression of HOXC9, thereby promoting CSCs and EMT in oral leukoplakia, ultimately leading to malignant transformation into oral squamous cell carcinoma."
+        },
+        {
+            "pmid": "21507931",
+            "title": "HOXC9 links cell-cycle exit and neuronal differentiation and is a prognostic marker in neuroblastoma.",
+            "pubdate": "2011 Jun 15",
+            "abstract": "Differentiation status in neuroblastoma strongly affects clinical outcomes and inducing differentiation is a treatment strategy in this disease. However, the molecular mechanisms that control neuroblastoma differentiation are not well understood. Here, we show that high-level HOXC9 expression is associated with neuroblastoma differentiation and is prognostic for better survival in neuroblastoma patients. HOXC9 induces growth arrest and neuronal differentiation in neuroblastoma cells by directly targeting both cell-cycle-promoting and neuronal differentiation genes. HOXC9 expression is upregulated by retinoic acid (RA), and knockdown of HOXC9 expression confers resistance to RA-induced growth arrest and differentiation. Moreover, HOXC9 expression is epigenetically silenced in RA-resistant neuroblastoma cells, and forced HOXC9 expression is sufficient to inhibit their proliferation and tumorigenecity. These findings identified HOXC9 as a key regulator of neuroblastoma differentiation and suggested a therapeutic strategy for RA-resistant neuroblastomas through epigenetic activation of HOXC9 expression."
+        },
+        {
+            "pmid": "31414766",
+            "title": "Clinical Prognostic Significance of HOXC9 Expression in Patients with Colorectal Cancer.",
+            "pubdate": "2019 Aug 1",
+            "abstract": "Colorectal cancer (CRC) involves the abnormal expression of a set of genetic and epigenetic genes, which may be useful for predicting prognosis. The transcription factor homeobox C9 (HOXC9) is a member of the homeobox family and participates in diverse cellular metabolic processes. In the current study, the prognostic value of HOXC9 in CRC was evaluated by analyzing public data from The Cancer Genome Atlas."
+        },
+        {
+            "pmid": "19506903",
+            "title": "RASSF1A, APC, ESR1, ABCB1 and HOXC9, but not p16INK4A, DAPK1, PTEN and MT1G genes were frequently methylated in the stage I non-small cell lung cancer in China.",
+            "pubdate": "2009 Dec",
+            "abstract": "To identify the DNA methylation biomarkers for the detection of the stage I non-small cell lung cancer (NSCLC)."
+        },
+        {
+            "pmid": "39351453",
+            "title": "Recent advancements in understanding of biological role of homeobox C9 in human cancers.",
+            "pubdate": "2024 Sep 24",
+            "abstract": "Homeobox (HOX) C9, a member of the HOX family, is an important transcription factor, and it plays a significant role in various biological processes. This family of genes is highly valued for their essential roles in establishing and maintaining the body axis during embryonic development and adult tissues. Further, HOXC9 plays a central role in neuronal differentiation, angiogenesis, and adipose distribution, which are essential for the development of the nervous system, maturation of tissues and organs, and maintenance of energy balance and metabolic health. Recent research has found that abnormal HOXC9 expression is closely associated with the development and progression of various tumor types. The HOXC9 expression level can be an indicator of tumor prognosis. Therefore, elucidating the association between HOXC9 expression and its regulatory mechanisms and tumorigenesis can provide novel insights on the diagnosis and treatment of patients with cancer."
+        },
+        {
+            "pmid": "32816159",
+            "title": "HOXC9 overexpression is associated with gastric cancer progression and a prognostic marker for poor survival in gastric cancer patients.",
+            "pubdate": "2020 Dec",
+            "abstract": "As a member of the homeobox family, HOXC9 is overexpressed in several malignant tumors and may be regarded as a biomarker for prognostic evaluation. However, the expression pattern and prognostic significance of HOXC9 in gastric cancer have not been detailedly studied."
+        },
+        {
+            "pmid": "23484014",
+            "title": "HOXC9 regulates formation of parachordal lymphangioplasts and the thoracic duct in zebrafish via stabilin 2.",
+            "pubdate": "2013",
+            "abstract": "HOXC9 belongs to the family of homeobox transcription factors, which are regulators of body patterning and development. HOXC9 acts as a negative regulator on blood endothelial cells but its function on lymphatic vessel development has not been studied. The hyaluronan receptor homologs stabilin 1 and stabilin 2 are expressed in endothelial cells but their role in vascular development is poorly understood. This study was aimed at investigating the function of HOXC9, stabilin 2 and stabilin 1 in lymphatic vessel development in zebrafish and in endothelial cells. Morpholino-based expression silencing of HOXC9 repressed parachordal lymphangioblast assembly and thoracic duct formation in zebrafish. HOXC9 positively regulated stabilin 2 expression in zebrafish and in HUVECs and expression silencing of stabilin 2 phenocopied the HOXC9 morphant vascular phenotype. This effect could be compensated by HOXC9 mRNA injection in stabilin 2 morphant zebrafish embryos. Stabilin 1 also regulated parachordal lymphangioblast and thoracic duct formation in zebrafish but acts independently of HOXC9. On a cellular level stabilin 1 and stabilin 2 regulated endothelial cell migration and in-gel sprouting angiogenesis in endothelial cells. HOXC9 was identified as novel transcriptional regulator of parachordal lymphangioblast assembly and thoracic duct formation in zebrafish that acts via stabilin 2. Stabilin 1, which acts independently of HOXC9, has a similar function in zebrafish and both receptors control important cellular processes in endothelial cells."
+        },
+        {
+            "pmid": "27162534",
+            "title": "HOXC9 Induces Phenotypic Switching between Proliferation and Invasion in Breast Cancer Cells.",
+            "pubdate": "2016",
+            "abstract": "HOX genes encode a family of transcriptional regulators that are involved in pattern formation and organogenesis during embryo development. In addition, these genes play important roles in adult tissues and some of the dysregulated HOX genes are associated with cancer development and metastasis. Like many other HOX genes, HOXC9 is aberrantly expressed in certain breast cancer cell lines and tissues; however, its specific functions in breast cancer progression were not investigated. In the present study, we demonstrated that HOXC9 overexpression in breast cancer cell lines such as MDA-MB-231 and MCF7 increased the invasiveness but reduced the proliferation of cells, resembling a phenotype switch from a proliferative to an invasive state. Furthermore, the reciprocal result was detected in MCF7 and BT474 cells when the expression level of HOXC9 was reduced with siRNA. The clinical impact of HOXC9 in breast cancer was interpreted from the survival analysis data, in which high HOXC9 expression led to considerably poorer disease-free survival and distant metastasis-free survival, especially in lymph node-positive patients. Together, the prognostic relevance of HOXC9 and the HOXC9-derived phenotypic switch between proliferative and invasive states in the breast cancer cell lines suggest that HOXC9 could be a prognostic marker in breast cancer patients with lymph node metastasis and a target for therapeutic intervention in malignant breast cancer."
+        },
+        {
+            "pmid": "21493894",
+            "title": "The transcription factor HOXC9 regulates endothelial cell quiescence and vascular morphogenesis in zebrafish via inhibition of interleukin 8.",
+            "pubdate": "2011 May 27",
+            "abstract": "The transcription factor HOXC9 belongs to the homeobox gene family acting as developmental morphogen in several species. HOXC9 is EXPRESSED in different vascular beds in vivo. Yet vascular functions of HOXC9 have not been studied."
+        },
+        {
+            "pmid": "26582930",
+            "title": "Homeobox C9 suppresses Beclin1-mediated autophagy in glioblastoma by directly inhibiting the transcription of death-associated protein kinase 1.",
+            "pubdate": "2016 Jun",
+            "abstract": "The transcription factor homeobox C9 (HOXC9) plays a crucial role in developmental regulatory systems, where it determines the specific positional identities of cells along the anteroposterior axis. The expression of HOXC9 has been found to be dysregulated in some cancers such as lung cancer, breast cancer, and neuroblastoma. Here, we report for the first time that HOXC9 is a novel autophagy regulator and reveal its oncogenic role in cell survival and its usefulness as a prognostic marker in glioblastoma patients."
+        },
+        {
+            "pmid": "40177614",
+            "title": "Integrating Bulk and Single-Cell RNA Sequencing Data Reveals the Prognostic Significance of HOXC9-Related Immune Gene Signatures in Hepatocellular Carcinoma.",
+            "pubdate": "2025",
+            "abstract": "This study aims to integrate bulk and single-cell RNA sequencing data to construct a risk score model based on HOXC9-related immune genes (HRIGs) and evaluate its prognostic value in hepatocellular carcinoma (HCC)."
+        },
+        {
+            "pmid": "34301992",
+            "title": "Identification of pathological transcription in autosomal dominant polycystic kidney disease epithelia.",
+            "pubdate": "2021 Jul 23",
+            "abstract": "Autosomal dominant polycystic kidney disease (ADPKD) affects more than 12 million people worldwide. Mutations in PKD1 and PKD2 cause cyst formation through unknown mechanisms. To unravel the pathogenic mechanisms in ADPKD, multiple studies have investigated transcriptional mis-regulation in cystic kidneys from patients and mouse models, and numerous dysregulated genes and pathways have been described. Yet, the concordance between studies has been rather limited. Furthermore, the cellular and genetic diversity in cystic kidneys has hampered the identification of mis-expressed genes in kidney epithelial cells with homozygous PKD mutations, which are critical to identify polycystin-dependent pathways. Here we performed transcriptomic analyses of Pkd1- and Pkd2-deficient mIMCD3 kidney epithelial cells followed by a meta-analysis to integrate all published ADPKD transcriptomic data sets. Based on the hypothesis that Pkd1 and Pkd2 operate in a common pathway, we first determined transcripts that are differentially regulated by both genes. RNA sequencing of genome-edited ADPKD kidney epithelial cells identified 178 genes that are concordantly regulated by Pkd1 and Pkd2. Subsequent integration of existing transcriptomic studies confirmed 31 previously described genes and identified 61 novel genes regulated by Pkd1 and Pkd2. Cluster analyses then linked Pkd1 and Pkd2 to mRNA splicing, specific factors of epithelial mesenchymal transition, post-translational protein modification and epithelial cell differentiation, including CD34, CDH2, CSF2RA, DLX5, HOXC9, PIK3R1, PLCB1 and TLR6. Taken together, this model-based integrative analysis of transcriptomic alterations in ADPKD annotated a conserved core transcriptomic profile and identified novel candidate genes for further experimental studies."
+        },
+        {
+            "pmid": "32610701",
+            "title": "The Fabp4-Cre-Model is Insufficient to Study Hoxc9 Function in Adipose Tissue.",
+            "pubdate": "2020 Jun 29",
+            "abstract": "Developmental genes are important regulators of fat distribution and adipose tissue (AT) function. In humans, the expression of homeobox c9 (HOXC9) is significantly higher in subcutaneous compared to omental AT and correlates with body fat mass. To gain more mechanistic insights into the role of Hoxc9 in AT, we generated Fabp4-Cre-mediated Hoxc9 knockout mice (ATHoxc9-/-). Male and female ATHoxc9-/- mice were studied together with littermate controls both under chow diet (CD) and high-fat diet (HFD) conditions. Under HFD, only male ATHoxc9-/- mice gained less body weight and exhibited improved glucose tolerance. In both male and female mice, body weight, as well as the parameters of glucose metabolism and AT function were not significantly different between ATHoxc9-/- and littermate control CD fed mice. We found that crossing Hoxc9 floxed mice with Fabp4-Cre mice did not produce a biologically relevant ablation of Hoxc9 in AT. However, we hypothesized that even subtle reductions of the generally low AT Hoxc9 expression may cause the leaner and metabolically healthier phenotype of male HFD-challenged ATHoxc9-/- mice. Different models of in vitro adipogenesis revealed that Hoxc9 expression precedes the expression of Fabp4, suggesting that ablation of Hoxc9 expression in AT needs to be achieved by targeting earlier stages of AT development."
+        },
+        {
+            "pmid": "40227577",
+            "title": "The Role of Perirenal Adipose Tissue in Carcinogenesis-From Molecular Mechanism to Therapeutic Perspectives.",
+            "pubdate": "2025 Mar 23",
+            "abstract": "Perirenal adipose tissue (PRAT) exhibits particular morphological features, with its activity being mainly related to thermogenesis. However, an expanded PRAT area seems to play a significant role in cardiovascular diseases, diabetes mellitus, and chronic kidney disease pathogenesis. Numerous studies have demonstrated that PRAT may support cancer progression and invasion, mainly in obese patients. The mechanism underlying these processes is of dysregulation of PRAT's secretion of adipokines and pro-inflammatory cytokines, such as leptin, adiponectin, chemerin, apelin, omentin-1, vistatin, nesfatin-1, and other pro-inflammatory cytokines, modulated by tumor cells. Cancer cells may also induce a metabolic reprogramming of perirenal adipocytes, leading to increased lipids and lactate transfer to the tumor microenvironment, contributing to cancer growth in a hypoxic milieu. In addition, the PRAT browning process has been specifically detected in renal cell carcinoma (RCC), being characterized by upregulated expression of brown/beige adipocytes markers (UCP1, PPAR-\u0263, c/EBP\u03b1, and PGC1\u03b1) and downregulated white fat cells markers, such as LEPTIN, SHOX2, HOXC8, and HOXC9. Considering its multifaceted role in cancer, modulation of PRAT's role in tumor progression may open new directions for oncologic therapy improvement. Considering the increasing evidence of the relationship between PRAT and tumor cells, our review aims to provide a comprehensive analysis of the perirenal adipocytes' impact on tumor progression and metastasis."
+        },
+        {
+            "pmid": "8570656",
+            "title": "Restricted expression of homeobox genes distinguishes fetal from adult human smooth muscle cells.",
+            "pubdate": "1996 Jan 23",
+            "abstract": "Smooth muscle cell plasticity is considered a prerequisite for atherosclerosis and restenosis following angioplasty and bypass surgery. Identification of transcription factors that specify one smooth muscle cell phenotype over another therefore may be of major importance in understanding the molecular basis of these vascular disorders. Homeobox genes exemplify one class of transcription factors that could govern smooth muscle cell phenotypic diversity. Accordingly, we screened adult and fetal human smooth muscle cell cDNA libraries with a degenerate oligonucleotide corresponding to a highly conserved region of the homeodomain with the idea that homeobox genes, if present, would display a smooth muscle cell phenotype-dependent pattern of expression. No homeobox genes were detected in the adult human smooth muscle cell library; however, five nonparalogous homeobox genes were uncovered from the fetal library (HoxA5, HoxA11, HoxB1, HoxB7, and HoxC9). Northern blotting of adult and fetal tissues revealed low and restricted expression of all five homeobox genes. No significant differences in transcripts of HoxA5, HoxA11, and HoxB1 were detected between adult or fetal human smooth muscle cells in culture. HoxB7 and HoxC9, however, showed preferential mRNA expression in fetal human smooth muscle cells that appeared to correlate with the age of the donor. This phenotype-dependent expression of homeobox genes was also noted in rat pup versus adult smooth muscle cells. While similar differences in gene expression have been reported between subsets of smooth muscle cells from rat vessels of different-aged animals or clones of rat smooth muscle, our findings represent a demonstration of a transcription factor distinguishing two human smooth muscle cell phenotypes."
+        },
+        {
+            "pmid": "35738678",
+            "title": "Histone methyltransferase DOT1L is essential for self-renewal of germline stem cells.",
+            "pubdate": "2022 Jun 1",
+            "abstract": "Self-renewal of spermatogonial stem cells is vital to lifelong production of male gametes and thus fertility. However, the underlying mechanisms remain enigmatic. Here, we show that DOT1L, the sole H3K79 methyltransferase, is required for spermatogonial stem cell self-renewal. Mice lacking DOT1L fail to maintain spermatogonial stem cells, characterized by a sequential loss of germ cells from spermatogonia to spermatids and ultimately a Sertoli cell only syndrome. Inhibition of DOT1L reduces the stem cell activity after transplantation. DOT1L promotes expression of the fate-determining HoxC transcription factors in spermatogonial stem cells. Furthermore, H3K79me2 accumulates at HoxC9 and HoxC10 genes. Our findings identify an essential function for DOT1L in adult stem cells and provide an epigenetic paradigm for regulation of spermatogonial stem cells."
+        },
+        {
+            "pmid": "30284400",
+            "title": "Effect of a 9-week exercise training regimen on expression of developmental genes related to growth-dependent fat expansion in juvenile rats.",
+            "pubdate": "2018 Sep",
+            "abstract": "This study examined the association between changes in mRNA expression of development-related genes including those of the homeobox (Hox) family and growth-dependent increases in inguinal, mesenteric, and epididymal white adipose tissue (WAT) at 4, 6, 10, and 14\u00a0weeks of age in rats. We also examined the effects of a 9-week exercise training regimen starting at 5\u00a0weeks of age on the mRNA levels of the genes of interest. HoxC8, HoxC9, Gpc4, Bmpr1a, Ppar\u03b3, Pgc1\u03b1, Adrb3, Hsl, leptin, and adiponectin in each type of WAT - except HoxA5, Gpc4, and Pgc1\u03b1 in epididymal - showed a positive association between WAT weights and WAT mRNA levels; however, the slope of the regression lines exhibited fat depot-specific differences. HoxA5 showed no significant association, and Gpc4 and Pgc1\u03b1 showed a negative association in epididymal WAT. After exercise training, the mean HoxA5, HoxC8, HoxC9, HoxC10, Gpc4, Ppar\u03b3, and Pgc1\u03b1 mRNA levels in inguinal WAT were outliers on the regression line between mean mRNA level and WAT weight in control rats - that is, mean HoxA5 and Pgc1\u03b1 mRNA level was higher, whereas HoxC8, HoxC9, HoxC10, Gpc4, and Ppar levels were lower in exercise-trained rats than in same-age controls. Ppar\u03b3\u03b3 and adiponectin levels were upregulated in epididymal WAT, while HoxA5 was downregulated, but HoxC9, Gpc4, Ppar\u03b3, and adiponectin levels were upregulated in mesenteric WAT. These results suggest that some of the developmental genes tested may have fat depot-specific roles in the growth-dependent expansion of WAT, and that Hox genes that are activated in response to exercise training also vary among different WAT types."
+        },
+        {
+            "pmid": "38854428",
+            "title": "Whole-genome resequencing reveals genomic variation and dynamics in Ethiopian indigenous goats.",
+            "pubdate": "2024",
+            "abstract": "Ethiopia has about 52 million indigenous goats with marked phenotypic variability, which is the outcome of natural and artificial selection. Here, we obtained whole-genome sequence data of three Ethiopian indigenous goat populations (Arab, Fellata, and Oromo) from northwestern Ethiopia and analyzed their genome-wide genetic diversity, population structure, and signatures of selection. We included genotype data from four other Ethiopian goat populations (Abergelle, Keffa, Gumuz, and Woyto-Guji) and goats from Asia; Europe; and eastern, southern, western, and northern Africa to investigate the genetic predisposition of the three Ethiopian populations and performed comparative genomic analysis. Genetic diversity analysis showed that Fellata goats exhibited the lowest heterozygosity values (Ho = 0.288 \u00b1 0.005 and He = 0.334 \u00b1 0.0001). The highest values were observed in Arab goats (Ho = 0.310 \u00b1 0.010 and He = 0.347 \u00b1 4.35e-05). A higher inbreeding coefficient (FROH = 0.137 \u00b1 0.016) was recorded for Fellata goats than the 0.105 \u00b1 0.030 recorded for Arab and the 0.112 \u00b1 0.034 recorded for Oromo goats. This indicates that the Fellata goat population should be prioritized in future conservation activities. The three goat populations showed the majority (\u223c63%) of runs of homozygosity in the shorter (100-150\u00a0Kb) length category, illustrating ancient inbreeding and/or small founder effects. Population relationship and structure analysis separated the Ethiopian indigenous goats into two distinct genetic clusters lacking phylogeographic structure. Arab, Fellata, Oromo, Abergelle, and Keffa represented one genetic cluster. Gumuz and Woyto-Guji formed a separate cluster and shared a common genetic background with the Kenyan Boran goat. Genome-wide selection signature analysis identified nine strongest regions spanning 163 genes influencing adaptation to arid and semi-arid environments (HOXC12, HOXC13, HOXC4, HOXC6, and HOXC9, MAPK8IP2), immune response (IL18, TYK2, ICAM3, ADGRG1, and ADGRG3), and production and reproduction (RARG and DNMT1). Our results provide insights into a thorough understanding of genetic architecture underlying selection signatures in Ethiopian indigenous goats in a semi-arid tropical environment and deliver valuable information for goat genetic improvement, conservation strategy, genome-wide association study, and marker-assisted breeding."
+        },
+        {
+            "pmid": "38298218",
+            "title": "Epigenome-wide DNA methylation analysis of late-stage mild cognitive impairment.",
+            "pubdate": "2024",
+            "abstract": "Background: Patients with late-stage mild cognitive impairment (LMCI) have a higher risk of progression to Alzheimer's disease (AD) than those with early-stage mild cognitive impairment (EMCI). However, previous studies have often pooled EMCI and LMCI patients into a single MCI group, with limited independent investigation into the pathogenesis of LMCI. Methods: In this study, we employed whole-genome methylation association analysis to determine the differences in peripheral blood methylation profiles between 663 cognitive aging (CN) and 554 LMCI patients. Results: Our results revealed 2,333 differentially methylated probes (DMPs) and 85 differentially methylated regions (DMRs) specific to LMCI. The top hit methylation sites or regions were associated with genes such as SNED1, histone deacetylases coding gene HDACs, and HOX and ZNF gene family. The DNA methylations upregulated the expression of HDAC4, HDAC8, and HOX family genes HOXC5 and HOXC9, but they downregulated the expression of SNED1, ADCYAP1, and ZNF family genes ZNF415 and ZNF502. Gene Ontology (GO) and KEGG analysis showed that the genes associated with these methylation sites were predominantly related to the processes of addiction disorders, neurotransmission, and neurogenesis. Out of the 554 LMCI patients included in this study, 358 subjects (65%) had progressed to AD. Further association analysis between the LMCI subjects with a stable course (sLMCI) and those who progressed to AD (pLMCI) indicated that the methylation signal intensities of HDAC6, ZNF502, HOXC5, HOXC6, and HOXD8 were associated with increased susceptibility to AD. Protective effects against progression to AD were noticed when the methylation of SNED1 and ZNF727 appeared in LMCI patients. Conclusion: Our findings highlight a substantial number of LMCI-specific methylated biomarkers that differ from those identified in previous MCI case-control studies. These biomarkers have the potential to contribute to a better understanding of the pathogenesis of LMCI."
+        }
+    ],
+    "pubmed_pmids": [
+        "30205370",
+        "39895798",
+        "21507931",
+        "31414766",
+        "19506903",
+        "39351453",
+        "32816159",
+        "23484014",
+        "27162534",
+        "21493894",
+        "26582930",
+        "40177614",
+        "34301992",
+        "32610701",
+        "40227577",
+        "8570656",
+        "35738678",
+        "30284400",
+        "38854428",
+        "38298218"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically for evidence linking HOXC9 to WHR (waist-to-hip ratio).\n\n## Step-by-step analysis:\n\n**Searching for direct HOXC9-WHR associations:**\n- Most papers focus on HOXC9's role in cancer (gastric, breast, colorectal, glioblastoma, etc.)\n- Several papers discuss HOXC9 in developmental/adipose tissue contexts\n\n**Papers mentioning adipose tissue and metabolism:**\n1. **PMID 32610701** - \"The Fabp4-Cre-Model is Insufficient to Study Hoxc9 Function in Adipose Tissue\" - This is the most relevant. It states: \"In humans, the expression of homeobox c9 (HOXC9) is significantly higher in subcutaneous compared to omental AT and correlates with body fat mass.\" This directly mentions HOXC9 expression correlating with body fat mass in humans, which is related to WHR.\n\n2. **PMID 30284400** - \"Effect of a 9-week exercise training regimen on expression of developmental genes related to growth-dependent fat expansion in juvenile rats\" - Shows HoxC9 association with white adipose tissue expansion in rats (animal model, not human).\n\n3. **PMID 39351453** - Review stating HOXC9 \"plays a central role in neuronal differentiation, angiogenesis, and adipose distribution, which are essential for...maintenance of energy balance and metabolic health.\"\n\n4. **PMID 40227577** - Mentions HOXC9 downregulation in perirenal adipose tissue browning in renal cell carcinoma context.\n\n**Critical assessment:**\n- PMID 32610701 provides the strongest evidence: it explicitly states in humans that HOXC9 expression correlates with body fat mass and is differentially expressed between subcutaneous and omental adipose tissue. However, this is a correlation study in the context of a knockout mouse model, not a genetic association study with WHR as the primary outcome.\n- No papers present genetic variants in HOXC9 associated with WHR in humans.\n- The evidence is suggestive of a biological relationship (adipose tissue distribution) but lacks direct human genetic association data.\n\n**Verdict:** This falls into **Hypothesized** - there is biological plausibility through HOXC9's role in adipose tissue distribution and body fat mass, but no direct human genetic association studies with WHR variants.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While HOXC9 is biologically relevant to WHR through its established role in adipose tissue distribution and body fat mass regulation, the provided literature lacks direct human genetic association studies linking HOXC9 variants to WHR. One human study (PMID 32610701) reports that HOXC9 expression correlates with body fat mass and differs between subcutaneous and omental adipose tissue depots, supporting a mechanistic link to fat distribution. However, no genome-wide association studies or variant-level analyses demonstrating causal or associative relationships between HOXC9 genetic variation and WHR were identified. The evidence remains at the level of expression correlation and functional biology rather than genetic epidemiology.</justification>\n  <pmids>\n    <pmid>32610701</pmid>\n    <pmid>39351453</pmid>\n    <pmid>30284400</pmid>\n    <pmid>40227577</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Hypothesized",
+        "justification": "While HOXC9 is biologically relevant to WHR through its established role in adipose tissue distribution and body fat mass regulation, the provided literature lacks direct human genetic association studies linking HOXC9 variants to WHR. One human study (PMID 32610701) reports that HOXC9 expression correlates with body fat mass and differs between subcutaneous and omental adipose tissue depots, supporting a mechanistic link to fat distribution. However, no genome-wide association studies or variant-level analyses demonstrating causal or associative relationships between HOXC9 genetic variation and WHR were identified. The evidence remains at the level of expression correlation and functional biology rather than genetic epidemiology.",
+        "pmids": [
+            "32610701",
+            "39351453",
+            "30284400",
+            "40227577"
+        ]
+    },
+    "api_response": {
+        "gene_name": "HOXC9",
+        "gene_aliases": [
+            "HOX3B",
+            "HOX3"
+        ],
+        "phenotype": "WHR",
+        "synonyms": [
+            "waist-to-hip ratio",
+            "waist hip ratio",
+            "abdominal obesity index",
+            "central adiposity measure",
+            "body shape index",
+            "waist-hip measurement"
+        ],
+        "verdict": "Hypothesized",
+        "justification": "While HOXC9 is biologically relevant to WHR through its established role in adipose tissue distribution and body fat mass regulation, the provided literature lacks direct human genetic association studies linking HOXC9 variants to WHR. One human study (PMID 32610701) reports that HOXC9 expression correlates with body fat mass and differs between subcutaneous and omental adipose tissue depots, supporting a mechanistic link to fat distribution. However, no genome-wide association studies or variant-level analyses demonstrating causal or associative relationships between HOXC9 genetic variation and WHR were identified. The evidence remains at the level of expression correlation and functional biology rather than genetic epidemiology.",
+        "articles_found": 20,
+        "cited_articles": [
+            {
+                "pmid": "32610701",
+                "title": "The Fabp4-Cre-Model is Insufficient to Study Hoxc9 Function in Adipose Tissue.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/32610701/"
+            },
+            {
+                "pmid": "39351453",
+                "title": "Recent advancements in understanding of biological role of homeobox C9 in human cancers.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39351453/"
+            },
+            {
+                "pmid": "30284400",
+                "title": "Effect of a 9-week exercise training regimen on expression of developmental genes related to growth-dependent fat expansion in juvenile rats.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/30284400/"
+            },
+            {
+                "pmid": "40227577",
+                "title": "The Role of Perirenal Adipose Tissue in Carcinogenesis-From Molecular Mechanism to Therapeutic Perspectives.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40227577/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "34021172",
+                "title": "GWAS of allometric body-shape indices in UK Biobank identifies loci suggesting associations with morphogenesis, organogenesis, adrenal cell renewal and cancer.",
+                "abstract": "",
+                "year": "2021 May 21",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "31669095",
+                "title": "Shared genetic and experimental links between obesity-related traits and asthma subtypes in UK Biobank.",
+                "abstract": "",
+                "year": "2020 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "30239722",
+                "title": "Meta-analysis of genome-wide association studies for body fat distribution in 694\u00a0649 individuals of European ancestry.",
+                "abstract": "",
+                "year": "2019 Jan 1",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "35538205",
+                "title": "Causality of abdominal obesity on cognition: a trans-ethnic Mendelian randomization study.",
+                "abstract": "",
+                "year": "2022 Aug",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "30239722",
+                "title": "Meta-analysis of genome-wide association studies for body fat distribution in 694\u00a0649 individuals of European ancestry.",
+                "abstract": "",
+                "year": "2019 Jan 1",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37377600",
+                "title": "Variants in JAZF1 are associated with asthma, type 2 diabetes, and height in the United Kingdom biobank population.",
+                "abstract": "",
+                "year": "2023",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39574169",
+                "title": "The genetic architecture of hip shape and its role in the development of hip osteoarthritis and fracture.",
+                "abstract": "",
+                "year": "2025 Feb 1",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.014700000000000001,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000944,
+                "output_cost": 0.0016200000000000001,
+                "total_cost": 0.0025640000000000003
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.007348,
+                "output_cost": 0.00416,
+                "total_cost": 0.011508000000000001
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000478,
+                "output_cost": 0.00015000000000000001,
+                "total_cost": 0.0006280000000000001
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000180806",
+            "traits_count": 43,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_HOXC9_WHR.txt",
+            "traits": [
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.3594992635610188,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009270",
+                    "name": "heel bone mineral density",
+                    "score": 0.345534900183393,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.33266053293555997,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010934",
+                    "name": "aspartate aminotransferase to alanine aminotransferase ratio",
+                    "score": 0.3301243751780052,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000110",
+                    "name": "bone tissue density",
+                    "score": 0.3251725203505054,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007788",
+                    "name": "BMI-adjusted waist-hip ratio",
+                    "score": 0.3101704118878956,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007789",
+                    "name": "BMI-adjusted waist circumference",
+                    "score": 0.3068737856974738,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004343",
+                    "name": "waist-hip ratio",
+                    "score": 0.2815777475184366,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.2393515180724742,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.22785801413327697,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.20482593332746982,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001085",
+                    "name": "waist circumference",
+                    "score": 0.19969964534728488,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004685",
+                    "name": "hip geometry",
+                    "score": 0.19054604726454774,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007785",
+                    "name": "femoral neck bone mineral density",
+                    "score": 0.1883845446559502,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.18320142452752528,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003948",
+                    "name": "gastroesophageal reflux disease",
+                    "score": 0.17283186711922136,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001087",
+                    "name": "heart rate",
+                    "score": 0.16643838812145406,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004713",
+                    "name": "FEV/FVC ratio",
+                    "score": 0.1386627610404103,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004143",
+                    "name": "carpal tunnel syndrome",
+                    "score": 0.12792192008941386,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004508",
+                    "name": "spine bone size",
+                    "score": 0.11648232953713679,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001065",
+                    "name": "endometriosis",
+                    "score": 0.10020158911539298,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000621",
+                    "name": "neuroblastoma",
+                    "score": 0.08975109872147839,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.08554927863661943,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.08495240477766772,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.07911046479680753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000571",
+                    "name": "lung adenocarcinoma",
+                    "score": 0.07742697955644502,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.07511015942499696,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000641",
+                    "name": "papillary thyroid carcinoma",
+                    "score": 0.07406996254305899,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010180",
+                    "name": "autosomal recessive spondylocostal dysostosis",
+                    "score": 0.07347663288468391,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003882",
+                    "name": "osteoporosis",
+                    "score": 0.07286176221472077,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.0707809585986711,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.07027354103243372,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007232",
+                    "name": "autosomal dominant brachyolmia",
+                    "score": 0.06312978287796733,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004468",
+                    "name": "glucose measurement",
+                    "score": 0.06086488471097468,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012185",
+                    "name": "spondylometaphyseal dysplasia, A4 type",
+                    "score": 0.06016390454412261,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015826",
+                    "name": "autosomal dominant spondylocostal dysostosis",
+                    "score": 0.060032703695709545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008551",
+                    "name": "thoracolaryngopelvic dysplasia",
+                    "score": 0.05720541780737157,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000326",
+                    "name": "central nervous system cancer",
+                    "score": 0.055119574646477855,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000199",
+                    "name": "oral squamous cell carcinoma",
+                    "score": 0.05325981448031331,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008478",
+                    "name": "spondylometaphyseal dysplasia, Schmidt type",
+                    "score": 0.05189085949700555,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.05132198587546265,
+                    "matched": true
+                },
+                {
+                    "disease_id": "Orphanet_40",
+                    "name": "Acromesomelic dysplasia, Maroteaux type",
+                    "score": 0.050981693054481185,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012097",
+                    "name": "spondylocostal dysostosis 2, autosomal recessive",
+                    "score": 0.05063244009180415,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "34021172",
+                    "title": "GWAS of allometric body-shape indices in UK Biobank identifies loci suggesting associations with morphogenesis, organogenesis, adrenal cell renewal and cancer.",
+                    "abstract": "",
+                    "year": "2021 May 21",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "31669095",
+                    "title": "Shared genetic and experimental links between obesity-related traits and asthma subtypes in UK Biobank.",
+                    "abstract": "",
+                    "year": "2020 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "30239722",
+                    "title": "Meta-analysis of genome-wide association studies for body fat distribution in 694\u00a0649 individuals of European ancestry.",
+                    "abstract": "",
+                    "year": "2019 Jan 1",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "35538205",
+                    "title": "Causality of abdominal obesity on cognition: a trans-ethnic Mendelian randomization study.",
+                    "abstract": "",
+                    "year": "2022 Aug",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "30239722",
+                    "title": "Meta-analysis of genome-wide association studies for body fat distribution in 694\u00a0649 individuals of European ancestry.",
+                    "abstract": "",
+                    "year": "2019 Jan 1",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37377600",
+                    "title": "Variants in JAZF1 are associated with asthma, type 2 diabetes, and height in the United Kingdom biobank population.",
+                    "abstract": "",
+                    "year": "2023",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39574169",
+                    "title": "The genetic architecture of hip shape and its role in the development of hip osteoarthritis and fracture.",
+                    "abstract": "",
+                    "year": "2025 Feb 1",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "waist-hip ratio\nBMI-adjusted waist-hip ratio\nwaist circumference\nhip geometry\nbody composition measurement",
+                "input_tokens": 478,
+                "output_tokens": 30
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.3101704118878956,
+        "raw_response": "Let me analyze the provided literature systematically for evidence linking HOXC9 to WHR (waist-to-hip ratio).\n\n## Step-by-step analysis:\n\n**Searching for direct HOXC9-WHR associations:**\n- Most papers focus on HOXC9's role in cancer (gastric, breast, colorectal, glioblastoma, etc.)\n- Several papers discuss HOXC9 in developmental/adipose tissue contexts\n\n**Papers mentioning adipose tissue and metabolism:**\n1. **PMID 32610701** - \"The Fabp4-Cre-Model is Insufficient to Study Hoxc9 Function in Adipose Tissue\" - This is the most relevant. It states: \"In humans, the expression of homeobox c9 (HOXC9) is significantly higher in subcutaneous compared to omental AT and correlates with body fat mass.\" This directly mentions HOXC9 expression correlating with body fat mass in humans, which is related to WHR.\n\n2. **PMID 30284400** - \"Effect of a 9-week exercise training regimen on expression of developmental genes related to growth-dependent fat expansion in juvenile rats\" - Shows HoxC9 association with white adipose tissue expansion in rats (animal model, not human).\n\n3. **PMID 39351453** - Review stating HOXC9 \"plays a central role in neuronal differentiation, angiogenesis, and adipose distribution, which are essential for...maintenance of energy balance and metabolic health.\"\n\n4. **PMID 40227577** - Mentions HOXC9 downregulation in perirenal adipose tissue browning in renal cell carcinoma context.\n\n**Critical assessment:**\n- PMID 32610701 provides the strongest evidence: it explicitly states in humans that HOXC9 expression correlates with body fat mass and is differentially expressed between subcutaneous and omental adipose tissue. However, this is a correlation study in the context of a knockout mouse model, not a genetic association study with WHR as the primary outcome.\n- No papers present genetic variants in HOXC9 associated with WHR in humans.\n- The evidence is suggestive of a biological relationship (adipose tissue distribution) but lacks direct human genetic association data.\n\n**Verdict:** This falls into **Hypothesized** - there is biological plausibility through HOXC9's role in adipose tissue distribution and body fat mass, but no direct human genetic association studies with WHR variants.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>While HOXC9 is biologically relevant to WHR through its established role in adipose tissue distribution and body fat mass regulation, the provided literature lacks direct human genetic association studies linking HOXC9 variants to WHR. One human study (PMID 32610701) reports that HOXC9 expression correlates with body fat mass and differs between subcutaneous and omental adipose tissue depots, supporting a mechanistic link to fat distribution. However, no genome-wide association studies or variant-level analyses demonstrating causal or associative relationships between HOXC9 genetic variation and WHR were identified. The evidence remains at the level of expression correlation and functional biology rather than genetic epidemiology.</justification>\n  <pmids>\n    <pmid>32610701</pmid>\n    <pmid>39351453</pmid>\n    <pmid>30284400</pmid>\n    <pmid>40227577</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "30205370",
+            "39895798",
+            "21507931",
+            "31414766",
+            "19506903",
+            "39351453",
+            "32816159",
+            "23484014",
+            "27162534",
+            "21493894",
+            "26582930",
+            "40177614",
+            "34301992",
+            "32610701",
+            "40227577",
+            "8570656",
+            "35738678",
+            "30284400",
+            "38854428",
+            "38298218"
+        ]
+    }
+}

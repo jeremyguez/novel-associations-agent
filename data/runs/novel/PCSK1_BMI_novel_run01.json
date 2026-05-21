@@ -1,0 +1,1438 @@
+{
+    "gene_name": "PCSK1",
+    "phenotype": "BMI",
+    "synonyms": [
+        "Body Mass Index",
+        "weight-to-height ratio",
+        "Quetelet index",
+        "body weight index",
+        "BMI measurement"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "39910307",
+            "title": "A comprehensive spatio-cellular map of the human hypothalamus.",
+            "pubdate": "2025 Mar",
+            "abstract": "The hypothalamus is a brain region that plays a key role in coordinating fundamental biological functions1. However, our understanding of the underlying cellular components and neurocircuitries have, until recently, emerged primarily from rodent studies2,3. Here we combine single-nucleus sequencing of 433,369 human hypothalamic cells with spatial transcriptomics, generating a comprehensive spatio-cellular transcriptional map of the hypothalamus, the 'HYPOMAP'. Although conservation of neuronal cell types between humans and mice, as\u00a0based on transcriptomic identity, is generally high, there are notable exceptions. Specifically, there are significant disparities in the identity of pro-opiomelanocortin neurons and in the expression levels of G-protein-coupled receptors between the two species that carry direct implications for currently approved obesity treatments. Out of the 452 hypothalamic cell types, we find that\u00a0291 neuronal clusters are significantly enriched for expression of body mass index (BMI) genome-wide association study genes. This enrichment is driven by 426 'effector' genes. Rare deleterious variants in six of these (MC4R, PCSK1, POMC, CALCR, BSN and CORO1A) associate with BMI at population level, and CORO1A has not been linked previously to BMI. Thus, HYPOMAP provides a detailed atlas of the human hypothalamus in a spatial context and serves as an important resource to identify new druggable targets for treating a wide range of conditions, including reproductive, circadian and metabolic disorders."
+        },
+        {
+            "pmid": "39549719",
+            "title": "Setmelanotide in patients aged 2-5 years with rare MC4R pathway-associated obesity (VENTURE): a 1 year, open-label, multicenter, phase 3 trial.",
+            "pubdate": "2025 Jan",
+            "abstract": "Setmelanotide, a melanocortin-4 receptor (MC4R) agonist, has been shown to reduce hunger and weight in patients aged 6 years and older with proopiomelanocortin (POMC) deficiency (including biallelic variants in proprotein convertase subtilisin/kexin type 1 [PCSK1]), leptin receptor (LEPR) deficiency, or Bardet-Biedl syndrome (BBS). No approved therapies for patients younger than 6 years old currently exist. The phase 3, open-label VENTURE trial aimed to evaluate the efficacy and safety of setmelanotide in patients aged 2-5 years with POMC or LEPR deficiency or BBS."
+        },
+        {
+            "pmid": "27187081",
+            "title": "PCSK1 Mutations and Human Endocrinopathies: From Obesity to Gastrointestinal Disorders.",
+            "pubdate": "2016 Aug",
+            "abstract": "Prohormone convertase 1/3, encoded by the PCSK1 gene, is a serine endoprotease that is involved in the processing of a variety of proneuropeptides and prohormones. Humans who are homozygous or compound heterozygous for loss-of-function mutations in PCSK1 exhibit a variable and pleiotropic syndrome consisting of some or all of the following: obesity, malabsorptive diarrhea, hypogonadotropic hypogonadism, altered thyroid and adrenal function, and impaired regulation of plasma glucose levels in association with elevated circulating proinsulin-to-insulin ratio. Recently, more common variants in the PCSK1 gene have been found to be associated with alterations in body mass index, increased circulating proinsulin levels, and defects in glucose homeostasis. This review provides an overview of the endocrinopathies and other disorders observed in prohormone convertase 1/3-deficient patients, discusses the possible biochemical basis for these manifestations of the disease, and proposes a model whereby certain missense mutations in PCSK1 may result in proteins with a dominant negative action."
+        },
+        {
+            "pmid": "25355447",
+            "title": "The association of common variants in PCSK1 with obesity: a HuGE review and meta-analysis.",
+            "pubdate": "2014 Dec 1",
+            "abstract": "Congenital deficiency of the proprotein convertase subtilisine/kexin type 1 gene (PCSK1), which encodes proprotein convertase 1/3, causes a severe multihormonal disorder marked by early-onset obesity. The single nucleotide polymorphisms (SNPs) rs6232 and rs6234-rs6235 in PCSK1 have been associated with obesity. However, case-control studies carried out in populations of different ethnicities have only partly replicated this association. Moreover, these SNPs have only weakly been associated with body mass index (weight (kg)/height (m)(2)) at a genome-wide level of significance. To investigate this discrepancy, we conducted a systematic search for studies published before December 2013 and extracted relevant data. Pooled estimates were calculated for overall and subgroup analyses. This meta-analysis confirmed the association of PCSK1 SNPs with obesity and provides the first evidence that the association between PCSK1 rs6232 and obesity is stronger for childhood obesity than for adult obesity. Moreover, we identified weak associations with body mass index and significantly stronger associations with waist circumference for rs6234-rs6235. No difference was found in the association with different obesity grades, and no association of PCSK1 rs6234-rs6235 with obesity was identified in Asian populations. This systematic Human Genome Epidemiology (HuGE) review showed convincingly that the SNPs rs6232, rs6234, and rs6235 in PCSK1 are associated with obesity in Caucasians."
+        },
+        {
+            "pmid": "25784503",
+            "title": "Contribution of common non-synonymous variants in PCSK1 to body mass index variation and risk of obesity: a systematic review and meta-analysis with evidence from up to 331 175 individuals.",
+            "pubdate": "2015 Jun 15",
+            "abstract": "Polymorphisms rs6232 and rs6234/rs6235 in PCSK1 have been associated with extreme obesity [e.g. body mass index (BMI) \u2265 40 kg/m(2)], but their contribution to common obesity (BMI \u2265 30 kg/m(2)) and BMI variation in a multi-ethnic context is unclear. To fill this gap, we collected phenotypic and genetic data in up to 331 175 individuals from diverse ethnic groups. This process involved a systematic review of the literature in PubMed, Web of Science, Embase and the NIH GWAS catalog complemented by data extraction from pre-existing GWAS or custom-arrays in consortia and single studies. We employed recently developed global meta-analytic random-effects methods to calculate summary odds ratios (OR) and 95% confidence intervals (CIs) or beta estimates and standard errors (SE) for the obesity status and BMI analyses, respectively. Significant associations were found with binary obesity status for rs6232 (OR = 1.15, 95% CI 1.06-1.24, P = 6.08 \u00d7 10(-6)) and rs6234/rs6235 (OR = 1.07, 95% CI 1.04-1.10, P = 3.00 \u00d7 10(-7)). Similarly, significant associations were found with continuous BMI for rs6232 (\u03b2 = 0.03, 95% CI 0.00-0.07; P = 0.047) and rs6234/rs6235 (\u03b2 = 0.02, 95% CI 0.00-0.03; P = 5.57 \u00d7 10(-4)). Ethnicity, age and study ascertainment significantly modulated the association of PCSK1 polymorphisms with obesity. In summary, we demonstrate evidence that common gene variation in PCSK1 contributes to BMI variation and susceptibility to common obesity in the largest known meta-analysis published to date in genetic epidemiology."
+        },
+        {
+            "pmid": "37761915",
+            "title": "Association of PCSK1 and PPARG1 Allelic Variants with Obesity and Metabolic Syndrome in Mexican Adults.",
+            "pubdate": "2023 Sep 8",
+            "abstract": "Metabolic diseases, including obesity, diabetes, and metabolic syndrome, are among the most important public health challenges worldwide. Metabolic diseases are classified as multifactorial diseases in which genetic variants such as single-nucleotide polymorphisms (SNPs) may play an important role. The present study aimed to identify associations linking allelic variants of the PCSK1, TMEM18, GPX5, ZPR1, ZBTB16, and PPARG1 genes with anthropometric and biochemical traits and metabolic diseases (obesity or metabolic syndrome) in an adult population from northwestern Mexico."
+        },
+        {
+            "pmid": "36822744",
+            "title": "Contribution of heterozygous PCSK1 variants to obesity and implications for precision medicine: a case-control study.",
+            "pubdate": "2023 Mar",
+            "abstract": "Rare biallelic pathogenic mutations in PCSK1 (encoding proprotein convertase subtilisin/kexin type 1 [PC1/3]) cause early-onset obesity associated with various endocrinopathies. Setmelanotide has been approved for carriers of these biallelic mutations in the past 3 years. We aimed to perform a large-scale functional genomic study focusing on rare heterozygous variants of PCSK1 to decipher their putative impact on obesity risk."
+        },
+        {
+            "pmid": "28271036",
+            "title": "Functional and clinical relevance of novel and known PCSK1 variants for childhood obesity and glucose metabolism.",
+            "pubdate": "2017 Mar",
+            "abstract": "Variants in Proprotein Convertase Subtilisin/Kexin Type 1 (PCSK1) may be causative for obesity as suggested by monogenic cases and association studies. Here we assessed the functional relevance in experimental studies and the clinical relevance through detailed metabolic phenotyping of newly identified and known PCSK1 variants in children."
+        },
+        {
+            "pmid": "36815328",
+            "title": "[Obesity in infancy: new precision treatment].",
+            "pubdate": "2023 Feb 22",
+            "abstract": "Obesity is a chronical disease, which leads to multiple short- and long-term complications. 4% of Swiss children and adolescents are obese. A prompt diagnosis and multicomponent lifestyle intervention is mandatory to avoid persistence of the disease into adulthood. Growth and BMI charts are still the essential tools to diagnose and define the etiology of obesity. A precocious and severe obesity, accompanied by hyperphagia, will raise the suspicion of monogenic obesity. The precise molecular diagnosis enables in some patients the use of a specific treatment. Leptine in case of LEP gene defects, or setmelanotide when the affected gene is part of the MC4R signaling pathway (LEPR, POMC, PCSK1)."
+        },
+        {
+            "pmid": "40246357",
+            "title": "Early childhood height, weight, and BMI development in children with monogenic obesity: a European multicentre, retrospective, observational study.",
+            "pubdate": "2025 May",
+            "abstract": "Monogenic defects in the leptin-melanocortin pathway are associated with hyperphagia and severe, early-onset obesity. Early childhood growth patterns in height, weight, and BMI, might serve as phenotypic markers for specific genetic disorders; however, reliable data are scarce. This study aimed to evaluate the natural history of height, weight, and BMI in early childhood in a large European group of individuals with monogenic obesity."
+        },
+        {
+            "pmid": "38009939",
+            "title": "Differential sex-association between PCSK1 polymorphisms and obesity risk in Portuguese children.",
+            "pubdate": "2024 May",
+            "abstract": "The proprotein convertase subtilisin/Kexin type 1 gene (PCSK1) is implicated in hypothalamic appetite control. Several studies have addressed the relationship between PCSK1 polymorphisms and obesity, although conflicting results were observed. We tested the potential association of four PCSK1 variants with the risk of overweight/obesity and related variables in Portuguese children."
+        },
+        {
+            "pmid": "35528826",
+            "title": "Natural History of Obesity Due to POMC, PCSK1, and LEPR Deficiency and the Impact of Setmelanotide.",
+            "pubdate": "2022 Jun 1",
+            "abstract": "Rare homozygous or biallelic variants in POMC, PCSK1, and LEPR can disrupt signaling through the melanocortin-4 receptor (MC4R) pathway, resulting in hyperphagia and severe early-onset obesity. In pivotal Phase 3 clinical trials, treatment with the MC4R agonist setmelanotide reduced hunger and weight in patients with obesity due to proopiomelanocortin (POMC), proprotein convertase subtilisin/kexin type 1 (PCSK1), or leptin receptor (LEPR) deficiency."
+        },
+        {
+            "pmid": "36722447",
+            "title": "Setmelanotide: a promising advancement for pediatric patients with rare forms of genetic obesity.",
+            "pubdate": "2023 Apr 1",
+            "abstract": "Examine Setmelanotide use in patients with rare genetic variants that disrupt the melanocortin pathway."
+        },
+        {
+            "pmid": "25031086",
+            "title": "Common variants in PCSK1 influence blood pressure and body mass index.",
+            "pubdate": "2015 Feb",
+            "abstract": "Proprotein convertase subtilisin/kexin-type 1 (PCSK1) activates precursors pro-opiomelanocortin (POMC), proinsulin and prorenin. We investigated if common variants in the PCSK1 gene influence blood pressure and risk of hypertension. Additionally, we investigated the risk of obesity and type 2 diabetes (T2D). In the Rotterdam Study (RS1), a prospective, population-based cohort (n=5974), four single-nucleotide polymorphisms (rs10515237, rs6232, rs436321 and rs3792747) in PCSK1 were studied. Linear and Cox regression models served to analyze associations between variants and end points. Replication was performed in the Rotterdam Study Plus1 (RSPlus1, n=1895). Rs436321 was significantly associated with systolic and diastolic blood pressure and risk of hypertension (odds ratio (OR): 1.1-1.3; P<0.05 in both populations). Rs6232 was associated with body mass index (BMI) (P=0.007 and P=0.04 in RS1 and RSPlus1, respectively). In RSPlus1, heterozygotes for rs6232 had 1.5 times higher risk of obesity (OR: 1.46; 95% confidence interval: 1.04-2.03; P=0.03). We did not find significant associations of PCSK1 with fasting insulin levels and T2D. We found an association of genetic variation in the PCSK1 gene with blood pressure and hypertension. Furthermore, we replicated the association of PCSK1 with BMI and obesity. No relationship was found between PCSK1 variants and fasting insulin levels and T2D. Our findings suggest that genetic variation in PCSK1 may contribute to, at least, some of these interrelated disorders."
+        },
+        {
+            "pmid": "35315439",
+            "title": "Characterization of the genetic architecture of infant and early childhood body mass index.",
+            "pubdate": "2022 Mar",
+            "abstract": "Early childhood obesity is a growing global concern; however, the role of common genetic variation on infant and child weight development is unclear. Here, we identify 46 loci associated with early childhood body mass index at specific ages, matching different child growth phases, and representing four major trajectory patterns. We perform genome-wide association studies across 12 time points from birth to 8 years in 28,681 children and their parents (27,088 mothers and 26,239 fathers) in the Norwegian Mother, Father and Child Cohort Study. Monogenic obesity genes are overrepresented near identified loci, and several complex association signals near LEPR, GLP1R, PCSK1 and KLF14 point towards a major influence for common variation affecting the leptin-melanocortin system in early life, providing a link to putative treatment strategies. We also demonstrate how different polygenic risk scores transition from birth to adult profiles through early child growth. In conclusion, our results offer a fine-grained characterization of a changing genetic landscape sustaining early childhood growth."
+        },
+        {
+            "pmid": "39192769",
+            "title": "Identification and functional validation of rare coding variants in genes linked to monogenic obesity.",
+            "pubdate": "2024 Sep",
+            "abstract": "Rare cases of monogenic obesity, which may respond to specific therapeutics, can remain undetected in populations in which\u00a0polygenic obesity is prevalent. This study examined rare DNA variation in established monogenic obesity genes within a community using whole-exome sequence data from 6803 longitudinally studied individuals."
+        },
+        {
+            "pmid": "28377240",
+            "title": "Next-generation sequencing of the monogenic obesity genes LEP, LEPR, MC4R, PCSK1 and POMC in a Norwegian cohort of patients with morbid obesity and normal weight controls.",
+            "pubdate": "2017 May",
+            "abstract": "Rare sequence variants in at least five genes are known to cause monogenic obesity. In this study we aimed to investigate the prevalence of, and characterize, rare coding and splice site variants in LEP, LEPR, MC4R, PCSK1 and POMC in patients with morbid obesity and normal weight controls."
+        },
+        {
+            "pmid": "40036808",
+            "title": "Effects of Rare Coding Variants in Severe Early-Onset Obesity Genes in the Population-Based UK Biobank Study.",
+            "pubdate": "2025 Oct 16",
+            "abstract": "Clinical case-based studies have identified rare pathogenic variants in several genes as causes of severe early-onset obesity, but their penetrance and interaction with polygenic susceptibility in the general population remain unclear."
+        },
+        {
+            "pmid": "39932137",
+            "title": "Diabetes and obesity susceptibility genes: a cross-sectional analysis of methylation patterns from Karachi, Pakistan.",
+            "pubdate": "2025 Aug 17",
+            "abstract": "Environmental factors are pivotal in shaping disease outcomes for obesity, diabetes, and metabolic syndrome (MetS), especially in the Pakistani population. This study aimed to determine whether promoter methylation levels of 12 diabetes and obesity susceptibility genes are associated with MetS phenotypes and risk of T2DM in Pakistani individuals."
+        },
+        {
+            "pmid": "35741707",
+            "title": "Association between SNPs in Leptin Pathway Genes and Anthropometric, Biochemical, and Dietary Markers Related to Obesity.",
+            "pubdate": "2022 May 25",
+            "abstract": "Obesity is one of the main public health problems in Mexico and the world and one from which a large number of pathologies derive. Single nucleotide polymorphisms (SNPs) of various genes have been studied and proven to contribute to the development of multiple diseases. SNPs of the leptin pathway have been associated with the control of hunger and energy expenditure as well as with obesity and type 2 diabetes mellitus. Therefore, the present work focused on determining the association between anthropometric markers and biochemical and dietary factors related to obesity and SNPs of leptin pathway genes, such as the leptin gene (LEP), the leptin receptor (LEPR), proopiomelanocortin (POMC), prohormone convertase 1 (PCSK1), and the melanocortin 4 receptor (MC4R). A population of 574 young Mexican adults of both sexes, aged 19 years old on average and without metabolic disorders previously diagnosed, underwent a complete medical and nutritional evaluation, biochemical determination, and DNA extraction from the blood; DNA samples were subsequently genotyped. Association analyses between anthropometric, biochemical, and dietary variables with SNPs were performed using binary logistic regressions (p-value = 0.05). Although the sampled population did not have previously diagnosed diseases, the evaluation results showed that 33% were overweight or obese according to BMI and 64% had non-clinically elevated levels of body fat. From the 74 SNP markers analyzed from the five previously mentioned genes, 62 showed polymorphisms within the sampled population, and only 35 of these had significant associations with clinical variables. The risk associations (OR > 1) occurred between clinical markers with elevated values for waist circumference, waist\u2212height index, BMI, body fat percentage, glucose levels, insulin levels, HOMA-IR, triglyceride levels, cholesterol levels, LDL-c, low HDL-c, carbohydrate intake, and protein intake and SNPs of the LEP, LEPR, PCSK1, and MC4R genes. On the other hand, the protective associations (OR < 1) were associated with markers including elevated values for insulin, HOMA-IR, cholesterol, c-LDL, energy intake > 2440 Kcal/day, and lipid intake and SNPs of the LEP and LEPR genes and POMC. The present study describes associations between SNPs in leptin pathway genes, revealing positive and negative interactions between reported SNPs and the clinical markers related to obesity in a sampled Mexican population. Hence, our results open the door for the further study of new genetic variants and their influence on obesity."
+        },
+        {
+            "pmid": "39109292",
+            "title": "Cardiometabolic Risk Markers in Children With Obesity and Variants in MC4R Pathway-related Genes.",
+            "pubdate": "2024 Jul 26",
+            "abstract": "Variants in melanocortin 4 receptor (MC4R) pathway-related genes have been associated with obesity. The association of these variants with cardiometabolic parameters are not fully known."
+        },
+        {
+            "pmid": "37877373",
+            "title": "The N221D variant in PCSK1 is highly prevalent in childhood obesity and can influence the metabolic profile.",
+            "pubdate": "2023 Dec 15",
+            "abstract": "To study the prevalence and influence on metabolic profile of the prohormone-convertase-1 (PCSK1) N221D variant in childhood obesity, proven its role in the leptin-melanocortin signaling pathway as in proinsulin and other prohormone cleavage."
+        },
+        {
+            "pmid": "29220676",
+            "title": "Penetrance of Polygenic Obesity Susceptibility Loci across the Body Mass Index Distribution.",
+            "pubdate": "2017 Dec 7",
+            "abstract": "A growing number of single-nucleotide polymorphisms (SNPs) have been associated with body mass index (BMI) and obesity, but whether the effects of these obesity-susceptibility loci are uniform across the BMI distribution remains unclear. We studied the effects of 37 BMI-associated SNPs in 75,230 adults of European ancestry across BMI percentiles by using conditional quantile regression (CQR) and meta-regression (MR) models. The effects of nine SNPs (24%)-rs1421085 (FTO; p = 8.69\u00a0\u00d7 10-15), rs6235 (PCSK1; p\u00a0=\u00a07.11\u00a0\u00d7 10-6), rs7903146 (TCF7L2; p = 9.60\u00a0\u00d7 10-6), rs11873305 (MC4R; p = 5.08\u00a0\u00d7 10-5), rs12617233 (FANCL; p = 5.30\u00a0\u00d7 10-5), rs11672660 (GIPR; p = 1.64\u00a0\u00d7 10-4), rs997295 (MAP2K5; p = 3.25\u00a0\u00d7 10-4), rs6499653 (FTO; p = 6.23\u00a0\u00d7 10-4), and rs3824755 (NT5C2; p = 7.90\u00a0\u00d7 10-4)-increased significantly across the sample BMI distribution. We showed that such increases stemmed from unadjusted gene interactions that enhanced the effects of SNPs in persons with a high BMI. When 125 height-associated SNPs were analyzed for comparison, only one (<1%), rs6219 (IGF1, p = 1.80\u00a0\u00d7 10-4), showed effects that varied significantly across height percentiles. Cumulative gene scores of these SNPs (GS-BMI and GS-height) showed that only GS-BMI had effects that increased significantly across the sample distribution (BMI: p = 7.03\u00a0\u00d7 10-37; height: p = 0.499). Overall, these findings underscore the importance of gene-gene and gene-environment interactions in shaping the genetic architecture of BMI and advance a method for detecting such interactions by using only the sample outcome distribution."
+        },
+        {
+            "pmid": "39743445",
+            "title": "Rare gene variants and weight loss at 10 years after sleeve gastrectomy and gastric bypass - a randomized clinical trial.",
+            "pubdate": "2025 Jun",
+            "abstract": "Genetic background of severe obesity is inadequately understood. The effect of genetic factors on weight loss after metabolic bariatric surgery (MBS) has shown inconclusive results."
+        },
+        {
+            "pmid": "39314946",
+            "title": "Association between plausible genetic factors and weight loss from GLP1-RA and bariatric surgery: a multi-ancestry study in 10 960 individuals from 9 biobanks.",
+            "pubdate": "2025 Jan 8",
+            "abstract": "Obesity is a significant public health concern. GLP-1 receptor agonists (GLP1-RA), predominantly in use as a type 2 diabetes treatment, are a promising pharmacological approach for weight loss, while bariatric surgery (BS) remains a durable, but invasive, intervention. Despite observed heterogeneity in weight loss effects, the genetic effects on weight loss from GLP1-RA and BS have not been extensively explored in large sample sizes, and most studies have focused on differences in race and ethnicity, rather than genetic ancestry. We studied whether genetic factors, previously shown to affect body weight, impact weight loss due to GLP1-RA therapy or BS in 10,960 individuals from 9 multi-ancestry biobank studies in 6 countries. The average weight change between 6 and 12 months from therapy initiation was -3.93% for GLP1-RA users, with marginal differences across genetic ancestries. For BS patients the weight change between 6 and 48 months from the operation was -21.17%. There were no significant associations between weight loss due to GLP1-RA and polygenic scores for BMI or type 2 diabetes or specific missense variants in the GLP1R, PCSK1 and APOE genes, after multiple-testing correction. A higher polygenic score for BMI was significantly linked to lower weight loss after BS (+0.7% for 1 standard deviation change in the polygenic score, P = 1.24\u00d710-4), but the effect was modest and further reduced in sensitivity analyses. Our findings suggest that existing polygenic scores related to weight and type 2 diabetes and missense variants in the drug target gene do not have a large impact on GLP1-RA effectiveness. Our results also confirm the effectiveness of these treatments across all major continental ancestry groups considered."
+        },
+        {
+            "pmid": "39462520",
+            "title": "Variant reclassification over time decreases the level of diagnostic uncertainty in monogenic obesity: Experience from two centres.",
+            "pubdate": "2024 Dec",
+            "abstract": "The diagnosis of monogenic obesity is burdened by frequent variants of uncertain significance (VUS). We describe our real-life approach of variant reassessment over time and we assess whether inconclusive variants are decreasing in monogenic obesity."
+        },
+        {
+            "pmid": "29726959",
+            "title": "Melanocortin 4 Receptor Pathway Dysfunction in Obesity: Patient Stratification Aimed at MC4R Agonist Treatment.",
+            "pubdate": "2018 Jul 1",
+            "abstract": "The hypothalamic melanocortin 4 receptor (MC4R) pathway serves a critical role in regulating body weight. Loss of function (LoF) mutations in the MC4R pathway, including mutations in the pro-opiomelanocortin (POMC), prohormone convertase 1 (PCSK1), leptin receptor (LEPR), or MC4R genes, have been shown to cause early-onset severe obesity."
+        },
+        {
+            "pmid": "41363690",
+            "title": "Weighted burden analysis of rare genetic variants identifies novel genes with effects on BMI.",
+            "pubdate": "2025 Nov 19",
+            "abstract": "A previous study of 200,000 exome-sequenced UK Biobank participants investigating the association between rare coding variants and BMI had implicated two genes, MC4R and PCSK1, at exome-wide significance. In addition, a further 66 genes were significant with an uncorrected p value of <0.001. Exome sequence data has become available for a further 270,000 participants and weighted burden analyses to test for association with BMI were carried out in this sample for all these 68 genes highlighted by the previous study. Three novel genes, in addition to MC4R and PCSK1, were significant after correction for multiple testing: PTOV1, GALNT9 and ATP8B2. All five genes were exome-wide significant in the whole sample of 470,000 participants. Rare coding variants impairing gene function were associated with reduced BMI for ATP8B2 but increased BMI for the other genes and for all genes loss of function variants had larger effect sizes than nonsynonymous variants. The biological mechanisms whereby the novel genes might affect BMI are not clear, although impairment of ATP8B2 might possibly have an effect on insulin secretion. Functional studies might throw further light on how these genes are involved in regulation of body weight. Collectively, the identified variants are very rare and do not make a major contribution to variation in BMI in the population. This research has been conducted using the UK Biobank Resource."
+        },
+        {
+            "pmid": "31650404",
+            "title": "Genetic Obesity and Bariatric Surgery Outcome in 1014 Patients with Morbid Obesity.",
+            "pubdate": "2020 Feb",
+            "abstract": "Mutations in the leptin-melanocortin pathway genes are known to cause monogenic obesity. The prevalence of these gene mutations and their effect on weight loss response after bariatric surgery are still largely unknown."
+        },
+        {
+            "pmid": "34424641",
+            "title": "Genetic and Syndromic Causes of Obesity: Diagnosis and Management.",
+            "pubdate": "2025 Jan",
+            "abstract": ""
+        },
+        {
+            "pmid": "36232301",
+            "title": "Genetics of Obesity in Humans: A Clinical Review.",
+            "pubdate": "2022 Sep 20",
+            "abstract": "Obesity is a complex multifactorial disorder with genetic and environmental factors. There is an increase in the worldwide prevalence of obesity in both developed and developing countries. The development of genome-wide association studies (GWAS) and next-generation sequencing (NGS) has increased the discovery of genetic associations and awareness of monogenic and polygenic causes of obesity. The genetics of obesity could be classified into syndromic and non-syndromic obesity. Prader-Willi, fragile X, Bardet-Biedl, Cohen, and Albright Hereditary Osteodystrophy (AHO) syndromes are examples of syndromic obesity, which are associated with developmental delay and early onset obesity. Non-syndromic obesity could be monogenic, polygenic, or chromosomal in origin. Monogenic obesity is caused by variants of single genes while polygenic obesity includes several genes with the involvement of members of gene families. New advances in genetic testing have led to the identification of obesity-related genes. Leptin (LEP), the leptin receptor (LEPR), proopiomelanocortin (POMC), prohormone convertase 1 (PCSK1), the melanocortin 4 receptor (MC4R), single-minded homolog 1 (SIM1), brain-derived neurotrophic factor (BDNF), and the neurotrophic tyrosine kinase receptor type 2 gene (NTRK2) have been reported as causative genes for obesity. NGS is now in use and emerging as a useful tool to search for candidate genes for obesity in clinical settings."
+        },
+        {
+            "pmid": "33638809",
+            "title": "Setmelanotide: First Approval.",
+            "pubdate": "2021 Feb",
+            "abstract": "Setmelanotide (IMCIVREE\u2122, Rhythm Pharmaceuticals) is a melanocortin-4 (MC4) receptor agonist developed for the treatment of obesity arising from proopiomelanocortin (POMC), proprotein convertase subtilisin/kexin type 1 (PCSK1), or leptin receptor (LEPR) deficiency. The drug has received its first approval in the USA for chronic weight management in patients 6 years and older with obesity caused by POMC, PCSK1 and LEPR deficiency and has been granted PRIority MEdicines (PRIME) designation by the European Medicines Agency for the treatment of obesity and the control of hunger associated with deficiency disorders of the MC4 receptor pathway. Setmelanotide is also being developed in other rare genetic disorders associated with obesity including Bardet-Biedl Syndrome, Alstr\u00f6m Syndrome, POMC and other MC4R pathway heterozygous deficiency obesities, and POMC epigenetic disorders. This article summarizes the milestones in the development of setmelanotide leading to this first approval for obesity caused by POMC, PCSK1 and LEPR deficiency."
+        },
+        {
+            "pmid": "29880780",
+            "title": "Hyperphagia and Obesity in Prader\u207bWilli Syndrome: PCSK1 Deficiency and Beyond?",
+            "pubdate": "2018 Jun 7",
+            "abstract": "Prader\u207bWilli syndrome (PWS) is a complex genetic disorder that, besides cognitive impairments, is characterized by hyperphagia, obesity, hypogonadism, and growth impairment. Proprotein convertase subtilisin/kexin type 1 (PCSK1) deficiency, a rare recessive congenital disorder, partially overlaps phenotypically with PWS, but both genetic disorders show clear dissimilarities as well. The recent observation that PCSK1 is downregulated in a model of human PWS suggests that overlapping pathways are affected. In this review we will not only discuss the mechanisms by which PWS and PCSK1 deficiency could lead to hyperphagia but also the therapeutic interventions to treat obesity in both genetic disorders."
+        },
+        {
+            "pmid": "38987357",
+            "title": "Multiplex cerebrospinal fluid proteomics identifies biomarkers for diagnosis and prediction of Alzheimer's disease.",
+            "pubdate": "2024 Oct",
+            "abstract": "Recent expansion of proteomic coverage opens unparalleled avenues to unveil new biomarkers of Alzheimer's disease (AD). Among 6,361 cerebrospinal fluid (CSF) proteins analysed from the ADNI database, YWHAG performed best in diagnosing both biologically (AUC\u2009=\u20090.969) and clinically (AUC\u2009=\u20090.857) defined AD. Four- (YWHAG, SMOC1, PIGR and TMOD2) and five- (ACHE, YWHAG, PCSK1, MMP10 and IRF1) protein panels greatly improved the accuracy to 0.987 and 0.975, respectively. Their superior performance was validated in an independent external cohort and in discriminating autopsy-confirmed AD versus non-AD, rivalling even canonical CSF ATN biomarkers. Moreover, they effectively predicted the clinical progression to AD dementia and were strongly associated with AD core biomarkers and cognitive decline. Synaptic, neurogenic and infectious pathways were enriched in distinct AD stages. Mendelian randomization did not support the significant genetic link between CSF proteins and AD. Our findings revealed promising high-performance biomarkers for AD diagnosis and prediction, with implications for clinical trials targeting different pathomechanisms."
+        },
+        {
+            "pmid": "27288825",
+            "title": "PCSK1 Variants and Human Obesity.",
+            "pubdate": "2016",
+            "abstract": "PCSK1, encoding prohormone convertase 1/3 (PC1/3), was one of the first genes linked to monogenic early-onset obesity. PC1/3 is a protease involved in the biosynthetic processing of a variety of neuropeptides and prohormones in endocrine tissues. PC1/3 activity is essential for the activating cleavage of many peptide hormone precursors implicated in the regulation of food ingestion, glucose homeostasis, and energy homeostasis, for example, proopiomelanocortin, proinsulin, proglucagon, and proghrelin. A large number of genome-wide association studies in a variety of different populations have now firmly established a link between three PCSK1 polymorphisms frequent in the population and increased risk of obesity. Human subjects with PC1/3 deficiency, a rare autosomal-recessive disorder caused by the presence of loss-of-function mutations in both alleles, are obese and display a complex set of endocrinopathies. Increasing numbers of genetic diagnoses of infants with persistent diarrhea has recently led to the finding of many novel PCSK1 mutations. PCSK1-deficient infants experience severe intestinal malabsorption during the first years of life, requiring controlled nutrition; these children then become hyperphagic, with associated obesity. The biochemical characterization of novel loss-of-function PCSK1 mutations has resulted in the discovery of new pathological mechanisms affecting the cell biology of the endocrine cell beyond simple loss of enzyme activity, for example, dominant-negative effects of certain mutants on wild-type PC1/3 protein, and activation of the cellular unfolded protein response by endoplasmic reticulum-retained mutants. A better understanding of these molecular and cellular pathologies may illuminate possible treatments for the complex endocrinopathy of PCSK1 deficiency, including obesity."
+        },
+        {
+            "pmid": "32712220",
+            "title": "Dapagliflozin promotes beta cell regeneration by inducing pancreatic endocrine cell phenotype conversion in type 2 diabetic mice.",
+            "pubdate": "2020 Oct",
+            "abstract": "Clinical trials and animal studies have shown that sodium-glucose co-transporter type 2 (SGLT2) inhibitors improve pancreatic beta cell function. Our study aimed to investigate the effect of dapagliflozin on islet morphology and cell phenotype, and explore the origin and possible reason of the regenerated beta cells."
+        },
+        {
+            "pmid": "37919024",
+            "title": "Management of Monogenic and Syndromic Obesity.",
+            "pubdate": "2023 Dec",
+            "abstract": "Similar to the general population, lifestyle interventions focused on nutrition and physical activity form the foundation for treating obesity caused by rare genetic disorders. Additional therapies, including metreleptin and setmelanotide, that target defects within the leptin signaling pathway can effectively synergize with lifestyle efforts to treat monogenic disorders of leptin, leptin receptor, proopiomelanocortin (POMC), and proprotein convertase subtilisin/kexin type 1 (PCSK1) and syndromic conditions, such as the ciliopathies Bardet-Biedl and Alstr\u00f6m syndromes, whose pathophysiological mechanisms also converge on the leptin pathway. Investigational treatments for Prader-Willi syndrome target specific defects caused by reduced expression of paternally derived genes within the chromosome 15q region."
+        },
+        {
+            "pmid": "40281302",
+            "title": "The Interplay of UCP3 and PCSK1 Variants in Severe Obesity.",
+            "pubdate": "2025 Apr 26",
+            "abstract": "Obesity is a heterogeneous and multifactorial disease with a strong genetic component. While polygenic obesity accounts for most common cases, rare monogenic variants contribute, particularly in severe, early-onset obesity. Among the lesser-studied candidates are UCP3 and PCSK1, genes involved in key metabolic pathways. RECENT FINDINGS: The UCP3 p.Val192Ile (c.574G\u2009>\u2009A) and PCSK1 p.Asn221Asp (c.661\u00a0A\u2009>\u2009G) variants have been independently associated with metabolic pathways, including fatty acid oxidation and hormone processing, as well as a modestly increased risk of obesity. Clinical and genetic characterization of two patients with severe early-onset obesity revealed the co-occurrence of these variants, which were associated with metabolic disturbances such as insulin resistance. PURPOSE OF THE REVIEW: This narrative review examined the functional and clinical significance of UCP3 and PCSK1 variants in severe obesity, presenting two case reports to illustrate their potential impact. Our findings support a potential model in which rare variants in distinct metabolic genes may interact synergistically to exacerbate disease severity. Further studies are needed to elucidate their combined functional effects and contributions to obesity pathogenesis."
+        },
+        {
+            "pmid": "29610180",
+            "title": "Blue Diaper Syndrome and PCSK1 Mutations.",
+            "pubdate": "2018 Apr",
+            "abstract": "Blue diaper syndrome (BDS) (Online Mendelian Inheritance in Man number 211000) is an extremely rare disorder that was first described in 1964. The characteristic finding is a bluish discoloration of urine spots in the diapers of affected infants. Additional clinical features of the first described patients included diarrhea, inadequate weight gain, hypercalcemia, and nephrocalcinosis. An intestinal defect of tryptophan absorption was postulated as the underlying pathology. However, functional evidence for this theory is lacking. No genetic cause has been identified so far. Here, we report on a boy who presented with neonatal-onset diarrhea, metabolic acidosis, transient hepatopathy, recurrent hypoglycemia, and blue-stained urine spots in his diapers. An ultra-performance liquid chromatography-electrospray ionization-tandem mass spectrometry analysis of urine samples at different time points demonstrated the constant presence of indigo derivatives, thereby confirming the diagnosis of BDS. Of note, the visibility of indigo derivatives in the urine was highly dependent on the urine's pH. To identify the underlying genetic cause of the disease, whole-exome sequencing was performed, leading to the identification of a homozygous frameshift mutation in proprotein convertase subtilisin/kexin type 1 (PCSK1; NM_000439.4: c.679del, p.[Val227Leufs*12]). PCSK1 encodes prohormone convertase 1/3, and mutations within this gene have been reported as a rare cause of early-onset malabsorptive diarrhea and multiple endocrine dysfunction. In our report, we suggest that BDS can be caused by PCSK1 mutations."
+        },
+        {
+            "pmid": "39607428",
+            "title": "Modeling corticotroph deficiency with pituitary organoids supports the functional role of NFKB2 in human pituitary differentiation.",
+            "pubdate": "2024 Nov 28",
+            "abstract": "Deficient Anterior pituitary with common Variable Immune Deficiency (DAVID) syndrome results from NFKB2 heterozygous mutations, causing adrenocorticotropic hormone deficiency (ACTHD) and primary hypogammaglobulinemia. While NFKB signaling plays a crucial role in the immune system, its connection to endocrine symptoms is unclear. We established a human disease model to investigate the role of NFKB2 in pituitary development by creating pituitary organoids from CRISPR/Cas9-edited human induced pluripotent stem cells (hiPSCs). Introducing homozygous TBX19K146R/K146R missense pathogenic variant in hiPSC, an allele found in congenital isolated ACTHD, led to a strong reduction of corticotrophs number in pituitary organoids. Then, we characterized the development of organoids harboring NFKB2D865G/D865G mutations found in DAVID patients. NFKB2D865G/D865G mutation acted at different levels of development with mutant organoids displaying changes in the expression of genes involved on pituitary progenitor generation (HESX1, PITX1, LHX3), hypothalamic secreted factors (BMP4, FGF8, FGF10), epithelial-to-mesenchymal transition, lineage precursors development (TBX19, POU1F1) and corticotrophs terminal differentiation (PCSK1, POMC), and showed drastic reduction in the number of corticotrophs. Our results provide strong evidence for the direct role of NFKB2 mutations in the endocrine phenotype observed in patients leading to a new classification of a NFKB2 variant of previously unknown clinical significance as pathogenic in pituitary development."
+        },
+        {
+            "pmid": "32982666",
+            "title": "Environment and Gene Association With Obesity and Their Impact on Neurodegenerative and Neurodevelopmental Diseases.",
+            "pubdate": "2020",
+            "abstract": "Obesity is a multifactorial disease in which environmental conditions and several genes play an important role in the development of this disease. Obesity is associated with neurodegenerative diseases (Alzheimer, Parkinson, and Huntington diseases) and with neurodevelopmental diseases (autism disorder, schizophrenia, and fragile X syndrome). Some of the environmental conditions that lead to obesity are physical activity, alcohol consumption, socioeconomic status, parent feeding behavior, and diet. Interestingly, some of these environmental conditions are shared with neurodegenerative and neurodevelopmental diseases. Obesity impairs neurodevelopment abilities as memory and fine-motor skills. Moreover, maternal obesity affects the cognitive function and mental health of the offspring. The common biological mechanisms involved in obesity and neurodegenerative/neurodevelopmental diseases are insulin resistance, pro-inflammatory cytokines, and oxidative damage, among others, leading to impaired brain development or cell death. Obesogenic environmental conditions are not the only factors that influence neurodegenerative and neurodevelopmental diseases. In fact, several genes implicated in the leptin-melanocortin pathway (LEP, LEPR, POMC, BDNF, MC4R, PCSK1, SIM1, BDNF, TrkB, etc.) are associated with obesity and neurodegenerative and neurodevelopmental diseases. Moreover, in the last decades, the discovery of new genes associated with obesity (FTO, NRXN3, NPC1, NEGR1, MTCH2, GNPDA2, among others) and with neurodegenerative or neurodevelopmental diseases (APOE, CD38, SIRT1, TNF\u03b1, PAI-1, TREM2, SYT4, FMR1, TET3, among others) had opened new pathways to comprehend the common mechanisms involved in these diseases. In conclusion, the obesogenic environmental conditions, the genes, and the interaction gene-environment would lead to a better understanding of the etiology of these diseases."
+        },
+        {
+            "pmid": "35442499",
+            "title": "Prader-Willi Syndrome and PCSK1 mutation: a novel presentation of combined syndromic and monogenic obesity.",
+            "pubdate": "2022 Apr",
+            "abstract": "Prader-Willi syndrome (PWS) is a genomic imprinting disorder predominantly caused by the absence of paternally expressed imprinted genes at chromosome 15q11.2-q13. The PCSK1 gene is vital for the processing of hypothalamic POMC to ACTH and \u03b1-MSH, leading to food intake suppression and increased energy expenditure. The aim of this study was to investigate whether our PWS patient had a defect in genes involved in the hypothalamic melanocortin-4 receptor (MC4R) pathway."
+        },
+        {
+            "pmid": "36805211",
+            "title": "Polycystic kidney disease: novel insights into polycystin function.",
+            "pubdate": "2023 Apr",
+            "abstract": "Autosomal dominant polycystic kidney disease (ADPKD) is a life-threatening monogenic disease caused by mutations in PKD1 and PKD2 that encode polycystin 1 (PC1) and polycystin 2 (PC2). PC1/2 localize to cilia of renal epithelial cells, and their function is believed to embody an inhibitory activity that suppresses the cilia-dependent cyst activation (CDCA) signal. Consequently, PC deficiency results in activation of CDCA and stimulates cyst growth. Recently, re-expression of PCs in established cysts has been shown to reverse PKD. Thus, the mode of action of PCs resembles a 'counterbalance in cruise control' to maintain lumen diameter within a designated range. Herein we review recent studies that point to novel arenas for future PC research with therapeutic potential for ADPKD."
+        },
+        {
+            "pmid": "38760248",
+            "title": "Mechanical protein polycystin-1 directly regulates osteoclastogenesis and bone resorption.",
+            "pubdate": "2024 Jun 30",
+            "abstract": "Mechanical loading is required for bone homeostasis, but the underlying mechanism is still unclear. Our previous studies revealed that the mechanical protein polycystin-1 (PC1, encoded by Pkd1) is critical for bone formation. However, the role of PC1 in bone resorption is unknown. Here, we found that PC1 directly regulates osteoclastogenesis and bone resorption. The conditional deletion of Pkd1 in the osteoclast lineage resulted in a reduced number of osteoclasts, decreased bone resorption, and increased bone mass. A cohort study of 32,500 patients further revealed that autosomal dominant polycystic kidney disease, which is mainly caused by loss-of-function mutation of the PKD1 gene, is associated with a lower risk of hip fracture than those with other chronic kidney diseases. Moreover, mice with osteoclast-specific knockout of Pkd1 showed complete resistance to unloading-induced bone loss. A mechanistic study revealed that PC1 facilitated TAZ nuclear translocation via the C-terminal tail-TAZ complex and that conditional deletion of Taz in the osteoclast lineage resulted in reduced osteoclastogenesis and increased bone mass. Pharmacological regulation of the PC1-TAZ axis alleviated unloading- and estrogen deficiency- induced bone loss. Thus, the PC1-TAZ axis may be a potential therapeutic target for osteoclast-related osteoporosis."
+        },
+        {
+            "pmid": "38730682",
+            "title": "Phenotype Transformation of PitNETs.",
+            "pubdate": "2024 Apr 29",
+            "abstract": "Phenotype transformation in pituitary neuroendocrine tumors is a little-known and unpredictable clinical phenomenon. Previous studies have not clearly defined and systematically concluded on the causes of this rare phenomenon. Additionally, the mechanisms of phenotype transformation are not well known. We reviewed cases reported in the literature with the aim of defining phenotype transformation in pituitary neuroendocrine tumors. We present an overview of the wide spectrum of phenotype transformation and its clinical features. We also discuss findings on the potential mechanism of this rare transformation, which may be related to PC1/3, the bioactivity of secretory hormones, gene mutations and the plasticity of pituitary neuroendocrine tumors. Clinicians should be aware of this rare phenomenon and more studies on the underlying mechanisms are required."
+        },
+        {
+            "pmid": "32475690",
+            "title": "Cilia and polycystic kidney disease.",
+            "pubdate": "2021 Feb",
+            "abstract": "Polycystic kidney disease (PKD), comprising autosomal dominant polycystic kidney disease (ADPKD) and autosomal recessive polycystic kidney disease (ARPKD), is characterized by incessant cyst formation in the kidney and liver. ADPKD and ARPKD represent the leading genetic causes of renal disease in adults and children, respectively. ADPKD is caused by mutations in PKD1 encoding polycystin1 (PC1) and PKD2 encoding polycystin 2 (PC2). PC1/2 are multi-pass transmembrane proteins that form a complex localized in the primary cilium. Predominant ARPKD cases are caused by mutations in polycystic kidney and hepatic disease 1 (PKHD1) gene that encodes the Fibrocystin/Polyductin (FPC) protein, whereas a small subset of cases are caused by mutations in DAZ interacting zinc finger protein 1 like (DZIP1L) gene. FPC is a type I transmembrane protein, localizing to the cilium and basal body, in addition to other compartments, and DZIP1L encodes a transition zone/basal body protein. Apparently, PC1/2 and FPC are signaling molecules, while the mechanism that cilia employ to govern renal tubule morphology and prevent cyst formation is unclear. Nonetheless, recent genetic and biochemical studies offer a glimpse of putative physiological malfunctions and the pathomechanisms underlying both disease entities. In this review, I summarize the results of genetic studies that deduced the function of PC1/2 on cilia and of cilia themselves in cyst formation in ADPKD, and I discuss studies regarding regulation of polycystin biogenesis and cilia trafficking. I also summarize the synergistic genetic interactions between Pkd1 and Pkhd1, and the unique tissue patterning event controlled by FPC, but not PC1. Interestingly, while DZIP1L mutations generate compromised PC1/2 cilia expression, FPC deficiency does not affect PC1/2 biogenesis and ciliary localization, indicating that divergent mechanisms could lead to cyst formation in ARPKD. I conclude by outlining promising areas for future PKD research and highlight rationales for potential therapeutic interventions for PKD treatment."
+        },
+        {
+            "pmid": "36997516",
+            "title": "The C-terminal tail of polycystin-1 suppresses cystic disease in a mitochondrial enzyme-dependent fashion.",
+            "pubdate": "2023 Mar 30",
+            "abstract": "Autosomal dominant polycystic kidney disease (ADPKD) is the most prevalent potentially lethal monogenic disorder. Mutations in the PKD1 gene, which encodes polycystin-1 (PC1), account for approximately 78% of cases. PC1 is a large 462-kDa protein that undergoes cleavage in its N and C-terminal domains. C-terminal cleavage produces fragments that translocate to mitochondria. We show that transgenic expression of a protein corresponding to the final 200 amino acid (aa) residues of PC1 in two Pkd1-KO orthologous murine models of ADPKD suppresses cystic phenotype and preserves renal function. This suppression depends upon an interaction between the C-terminal tail of PC1 and the mitochondrial enzyme Nicotinamide Nucleotide Transhydrogenase (NNT). This interaction modulates tubular/cyst cell proliferation, the metabolic profile, mitochondrial function, and the redox state. Together, these results suggest that a short fragment of PC1 is sufficient to suppress cystic phenotype and open the door to the exploration of gene therapy strategies for ADPKD."
+        },
+        {
+            "pmid": "9768513",
+            "title": "nec1, a gene conferring a necrogenic phenotype, is conserved in plant-pathogenic Streptomyces spp. and linked to a transposase pseudogene.",
+            "pubdate": "1998 Oct",
+            "abstract": "We are investigating the genetic basis for, and evolution of, plant pathogenicity in Streptomyces spp. The plant-pathogenic species S. scabies, S. acidiscabies, and S. turgidiscabies cause the scab disease of potato and produce the phytotoxins, thaxtomins. Forty-three Streptomyces strains representing the three species were evaluated; all thaxtomin A-producing Streptomyces strains were pathogenic on potato tubers and all but one hybridized to nec1 and ORFtnp, two genes previously cloned from S. scabies ATCC 41973. nec1 confers a pathogenic phenotype on S. lividans TK24, a nonpathogen, and ORFtnp is a transposase pseudogene located 5' to nec1. The eight nonpathogenic strains tested neither produced thaxtomin A nor hybridized to nec1. ORFtnp and nec1 occurred on a single PvuII restriction fragment in all thaxtomin A-producing Streptomyces strains. The nucleotide sequences of the homologs of nec1 and ORFtnp from two pathogenic strains each of S. scabies, S. acidiscabies, and S. turgidiscabies were identical; oligonucleotide primers specific to this gene amplified homologs from all strains that hybridized to nec1. We propose that nec1 and ORFtnp have been horizontally mobilized from S. scabies to S. acidiscabies and S. turgidiscabies, and that nec1 is involved in pathogenicity and physically linked to the thaxtomin A biosynthetic genes."
+        },
+        {
+            "pmid": "32325185",
+            "title": "STAT signaling in polycystic kidney disease.",
+            "pubdate": "2020 Aug",
+            "abstract": "The most common form of polycystic kidney disease (PKD) in humans is caused by mutations in the PKD1 gene coding for polycystin1 (PC1). Among the many identified or proposed functions of PC1 is its ability to regulate the activity of transcription factors of the STAT family. Most STAT proteins that have been investigated were found to be aberrantly activated in kidneys in PKD, and some have been shown to be drivers of disease progression. In this review, we focus on the role of signal transducer and activator of transcription (STAT) signaling pathways in various renal cell types in healthy kidneys as compared to polycystic kidneys, on the mechanisms of STAT regulation by PC1 and other factors, and on the possibility to target STAT signaling for PKD therapy."
+        },
+        {
+            "pmid": "34093449",
+            "title": "Proglucagon-Derived Peptides as Therapeutics.",
+            "pubdate": "2021",
+            "abstract": "Initially discovered as an impurity in insulin preparations, our understanding of the hyperglycaemic hormone glucagon has evolved markedly over subsequent decades. With description of the precursor proglucagon, we now appreciate that glucagon was just the first proglucagon-derived peptide (PGDP) to be characterised. Other bioactive members of the PGDP family include glucagon-like peptides -1 and -2 (GLP-1 and GLP-2), oxyntomodulin (OXM), glicentin and glicentin-related pancreatic peptide (GRPP), with these being produced via tissue-specific processing of proglucagon by the prohormone convertase (PC) enzymes, PC1/3 and PC2. PGDP peptides exert unique physiological effects that influence metabolism and energy regulation, which has witnessed several of them exploited in the form of long-acting, enzymatically resistant analogues for treatment of various pathologies. As such, intramuscular glucagon is well established in rescue of hypoglycaemia, while GLP-2 analogues are indicated in the management of short bowel syndrome. Furthermore, since approval of the first GLP-1 mimetic for the management of Type 2 diabetes mellitus (T2DM) in 2005, GLP-1 therapeutics have become a mainstay of T2DM management due to multifaceted and sustainable improvements in glycaemia, appetite control and weight loss. More recently, longer-acting PGDP therapeutics have been developed, while newfound benefits on cardioprotection, bone health, renal and liver function and cognition have been uncovered. In the present article, we discuss the physiology of PGDP peptides and their therapeutic applications, with a focus on successful design of analogues including dual and triple PGDP receptor agonists currently in clinical development."
+        }
+    ],
+    "pubmed_pmids": [
+        "39910307",
+        "39549719",
+        "27187081",
+        "25355447",
+        "25784503",
+        "37761915",
+        "36822744",
+        "28271036",
+        "36815328",
+        "40246357",
+        "38009939",
+        "35528826",
+        "36722447",
+        "25031086",
+        "35315439",
+        "39192769",
+        "28377240",
+        "40036808",
+        "39932137",
+        "35741707",
+        "39109292",
+        "37877373",
+        "29220676",
+        "39743445",
+        "39314946",
+        "39462520",
+        "29726959",
+        "41363690",
+        "31650404",
+        "34424641",
+        "36232301",
+        "33638809",
+        "29880780",
+        "38987357",
+        "27288825",
+        "32712220",
+        "37919024",
+        "40281302",
+        "29610180",
+        "39607428",
+        "32982666",
+        "35442499",
+        "36805211",
+        "38760248",
+        "38730682",
+        "32475690",
+        "36997516",
+        "9768513",
+        "32325185",
+        "34093449"
+    ],
+    "llm_raw_response": "<response>\n  <verdict>Established</verdict>\n  <justification>\nMultiple large-scale human studies provide strong, replicated evidence that PCSK1 variants causally contribute to BMI variation and obesity risk. Rare biallelic loss-of-function mutations in PCSK1 cause severe early-onset obesity with a complex endocrinopathy, and common variants (rs6232, rs6234, rs6235) are consistently associated with BMI and obesity across diverse populations in meta-analyses of over 300,000 individuals. The gene's role in processing critical appetite-regulating neuropeptides (POMC, proinsulin, proglucagon) provides clear mechanistic support, and PCSK1-deficient patients show profound metabolic dysregulation. Clinical trials demonstrate that MC4R agonists (setmelanotide) effectively reduce weight in PCSK1-deficient patients, confirming the causal pathway. The hypothalamus atlas study identifies PCSK1 as an effector gene enriched in BMI GWAS loci within appetite-regulating neuronal populations.\n  </justification>\n  <pmids>\n    <pmid>27187081</pmid>\n    <pmid>25355447</pmid>\n    <pmid>25784503</pmid>\n    <pmid>28271036</pmid>\n    <pmid>35528826</pmid>\n    <pmid>39549719</pmid>\n    <pmid>39910307</pmid>\n    <pmid>25031086</pmid>\n    <pmid>35315439</pmid>\n    <pmid>27288825</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Established",
+        "justification": "Multiple large-scale human studies provide strong, replicated evidence that PCSK1 variants causally contribute to BMI variation and obesity risk. Rare biallelic loss-of-function mutations in PCSK1 cause severe early-onset obesity with a complex endocrinopathy, and common variants (rs6232, rs6234, rs6235) are consistently associated with BMI and obesity across diverse populations in meta-analyses of over 300,000 individuals. The gene's role in processing critical appetite-regulating neuropeptides (POMC, proinsulin, proglucagon) provides clear mechanistic support, and PCSK1-deficient patients show profound metabolic dysregulation. Clinical trials demonstrate that MC4R agonists (setmelanotide) effectively reduce weight in PCSK1-deficient patients, confirming the causal pathway. The hypothalamus atlas study identifies PCSK1 as an effector gene enriched in BMI GWAS loci within appetite-regulating neuronal populations.",
+        "pmids": [
+            "27187081",
+            "25355447",
+            "25784503",
+            "28271036",
+            "35528826",
+            "39549719",
+            "39910307",
+            "25031086",
+            "35315439",
+            "27288825"
+        ]
+    },
+    "api_response": {
+        "gene_name": "PCSK1",
+        "gene_aliases": [
+            "PC1",
+            "SPC3",
+            "NEC1",
+            "PC1/3",
+            "PC3"
+        ],
+        "phenotype": "BMI",
+        "synonyms": [
+            "Body Mass Index",
+            "weight-to-height ratio",
+            "Quetelet index",
+            "body weight index",
+            "BMI measurement"
+        ],
+        "verdict": "Established",
+        "justification": "Multiple large-scale human studies provide strong, replicated evidence that PCSK1 variants causally contribute to BMI variation and obesity risk. Rare biallelic loss-of-function mutations in PCSK1 cause severe early-onset obesity with a complex endocrinopathy, and common variants (rs6232, rs6234, rs6235) are consistently associated with BMI and obesity across diverse populations in meta-analyses of over 300,000 individuals. The gene's role in processing critical appetite-regulating neuropeptides (POMC, proinsulin, proglucagon) provides clear mechanistic support, and PCSK1-deficient patients show profound metabolic dysregulation. Clinical trials demonstrate that MC4R agonists (setmelanotide) effectively reduce weight in PCSK1-deficient patients, confirming the causal pathway. The hypothalamus atlas study identifies PCSK1 as an effector gene enriched in BMI GWAS loci within appetite-regulating neuronal populations.",
+        "articles_found": 50,
+        "cited_articles": [
+            {
+                "pmid": "27187081",
+                "title": "PCSK1 Mutations and Human Endocrinopathies: From Obesity to Gastrointestinal Disorders.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27187081/"
+            },
+            {
+                "pmid": "25355447",
+                "title": "The association of common variants in PCSK1 with obesity: a HuGE review and meta-analysis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25355447/"
+            },
+            {
+                "pmid": "25784503",
+                "title": "Contribution of common non-synonymous variants in PCSK1 to body mass index variation and risk of obesity: a systematic review and meta-analysis with evidence from up to 331 175 individuals.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25784503/"
+            },
+            {
+                "pmid": "28271036",
+                "title": "Functional and clinical relevance of novel and known PCSK1 variants for childhood obesity and glucose metabolism.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/28271036/"
+            },
+            {
+                "pmid": "35528826",
+                "title": "Natural History of Obesity Due to POMC, PCSK1, and LEPR Deficiency and the Impact of Setmelanotide.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35528826/"
+            },
+            {
+                "pmid": "39549719",
+                "title": "Setmelanotide in patients aged 2-5 years with rare MC4R pathway-associated obesity (VENTURE): a 1 year, open-label, multicenter, phase 3 trial.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39549719/"
+            },
+            {
+                "pmid": "39910307",
+                "title": "A comprehensive spatio-cellular map of the human hypothalamus.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39910307/"
+            },
+            {
+                "pmid": "25031086",
+                "title": "Common variants in PCSK1 influence blood pressure and body mass index.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25031086/"
+            },
+            {
+                "pmid": "35315439",
+                "title": "Characterization of the genetic architecture of infant and early childhood body mass index.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35315439/"
+            },
+            {
+                "pmid": "27288825",
+                "title": "PCSK1 Variants and Human Obesity.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27288825/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "36653562",
+                "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                "abstract": "",
+                "year": "2023 Jan",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "30239722",
+                "title": "Meta-analysis of genome-wide association studies for body fat distribution in 694\u00a0649 individuals of European ancestry.",
+                "abstract": "",
+                "year": "2019 Jan 1",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "30595370",
+                "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                "abstract": "",
+                "year": "2019 Jan 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "31669095",
+                "title": "Shared genetic and experimental links between obesity-related traits and asthma subtypes in UK Biobank.",
+                "abstract": "",
+                "year": "2020 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "29273807",
+                "title": "Protein-altering variants associated with body mass index implicate pathways that control energy intake and expenditure in obesity.",
+                "abstract": "",
+                "year": "2018 Jan",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "37280435",
+                "title": "Genetic evidence that high BMI in childhood has a protective effect on intermediate diabetes traits, including measures of insulin sensitivity and secretion, after accounting for BMI in adulthood.",
+                "abstract": "",
+                "year": "2023 Aug",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "26426971",
+                "title": "The Influence of Age and Sex on Genetic Associations with Adult Body Size and Shape: A Large-Scale Genome-Wide Interaction Study.",
+                "abstract": "",
+                "year": "2015 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "33619380",
+                "title": "Genome-wide discovery of genetic loci that uncouple excess adiposity from its comorbidities.",
+                "abstract": "",
+                "year": "2021 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.020251,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000944,
+                "output_cost": 0.00135,
+                "total_cost": 0.002294
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.014607,
+                "output_cost": 0.002015,
+                "total_cost": 0.016622
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.001115,
+                "output_cost": 0.00021999999999999998,
+                "total_cost": 0.001335
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000175426",
+            "traits_count": 124,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_PCSK1_BMI.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0010961",
+                    "name": "obesity due to prohormone convertase I deficiency",
+                    "score": 0.773875795833803,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.60977757917777,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.5913373208897891,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.5721743430560065,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_1001085",
+                    "name": "waist circumference",
+                    "score": 0.5667621770734418,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.5660065970898955,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.5655687347111822,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0007800",
+                    "name": "body fat percentage",
+                    "score": 0.5552845764365203,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004468",
+                    "name": "glucose measurement",
+                    "score": 0.5533978408219155,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0010482",
+                    "name": "body fat mass",
+                    "score": 0.5507991892645799,
+                    "matched": true
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.5415615299533258,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000188",
+                    "name": "blood glucose amount",
+                    "score": 0.5376166983609051,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000032",
+                    "name": "hip circumference",
+                    "score": 0.5158705061244807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009805",
+                    "name": "whole body water mass",
+                    "score": 0.5069856240273303,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.4945561035186708,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004627",
+                    "name": "IGF-1 measurement",
+                    "score": 0.4914919007958158,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045231",
+                    "name": "height growth attribute",
+                    "score": 0.48453601384028033,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001073",
+                    "name": "obesity",
+                    "score": 0.4830420436016521,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.48118581187631265,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007777",
+                    "name": "base metabolic rate measurement",
+                    "score": 0.4727546843301426,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004593",
+                    "name": "gestational diabetes",
+                    "score": 0.47273227955003677,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0004528",
+                    "name": "fat pad mass",
+                    "score": 0.47271522850352193,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004324",
+                    "name": "body weights and measures",
+                    "score": 0.46836297244135405,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004616",
+                    "name": "osteoarthritis, knee",
+                    "score": 0.466744300834687,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.456381418090721,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004467",
+                    "name": "insulin measurement",
+                    "score": 0.44823754327966026,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042805",
+                    "name": "level of neuroendocrine convertase 1 in blood serum",
+                    "score": 0.4455555024176642,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005670",
+                    "name": "smoking initiation",
+                    "score": 0.440783590053515,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009270",
+                    "name": "heel bone mineral density",
+                    "score": 0.4023649380073258,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004307",
+                    "name": "glucose tolerance test",
+                    "score": 0.38819817035002413,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.3808041755083813,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000786",
+                    "name": "osteoarthritis, hip",
+                    "score": 0.3789635419531479,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004980",
+                    "name": "appendicular lean mass",
+                    "score": 0.3665513715895518,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019115",
+                    "name": "obesity due to melanocortin 4 receptor deficiency",
+                    "score": 0.36177638452950117,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004617",
+                    "name": "cystatin C measurement",
+                    "score": 0.3536590476833417,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.3535053783934668,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022196",
+                    "name": "body surface area",
+                    "score": 0.352626872042812,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0801830",
+                    "name": "neuroendocrine convertase 1 measurement",
+                    "score": 0.34916334737981863,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.3487062853967742,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002272",
+                    "name": "reticulocyte amount",
+                    "score": 0.34800404425035475,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042750",
+                    "name": "level of serine/threonine-protein kinase PAK 4 in blood serum",
+                    "score": 0.3281413598876468,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000941",
+                    "name": "frozen shoulder",
+                    "score": 0.3281413598876468,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040561",
+                    "name": "level of aldehyde dehydrogenase X, mitochondrial in blood serum",
+                    "score": 0.3281413598876468,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009282",
+                    "name": "sodium measurement",
+                    "score": 0.32716839732808306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007629",
+                    "name": "hemoglobin A1 measurement",
+                    "score": 0.32606762439063064,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.32421007281226405,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.3157170765058602,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003893",
+                    "name": "ovarian neoplasm",
+                    "score": 0.31558729112500006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010967",
+                    "name": "urinary microalbumin measurement",
+                    "score": 0.3145709465246171,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010726",
+                    "name": "total joint arthroplasty",
+                    "score": 0.30963167680207176,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005148",
+                    "name": "type 2 diabetes mellitus",
+                    "score": 0.30865705790386816,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005115",
+                    "name": "metabolic rate measurement",
+                    "score": 0.308513082665772,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004736",
+                    "name": "aspartate aminotransferase measurement",
+                    "score": 0.2989870240646311,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050062",
+                    "name": "serum alanine aminotransferase amount",
+                    "score": 0.2989870240646311,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009946",
+                    "name": "low density lipoprotein triglyceride measurement",
+                    "score": 0.2989870240646311,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003689",
+                    "name": "familial hemolytic anemia",
+                    "score": 0.2981917668339933,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001513",
+                    "name": "Obesity",
+                    "score": 0.29458264127657235,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009682",
+                    "name": "pregnancy disorder",
+                    "score": 0.2920419993390655,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000110",
+                    "name": "bone tissue density",
+                    "score": 0.2873042524187278,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001891",
+                    "name": "Iron deficiency anemia",
+                    "score": 0.27636207590926926,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001421",
+                    "name": "liver disease",
+                    "score": 0.27636207590926926,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003916",
+                    "name": "overnutrition",
+                    "score": 0.2714881375611022,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005178",
+                    "name": "osteoarthritis",
+                    "score": 0.26941514343614015,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001010",
+                    "name": "thyroxine level",
+                    "score": 0.26011359235308423,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021987",
+                    "name": "ras-related C3 botulinum toxin substrate 3 measurement",
+                    "score": 0.259733369145354,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001074",
+                    "name": "morbid obesity",
+                    "score": 0.2527653435767542,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.2506312937167273,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004703",
+                    "name": "age at menarche",
+                    "score": 0.2410245220468887,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003918",
+                    "name": "obstructive sleep apnea",
+                    "score": 0.23144130178523012,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008111",
+                    "name": "diet measurement",
+                    "score": 0.22110593074033094,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024470",
+                    "name": "benign chondrogenic neoplasm",
+                    "score": 0.2189078745748418,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2051514",
+                    "name": "level of lymphocyte antigen 6D in blood",
+                    "score": 0.2148177225015971,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050200",
+                    "name": "prostate specific antigen amount",
+                    "score": 0.21329006355367797,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004799",
+                    "name": "cholelithiasis",
+                    "score": 0.21159400169909195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019182",
+                    "name": "inherited obesity",
+                    "score": 0.20058002802189653,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.19385880132451197,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003144",
+                    "name": "heart failure",
+                    "score": 0.19116283986158739,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004685",
+                    "name": "hip geometry",
+                    "score": 0.1909454222930269,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022169",
+                    "name": "phospholipids in large VLDL measurement",
+                    "score": 0.1908302343464602,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004872",
+                    "name": "inflammatory biomarker measurement",
+                    "score": 0.1888067682879724,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020865",
+                    "name": "aortic measurement",
+                    "score": 0.18674531482853376,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.1845099098279537,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005405",
+                    "name": "response to antihypertensive drug",
+                    "score": 0.18405077714936952,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004264",
+                    "name": "vascular disease",
+                    "score": 0.18294738271136377,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007442",
+                    "name": "placenta praevia",
+                    "score": 0.1805478321707554,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.1803472570987887,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001880",
+                    "name": "Increased total eosinophil count",
+                    "score": 0.17314294870144606,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000614",
+                    "name": "Abnormal nasolacrimal system morphology",
+                    "score": 0.1705381339890308,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004343",
+                    "name": "waist-hip ratio",
+                    "score": 0.1705381339890308,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0020092",
+                    "name": "neuroinflammatory disorder",
+                    "score": 0.15807734074568178,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009659",
+                    "name": "aneurysm",
+                    "score": 0.15589511992235922,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005128",
+                    "name": "albumin:globulin ratio measurement",
+                    "score": 0.15340629501989644,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001666",
+                    "name": "aortic aneurysm",
+                    "score": 0.15206586198354272,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009595",
+                    "name": "guilt measurement",
+                    "score": 0.12272503601591717,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004329",
+                    "name": "alcohol drinking",
+                    "score": 0.12272503601591717,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050001",
+                    "name": "ascending aorta diameter",
+                    "score": 0.12270135518926593,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004282",
+                    "name": "thoracic aortic aneurysm",
+                    "score": 0.12170954709742302,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_552",
+                    "name": "MODY",
+                    "score": 0.10026449348594726,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004302",
+                    "name": "anthropometric measurement",
+                    "score": 0.09955166194398904,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000713",
+                    "name": "subarachnoid hemorrhage",
+                    "score": 0.09119864703090555,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000400",
+                    "name": "diabetes mellitus",
+                    "score": 0.08313138454637886,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.08200675718087978,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004346",
+                    "name": "neuroimaging measurement",
+                    "score": 0.08053221877531705,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007541",
+                    "name": "viral pneumonia",
+                    "score": 0.08053221877531705,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000546",
+                    "name": "injury",
+                    "score": 0.07837980076341254,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000519",
+                    "name": "glioblastoma multiforme",
+                    "score": 0.07644376316674696,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005147",
+                    "name": "type 1 diabetes mellitus",
+                    "score": 0.07639556385692242,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004610",
+                    "name": "acute lung injury",
+                    "score": 0.07527889931216095,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009416",
+                    "name": "hypoinsulinemic hypoglycemia and body hemihypertrophy",
+                    "score": 0.06687562869680291,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012480",
+                    "name": "diabetes mellitus, transient neonatal, 2",
+                    "score": 0.0641553669747174,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014420",
+                    "name": "short stature due to primary acid-labile subunit deficiency",
+                    "score": 0.06144819453915194,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009734",
+                    "name": "hyperinsulinemic hypoglycemia, familial, 1",
+                    "score": 0.061137542139075296,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011153",
+                    "name": "hyperinsulinemic hypoglycemia, familial, 2",
+                    "score": 0.058788451518271057,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012381",
+                    "name": "hyperinsulinism due to INSR deficiency",
+                    "score": 0.058242089299762156,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010894",
+                    "name": "maturity-onset diabetes of the young type 3",
+                    "score": 0.05773761279811754,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005180",
+                    "name": "Parkinson disease",
+                    "score": 0.05653744332612032,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013240",
+                    "name": "maturity-onset diabetes of the young type 10",
+                    "score": 0.05551458997218906,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.05538152740118646,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011667",
+                    "name": "maturity-onset diabetes of the young type 4",
+                    "score": 0.05459433613402416,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001645",
+                    "name": "coronary artery disease",
+                    "score": 0.05358492115591655,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001496",
+                    "name": "Autosomal dominant polycystic kidney disease",
+                    "score": 0.053156757845706476,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013991",
+                    "name": "obesity due to congenital leptin deficiency",
+                    "score": 0.05312156041310562,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001071",
+                    "name": "lung carcinoma",
+                    "score": 0.052995667102311,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012396",
+                    "name": "exercise-induced hyperinsulinism",
+                    "score": 0.05119050567237804,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "36653562",
+                    "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                    "abstract": "",
+                    "year": "2023 Jan",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "30239722",
+                    "title": "Meta-analysis of genome-wide association studies for body fat distribution in 694\u00a0649 individuals of European ancestry.",
+                    "abstract": "",
+                    "year": "2019 Jan 1",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "30595370",
+                    "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                    "abstract": "",
+                    "year": "2019 Jan 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "31669095",
+                    "title": "Shared genetic and experimental links between obesity-related traits and asthma subtypes in UK Biobank.",
+                    "abstract": "",
+                    "year": "2020 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "29273807",
+                    "title": "Protein-altering variants associated with body mass index implicate pathways that control energy intake and expenditure in obesity.",
+                    "abstract": "",
+                    "year": "2018 Jan",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "37280435",
+                    "title": "Genetic evidence that high BMI in childhood has a protective effect on intermediate diabetes traits, including measures of insulin sensitivity and secretion, after accounting for BMI in adulthood.",
+                    "abstract": "",
+                    "year": "2023 Aug",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "26426971",
+                    "title": "The Influence of Age and Sex on Genetic Associations with Adult Body Size and Shape: A Large-Scale Genome-Wide Interaction Study.",
+                    "abstract": "",
+                    "year": "2015 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "33619380",
+                    "title": "Genome-wide discovery of genetic loci that uncouple excess adiposity from its comorbidities.",
+                    "abstract": "",
+                    "year": "2021 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body mass index\nbody weight\nlean body mass\nwaist circumference\nbody composition measurement\nbody fat percentage\nbody fat mass\nwaist-hip ratio\nanthropometric measurement\nbody surface area",
+                "input_tokens": 1115,
+                "output_tokens": 44
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.60977757917777,
+        "raw_response": "<response>\n  <verdict>Established</verdict>\n  <justification>\nMultiple large-scale human studies provide strong, replicated evidence that PCSK1 variants causally contribute to BMI variation and obesity risk. Rare biallelic loss-of-function mutations in PCSK1 cause severe early-onset obesity with a complex endocrinopathy, and common variants (rs6232, rs6234, rs6235) are consistently associated with BMI and obesity across diverse populations in meta-analyses of over 300,000 individuals. The gene's role in processing critical appetite-regulating neuropeptides (POMC, proinsulin, proglucagon) provides clear mechanistic support, and PCSK1-deficient patients show profound metabolic dysregulation. Clinical trials demonstrate that MC4R agonists (setmelanotide) effectively reduce weight in PCSK1-deficient patients, confirming the causal pathway. The hypothalamus atlas study identifies PCSK1 as an effector gene enriched in BMI GWAS loci within appetite-regulating neuronal populations.\n  </justification>\n  <pmids>\n    <pmid>27187081</pmid>\n    <pmid>25355447</pmid>\n    <pmid>25784503</pmid>\n    <pmid>28271036</pmid>\n    <pmid>35528826</pmid>\n    <pmid>39549719</pmid>\n    <pmid>39910307</pmid>\n    <pmid>25031086</pmid>\n    <pmid>35315439</pmid>\n    <pmid>27288825</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "39910307",
+            "39549719",
+            "27187081",
+            "25355447",
+            "25784503",
+            "37761915",
+            "36822744",
+            "28271036",
+            "36815328",
+            "40246357",
+            "38009939",
+            "35528826",
+            "36722447",
+            "25031086",
+            "35315439",
+            "39192769",
+            "28377240",
+            "40036808",
+            "39932137",
+            "35741707",
+            "39109292",
+            "37877373",
+            "29220676",
+            "39743445",
+            "39314946",
+            "39462520",
+            "29726959",
+            "41363690",
+            "31650404",
+            "34424641",
+            "36232301",
+            "33638809",
+            "29880780",
+            "38987357",
+            "27288825",
+            "32712220",
+            "37919024",
+            "40281302",
+            "29610180",
+            "39607428",
+            "32982666",
+            "35442499",
+            "36805211",
+            "38760248",
+            "38730682",
+            "32475690",
+            "36997516",
+            "9768513",
+            "32325185",
+            "34093449"
+        ]
+    }
+}

@@ -1,0 +1,451 @@
+{
+    "gene_name": "ATP13A1",
+    "phenotype": "BMI",
+    "synonyms": [
+        "Body Mass Index",
+        "weight-to-height ratio",
+        "Quetelet index",
+        "body weight index",
+        "weight-for-height ratio"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "28940097",
+            "title": "Expanding the genetic heterogeneity of intellectual disability.",
+            "pubdate": "2017 Nov",
+            "abstract": "Intellectual disability (ID) is a common morbid condition with a wide range of etiologies. The list of monogenic forms of ID has increased rapidly in recent years thanks to the implementation of genomic sequencing techniques. In this study, we describe the phenotypic and genetic findings of 68 families (105 patients) all with novel ID-related variants. In addition to established ID genes, including ones for which we describe unusual mutational mechanism, some of these variants represent the first confirmatory disease-gene links following previous reports (TRAK1, GTF3C3, SPTBN4 and NKX6-2), some of which were based on single families. Furthermore, we describe novel variants in 14 genes that we propose as novel candidates (ANKHD1, ASTN2, ATP13A1, FMO4, MADD, MFSD11, NCKAP1, NFASC, PCDHGA10, PPP1R21, SLC12A2, SLK, STK32C and ZFAT). We highlight MADD and PCDHGA10 as particularly compelling candidates in which we identified biallelic likely deleterious variants in two independent ID families each. We also highlight NCKAP1 as another compelling candidate in a large family with autosomal dominant mild intellectual disability that fully segregates with a heterozygous truncating variant. The candidacy of NCKAP1 is further supported by its biological function, and our demonstration of relevant expression in human brain. Our study expands the locus and allelic heterogeneity of ID and demonstrates the power of positional mapping to reveal unusual mutational mechanisms."
+        },
+        {
+            "pmid": "25912790",
+            "title": "The Parkinson-associated human P5B-ATPase ATP13A2 protects against the iron-induced cytotoxicity.",
+            "pubdate": "2015 Aug",
+            "abstract": "P-type ion pumps are membrane transporters that have been classified into five subfamilies termed P1-P5. The ion transported by the P5-ATPases is not known. Five genes named ATP13A1-ATP13A5 that belong to the P5-ATPase group are present in humans. Loss-of-function mutations in the ATP13A2 gene (PARK9, OMIM 610513) underlay a form of Parkinson's disease (PD) known as the Kufor-Rakeb syndrome (KRS), which belongs to the group of syndromes of neurodegeneration with brain iron accumulation (NBIA). Here we report that the cytotoxicity induced by iron exposure was two-fold reduced in CHO cells stably expressing the ATP13A2 recombinant protein (ATP13A2). Moreover, the iron content in ATP13A2 cells was lower than control cells stably expressing an inactive mutant of ATP13A2. ATP13A2 expression caused an enlargement of lysosomes and late endosomes. ATP13A2 cells exhibited a reduced iron-induced lysosome membrane permeabilization (LMP). These results suggest that ATP13A2 overexpression improves the lysosome membrane integrity and protects against the iron-induced cell damage."
+        },
+        {
+            "pmid": "36328152",
+            "title": "The effect of metal ions on the Spf1p P5A-ATPase. High sensitivity to irreversible inhibition by zinc.",
+            "pubdate": "2022 Dec 15",
+            "abstract": "The Spf1p protein from Saccharomyces cerevisiae belongs to the family of P5A-ATPases that have recently been shown to protect the endoplasmic reticulum by dislocating misinserted membrane proteins. The loss of function of P5A-ATPases leads to endoplasmic reticulum stress with a pleiotropic phenotype including protein, sterol and metal ion dyshomeostasis. Like other P-ATPases, Spf1p requires Mg2+. We found that free Mg2+ stimulated the Spf1p ATPase activity along a double hyperbolic curve with two components of K1/2\u00a0=\u00a014 and 800\u00a0\u03bcM Ca2+, Mn2+ and Co2+ lowered about 50% of the Spf1p ATPase with relatively low affinity (Ki \u223c75\u00a0\u03bcM) and the activity was fully recovered after metal ion chelation with EGTA. In contrast, low concentrations of Zn2+ and Cd2+decreased the activity to less than 20% and lead to slow irreversible inactivation of the enzyme. After the treatment with Zn2+, Spf1p exhibited a reduced apparent affinity for ATP and formed lower levels of the catalytic phosphoenzyme. The inactivation by Zn2+ occurred preferentially at a pH\u00a0>\u00a06 and could be prevented by adding either ATP or ADP to the inactivation media. These results suggest that Zn2+ inactivated Spf1p by binding to amino acid residues from the nucleotide binding-phosphorylation domains that are protonated at lower pH. Alternatively the binding of nucleotides may indirectly compete with a conformational change leading to the Zn2+-inactive form of the enzyme. Exposure of yeast cells to high concentrations of Zn2+ led to changes similar to the phenotype characteristic of the Spf1\u0394 cells. Altogether, our data, point out a possible mechanism by which the inhibition of P5A-ATPases could potentiate metal ion-induced ER stress and proteotoxicity."
+        },
+        {
+            "pmid": "32348865",
+            "title": "Next generation sequencing exome data analysis aids in the discovery of SNP and INDEL patterns in Parkinson's disease.",
+            "pubdate": "2020 Sep",
+            "abstract": "Whole exome sequencing is an adept method to reveal novel and disease-related SNPs and INDELs as it screen the actionable areas of the genome. We evaluated the exome sequenced datasets of patients with Parkinson's disease (PD) in South African ethnic origin. The primary focus of this study was to discover the SNPs and INDELs patterns responsible for PD. The variant discovery was performed with genome analysis tool kit best practices variant detection pipelines. The SNPs were linked to the genes and categorized based on the filter-based annotation from ANNOVAR. We identified a total of 7955 SNPs and 9952 INDELs in all seven datasets together. A total of 130 missense nsSNPs were prioritized based on its damaging effect predicted from SIFT and Polyphen2 annotation. We noticed a novel nsSNP rs111655870 in gene LRRK2 that shows the mutation of a Leucine to Phenylalanine at position 208 which can alter the protein function. The study also filtered seven nsSNPs in genes NAGA, SULT4A1, MYH8, FLNA, TPM3, ATP13A1, CLN8 that have potentially deleterious effects predicted by various computational tools. This analysis suggested that the above filtered nsSNPs and INDELs have a functional impact and provide the footing for genetic studies related to PD. Further screening of these variations provides deeper insight for molecular mechanism of disease progression."
+        },
+        {
+            "pmid": "29505581",
+            "title": "Parkinson disease related ATP13A2 evolved early in animal evolution.",
+            "pubdate": "2018",
+            "abstract": "Several human P5-type transport ATPases are implicated in neurological disorders, but little is known about their physiological function and properties. Here, we investigated the relationship between the five mammalian P5 isoforms ATP13A1-5 in a comparative study. We demonstrated that ATP13A1-4 isoforms undergo autophosphorylation, which is a hallmark P-type ATPase property that is required for substrate transport. A phylogenetic analysis of P5 sequences revealed that ATP13A1 represents clade P5A, which is highly conserved between fungi and animals with one member in each investigated species. The ATP13A2-5 isoforms belong to clade P5B and diversified from one isoform in fungi and primitive animals to a maximum of four in mammals by successive gene duplication events in vertebrate evolution. We revealed that ATP13A1 localizes in the endoplasmic reticulum (ER) and experimentally demonstrate that ATP13A1 likely contains 12 transmembrane helices. Conversely, ATP13A2-5 isoforms reside in overlapping compartments of the endosomal system and likely contain 10 transmembrane helices, similar to what was demonstrated earlier for ATP13A2. ATP13A1 complemented a deletion of the yeast P5A ATPase SPF1, while none of ATP13A2-5 could complement either the loss of SPF1 or that of the single P5B ATPase YPK9 in yeast. Thus, ATP13A1 carries out a basic ER function similar to its yeast counterpart Spf1p that plays a role in ER related processes like protein folding and processing. ATP13A2-5 isoforms diversified in mammals and are expressed in the endosomal system where they may have evolved novel complementary or partially redundant functions. While most P5-type ATPases are widely expressed, some P5B-type ATPases (ATP13A4 and ATP13A5) display a more limited tissue distribution in the brain and epithelial glandular cells, where they may exert specialized functions. At least some P5B isoforms are of vital importance for the nervous system, since ATP13A2 and ATP13A4 are linked to respectively Parkinson disease and autism spectrum disorders."
+        },
+        {
+            "pmid": "34087682",
+            "title": "The Spf1p P5A-ATPase \"arm-like\" domain is not essential for ATP hydrolysis but its deletion impairs autophosphorylation.",
+            "pubdate": "2021 Jul 23",
+            "abstract": "The yeast Spf1p P5A-ATPase actively translocates membrane spanning peptides of mislocalized proteins from the endoplasmic reticulum. Loss of Spf1p function causes a pleiotropic ER stress-phenotype associated with alterations of homeostasis of metal ions, lipids, protein folding, glycosylation, and membrane insertion. A unique characteristic of P5A-ATPases is the presence of an extended insertion which was called the \"arm-like\" domain connecting the phosphorylation domain (P) with transmembrane segment M5 near the peptidyl-substrate binding pocket. Here we have constructed and characterized a \u0394arm mutant of Spf1p lacking a segment of 117 amino acids of the \"arm-like\" domain. The \u0394arm mutant was capable of hydrolyzing ATP at maximal rates of 50% of that of the wild type enzyme. With the non-nucleotide substrate analog pNPP, the hydrolytic activity of the mutant dropped to 10%. The mutant showed an apparent affinity for ATP similar to the wild type. When incubated with ATP the \u0394arm mutant produced a lower level of the catalytic phosphoenzyme in amounts proportionate to the ATPase activity. These results indicate that the \"arm-like\" domain is not essential for hydrolytic activity and suggest that it is needed for the stabilization of Spf1p in a phosphorylation-ready conformation."
+        },
+        {
+            "pmid": "24548101",
+            "title": "Protective and toxic roles of dopamine in Parkinson's disease.",
+            "pubdate": "2014 Jun",
+            "abstract": "The molecular mechanisms causing the loss of dopaminergic neurons containing neuromelanin in the substantia nigra and responsible for motor symptoms of Parkinson's disease are still unknown. The discovery of genes associated with Parkinson's disease (such as alpha synuclein (SNCA), E3 ubiquitin protein ligase (parkin), DJ-1 (PARK7), ubiquitin carboxyl-terminal hydrolase isozyme L1 (UCHL-1), serine/threonine-protein kinase (PINK-1), leucine-rich repeat kinase 2 (LRRK2), cation-transporting ATPase 13A1 (ATP13A), etc.) contributed enormously to basic research towards understanding the role of these proteins in the sporadic form of the disease. However, it is generally accepted by the scientific community that mitochondria dysfunction, alpha synuclein aggregation, dysfunction of protein degradation, oxidative stress and neuroinflammation are involved in neurodegeneration. Dopamine oxidation seems to be a complex pathway in which dopamine o-quinone, aminochrome and 5,6-indolequinone are formed. However, both dopamine o-quinone and 5,6-indolequinone are so unstable that is difficult to study and separate their roles in the degenerative process occurring in Parkinson's disease. Dopamine oxidation to dopamine o-quinone, aminochrome and 5,6-indolequinone seems to play an important role in the neurodegenerative processes of Parkinson's disease as aminochrome induces: (i) mitochondria dysfunction, (ii) formation and stabilization of neurotoxic protofibrils of alpha synuclein, (iii) protein degradation dysfunction of both proteasomal and lysosomal systems and (iv) oxidative stress. The neurotoxic effects of aminochrome in dopaminergic neurons can be inhibited by: (i) preventing dopamine oxidation of the transporter that takes up dopamine into monoaminergic vesicles with low pH and dopamine oxidative deamination catalyzed by monoamino oxidase (ii) dopamine o-quinone, aminochrome and 5,6-indolequinone polymerization to neuromelanin and (iii) two-electron reduction of aminochrome catalyzed by DT-diaphorase. Furthermore, dopamine conversion to NM seems to have a dual role, protective and toxic, depending mostly on the cellular context. Dopamine oxidation to dopamine o-quinone, aminochrome and 5,6-indolequinone plays an important role in neurodegeneration in Parkinson's disease since they induce mitochondria and protein degradation dysfunction; formation of neurotoxic alpha synuclein protofibrils and oxidative stress. However, the cells have a protective system against dopamine oxidation composed by dopamine uptake mediated by Vesicular monoaminergic transporter-2 (VMAT-2), neuromelanin formation, two-electron reduction and GSH-conjugation mediated by Glutathione S-transferase M2-2 (GSTM2)."
+        },
+        {
+            "pmid": "39245002",
+            "title": "Transcriptome analysis reveals the anti-Parkinson's activity of Mangiferin in zebrafish.",
+            "pubdate": "2024 Oct",
+            "abstract": "As the global population ages, the incidence of Parkinson's Disease (PD) continues to rise, imposing significant social and economic burdens. Mangiferin (MGF), a polyphenolic, bioactive compound has been shown to play a role in the prevention and treatment of PD. This study investigates the neuroprotective effects of MGF in an MPTP-induced zebrafish model of PD through transcriptome analysis. Initially, optimal concentrations for modeling were determined using various MPTP and MGF combinations. The zebrafish were then divided into control, MPTP-treated, and MGF co-treated groups. Subsequent evaluations included hatching rates, mortality rates, growth and development conditions, spontaneous motor abilities, as well as measurements of enzymatic activities of SOD, CAT, and levels of GSH. Ultimately, the therapeutic efficacy of MGF on the PD model in zebrafish was assessed through transcriptome sequencing. The results demonstrated that MPTP treatment induced PD-associated symptoms in zebrafish, while MGF treatment significantly improved the motor abilities and survival rates of the PD model zebrafish, effectively reducing oxidative stress and ameliorating PD symptoms. Transcriptome sequencing further revealed that MGF may mitigate mitochondrial-related oxidative stress in PD zebrafish by modulating the expression of critical genes including lrrk2, vps35, atp13a, dnajc6, and uchl1. Differential gene expression analysis indicated that these genes are primarily involved in vital signaling pathways, such as neuroactive ligand-receptor interaction, and the calcium signaling pathway. In summary, our study provides robust scientific evidence supporting MGF as a potential therapeutic candidate for PD by preserving mitochondrial homeostasis and elucidating its mechanisms of action."
+        },
+        {
+            "pmid": "23205587",
+            "title": "Parkinson's disease-associated human P5B-ATPase ATP13A2 increases spermidine uptake.",
+            "pubdate": "2013 Feb 15",
+            "abstract": "P-type ion pumps are membrane transporters that have been classified into five subfamilies termed P1-P5. The ion transported by the P5-ATPases is not known. Five genes, ATP13A (ATPase type 13A) 1-ATP13A5, that belong to the P5-ATPase group have been identified in humans. Mutations of the human gene ATP13A2 underlie a form of PD (Parkinson's disease). Previous studies have suggested a relation between polyamines and P5B-ATPases. We have recently shown that the cytotoxicity induced by the polyamine analogue paraquat (1,1'-dimethyl-4,4'-bipyridinium), which is an environmental agent related to PD development, was increased in ATP13A2-expressing CHO (Chinese-hamster ovary) cells. In the present study we showed that ATP13A2-expressing CHO cells exhibit a 2-fold higher accumulation of spermidine. Increasing concentrations of spermidine reduced the viability of CHO cells stably expressing ATP13A2. The higher levels of spermidine attained by the ATP13A2-expressing CHO cells were correlated with an increase in the ATP-dependent spermidine uptake in an isolated subcellular fraction containing lysosomes and late endosomes. The results of the present study support the idea that the human P5B-ATPase ATP13A2 is involved in polyamine uptake."
+        }
+    ],
+    "pubmed_pmids": [
+        "28940097",
+        "25912790",
+        "36328152",
+        "32348865",
+        "29505581",
+        "34087682",
+        "24548101",
+        "39245002",
+        "23205587"
+    ],
+    "llm_raw_response": "Let me analyze the provided articles systematically to evaluate the genetic association between ATP13A1 and BMI.\n\n## Step-by-step analysis:\n\n**Reviewing each article for ATP13A1 and BMI relevance:**\n\n1. **PMID 28940097** - Intellectual disability variants including ATP13A1. No BMI mention.\n2. **PMID 25912790** - ATP13A2 (not ATP13A1) and iron cytotoxicity. No BMI mention.\n3. **PMID 36328152** - Spf1p P5A-ATPase (yeast, not human ATP13A1). No BMI mention.\n4. **PMID 32348865** - Parkinson's disease SNPs including ATP13A1. No BMI mention.\n5. **PMID 29505581** - ATP13A1-5 comparative study, ER function, Parkinson's disease. No BMI mention.\n6. **PMID 34087682** - Spf1p P5A-ATPase (yeast). No BMI mention.\n7. **PMID 24548101** - Parkinson's disease, mentions ATP13A as cation-transporting ATPase. No BMI mention.\n8. **PMID 39245002** - Mangiferin and Parkinson's disease in zebrafish, mentions atp13a gene expression. No BMI mention.\n9. **PMID 23205587** - ATP13A2 and polyamine uptake. No BMI mention.\n\n**Key findings:**\n- None of the articles discuss BMI or body weight phenotypes\n- ATP13A1 is mentioned in the context of intellectual disability and Parkinson's disease\n- The articles focus on neurological disorders, ion transport, and cellular stress responses\n- There is no human genetic evidence linking ATP13A1 variants to BMI\n- There is no mechanistic evidence suggesting ATP13A1 biology is relevant to BMI regulation\n- ATP13A1 functions in ER protein processing and endosomal transport, which are not established pathways for BMI regulation\n\n**Conclusion:**\nThe literature provides no evidence\u2014direct, indirect, or mechanistic\u2014connecting ATP13A1 to BMI. The gene and phenotype are not meaningfully related in the provided articles.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles discuss any association between ATP13A1 and BMI or body weight phenotypes. ATP13A1 is exclusively discussed in the context of neurological disorders (intellectual disability and Parkinson's disease) and its role in ER protein processing and endosomal transport. There is no human genetic evidence, mechanistic data, or even indirect biological rationale linking ATP13A1 variants or function to BMI regulation. The gene and phenotype are not meaningfully connected in the literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided articles discuss any association between ATP13A1 and BMI or body weight phenotypes. ATP13A1 is exclusively discussed in the context of neurological disorders (intellectual disability and Parkinson's disease) and its role in ER protein processing and endosomal transport. There is no human genetic evidence, mechanistic data, or even indirect biological rationale linking ATP13A1 variants or function to BMI regulation. The gene and phenotype are not meaningfully connected in the literature.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "ATP13A1",
+        "gene_aliases": [
+            "KIAA1825",
+            "CGI-152",
+            "FLJ31858",
+            "ATP13A"
+        ],
+        "phenotype": "BMI",
+        "synonyms": [
+            "Body Mass Index",
+            "weight-to-height ratio",
+            "Quetelet index",
+            "body weight index",
+            "weight-for-height ratio"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided articles discuss any association between ATP13A1 and BMI or body weight phenotypes. ATP13A1 is exclusively discussed in the context of neurological disorders (intellectual disability and Parkinson's disease) and its role in ER protein processing and endosomal transport. There is no human genetic evidence, mechanistic data, or even indirect biological rationale linking ATP13A1 variants or function to BMI regulation. The gene and phenotype are not meaningfully connected in the literature.",
+        "articles_found": 9,
+        "cited_articles": [],
+        "open_targets_articles": [
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36653562",
+                "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                "abstract": "",
+                "year": "2023 Jan",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36653562",
+                "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                "abstract": "",
+                "year": "2023 Jan",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.010988,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000944,
+                "output_cost": 0.0013,
+                "total_cost": 0.002244
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.0049,
+                "output_cost": 0.003435,
+                "total_cost": 0.008335
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000304,
+                "output_cost": 0.00010499999999999999,
+                "total_cost": 0.000409
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000105726",
+            "traits_count": 27,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_ATP13A1_BMI.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.5261379875719714,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.41239727745895033,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.4004230952134437,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.341772410904427,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007993",
+                    "name": "lymphocyte percentage of leukocytes",
+                    "score": 0.3304375768474267,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004533",
+                    "name": "alkaline phosphatase measurement",
+                    "score": 0.32273260645644924,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004838",
+                    "name": "calcium measurement",
+                    "score": 0.3167918849046423,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007990",
+                    "name": "neutrophil percentage of leukocytes",
+                    "score": 0.30775170615066,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.26982477258416876,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.25755039451511724,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_2045223",
+                    "name": "myeloid leukocyte count",
+                    "score": 0.24190590107456722,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006899",
+                    "name": "PCSK9 protein measurement",
+                    "score": 0.23539400348722525,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010119",
+                    "name": "omega-3 polyunsaturated fatty acid measurement",
+                    "score": 0.22529647697446964,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010701",
+                    "name": "mean reticulocyte volume",
+                    "score": 0.20080790283334674,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.18242608519735026,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050200",
+                    "name": "prostate specific antigen amount",
+                    "score": 0.1348728595144733,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.12461857694362458,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0800646",
+                    "name": "thymine measurement",
+                    "score": 0.09695733376247521,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000032",
+                    "name": "hip circumference",
+                    "score": 0.0912172119176029,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_VT0010482",
+                    "name": "body fat mass",
+                    "score": 0.08439078077764321,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.08230487940891183,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007800",
+                    "name": "body fat percentage",
+                    "score": 0.08158596461998315,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_2045206",
+                    "name": "level of serum globulin type protein",
+                    "score": 0.07628033736442869,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005091",
+                    "name": "monocyte count",
+                    "score": 0.06964176456440578,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010968",
+                    "name": "phosphate measurement",
+                    "score": 0.06529841871416159,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.0544169451983673,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004338",
+                    "name": "body weight",
+                    "score": 0.053794790053209765,
+                    "matched": true
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36653562",
+                    "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                    "abstract": "",
+                    "year": "2023 Jan",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36653562",
+                    "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+                    "abstract": "",
+                    "year": "2023 Jan",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "body mass index\nbody fat mass\nbody fat percentage\nhip circumference\nbody weight",
+                "input_tokens": 304,
+                "output_tokens": 21
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.25755039451511724,
+        "raw_response": "Let me analyze the provided articles systematically to evaluate the genetic association between ATP13A1 and BMI.\n\n## Step-by-step analysis:\n\n**Reviewing each article for ATP13A1 and BMI relevance:**\n\n1. **PMID 28940097** - Intellectual disability variants including ATP13A1. No BMI mention.\n2. **PMID 25912790** - ATP13A2 (not ATP13A1) and iron cytotoxicity. No BMI mention.\n3. **PMID 36328152** - Spf1p P5A-ATPase (yeast, not human ATP13A1). No BMI mention.\n4. **PMID 32348865** - Parkinson's disease SNPs including ATP13A1. No BMI mention.\n5. **PMID 29505581** - ATP13A1-5 comparative study, ER function, Parkinson's disease. No BMI mention.\n6. **PMID 34087682** - Spf1p P5A-ATPase (yeast). No BMI mention.\n7. **PMID 24548101** - Parkinson's disease, mentions ATP13A as cation-transporting ATPase. No BMI mention.\n8. **PMID 39245002** - Mangiferin and Parkinson's disease in zebrafish, mentions atp13a gene expression. No BMI mention.\n9. **PMID 23205587** - ATP13A2 and polyamine uptake. No BMI mention.\n\n**Key findings:**\n- None of the articles discuss BMI or body weight phenotypes\n- ATP13A1 is mentioned in the context of intellectual disability and Parkinson's disease\n- The articles focus on neurological disorders, ion transport, and cellular stress responses\n- There is no human genetic evidence linking ATP13A1 variants to BMI\n- There is no mechanistic evidence suggesting ATP13A1 biology is relevant to BMI regulation\n- ATP13A1 functions in ER protein processing and endosomal transport, which are not established pathways for BMI regulation\n\n**Conclusion:**\nThe literature provides no evidence\u2014direct, indirect, or mechanistic\u2014connecting ATP13A1 to BMI. The gene and phenotype are not meaningfully related in the provided articles.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided articles discuss any association between ATP13A1 and BMI or body weight phenotypes. ATP13A1 is exclusively discussed in the context of neurological disorders (intellectual disability and Parkinson's disease) and its role in ER protein processing and endosomal transport. There is no human genetic evidence, mechanistic data, or even indirect biological rationale linking ATP13A1 variants or function to BMI regulation. The gene and phenotype are not meaningfully connected in the literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "28940097",
+            "25912790",
+            "36328152",
+            "32348865",
+            "29505581",
+            "34087682",
+            "24548101",
+            "39245002",
+            "23205587"
+        ]
+    }
+}

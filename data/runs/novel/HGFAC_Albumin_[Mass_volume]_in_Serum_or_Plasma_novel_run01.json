@@ -1,0 +1,2065 @@
+{
+    "gene_name": "HGFAC",
+    "phenotype": "Albumin [Mass/volume] in Serum or Plasma",
+    "synonyms": [
+        "Serum albumin concentration",
+        "Plasma albumin concentration",
+        "Serum albumin level",
+        "Albumin concentration in blood",
+        "Blood albumin",
+        "Serum albumin",
+        "Plasma albumin"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "21641243",
+            "title": "Hepatic gene expression and plasma albumin concentration related to outcome after attenuation of a congenital portosystemic shunt in dogs.",
+            "pubdate": "2012 Mar",
+            "abstract": "In dogs with a congenital portosystemic shunt (CPSS), the outcome after CPSS attenuation is difficult to predict but is most likely related to hepatic and vascular proliferation that follows the attenuation. The aim of this study was to evaluate the prognostic value of shunt localization (extrahepatic vs. intrahepatic), plasma albumin concentration and hepatic mRNA expression of 19 genes involved in hepatic and vascular growth. The study population consisted of 48 dogs that were referred for surgical ligation of a single intrahepatic or extrahepatic CPSS. Gene expression was measured in intraoperatively sampled hepatic tissue with quantitative real-time PCR. Albumin, methionine adenosyltransferase 2\u03b1 (MAT2\u03b1) and HGF activator (HGFac) were positively associated with complete recovery after CPSS attenuation using multivariate statistical analyses. Individual outcome could be correctly predicted in 83% of dogs using albumin, MAT2\u03b1 and HGFac as high or low values compared to cut-off values of 19.5 g/L, 0.457 and 0.974, respectively. These variables predicted outcome after CPSS ligation better than shunt localization or albumin alone. Other evaluated gene products were not correlated with outcome."
+        },
+        {
+            "pmid": "36857861",
+            "title": "Therapeutic targets for inflammatory bowel disease: proteome-wide Mendelian randomization and colocalization analyses.",
+            "pubdate": "2023 Mar",
+            "abstract": "Identifying new drug targets for inflammatory bowel disease (IBD) is urgently needed. The proteome is a major source of therapeutic targets. We conducted a proteome-wide Mendelian randomization (MR) and colocalization analyses to identify possible targets for IBD."
+        },
+        {
+            "pmid": "37878672",
+            "title": "Genetic vulnerability to Crohn's disease reveals a spatially resolved epithelial restitution program.",
+            "pubdate": "2023 Oct 25",
+            "abstract": "Effective tissue repair requires coordinated intercellular communication to sense damage, remodel the tissue, and restore function. Here, we dissected the healing response in the intestinal mucosa by mapping intercellular communication at single-cell resolution and integrating with spatial transcriptomics. We demonstrated that a risk variant for Crohn's disease, hepatocyte growth factor activator (HGFAC) Arg509His (R509H), disrupted a damage-sensing pathway connecting the coagulation cascade to growth factors that drive the differentiation of wound-associated epithelial (WAE) cells and production of a localized retinoic acid (RA) gradient to promote fibroblast-mediated tissue remodeling. Specifically, we showed that HGFAC R509H was activated by thrombin protease activity but exhibited impaired proteolytic activation of the growth factor macrophage-stimulating protein (MSP). In Hgfac R509H mice, reduced MSP activation in response to wounding of the colon resulted in impaired WAE cell induction and delayed healing. Through integration of single-cell transcriptomics and spatial transcriptomics, we demonstrated that WAE cells generated RA in a spatially restricted region of the wound site and that mucosal fibroblasts responded to this signal by producing extracellular matrix and growth factors. We further dissected this WAE cell-fibroblast signaling circuit in vitro using a genetically tractable organoid coculture model. Collectively, these studies exploited a genetic perturbation associated with human disease to disrupt a fundamental biological process and then reconstructed a spatially resolved mechanistic model of tissue healing."
+        },
+        {
+            "pmid": "40659816",
+            "title": "Properdin, transcortin and HGFAC are novel plasma biomarkers in canine chronic inflammatory enteropathies from active disease to remission.",
+            "pubdate": "2025 Jul 15",
+            "abstract": "Canine chronic inflammatory enteropathies (CCIE) is a group of intestinal inflammatory conditions causing chronic or relapsing gastrointestinal symptoms. Accurate diagnosis, treatment and monitoring remain challenging, necessitating novel diagnostic tools. This study aims to investigate the plasma proteome of ten dogs with histologically confirmed CCIE during active disease and clinical remission compared to ten healthy controls. We utilized surplus lithium-heparin plasma and performed label-free quantification mass spectrometry. A significant upregulation of complement factor properdin (CFP) during disease was noted, pointing toward microbial-driven intestinal inflammation. During remission, CFP levels remained elevated compared to controls, indicating persistent subclinical inflammation. We report hepatocyte growth factor activator (HGFAC) as a novel canine plasma protein associated with decreased risk for CCIE and as a potential therapeutic target, similarly, as reported in humans. Linear regression analysis revealed that disease severity was negatively correlated to transcortin/SERPINA6, as negative acute phase protein. Proteins involved in inflammation and tissue repair, such as inter-alpha-trypsin inhibitor heavy chain 4, (ITIH4), and anti-inflammatory molecules like apolipoprotein A-IV (APOA4), were significantly upregulated in remission. Conversely, proteins related to DNA remodeling and methylation, including histone H2B and carboxypeptidase N subunit 2 (CPN2), were downregulated during remission. Gene ontology analysis revealed altered pathways linked to immune response and coagulation. In CCIE patients we identified for the first time markers such as properdin for intestinal inflammation, while transcortin and HGFAC may serve as markers for remission. Future studies with larger cohorts are needed to validate the use of these proteins for monitoring disease progression and remission and refine their clinical applicability."
+        },
+        {
+            "pmid": "32751741",
+            "title": "COVID-19-Related Coagulopathy-Is Transferrin a Missing Link?",
+            "pubdate": "2020 Jul 30",
+            "abstract": "SARS-CoV-2 is the causative agent of COVID-19. Severe COVID-19 disease has been associated with disseminated intravascular coagulation and thrombosis, but the mechanisms underlying COVID-19-related coagulopathy remain unknown. The risk of severe COVID-19 disease is higher in males than in females and increases with age. To identify gene products that may contribute to COVID-19-related coagulopathy, we analyzed the expression of genes associated with the Gene Ontology (GO) term \"blood coagulation\" in the Genotype-Tissue Expression (GTEx) database and identified four procoagulants, whose expression is higher in males and increases with age (ADAMTS13, F11, HGFAC, KLKB1), and two anticoagulants, whose expression is higher in females and decreases with age (C1QTNF1, SERPINA5). However, the expression of none of these genes was regulated in a proteomics dataset of SARS-CoV-2-infected cells and none of the proteins have been identified as a binding partner of SARS-CoV-2 proteins. Hence, they may rather generally predispose individuals to thrombosis without directly contributing to COVID-19-related coagulopathy. In contrast, the expression of the procoagulant transferrin (not associated to the GO term \"blood coagulation\") was higher in males, increased with age, and was upregulated upon SARS-CoV-2 infection. Hence, transferrin warrants further examination in ongoing clinic-pathological investigations."
+        },
+        {
+            "pmid": "39972314",
+            "title": "Potential drug targets for ovarian cancer identified through Mendelian randomization and colocalization analysis.",
+            "pubdate": "2025 Feb 19",
+            "abstract": "The existing drugs for ovarian cancer (OC) are unsatisfactory and thus new drug targets are urgently required. We conducted proteome-wide Mendelian randomization (MR) and colocalization analysis to pinpoint potential targets for OC."
+        },
+        {
+            "pmid": "39414629",
+            "title": "Identification of potential novel targets for treating inflammatory bowel disease using Mendelian randomization analysis.",
+            "pubdate": "2024 Oct 16",
+            "abstract": "Inflammatory bowel disease (IBD) is a complex autoimmune disorder, although some medications are available for its treatment. However, the long-term efficacy of these drugs remains unsatisfactory. Therefore, there is a need to develop novel drug targets for IBD treatment."
+        },
+        {
+            "pmid": "39009667",
+            "title": "Integrating plasma proteomics with genome-wide association data to identify novel drug targets for inflammatory bowel disease.",
+            "pubdate": "2024 Jul 15",
+            "abstract": "Inflammatory bowel disease (IBD) is a chronic disease that includes Crohn's disease (CD) and ulcerative colitis (UC). Although genome-wide association studies (GWASs) have identified many relevant genetic risk loci, the impact of these loci on protein abundance and their potential utility as clinical therapeutic targets remain uncertain. Therefore, this study aimed to investigate the pathogenesis of IBD and identify effective therapeutic targets through a comprehensive and integrated analysis. We systematically integrated GWAS data related to IBD, UC and CD (N\u2009=\u200925,305) by the study of de Lange KM with the human blood proteome (N\u2009=\u20097213) by the Atherosclerosis Risk in Communities (ARIC) study. Proteome-wide association study (PWAS), mendelian randomisation (MR) and Bayesian colocalisation analysis were used to identify proteins contributing to the risk of IBD. Integrative analysis revealed that genetic variations in IBD, UC and CD affected the abundance of five (ERAP2, RIPK2, TALDO1, CADM2 and RHOC), three (VSIR, HGFAC and CADM2) and two (MST1 and FLRT3) cis-regulated plasma proteins, respectively (P\u2009<\u20090.05). Among the proteins identified via Bayesian colocalisation analysis, CADM2 was found to be an important common protein between IBD and UC. A drug and five druggable target genes were identified from DGIdb after Bayesian colocalisation analysis. Our study's findings from genetic and proteomic approaches have identified compelling proteins that may serve as important leads for future functional studies and potential drug targets for IBD (UC and CD)."
+        },
+        {
+            "pmid": "38077422",
+            "title": "miR-4270 suppresses hepatocellular carcinoma progression by inhibiting DNMT3A-mediated methylation of HGFAC promoter.",
+            "pubdate": "2023",
+            "abstract": "miR-4270 is a regulatory factor has been linked with the progression of various cancers, such as nasopharyngeal carcinoma, hepatocellular carcinoma (HCC), and gastric cancer. However, the underlying mechanisms through which miR-4270 modulates HCC development are not fully understood."
+        },
+        {
+            "pmid": "36868002",
+            "title": "Molecular mechanisms investigation for liver metastasis of colorectal cancer by combined bioinformatic gene expression profile analysis.",
+            "pubdate": "2023",
+            "abstract": "Colorectal cancer (CRC) is one of the most common cancers worldwide. As the molecular mechanism for liver metastasis of CRC has not yet been completely discovered, identification of hub genes and pathways of this disease is of importance for revealing potential molecular mechanism of colorectal\u00a0cancer progression. This study aimed to identify potential biomarkers and survival analysis of hub genes for CRC treatment."
+        },
+        {
+            "pmid": "40442619",
+            "title": "Multi-omics analyses, cell experiments, and network pharmacology tools identified key proteins and candidate drugs for alopecia areata treatment.",
+            "pubdate": "2025 May 29",
+            "abstract": "Alopecia Areata (AA) is an inflammatory non-cicatricial alopecia with a high prevalence. Some patients with AA show an inferior response to treatment. To find key proteins in AA, Genome-wide association study data from three cohorts were analyzed using Mendelian randomization (MR) method."
+        },
+        {
+            "pmid": "38034020",
+            "title": "Clinical characterization and proteomic profiling of lean nonalcoholic fatty liver disease.",
+            "pubdate": "2023",
+            "abstract": "Obesity has been historically associated with nonalcoholic fatty liver disease (NAFLD), but it can also occur in lean individuals. However, limited data is available on this special group. To investigate the clinical and proteomic characteristics of lean subjects with NAFLD, and to identify potential clinical variables and plasma proteins for diagnosing NAFLD in lean individuals, we collected clinical data from a large cohort of 2,236 subjects."
+        },
+        {
+            "pmid": "37187245",
+            "title": "Integrated analysis of the lncRNA-associated ceRNA network in Alzheimer's disease.",
+            "pubdate": "2023 Aug 5",
+            "abstract": "Alzheimer's disease (AD) is a progressive neurodegenerative disease that worsens with age. Long non-coding RNAs (lncRNAs) dysregulation and its associated competing endogenous RNA (ceRNA) network have a potential connection with the occurrence and development of AD. A total of 358 differentially expressed genes (DEGs) were screened via RNA sequencing, including 302 differentially expressed mRNAs (DEmRNAs) and 56 differential expressed lncRNAs (DElncRNAs). Anti-sense lncRNA is the main type of DElncRNA, which plays a major role in the cis and trans regulation. The constructed ceRNA network consisted of 4 lncRNAs (NEAT1, LINC00365, FBXL19-AS1, RAI1-AS1719) and 4 microRNAs (miRNAs) (HSA-Mir-27a-3p, HSA-Mir-20b-5p, HSA-Mir-17-5p, HSA-Mir-125b-5p), and 2 mRNAs (MKNK2, F3). Functional enrichment analysis revealed that DEmRNAs are involved in related biological functions of AD. The co-expressed DEmRNAs (DNAH11, HGFAC, TJP3, TAC1, SPTSSB, SOWAHB, RGS4, ADCYAP1) of humans and mice were screened and verified by real-time quantitative polymerase chain reaction (qRT-PCR). In this study, we analyzed the expression profile of human AD-related lncRNA genes, constructed a ceRNA network, and performed functional enrichment analysis of DEmRNAs between human and mice. The obtained gene regulatory networks and target genes can be used to further analyze AD-related pathological mechanisms to optimize AD diagnosis and treatment."
+        },
+        {
+            "pmid": "35614300",
+            "title": "Genome-wide identification of copy number variation and association with fat deposition in thin and fat-tailed sheep breeds.",
+            "pubdate": "2022 May 25",
+            "abstract": "Copy number variants (CNVs) are a type of genetic polymorphism which contribute to phenotypic variation in several species, including livestock. In this study, we used genomic data of 192 animals from 3 Iranian sheep breeds including 96 Baluchi sheep and 47 Lori-Bakhtiari sheep as fat-tailed breeds and 47 Zel sheep as thin-tailed sheep breed genotyped with Illumina OvineSNP50K Beadchip arrays. Also, for association test, 70 samples of Valle del Belice sheep were added to the association test as thin-tailed sheep breed. PennCNV and CNVRuler software were, respectively, used to study the copy number variation and genomic association analyses. We detected 573 and 242 CNVs in the fat and thin tailed breeds, respectively. In terms of CNV regions (CNVRs), these represented 328 and 187 CNVRs that were within or overlapping with 790 known Ovine genes. The CNVRs covered approximately 73.85\u00a0Mb of the sheep genome with average length 146.88\u00a0kb, and corresponded to 2.6% of the autosomal genome sequence. Five CNVRs were randomly chosen for validation, of which 4 were experimentally confirmed using Real time qPCR. Functional enrichment analysis showed that genes harbouring CNVs in thin-tailed sheep were involved in the adaptive immune response, regulation of reactive oxygen species biosynthetic process and response to starvation. In fat-tailed breeds these genes were involved in cellular protein modification process, regulation of heart rate, intestinal absorption, olfactory receptor activity and ATP binding. Association test identified one copy gained CNVR on chromosomes 6 harbouring two protein-coding genes HGFAC and LRPAP1. Our findings provide information about genomic structural changes and their association to the interested traits including fat deposition and environmental compatibility in sheep."
+        },
+        {
+            "pmid": "41172740",
+            "title": "Significance of integrated clinical and proteomic characteristics analysis for pathogenesis and management of Crohn's disease with concomitant psoriasis.",
+            "pubdate": "2025 Nov",
+            "abstract": "Certain patients with Crohn's disease (CD) concomitantly develop psoriasis (PS), whilst the typical features and underlying mechanisms remain under investigation. The present study was intended to identify the clinical and proteomic features of CD with concomitant PS (CDPS) in order to enhance future diagnostic and therapeutic strategies for this type of comorbidity."
+        },
+        {
+            "pmid": "36631569",
+            "title": "The effect of hepatocyte growth factor on intestinal adaption in an experimental model of short bowel syndrome.",
+            "pubdate": "2023 Jan 11",
+            "abstract": "Nowadays, the standard therapy for patients with short bowel syndrome is parenteral nutrition (PN). Various growth factors have been tested to achieve weaning from prolonged PN administration. We evaluated the effect\u00a0of hepatocyte growth factor (HGF) on structural intestinal adaptation and cell proliferation in a rat model of SBS."
+        },
+        {
+            "pmid": "28502252",
+            "title": "Differential analysis of mutations in the Jewish population and their implications for diseases.",
+            "pubdate": "2017 May 15",
+            "abstract": "Sequencing large cohorts of ethnically homogeneous individuals yields genetic insights with implications for the entire population rather than a single individual. In order to evaluate the genetic basis of certain diseases encountered at high frequency in the Ashkenazi Jewish population (AJP), as well as to improve variant annotation among the AJP, we examined the entire exome, focusing on specific genes with known clinical implications in 128 Ashkenazi Jews and compared these data to other non-Jewish populations (European, African, South Asian and East Asian). We targeted American College of Medical Genetics incidental finding recommended genes and the Catalogue of Somatic Mutations in Cancer (COSMIC) germline cancer-related genes. We identified previously known disease-causing variants and discovered potentially deleterious variants in known disease-causing genes that are population specific or substantially more prevalent in the AJP, such as in the ATP and HGFAC genes associated with colorectal cancer and pancreatic cancer, respectively. Additionally, we tested the advantage of utilizing the database of the AJP when assigning pathogenicity to rare variants of independent whole-exome sequencing data of 49 Ashkenazi Jew early-onset breast cancer (BC) patients. Importantly, population-based filtering using our AJP database enabled a reduction in the number of potential causal variants in the BC cohort by 36%. Taken together, population-specific sequencing of the AJP offers valuable, clinically applicable information and improves AJP filter annotation."
+        },
+        {
+            "pmid": "33096475",
+            "title": "Epistatic evidence for gender-dependant slow neurotransmission signalling in substance use disorders: PPP1R12B versus PPP1R1B.",
+            "pubdate": "2020 Nov",
+            "abstract": "Slow neurotransmission including DARPP-32 signalling is implicated in substance use disorders (SUDs) by experimental systems but not yet in the human aetiology. PPP1R12B, encoding another protein in the DARPP-32 family, hasn't been studied in the brain."
+        },
+        {
+            "pmid": "25998175",
+            "title": "Trans-ethnic meta-analysis identifies common and rare variants associated with hepatocyte growth factor levels in the Multi-Ethnic Study of Atherosclerosis (MESA).",
+            "pubdate": "2015 Jul",
+            "abstract": "Hepatocyte growth factor (HGF) is a mesenchyme-derived pleiotropic factor that regulates cell growth, motility, mitogenesis, and morphogenesis in a variety of cells, and increased serum levels of HGF have been linked to a number of clinical and subclinical cardiovascular disease phenotypes. However, little is currently known regarding which genetic factors influence HGF levels, despite evidence of substantial genetic contributions to HGF variation. Based upon ethnicity-stratified single-variant association analysis and trans-ethnic meta-analysis of 6201 participants of the Multi-Ethnic Study of Atherosclerosis (MESA), we discovered five statistically significant common and low-frequency variants: HGF missense polymorphism rs5745687 (p.E299K) as well as four variants (rs16844364, rs4690098, rs114303452, rs3748034) within or in proximity to HGFAC. We also identified two significant ethnicity-specific gene-level associations (A1BG in African Americans; FASN in Chinese Americans) based upon low-frequency/rare variants, while meta-analysis of gene-level results identified a significant association for HGFAC. However, identified single-variant associations explained modest proportions of the total trait variation and were not significantly associated with coronary artery calcium or coronary heart disease. Our findings indicate that genetic factors influencing circulating HGF levels may be complex and ethnically diverse."
+        },
+        {
+            "pmid": "36028175",
+            "title": "A top-down approach to uncover the hidden ligandome of low-density lipoprotein receptor-related protein 1 in cartilage.",
+            "pubdate": "2022 Sep",
+            "abstract": "The low-density lipoprotein receptor-related protein 1 (LRP1) is a cell-surface receptor ubiquitously expressed in various tissues. It plays tissue-specific roles by mediating endocytosis of a diverse range of extracellular molecules. Dysregulation of LRP1 is involved in multiple conditions including osteoarthritis (OA) but little information is available about the specific profile of direct binding partners of LRP1 (ligandome) for each tissue, which would lead to a better understanding of its role in disease states. Here, we investigated adult articular cartilage where impaired LRP1-mediated endocytosis leads to tissue destruction. We used a top-down approach involving proteomic analysis of the LRP1 interactome in human chondrocytes, direct binding assays using purified LRP1 and ligand candidates, and validation in LRP1-deficient fibroblasts and human chondrocytes, as well as a novel Lrp1 conditional knockout (KO) mouse model. We found that inhibition of LRP1 and ligand interaction results in cell death, alteration of the entire secretome and transcriptional modulations in human chondrocytes. We identified a chondrocyte-specific LRP1 ligandome consisting of more than 50 novel ligand candidates. Surprisingly, 23 previously reported LRP1 ligands were not regulated by LRP1-mediated endocytosis in human chondrocytes. We confirmed direct LRP1 binding of HGFAC, HMGB1, HMGB2, CEMIP, SLIT2, ADAMTS1, TSG6, IGFBP7, SPARC and LIF, correlation between their affinity for LRP1 and the rate of endocytosis, and some of their intracellular localization. Moreover, a conditional LRP1 KO mouse model demonstrated a critical role of LRP1 in regulating the high-affinity ligands in cartilage in vivo. This systematic approach revealed the specificity and the extent of the chondrocyte LRP1 ligandome and identified potential novel therapeutic targets for OA."
+        },
+        {
+            "pmid": "31185063",
+            "title": "Proteome of normal human perilymph and perilymph from people with disabling vertigo.",
+            "pubdate": "2019",
+            "abstract": "The vast majority of hearing loss, the most common sensory impairment, and vertigo, which commonly causes falls, both reflect underlying dysfunction of inner ear cells. Perilymph sampling can thus provide molecular cues to hearing and balance disorders. While such \"liquid biopsy\" of the inner ear is not yet in routine clinical practice, previous studies have uncovered alterations in perilymph in patients with certain types of hearing loss. However, the proteome of perilymph from patients with intact hearing has been unknown. Furthermore, no complete characterization of perilymph from patients with vestibular dysfunction has been reported. Here, using liquid-chromatography with tandem mass spectrometry, we analyzed samples of normal perilymph collected from three patients with skull base meningiomas and intact hearing. We identified 228 proteins that were common across the samples, establishing a greatly expanded proteome of the previously inferred normal human perilymph. Further comparison to perilymph obtained from three patients with vestibular dysfunction with drop attacks due to Meniere's disease showed 38 proteins with significantly differential abundance. The abundance of four protein candidates with previously unknown roles in inner ear biology was validated in murine cochleae by immunohistochemistry and in situ hybridization: AACT, HGFAC, EFEMP1, and TGFBI. Together, these results motivate future work in characterizing the normal human perilymph and identifying biomarkers of inner ear disease."
+        }
+    ],
+    "pubmed_pmids": [
+        "21641243",
+        "36857861",
+        "37878672",
+        "40659816",
+        "32751741",
+        "39972314",
+        "39414629",
+        "39009667",
+        "38077422",
+        "36868002",
+        "40442619",
+        "38034020",
+        "37187245",
+        "35614300",
+        "41172740",
+        "36631569",
+        "28502252",
+        "33096475",
+        "25998175",
+        "36028175",
+        "31185063"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically to evaluate the genetic association between HGFAC and Albumin [Mass/volume] in Serum or Plasma.\n\n## Step-by-step Analysis:\n\n**Direct Evidence for HGFAC and Albumin:**\n\n1. **PMID 21641243** - \"Hepatic gene expression and plasma albumin concentration related to outcome after attenuation of a congenital portosystemic shunt in dogs\"\n   - This is the most directly relevant study\n   - Reports that HGFac (HGFAC) and albumin were **positively associated** with complete recovery after CPSS attenuation\n   - Uses multivariate statistical analyses showing both albumin and HGFac as predictive variables\n   - **However, this is in dogs (canine), not humans** - this is a critical limitation\n\n**Other HGFAC mentions:**\n- PMID 37878672: HGFAC R509H variant in Crohn's disease - focuses on tissue repair, not albumin levels\n- PMID 40659816: HGFAC as plasma biomarker in canine chronic inflammatory enteropathies - again, canine model\n- PMID 39009667: HGFAC identified in IBD proteome analysis - associated with UC/CD, not albumin\n- PMID 25998175: HGFAC variants associated with HGF levels (not albumin) in MESA study - human data but different phenotype\n- Other papers mention HGFAC in various contexts (cancer, coagulopathy, etc.) but none directly link it to albumin levels\n\n**Critical Assessment:**\n\nThe only study directly examining both HGFAC and albumin together (PMID 21641243) is conducted in **dogs, not humans**. The requirement for \"Established\" or \"Existing\" categories explicitly states \"Research used to prove this category has to be in Human.\"\n\nWhile PMID 21641243 shows a positive association between HGFAC and albumin in a multivariate model, it is in a canine model of portosystemic shunt, not human genetics. This downgrades the evidence to the \"Hypothesized\" category, as it provides biological plausibility but lacks human genetic evidence.\n\nNo human studies directly demonstrate that genetic variants in HGFAC cause or are associated with serum/plasma albumin levels.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>One canine study (PMID 21641243) reports a positive association between hepatic HGFAC expression and plasma albumin concentration in dogs with portosystemic shunt, suggesting a biological relationship between HGFAC and albumin metabolism. However, this evidence is limited to an animal model and does not establish a causal genetic relationship in humans. No human genetic studies directly link HGFAC variants to albumin levels. The biological plausibility of HGFAC involvement in hepatic function and albumin synthesis supports a hypothesized relationship, but definitive human evidence is lacking.</justification>\n  <pmids>\n    <pmid>21641243</pmid>\n    <pmid>25998175</pmid>\n    <pmid>37878672</pmid>\n    <pmid>40659816</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Hypothesized",
+        "justification": "One canine study (PMID 21641243) reports a positive association between hepatic HGFAC expression and plasma albumin concentration in dogs with portosystemic shunt, suggesting a biological relationship between HGFAC and albumin metabolism. However, this evidence is limited to an animal model and does not establish a causal genetic relationship in humans. No human genetic studies directly link HGFAC variants to albumin levels. The biological plausibility of HGFAC involvement in hepatic function and albumin synthesis supports a hypothesized relationship, but definitive human evidence is lacking.",
+        "pmids": [
+            "21641243",
+            "25998175",
+            "37878672",
+            "40659816"
+        ]
+    },
+    "api_response": {
+        "gene_name": "HGFAC",
+        "gene_aliases": [
+            "HGFAP",
+            "HGFA"
+        ],
+        "phenotype": "Albumin [Mass/volume] in Serum or Plasma",
+        "synonyms": [
+            "Serum albumin concentration",
+            "Plasma albumin concentration",
+            "Serum albumin level",
+            "Albumin concentration in blood",
+            "Blood albumin",
+            "Serum albumin",
+            "Plasma albumin"
+        ],
+        "verdict": "Hypothesized",
+        "justification": "One canine study (PMID 21641243) reports a positive association between hepatic HGFAC expression and plasma albumin concentration in dogs with portosystemic shunt, suggesting a biological relationship between HGFAC and albumin metabolism. However, this evidence is limited to an animal model and does not establish a causal genetic relationship in humans. No human genetic studies directly link HGFAC variants to albumin levels. The biological plausibility of HGFAC involvement in hepatic function and albumin synthesis supports a hypothesized relationship, but definitive human evidence is lacking.",
+        "articles_found": 21,
+        "cited_articles": [
+            {
+                "pmid": "21641243",
+                "title": "Hepatic gene expression and plasma albumin concentration related to outcome after attenuation of a congenital portosystemic shunt in dogs.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/21641243/"
+            },
+            {
+                "pmid": "25998175",
+                "title": "Trans-ethnic meta-analysis identifies common and rare variants associated with hepatocyte growth factor levels in the Multi-Ethnic Study of Atherosclerosis (MESA).",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25998175/"
+            },
+            {
+                "pmid": "37878672",
+                "title": "Genetic vulnerability to Crohn's disease reveals a spatially resolved epithelial restitution program.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37878672/"
+            },
+            {
+                "pmid": "40659816",
+                "title": "Properdin, transcortin and HGFAC are novel plasma biomarkers in canine chronic inflammatory enteropathies from active disease to remission.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40659816/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "33462484",
+                "title": "Genetics of 35 blood and urine biomarkers in the UK Biobank.",
+                "abstract": "",
+                "year": "2021 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34017140",
+                "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38584764",
+                "title": "Comprehensive Sex-Stratified Genetic Analysis of 28 Blood Biomarkers and Depression Reveals a Significant Association between Depression and Low Levels of Total Protein in Females.",
+                "abstract": "",
+                "year": "2024 Jan-Dec",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "35213538",
+                "title": "Characterising metabolomic signatures of lipid-modifying therapies through drug target mendelian randomisation.",
+                "abstract": "",
+                "year": "2022 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34321204",
+                "title": "Testosterone and socioeconomic position: Mendelian randomization in 306,248 men and women in UK Biobank.",
+                "abstract": "",
+                "year": "2021 Jul",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "41044249",
+                "title": "A genetic map of human metabolism across the allele frequency spectrum.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "38448586",
+                "title": "Genome-wide characterization of circulating metabolic biomarkers.",
+                "abstract": "",
+                "year": "2024 Apr",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.016939,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000996,
+                "output_cost": 0.00208,
+                "total_cost": 0.0030759999999999997
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006605,
+                "output_cost": 0.003885,
+                "total_cost": 0.01049
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.003288,
+                "output_cost": 8.5e-05,
+                "total_cost": 0.003373
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000109758",
+            "traits_count": 273,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_HGFAC_Albumin_Mass_volume_in_Serum_or_Plasma.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.6165718463624403,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004611",
+                    "name": "low density lipoprotein cholesterol measurement",
+                    "score": 0.5792321908488928,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005763",
+                    "name": "pulse pressure measurement",
+                    "score": 0.5782623308577611,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050068",
+                    "name": "serum albumin amount",
+                    "score": 0.5766772846279347,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.5762932874703861,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.5736916010407842,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005144",
+                    "name": "blood VLDL cholesterol amount",
+                    "score": 0.5723709158671876,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004838",
+                    "name": "calcium measurement",
+                    "score": 0.5699160767870397,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004574",
+                    "name": "total cholesterol measurement",
+                    "score": 0.5695581772153755,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006335",
+                    "name": "systolic blood pressure",
+                    "score": 0.5672798929994233,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004908",
+                    "name": "testosterone measurement",
+                    "score": 0.566760195150025,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004309",
+                    "name": "platelet count",
+                    "score": 0.5659591094460417,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004615",
+                    "name": "apolipoprotein B measurement",
+                    "score": 0.5657765868785084,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022303",
+                    "name": "polyunsaturated fatty acids to total fatty acids percentage ",
+                    "score": 0.5651569939165838,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004532",
+                    "name": "serum gamma-glutamyl transferase measurement",
+                    "score": 0.5642887160545785,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.5642041943930672,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020946",
+                    "name": "phospholipids:total lipids ratio",
+                    "score": 0.5624071147522166,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0010046",
+                    "name": "fatty acid amount",
+                    "score": 0.5617550022355359,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004529",
+                    "name": "lipid measurement",
+                    "score": 0.5599017078836632,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.5596969992658045,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004627",
+                    "name": "IGF-1 measurement",
+                    "score": 0.5590134135413954,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005680",
+                    "name": "omega-6 polyunsaturated fatty acid measurement",
+                    "score": 0.5572002214489583,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010733",
+                    "name": "polyunsaturated fatty acid measurement",
+                    "score": 0.5549123704186437,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004732",
+                    "name": "lipoprotein measurement",
+                    "score": 0.5524023118832408,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004536",
+                    "name": "total blood protein measurement",
+                    "score": 0.5510300914061825,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0006807",
+                    "name": "linoleic acid measurement",
+                    "score": 0.5505330804110241,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.5494128559290291,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022148",
+                    "name": "total lipids in small VLDL",
+                    "score": 0.5486125392459762,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022153",
+                    "name": "total lipids in medium VLDL",
+                    "score": 0.546285461046479,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.5443465440930311,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008591",
+                    "name": "free cholesterol measurement",
+                    "score": 0.5402477243732188,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001011",
+                    "name": "phospholipid level",
+                    "score": 0.5394386946245385,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022180",
+                    "name": "total lipids in medium LDL",
+                    "score": 0.539320279293797,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005689",
+                    "name": "non-high density lipoprotein cholesterol measurement",
+                    "score": 0.5372936740512954,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022314",
+                    "name": "total lipids in VLDL measurement ",
+                    "score": 0.5372771843067101,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004614",
+                    "name": "apolipoprotein A 1 measurement",
+                    "score": 0.5359951024683434,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022301",
+                    "name": "phospholipids in VLDL measurement ",
+                    "score": 0.5359734154334461,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022228",
+                    "name": "cholesterol in small VLDL measurement ",
+                    "score": 0.5348708272525915,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022144",
+                    "name": "triglycerides in very small VLDL measurement",
+                    "score": 0.5335092618266432,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022175",
+                    "name": "total lipids in large VLDL",
+                    "score": 0.5309801049601199,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022302",
+                    "name": "polyunsaturated fatty acids to monounsaturated fatty acids ratio ",
+                    "score": 0.53045993513231,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022320",
+                    "name": "triglycerides in LDL measurement ",
+                    "score": 0.5300307863730086,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.5283715850880977,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022311",
+                    "name": "total lipids in small HDL measurement ",
+                    "score": 0.5278775191310461,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050296",
+                    "name": "chylomicron amount",
+                    "score": 0.527621312472053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050115",
+                    "name": "HDL particle size",
+                    "score": 0.5267827095834657,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004458",
+                    "name": "C-reactive protein measurement",
+                    "score": 0.5265149452793734,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0000061",
+                    "name": "circulating fibrinogen levels",
+                    "score": 0.5258435214837015,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022296",
+                    "name": "phospholipids in small HDL measurement ",
+                    "score": 0.5257742643163558,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004555",
+                    "name": "glycoprotein measurement",
+                    "score": 0.524297311318367,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050114",
+                    "name": "VLDL particle size",
+                    "score": 0.5239570010323283,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022271",
+                    "name": "free cholesterol in small LDL measurement ",
+                    "score": 0.523814145835357,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022154",
+                    "name": "phospholipids in medium VLDL measurement",
+                    "score": 0.5220742339886972,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022304",
+                    "name": "saturated fatty acids measurement ",
+                    "score": 0.5212161718091267,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022270",
+                    "name": "free cholesterol in small HDL measurement ",
+                    "score": 0.5201296463649038,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022272",
+                    "name": "free cholesterol in small VLDL measurement ",
+                    "score": 0.5200551368482232,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022145",
+                    "name": "triglycerides in small VLDL measurement",
+                    "score": 0.5198489083823801,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022158",
+                    "name": "triglycerides in small HDL measurement",
+                    "score": 0.519543211224917,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022313",
+                    "name": "total lipids in very large VLDL measurement ",
+                    "score": 0.5193290148294474,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022298",
+                    "name": "phospholipids in very large HDL measurement ",
+                    "score": 0.5192624970103231,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020944",
+                    "name": "cholesteryl esters:total lipids ratio",
+                    "score": 0.5189900014751577,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022323",
+                    "name": "triglycerides in small LDL measurement ",
+                    "score": 0.5189187125055004,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022189",
+                    "name": "total lipids in large HDL",
+                    "score": 0.5188039970964695,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022317",
+                    "name": "triglycerides in HDL measurement ",
+                    "score": 0.5186589441715771,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022312",
+                    "name": "total lipids in very large HDL measurement ",
+                    "score": 0.5186554290593357,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022249",
+                    "name": "cholesteryl esters to total lipids in large LDL percentage ",
+                    "score": 0.5183691107423529,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022146",
+                    "name": "phospholipids in small VLDL measurement",
+                    "score": 0.517946033016926,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022255",
+                    "name": "cholesteryl esters to total lipids in small LDL percentage ",
+                    "score": 0.5175950763232662,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022326",
+                    "name": "triglycerides in VLDL measurement ",
+                    "score": 0.5173532857490932,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022276",
+                    "name": "free cholesterol in VLDL measurement ",
+                    "score": 0.5172427553905976,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022169",
+                    "name": "phospholipids in large VLDL measurement",
+                    "score": 0.5168467483900215,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022155",
+                    "name": "triglycerides in medium VLDL measurement",
+                    "score": 0.5163056711478854,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040179",
+                    "name": "level of phosphatidylcholine",
+                    "score": 0.5160384614243881,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022174",
+                    "name": "phospholipids in large LDL measurement",
+                    "score": 0.5159237763462766,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022305",
+                    "name": "saturated fatty acids to total fatty acids percentage ",
+                    "score": 0.5159089128210931,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022269",
+                    "name": "free cholesterol in medium VLDL measurement ",
+                    "score": 0.5155411543791184,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022265",
+                    "name": "free cholesterol in large VLDL measurement ",
+                    "score": 0.5148010379034508,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022268",
+                    "name": "free cholesterol in medium LDL measurement ",
+                    "score": 0.5144347009488888,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022252",
+                    "name": "cholesteryl esters to total lipids in medium LDL percentage ",
+                    "score": 0.5141768360157923,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022297",
+                    "name": "phospholipids in small LDL measurement ",
+                    "score": 0.5138839065675975,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010116",
+                    "name": "choline measurement",
+                    "score": 0.5138656313177454,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022183",
+                    "name": "phospholipids in medium LDL measurement",
+                    "score": 0.5126697506575812,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022309",
+                    "name": "total lipids in lipoprotein particles measurement ",
+                    "score": 0.5123071465265643,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022168",
+                    "name": "total lipids in small LDL",
+                    "score": 0.5117881800531706,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022341",
+                    "name": "triglycerides to total lipids in very small VLDL percentage ",
+                    "score": 0.5116661970603922,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022327",
+                    "name": "triglycerides to phosphoglycerides ratio ",
+                    "score": 0.5114263407373134,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022250",
+                    "name": "cholesteryl esters to total lipids in large VLDL percentage ",
+                    "score": 0.5099298282964821,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022244",
+                    "name": "cholesterol to total lipids in very large VLDL percentage ",
+                    "score": 0.5099298282964821,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022152",
+                    "name": "concentration of medium VLDL particles",
+                    "score": 0.5089223221295803,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022147",
+                    "name": "concentration of small VLDL particles",
+                    "score": 0.5088559851094303,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022258",
+                    "name": "cholesteryl esters to total lipids in very large VLDL percentage ",
+                    "score": 0.5087988293721787,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022234",
+                    "name": "cholesterol to total lipids in large HDL percentage ",
+                    "score": 0.5058555887160262,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007005",
+                    "name": "free androgen index",
+                    "score": 0.5057914967492211,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022333",
+                    "name": "triglycerides to total lipids in medium HDL percentage ",
+                    "score": 0.5048232401818206,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022274",
+                    "name": "free cholesterol in very large VLDL measurement ",
+                    "score": 0.5046908410469355,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022324",
+                    "name": "triglycerides in very large HDL measurement ",
+                    "score": 0.5042749377604594,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022260",
+                    "name": "concentration of chylomicrons and extremely large VLDL particles measurement ",
+                    "score": 0.5038571696912693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022337",
+                    "name": "triglycerides to total lipids in small LDL percentage ",
+                    "score": 0.5037241440671818,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022336",
+                    "name": "triglycerides to total lipids in small HDL percentage ",
+                    "score": 0.5035637174809577,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022283",
+                    "name": "free cholesterol to total lipids in medium LDL percentage ",
+                    "score": 0.502053367929255,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022230",
+                    "name": "cholesterol in very large VLDL measurement ",
+                    "score": 0.5017685168542355,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022226",
+                    "name": "cholesterol in small HDL measurement ",
+                    "score": 0.5012744896128648,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050062",
+                    "name": "serum alanine aminotransferase amount",
+                    "score": 0.5011320075431149,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022292",
+                    "name": "phospholipids in chylomicrons and extremely large VLDL measurement ",
+                    "score": 0.5006769006050614,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022308",
+                    "name": "total lipids in LDL measurement ",
+                    "score": 0.4995238300760076,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022294",
+                    "name": "phospholipids in LDL measurement ",
+                    "score": 0.4995238300760076,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022339",
+                    "name": "triglycerides to total lipids in very large HDL percentage ",
+                    "score": 0.4985471403409998,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022163",
+                    "name": "total lipids in large LDL",
+                    "score": 0.4984327458315006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022225",
+                    "name": "cholesterol in medium VLDL measurement ",
+                    "score": 0.4983598554720568,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022279",
+                    "name": "free cholesterol to total lipids in large HDL percentage ",
+                    "score": 0.49805649846885064,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022176",
+                    "name": "free cholesterol in large LDL measurement",
+                    "score": 0.497772381485293,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022315",
+                    "name": "total phospholipids in lipoprotein particles measurement ",
+                    "score": 0.49683126155664753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050144",
+                    "name": "hepatocyte growth factor activator  level",
+                    "score": 0.4965389218470459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022289",
+                    "name": "free cholesterol to total lipids in very large VLDL percentage ",
+                    "score": 0.4964118968006335,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022236",
+                    "name": "cholesterol to total lipids in large VLDL percentage ",
+                    "score": 0.49635720622825785,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022157",
+                    "name": "free cholesterol in large HDL measurement",
+                    "score": 0.49623607071663656,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022288",
+                    "name": "free cholesterol to total lipids in very large HDL percentage ",
+                    "score": 0.4955943643717405,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022329",
+                    "name": "triglycerides to total lipids in IDL percentage ",
+                    "score": 0.49550921554154265,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022331",
+                    "name": "triglycerides to total lipids in large LDL percentage ",
+                    "score": 0.49550921554154265,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022291",
+                    "name": "phosphoglycerides measurement ",
+                    "score": 0.49532944146918734,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022335",
+                    "name": "triglycerides to total lipids in medium VLDL percentage ",
+                    "score": 0.4950100735525548,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022257",
+                    "name": "cholesteryl esters to total lipids in very large HDL percentage ",
+                    "score": 0.4949138618509232,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022285",
+                    "name": "free cholesterol to total lipids in small HDL percentage ",
+                    "score": 0.4948928249304364,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022231",
+                    "name": "cholesterol in very small VLDL measurement ",
+                    "score": 0.4944101194269038,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022334",
+                    "name": "triglycerides to total lipids in medium LDL percentage ",
+                    "score": 0.4942496928406798,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022338",
+                    "name": "triglycerides to total lipids in small VLDL percentage ",
+                    "score": 0.493964490020726,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022173",
+                    "name": "concentration of large VLDL particles measurement",
+                    "score": 0.493964490020726,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022322",
+                    "name": "triglycerides in medium LDL measurement ",
+                    "score": 0.4939013467487361,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022240",
+                    "name": "cholesterol to total lipids in small HDL percentage ",
+                    "score": 0.49332278367582993,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022254",
+                    "name": "cholesteryl esters to total lipids in small HDL percentage ",
+                    "score": 0.49332278367582993,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011011",
+                    "name": "sitting height measurement",
+                    "score": 0.4930173412204818,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021902",
+                    "name": "cholesterol in large VLDL measurement ",
+                    "score": 0.4896091042428745,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022178",
+                    "name": "triglycerides in large VLDL measurement",
+                    "score": 0.489438271239774,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004348",
+                    "name": "hematocrit",
+                    "score": 0.48940519344066474,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022299",
+                    "name": "phospholipids in very large VLDL measurement ",
+                    "score": 0.4889022185050192,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022149",
+                    "name": "triglycerides in IDL measurement",
+                    "score": 0.48887255879575425,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022325",
+                    "name": "triglycerides in very large VLDL measurement ",
+                    "score": 0.48832131062298123,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020759",
+                    "name": "syntaxin-1a measurement",
+                    "score": 0.48809184661032323,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0005416",
+                    "name": "blood protein amount",
+                    "score": 0.48792276533058415,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0022243",
+                    "name": "cholesterol to total lipids in very large HDL percentage ",
+                    "score": 0.4860949514367475,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010119",
+                    "name": "omega-3 polyunsaturated fatty acid measurement",
+                    "score": 0.48551452902133413,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022306",
+                    "name": "total lipids in chylomicrons and extremely large VLDL measurement ",
+                    "score": 0.48526542324647026,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022188",
+                    "name": "concentration of large HDL particles measurement",
+                    "score": 0.48510499666024626,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022273",
+                    "name": "free cholesterol in very large HDL measurement ",
+                    "score": 0.48481979384029245,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022182",
+                    "name": "cholesterol esters in medium VLDL measurement",
+                    "score": 0.4841085735607908,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022248",
+                    "name": "cholesteryl esters to total lipids in large HDL percentage ",
+                    "score": 0.4841085735607908,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022318",
+                    "name": "triglycerides in large HDL measurement ",
+                    "score": 0.483823370740837,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022159",
+                    "name": "cholesterol esters in large HDL measurement",
+                    "score": 0.483823370740837,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021900",
+                    "name": "cholesterol in large HDL measurement ",
+                    "score": 0.4831816643959409,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022284",
+                    "name": "free cholesterol to total lipids in medium VLDL percentage ",
+                    "score": 0.48240766051753114,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022277",
+                    "name": "free cholesterol to total lipids in chylomicrons and extremely large VLDL percentage ",
+                    "score": 0.48183392045813495,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022232",
+                    "name": "cholesterol to total lipids in chylomicrons and extremely large VLDL percentage ",
+                    "score": 0.48183392045813495,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022287",
+                    "name": "free cholesterol to total lipids in small VLDL percentage ",
+                    "score": 0.4809979239449036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022256",
+                    "name": "cholesteryl esters to total lipids in small VLDL percentage ",
+                    "score": 0.4809979239449036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022242",
+                    "name": "cholesterol to total lipids in small VLDL percentage ",
+                    "score": 0.4809979239449036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010968",
+                    "name": "phosphate measurement",
+                    "score": 0.4809351885704386,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022281",
+                    "name": "free cholesterol to total lipids in large VLDL percentage ",
+                    "score": 0.4805522945387258,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000589",
+                    "name": "metabolic disease",
+                    "score": 0.47918813638737373,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022224",
+                    "name": "cholesterol in medium LDL measurement ",
+                    "score": 0.47886593971045543,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020945",
+                    "name": "free cholesterol:total lipids ratio",
+                    "score": 0.476410099751725,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.47455362922803956,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022330",
+                    "name": "triglycerides to total lipids in large HDL percentage ",
+                    "score": 0.4721634655057313,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0003124",
+                    "name": "Hypercholesterolemia",
+                    "score": 0.4704618730954515,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022241",
+                    "name": "cholesterol to total lipids in small LDL percentage ",
+                    "score": 0.4694272551784522,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000840",
+                    "name": "alcohol consumption quality",
+                    "score": 0.4680046825437687,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022319",
+                    "name": "triglycerides in large LDL measurement ",
+                    "score": 0.4679909877213166,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022340",
+                    "name": "triglycerides to total lipids in very large VLDL percentage ",
+                    "score": 0.4673361655211143,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0802260",
+                    "name": "alanine aminotransferase 1 measurement",
+                    "score": 0.46695373847132554,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022321",
+                    "name": "triglycerides in medium HDL measurement ",
+                    "score": 0.464991998483853,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022172",
+                    "name": "concentration of medium LDL particles measurement",
+                    "score": 0.464991998483853,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022190",
+                    "name": "phospholipids in large HDL measurement",
+                    "score": 0.464991998483853,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022332",
+                    "name": "triglycerides to total lipids in large VLDL percentage ",
+                    "score": 0.46406508931900303,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.4623882248478106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010732",
+                    "name": "omega-6:omega-3 polyunsaturated fatty acid ratio",
+                    "score": 0.4611264707923734,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009792",
+                    "name": "valine measurement",
+                    "score": 0.4608773650175096,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020947",
+                    "name": "triglycerides:total lipids ratio",
+                    "score": 0.4608773650175096,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.46047658283966153,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022246",
+                    "name": "cholesteryl esters to total lipids in chylomicrons and extremely large VLDL percentage ",
+                    "score": 0.4598809419180541,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022166",
+                    "name": "concentration of small LDL particles measurement",
+                    "score": 0.4598809419180541,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022238",
+                    "name": "cholesterol to total lipids in medium LDL percentage ",
+                    "score": 0.45959573909810036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022160",
+                    "name": "concentration of large LDL particles measurement",
+                    "score": 0.45114930816190507,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010972",
+                    "name": "blood phosphate measurement",
+                    "score": 0.4381084551814306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022229",
+                    "name": "cholesterol in very large HDL measurement ",
+                    "score": 0.43689173664098896,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022227",
+                    "name": "cholesterol in small LDL measurement ",
+                    "score": 0.4364597040296553,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021901",
+                    "name": "cholesterol in large LDL measurement ",
+                    "score": 0.4329897647424299,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021903",
+                    "name": "cholesterol in medium HDL measurement ",
+                    "score": 0.43242238642008624,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022170",
+                    "name": "cholesterol esters in large VLDL measurement",
+                    "score": 0.4314259633206308,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050207",
+                    "name": "tissue plasminogen activator amount",
+                    "score": 0.43059857665420553,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.4305001305013644,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004619",
+                    "name": "factor VII measurement",
+                    "score": 0.42894678943076214,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.42468681905946787,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0021898",
+                    "name": "cholesterol in chylomicrons and extremely large VLDL measurement ",
+                    "score": 0.4241600682892025,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022187",
+                    "name": "monounsaturated fatty acids; 16:1, 18:1 measurement",
+                    "score": 0.4241600682892025,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010701",
+                    "name": "mean reticulocyte volume",
+                    "score": 0.4235851694113078,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005134",
+                    "name": "amino acid measurement",
+                    "score": 0.4235851694113078,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004329",
+                    "name": "alcohol drinking",
+                    "score": 0.42333606363644394,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022263",
+                    "name": "free cholesterol in chylomicrons and extremely large VLDL measurement ",
+                    "score": 0.42333606363644394,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022259",
+                    "name": "cholesteryl esters to total lipids in very small VLDL percentage ",
+                    "score": 0.42333606363644394,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022280",
+                    "name": "free cholesterol to total lipids in large LDL percentage ",
+                    "score": 0.4226943572915478,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022165",
+                    "name": "cholesterol esters in large LDL measurement",
+                    "score": 0.4223396405369885,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045231",
+                    "name": "height growth attribute",
+                    "score": 0.39203593584809043,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021187",
+                    "name": "hyperlipidemia",
+                    "score": 0.3725120765963068,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022186",
+                    "name": "cholesterol esters in medium LDL measurement",
+                    "score": 0.3674022614764284,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022179",
+                    "name": "total cholesterol in small LDL",
+                    "score": 0.3674022614764284,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010815",
+                    "name": "remnant cholesterol measurement",
+                    "score": 0.3660445207640837,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008589",
+                    "name": "esterified cholesterol measurement",
+                    "score": 0.36483543609684393,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009932",
+                    "name": "HMG CoA reductase inhibitor use measurement",
+                    "score": 0.36416313574546977,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010118",
+                    "name": "sphingomyelin measurement",
+                    "score": 0.36411347194255317,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007800",
+                    "name": "body fat percentage",
+                    "score": 0.35931236179224146,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022266",
+                    "name": "free cholesterol in LDL measurement ",
+                    "score": 0.35412469396604734,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.3533914212991691,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041042",
+                    "name": "level of claudin-1 in blood serum",
+                    "score": 0.3531634905890666,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002140",
+                    "name": "Ischemic stroke",
+                    "score": 0.3530619824502677,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_309005",
+                    "name": "Disorder of lipid metabolism",
+                    "score": 0.3530619824502677,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004911",
+                    "name": "familial hypercholesterolemia",
+                    "score": 0.34868096343376437,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020943",
+                    "name": "cholesterol:total lipids ratio",
+                    "score": 0.347346720262603,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022239",
+                    "name": "cholesterol to total lipids in medium VLDL percentage ",
+                    "score": 0.34728196421604984,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022328",
+                    "name": "triglycerides to total lipids in chylomicrons and extremely large VLDL percentage ",
+                    "score": 0.3466039731998758,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022245",
+                    "name": "cholesterol to total lipids in very small VLDL percentage ",
+                    "score": 0.34622672661698395,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022253",
+                    "name": "cholesteryl esters to total lipids in medium VLDL percentage ",
+                    "score": 0.34622672661698395,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003767",
+                    "name": "inflammatory bowel disease",
+                    "score": 0.34608713177860656,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000384",
+                    "name": "Crohn's disease",
+                    "score": 0.34585101131589135,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010982",
+                    "name": "3-hydroxybutyrate measurement",
+                    "score": 0.3451631821418948,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004694",
+                    "name": "factor XI measurement",
+                    "score": 0.34447886132336447,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004792",
+                    "name": "plasminogen activator inhibitor 1 measurement",
+                    "score": 0.34447886132336447,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007010",
+                    "name": "drug use measurement",
+                    "score": 0.34299318133095685,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022181",
+                    "name": "free cholesterol in IDL measurement",
+                    "score": 0.3388681355290462,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001336",
+                    "name": "familial hyperlipidemia",
+                    "score": 0.3388681355290462,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022235",
+                    "name": "cholesterol to total lipids in large LDL percentage ",
+                    "score": 0.3388681355290462,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000319",
+                    "name": "cardiovascular disease",
+                    "score": 0.3387956620663026,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004286",
+                    "name": "venous thromboembolism",
+                    "score": 0.33787171242959085,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022185",
+                    "name": "total cholesterol in medium LDL",
+                    "score": 0.33787171242959085,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022316",
+                    "name": "triglycerides in chylomicrons and extremely large VLDL measurement ",
+                    "score": 0.33787171242959085,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022286",
+                    "name": "free cholesterol to total lipids in small LDL percentage ",
+                    "score": 0.33787171242959085,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004736",
+                    "name": "aspartate aminotransferase measurement",
+                    "score": 0.33787171242959085,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003940",
+                    "name": "physical activity",
+                    "score": 0.33787171242959085,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004799",
+                    "name": "cholelithiasis",
+                    "score": 0.33145253422773796,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010967",
+                    "name": "urinary microalbumin measurement",
+                    "score": 0.3070275348454201,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050155",
+                    "name": "hepatocyte growth factor  level",
+                    "score": 0.20057189264740713,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1000942",
+                    "name": "alpha-fetoprotein level",
+                    "score": 0.17573124387642633,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009765",
+                    "name": "alanine measurement",
+                    "score": 0.1727712965210996,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022237",
+                    "name": "cholesterol to total lipids in medium HDL percentage ",
+                    "score": 0.13837062775423808,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022251",
+                    "name": "cholesteryl esters to total lipids in medium HDL percentage ",
+                    "score": 0.13693035987731098,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020116",
+                    "name": "3-phosphoinositide-dependent protein kinase 1 measurement",
+                    "score": 0.12816277061796374,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044093",
+                    "name": "level of variable charge X-linked protein 3 in blood serum",
+                    "score": 0.12816277061796374,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001645",
+                    "name": "coronary artery disease",
+                    "score": 0.11641851066541749,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050113",
+                    "name": "LDL particle size",
+                    "score": 0.10222113131597632,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009793",
+                    "name": "isoleucine measurement",
+                    "score": 0.09780772050827397,
+                    "matched": false
+                },
+                {
+                    "disease_id": "GO_0036273",
+                    "name": "response to statin",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041707",
+                    "name": "level of ADP-ribosylation factor-binding protein GGA1 in blood serum",
+                    "score": 0.08423621397220002,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004980",
+                    "name": "appendicular lean mass",
+                    "score": 0.08177690505278105,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006334",
+                    "name": "total iron binding capacity",
+                    "score": 0.08177690505278105,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022171",
+                    "name": "total cholesterol in small VLDL",
+                    "score": 0.08177690505278105,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022162",
+                    "name": "total cholesterol in medium VLDL",
+                    "score": 0.08177690505278105,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022177",
+                    "name": "total cholesterol in large VLDL",
+                    "score": 0.08177690505278105,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803367",
+                    "name": "antihyperlipidemic drug use measurement",
+                    "score": 0.08177690505278105,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004210",
+                    "name": "gallstones",
+                    "score": 0.08177690505278105,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0012388",
+                    "name": "Acute bronchitis",
+                    "score": 0.07997822511090324,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004238",
+                    "name": "hearing loss",
+                    "score": 0.07824617640661917,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.07403554753941252,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001361",
+                    "name": "pulmonary arterial hypertension",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004468",
+                    "name": "glucose measurement",
+                    "score": 0.07337417262289349,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009617",
+                    "name": "knee fracture",
+                    "score": 0.07099824086517052,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.07099193176479783,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.066694321570721,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0100749",
+                    "name": "Chest pain",
+                    "score": 0.06127100538087409,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2044401",
+                    "name": "level of t-SNARE domain-containing protein 1 in blood serum",
+                    "score": 0.058726324327793,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000195",
+                    "name": "metabolic syndrome",
+                    "score": 0.05725934280422392,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024355",
+                    "name": "respiratory tract infectious disorder",
+                    "score": 0.05621443846603934,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020413",
+                    "name": "glycylpeptide n-tetradecanoyltransferase 1 measurement",
+                    "score": 0.05566215753118101,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041197",
+                    "name": "level of CUGBP Elav-like family member 2 in blood serum",
+                    "score": 0.052357619329721175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020423",
+                    "name": "group 10 secretory phospholipase A2 measurement",
+                    "score": 0.052357619329721175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020226",
+                    "name": "carbohydrate sulfotransferase 6 measurement",
+                    "score": 0.05185446784941064,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "33462484",
+                    "title": "Genetics of 35 blood and urine biomarkers in the UK Biobank.",
+                    "abstract": "",
+                    "year": "2021 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34017140",
+                    "title": "Computationally efficient whole-genome regression for quantitative and binary traits.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38584764",
+                    "title": "Comprehensive Sex-Stratified Genetic Analysis of 28 Blood Biomarkers and Depression Reveals a Significant Association between Depression and Low Levels of Total Protein in Females.",
+                    "abstract": "",
+                    "year": "2024 Jan-Dec",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "35213538",
+                    "title": "Characterising metabolomic signatures of lipid-modifying therapies through drug target mendelian randomisation.",
+                    "abstract": "",
+                    "year": "2022 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34321204",
+                    "title": "Testosterone and socioeconomic position: Mendelian randomization in 306,248 men and women in UK Biobank.",
+                    "abstract": "",
+                    "year": "2021 Jul",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "41044249",
+                    "title": "A genetic map of human metabolism across the allele frequency spectrum.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "38448586",
+                    "title": "Genome-wide characterization of circulating metabolic biomarkers.",
+                    "abstract": "",
+                    "year": "2024 Apr",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "serum albumin amount\ntotal blood protein measurement\nblood protein amount",
+                "input_tokens": 3288,
+                "output_tokens": 17
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.5766772846279347,
+        "raw_response": "Let me analyze the provided literature systematically to evaluate the genetic association between HGFAC and Albumin [Mass/volume] in Serum or Plasma.\n\n## Step-by-step Analysis:\n\n**Direct Evidence for HGFAC and Albumin:**\n\n1. **PMID 21641243** - \"Hepatic gene expression and plasma albumin concentration related to outcome after attenuation of a congenital portosystemic shunt in dogs\"\n   - This is the most directly relevant study\n   - Reports that HGFac (HGFAC) and albumin were **positively associated** with complete recovery after CPSS attenuation\n   - Uses multivariate statistical analyses showing both albumin and HGFac as predictive variables\n   - **However, this is in dogs (canine), not humans** - this is a critical limitation\n\n**Other HGFAC mentions:**\n- PMID 37878672: HGFAC R509H variant in Crohn's disease - focuses on tissue repair, not albumin levels\n- PMID 40659816: HGFAC as plasma biomarker in canine chronic inflammatory enteropathies - again, canine model\n- PMID 39009667: HGFAC identified in IBD proteome analysis - associated with UC/CD, not albumin\n- PMID 25998175: HGFAC variants associated with HGF levels (not albumin) in MESA study - human data but different phenotype\n- Other papers mention HGFAC in various contexts (cancer, coagulopathy, etc.) but none directly link it to albumin levels\n\n**Critical Assessment:**\n\nThe only study directly examining both HGFAC and albumin together (PMID 21641243) is conducted in **dogs, not humans**. The requirement for \"Established\" or \"Existing\" categories explicitly states \"Research used to prove this category has to be in Human.\"\n\nWhile PMID 21641243 shows a positive association between HGFAC and albumin in a multivariate model, it is in a canine model of portosystemic shunt, not human genetics. This downgrades the evidence to the \"Hypothesized\" category, as it provides biological plausibility but lacks human genetic evidence.\n\nNo human studies directly demonstrate that genetic variants in HGFAC cause or are associated with serum/plasma albumin levels.\n\n<response>\n  <verdict>Hypothesized</verdict>\n  <justification>One canine study (PMID 21641243) reports a positive association between hepatic HGFAC expression and plasma albumin concentration in dogs with portosystemic shunt, suggesting a biological relationship between HGFAC and albumin metabolism. However, this evidence is limited to an animal model and does not establish a causal genetic relationship in humans. No human genetic studies directly link HGFAC variants to albumin levels. The biological plausibility of HGFAC involvement in hepatic function and albumin synthesis supports a hypothesized relationship, but definitive human evidence is lacking.</justification>\n  <pmids>\n    <pmid>21641243</pmid>\n    <pmid>25998175</pmid>\n    <pmid>37878672</pmid>\n    <pmid>40659816</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "21641243",
+            "36857861",
+            "37878672",
+            "40659816",
+            "32751741",
+            "39972314",
+            "39414629",
+            "39009667",
+            "38077422",
+            "36868002",
+            "40442619",
+            "38034020",
+            "37187245",
+            "35614300",
+            "41172740",
+            "36631569",
+            "28502252",
+            "33096475",
+            "25998175",
+            "36028175",
+            "31185063"
+        ]
+    }
+}

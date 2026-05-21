@@ -1,0 +1,589 @@
+{
+    "gene_name": "ANKRD12",
+    "phenotype": "Migraine",
+    "synonyms": [
+        "Migraine headache",
+        "Migrainous headache",
+        "Migraine disorder",
+        "Hemicrania",
+        "Sick headache",
+        "Vascular headache"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "38177695",
+            "title": "Exome sequencing identifies genes associated with sleep-related traits.",
+            "pubdate": "2024 Mar",
+            "abstract": "Sleep is vital for human health and has a moderate heritability. Previous genome-wide association studies have limitations in capturing the role of rare genetic variants in sleep-related traits. Here we conducted a large-scale exome-wide association study of eight sleep-related traits (sleep duration, insomnia symptoms, chronotype, daytime sleepiness, daytime napping, ease of getting up in the morning, snoring and sleep apnoea) among 450,000 participants from UK Biobank. We identified 22 new genes associated with chronotype (ADGRL4, COL6A3, CLK4 and KRTAP3-3), daytime sleepiness (ST3GAL1 and ANKRD12), daytime napping (PLEKHM1, ANKRD12 and ZBTB21), snoring (WDR59) and sleep apnoea (13 genes). Notably, 20 of these genes were confirmed to be significantly associated with sleep disorders in the FinnGen cohort. Enrichment analysis revealed that these discovered genes were enriched in circadian rhythm and central nervous system neurons. Phenotypic association analysis showed that ANKRD12 was associated with cognition and inflammatory traits. Our results demonstrate the value of large-scale whole-exome analysis in understanding the genetic architecture of sleep-related traits and potential biological mechanisms."
+        },
+        {
+            "pmid": "36216793",
+            "title": "Human papillomavirus integration perspective in small cell cervical carcinoma.",
+            "pubdate": "2022 Oct 10",
+            "abstract": "Small cell cervical carcinoma (SCCC) is a rare but aggressive malignancy. Here, we report human papillomavirus features and genomic landscape in SCCC via high-throughput HPV captured sequencing, whole-genome sequencing, whole-transcriptome sequencing, and OncoScan microarrays. HPV18 infections and integrations are commonly detected. Besides MYC family genes (37.9%), we identify SOX (8.4%), NR4A (6.3%), ANKRD (7.4%), and CEA (3.2%) family genes as HPV-integrated hotspots. We construct the genomic local haplotype around HPV-integrated sites, and find tandem duplications and amplified HPV long control regions (LCR). We propose three prominent HPV integration patterns: duplicating oncogenes (MYCN, MYC, and NR4A2), forming fusions (FGFR3-TACC3 and ANKRD12-NDUFV2), and activating genes (MYC) via the cis-regulations of viral LCRs. Moreover, focal CNA amplification peaks harbor canonical cancer genes including the HPV-integrated hotspots within MYC family, SOX2, and others. Our findings may provide potential molecular criteria for the accurate diagnosis and efficacious therapies for this lethal disease."
+        },
+        {
+            "pmid": "37231097",
+            "title": "The impact of rare protein coding genetic variation on adult cognitive function.",
+            "pubdate": "2023 Jun",
+            "abstract": "Compelling evidence suggests that human cognitive function is strongly influenced by genetics. Here, we conduct a large-scale exome study to examine whether rare protein-coding variants impact cognitive function in the adult population (n\u2009=\u2009485,930). We identify eight genes (ADGRB2, KDM5B, GIGYF1, ANKRD12, SLC8A1, RC3H2, CACNA1A and BCAS3) that are associated with adult cognitive function through rare coding variants with large effects. Rare genetic architecture for cognitive function partially overlaps with that of neurodevelopmental disorders. In the case of KDM5B we show how the genetic dosage of one of these genes may determine the variability of cognitive, behavioral and molecular traits in mice and humans. We further provide evidence that rare and common variants overlap in association signals and contribute additively to cognitive function. Our study introduces the relevance of rare coding variants for cognitive function and unveils high-impact monogenic contributions to how cognitive function is distributed in the normal adult population."
+        },
+        {
+            "pmid": "38982111",
+            "title": "Whole exome sequencing analysis identifies genes for alcohol consumption.",
+            "pubdate": "2024 Jul 10",
+            "abstract": "Alcohol consumption is a heritable behavior seriously endangers human health. However, genetic studies on alcohol consumption primarily focuses on common variants, while insights from rare coding variants are lacking. Here we leverage whole exome sequencing data across 304,119 white British individuals from UK Biobank to identify protein-coding variants associated with alcohol consumption. Twenty-five variants are associated with alcohol consumption through single variant analysis and thirteen genes through gene-based analysis, ten of which have not been reported previously. Notably, the two unreported alcohol consumption-related genes GIGYF1 and ANKRD12 show enrichment in brain function-related pathways including glial cell differentiation and are strongly expressed in the cerebellum. Phenome-wide association analyses reveal that alcohol consumption-related genes are associated with brain white matter integrity and risk of digestive and neuropsychiatric diseases. In summary, this study enhances the comprehension of the genetic architecture of alcohol consumption and implies biological mechanisms underlying alcohol-related adverse outcomes."
+        },
+        {
+            "pmid": "39472661",
+            "title": "Whole exome sequencing identified six novel genes for depressive symptoms.",
+            "pubdate": "2025 May",
+            "abstract": "Previous genome-wide association studies of depression have primarily focused on common variants, limiting our comprehensive understanding of the genetic architecture. In contrast, whole-exome sequencing can capture rare coding variants, helping to explore the phenotypic consequences of altering protein-coding genes. Here, we conducted a large-scale exome-wide association study on 296,199 participants from the UK Biobank, assessing their depressive symptom scores through the Patient Health Questionnaire-4. We identified 22 genes associated with depressive symptoms, including 6 newly discovered genes (TRIM27, UBD, SVOP, ADGRB2, IRF2BPL, and ANKRD12). Both ontology enrichment analysis and plasma proteomics association analysis consistently revealed that the identified genes were associated with immune responses. Furthermore, we identified associations between these genes and brain regions related to depression, such as anterior cingulate cortex and orbitofrontal cortex. Additionally, phenome-wide association analysis demonstrated that TRIM27 and UBD were associated with neuropsychiatric, cognitive, biochemistry, and inflammatory traits. Our findings offer new insights into the potential mechanisms and genetic architecture of depressive symptoms."
+        },
+        {
+            "pmid": "38474122",
+            "title": "Comprehensive Atlas of Alternative Splicing Reveals NSRP1 Promoting Adipogenesis through CCDC18.",
+            "pubdate": "2024 Mar 1",
+            "abstract": "Alternative splicing (AS) plays a crucial role in regulating gene expression, function, and diversity. However, limited reports exist on the identification and comparison of AS in Eastern and Western pigs. Here, we analyzed 243 transcriptome data from eight tissues, integrating information on transcription factors (TFs), selection signals, splicing factors (SFs), and quantitative trait loci (QTL) to comprehensively study alternative splicing events (ASEs) in pigs. Five ASE types were identified, with Mutually Exclusive Exon (MXE) and Skipped Exon (SE) ASEs being the most prevalent. A significant portion of genes with ASEs (ASGs) showed conservation across all eight tissues (63.21-76.13% per tissue). Differentially alternative splicing genes (DASGs) and differentially expressed genes (DEGs) exhibited tissue specificity, with blood and adipose tissues having more DASGs. Functional enrichment analysis revealed coDASG_DEGs in adipose were enriched in pathways associated with adipose deposition and immune inflammation, while coDASG_DEGs in blood were enriched in pathways related to immune inflammation and metabolism. Adipose deposition in Eastern pigs might be linked to the down-regulation of immune-inflammation-related pathways and reduced insulin resistance. The TFs, selection signals, and SFs appeared to regulate ASEs. Notably, ARID4A (TF), NSRP1 (SF), ANKRD12, IFT74, KIAA2026, CCDC18, NEXN, PPIG, and ROCK1 genes in adipose tissue showed potential regulatory effects on adipose-deposition traits. NSRP1 could promote adipogenesis by regulating alternative splicing and expression of CCDC18. Conducting an in-depth investigation into AS, this study has successfully identified key marker genes essential for pig genetic breeding and the enhancement of meat quality, which will play important roles in promoting the diversity of pork quality and meeting market demand."
+        },
+        {
+            "pmid": "36440791",
+            "title": "[Correlations between clinical features of bipolar affective disorder and serum concentrations of ANKRD12 gene product, coagulation factor XIII, and cadherin 5].",
+            "pubdate": "2022",
+            "abstract": "To determine the serum concentrations of some proteins identified in the blood serum of patients with bipolar affective disorder (BD) and to evaluate the relationship of their concentrations with clinical characteristics of BD."
+        },
+        {
+            "pmid": "39842675",
+            "title": "Exome sequencing identifies protein-coding variants associated with loneliness and social isolation.",
+            "pubdate": "2025 Apr 15",
+            "abstract": "Loneliness and social isolation are serious yet underappreciated public health problems, with their genetic underpinnings remaining largely unknown. We aimed to explore the role of protein-coding variants in the manifestation of loneliness and social isolation."
+        },
+        {
+            "pmid": "39031522",
+            "title": "Rare and common variants associated with alcohol consumption identify a conserved molecular network.",
+            "pubdate": "2024 Sep",
+            "abstract": "Genome-wide association studies (GWAS) have identified hundreds of common variants associated with alcohol consumption. In contrast, genetic studies of alcohol consumption that use rare variants are still in their early stages. No prior studies of alcohol consumption have examined whether common and rare variants implicate the same genes and molecular networks, leaving open the possibility that the two approaches might identify distinct biology."
+        },
+        {
+            "pmid": "39258138",
+            "title": "Gene Expression Levels Related to Histone Acetylation are Altered in Parkinson Disease Patients.",
+            "pubdate": "2024",
+            "abstract": "Parkinson's Disease (PD) is a neurodegenerative disorder distinguished from other neurodegenerative disorders by the loss of dopaminergic neurons in the substantia nigra region of the brain, and is the most common neurodegenerative disorder, along with Alzheimer's Disease. PD is characterized by the presence of Lewy bodies when evaluated pathologically. Recent studies showed that the incidence of PH development as a result of genetic mutations alone is very low among all PD cases, and that environmental effects contribute significantly to the disease progression. The molecular mechanisms of diseases are associated with the maintenance of gene and protein expressions as a result of epigenetic regulations. The role of these regulations in the development and pathogenesis of neurodegenerative diseases is still not clearly understood."
+        },
+        {
+            "pmid": "35774514",
+            "title": "A Novel Defined Super-Enhancer Associated Gene Signature to Predict Prognosis in Patients With Diffuse Large B-Cell Lymphoma.",
+            "pubdate": "2022",
+            "abstract": "Background: Diffuse large B-cell lymphoma (DLBCL) is a genetically heterogeneous disease that can have profound differences in survival outcomes. A variety of powerful prognostic factors and models have been constructed; however, the development of more accurate prognosis prediction and targeted treatment for DLBCL still faces challenges. An explosion of research on super-enhancer (SE)-associated genes provide the possibility to use in prognostication for cancer patients. Here, we aimed to establish a novel effective prognostic model using SE-associated genes from DLBCL. Methods: A total of 1,105 DLBCL patients from the Gene Expression Omnibus database were included in this study and were divided into a training set and a validation set. A total of 11 SE-associated genes (BCL2, SPAG16, PXK, BTG1, LRRC37A2, EXT1, TGFBR2, ANKRD12, MYCBP2, PAX5, and MYC) were initially screened and identified by the least absolute shrinkage and selection operator (Lasso) penalized Cox regression, univariate and multivariate Cox regression analysis. Finally, a risk score model based on these 11 genes was constructed. Results: Kaplan-Meier (K-M) curves showed that the low-risk group appeared to have better clinical survival outcomes. The excellent performance of the model was determined via time-dependent receiver operating characteristic (ROC) curves. A nomogram based on the polygenic risk score was further established to promote reliable prognostic prediction. This study proposed that the SE-associated-gene risk signature can effectively predict the response to chemotherapy in DLBCL patients. Conclusion: A novel and reliable SE-associated-gene signature that can effectively classify DLBCL patients into high-risk and low-risk groups in terms of overall survival was developed, which may assist clinicians in the treatment of DLBCL."
+        },
+        {
+            "pmid": "33107222",
+            "title": "Functional and genomic characterization of patient-derived xenograft model to study the adaptation to mTORC1 inhibitor in clear cell renal cell carcinoma.",
+            "pubdate": "2021 Jan",
+            "abstract": "Resistance to the mechanistic target of rapamycin (mTOR) inhibitors, which are a standard treatment for advanced clear cell renal cell carcinoma (ccRCC), eventually develops in most cases. In this study, we established a patient-derived xenograft (PDX) model which acquired resistance to the mTOR inhibitor temsirolimus, and explored the underlying mechanisms of resistance acquisition. Temsirolimus was administered to PDX model mice, and one cohort of PDX models acquired resistance after repeated passages. PDX tumors were genetically analyzed by whole-exome sequencing and detected several genetic alterations specific to resistant tumors. Among them, mutations in ANKRD12 and DNMT1 were already identified in the early passage of a resistant PDX model, and we focused on a DNMT1 mutation as a potential candidate for developing the resistant phenotype. While DNMT1 expression in temsirolimus-resistant tumors was comparable with the control tumors, DNMT enzyme activity was decreased in resistant tumors compared with controls. Clustered regularly interspaced short palindromic repeats (CRISPR)/CRISPR-associated protein 9-mediated heterozygous knockdown of DNMT1 in the temsirolimus-sensitive ccRCC (786-O) cell line was shown to result in a temsirolimus-resistant phenotype in vitro and in vivo. Integrated gene profiles using methylation and microarray analyses of PDX tumors suggested a global shift for the hypomethylation status including promotor regions, and showed the upregulation of several molecules that regulate the mTOR pathway in temsirolimus-resistant tumors. Present study showed the feasibility of PDX model to explore the mechanisms of mTOR resistance acquisition and suggested that genetic alterations, including that of DNMT1, which alter the methylation status in cancer cells, are one of the potential mechanisms of developing resistance to temsirolimus."
+        },
+        {
+            "pmid": "18377363",
+            "title": "Ankyrin repeats-containing cofactors interact with ADA3 and modulate its co-activator function.",
+            "pubdate": "2008 Jul 15",
+            "abstract": "ANCO (ankyrin repeats-containing cofactor)-1 and ANCO-2 are a family of unique transcriptional co-regulators with dual properties: they interact with both the co-activators and the co-repressors [Zhang, Yeung, Li, Tsai, Dinh, Wu, Li and Chen (2004) J. Biol. Chem. 279, 33799-33805]. Specifically, ANCO-1 is thought to recruit HDACs (histone deacetylases) to the p160 co-activator to repress transcriptional activation by nuclear receptors. In the present study, we provide new evidence to suggest further that ANCO-1 and ANCO-2 also interact with the co-activator ADA3 (alteration/deficiency in activation 3). The interaction occurs between the conserved C-terminal domain of ANCO-1 and the N-terminal transactivation domain of ADA3. Several subunits of the P/CAF {p300/CBP [CREB (cAMP-response-element-binding protein)-binding protein]-associated factor} complex, including ADA3, ADA2alpha/beta and P/CAF, showed co-localization with ANCO-1 nuclear dots, indicating an in vivo association of ANCO-1 with the P/CAF complex. Furthermore, a transient reporter assay revealed that both ANCO-1 and ANCO-2 repress ADA3-mediated transcriptional co-activation on nuclear receptors, whereas ANCO-1 stimulated p53-mediated transactivation. These data suggest that ADA3 is a newly identified target of the ANCO proteins, which may modulate co-activator function in a transcription-factor-specific manner."
+        },
+        {
+            "pmid": "33951743",
+            "title": "Endoscopists' diagnostic accuracy in detecting upper gastrointestinal neoplasia in the framework of artificial intelligence studies.",
+            "pubdate": "2022 Apr",
+            "abstract": "Estimates on miss rates for upper gastrointestinal neoplasia (UGIN) rely on registry data or old studies. Quality assurance programs for upper GI endoscopy are not fully established owing to the lack of infrastructure to measure endoscopists' competence. We aimed to assess endoscopists' accuracy for the recognition of UGIN exploiting the framework of artificial intelligence (AI) validation studies."
+        },
+        {
+            "pmid": "34359622",
+            "title": "Combined Simplified Molecular Classification of Gastric Adenocarcinoma, Enhanced by Lymph Node Status: An Integrative Approach.",
+            "pubdate": "2021 Jul 24",
+            "abstract": "Gastric adenocarcinoma (GAC) is a heterogeneous disease and at least two major studies have recently provided a molecular classification for this tumor: The Cancer Genome Atlas (TCGA) and the Asian Cancer Research Group (ARCG). Both classifications quote four molecular subtypes, but these subtypes only partially overlap. In addition, the classifications are based on complex and cost-intensive technologies, which are hardly feasible for everyday practice. Therefore, simplified approaches using immunohistochemistry (IHC), in situ hybridization (ISH) as well as commercially available next generation sequencing (NGS) have been considered for routine use. In the present study, we screened 115 GAC by IHC for p53, MutL Homolog 1 (MLH1) and E-cadherin and performed ISH for Epstein-Barr virus (EBV). In addition, sequencing by NGS for TP53 and tumor associated genes was performed. With this approach, we were able to define five subtypes of GAC: (1) Microsatellite Instable (MSI), (2) EBV-associated, (3) Epithelial Mesenchymal Transition (EMT)-like, (4) p53 aberrant tumors surrogating for chromosomal instability and (5) p53 proficient tumors surrogating for genomics stable cancers. Furthermore, by considering lymph node metastasis in the p53 aberrant GAC, a better prognostic stratification was achieved which finally allowed us to separate the GAC highly significant in a group with poor and good-to-intermediate prognosis, respectively. Our data show that molecular classification of GAC can be achieved by using commercially available assays including IHC, ISH and NGS. Furthermore, we present an integrative workflow, which has the potential to overcome the uncertainty resulting from discrepancies from existing classification schemes."
+        }
+    ],
+    "pubmed_pmids": [
+        "38177695",
+        "36216793",
+        "37231097",
+        "38982111",
+        "39472661",
+        "38474122",
+        "36440791",
+        "39842675",
+        "39031522",
+        "39258138",
+        "35774514",
+        "33107222",
+        "18377363",
+        "33951743",
+        "34359622"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically for evidence linking ANKRD12 to Migraine.\n\n## Step-by-step analysis:\n\n**Searching for direct ANKRD12-Migraine associations:**\n- None of the abstracts mention migraine or headache disorders in relation to ANKRD12.\n\n**Examining ANKRD12 mentions in the papers:**\n1. PMID 38177695: ANKRD12 associated with sleep-related traits (daytime sleepiness, daytime napping) and cognition/inflammatory traits\n2. PMID 36216793: ANKRD12 involved in HPV integration in cervical carcinoma (cancer context)\n3. PMID 37231097: ANKRD12 associated with adult cognitive function via rare coding variants\n4. PMID 38982111: ANKRD12 associated with alcohol consumption, enriched in brain function pathways\n5. PMID 39472661: ANKRD12 associated with depressive symptoms\n6. PMID 38474122: ANKRD12 mentioned in alternative splicing analysis in pigs (adipogenesis)\n7. PMID 36440791: ANKRD12 serum concentrations studied in bipolar affective disorder\n8. PMID 35774514: ANKRD12 as a super-enhancer-associated gene in DLBCL prognosis\n9. PMID 33107222: ANKRD12 mutations in renal cell carcinoma resistance\n10. PMID 18377363: ANCO-2 (ANKRD12 alias) as transcriptional co-regulator\n\n**Assessing relevance to Migraine:**\n- ANKRD12 is associated with sleep disorders, cognition, depression, and bipolar disorder\u2014conditions that can be comorbid with migraine but are not migraine itself\n- No studies directly investigate ANKRD12 variants in migraine patients\n- No mechanistic studies link ANKRD12 biology to migraine pathophysiology\n- Sleep disturbances and depression are risk factors/comorbidities for migraine, but the papers do not establish ANKRD12 as a migraine gene\n- The associations are with distinct phenotypes (sleep, cognition, mood disorders, cancer)\n\n**Conclusion:**\nThere is no evidence\u2014direct, indirect, or mechanistic\u2014that ANKRD12 variants or function influence migraine susceptibility or pathogenesis. While ANKRD12 is associated with neuropsychiatric and sleep traits that may be comorbid with migraine, this does not constitute evidence of a gene-migraine relationship.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No evidence in the provided literature directly links ANKRD12 variants or biological function to migraine or migraine-related phenotypes. Although ANKRD12 is associated with sleep disorders, cognitive function, depression, and bipolar disorder\u2014conditions that may be comorbid with migraine\u2014these associations do not establish a causal or mechanistic relationship with migraine itself. The papers do not investigate ANKRD12 in migraine cohorts, nor do they propose biological pathways connecting ANKRD12 to migraine pathophysiology. Co-mention of ANKRD12 with neuropsychiatric traits is incidental to the migraine phenotype.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "No evidence in the provided literature directly links ANKRD12 variants or biological function to migraine or migraine-related phenotypes. Although ANKRD12 is associated with sleep disorders, cognitive function, depression, and bipolar disorder\u2014conditions that may be comorbid with migraine\u2014these associations do not establish a causal or mechanistic relationship with migraine itself. The papers do not investigate ANKRD12 in migraine cohorts, nor do they propose biological pathways connecting ANKRD12 to migraine pathophysiology. Co-mention of ANKRD12 with neuropsychiatric traits is incidental to the migraine phenotype.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "ANKRD12",
+        "gene_aliases": [
+            "ANCO-2",
+            "FLJ20053",
+            "GAC-1",
+            "KIAA0874"
+        ],
+        "phenotype": "Migraine",
+        "synonyms": [
+            "Migraine headache",
+            "Migrainous headache",
+            "Migraine disorder",
+            "Hemicrania",
+            "Sick headache",
+            "Vascular headache"
+        ],
+        "verdict": "Novel",
+        "justification": "No evidence in the provided literature directly links ANKRD12 variants or biological function to migraine or migraine-related phenotypes. Although ANKRD12 is associated with sleep disorders, cognitive function, depression, and bipolar disorder\u2014conditions that may be comorbid with migraine\u2014these associations do not establish a causal or mechanistic relationship with migraine itself. The papers do not investigate ANKRD12 in migraine cohorts, nor do they propose biological pathways connecting ANKRD12 to migraine pathophysiology. Co-mention of ANKRD12 with neuropsychiatric traits is incidental to the migraine phenotype.",
+        "articles_found": 15,
+        "cited_articles": [],
+        "open_targets_articles": [],
+        "run_price_total": 0.012246,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000948,
+                "output_cost": 0.00155,
+                "total_cost": 0.002498
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.005252,
+                "output_cost": 0.003885,
+                "total_cost": 0.009137
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000591,
+                "output_cost": 1.9999999999999998e-05,
+                "total_cost": 0.000611
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000101745",
+            "traits_count": 63,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_ANKRD12_Migraine.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0004536",
+                    "name": "total blood protein measurement",
+                    "score": 0.5572163794968976,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007990",
+                    "name": "neutrophil percentage of leukocytes",
+                    "score": 0.5444722017392454,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.536998986950964,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007993",
+                    "name": "lymphocyte percentage of leukocytes",
+                    "score": 0.5339173394697252,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.5008849147722313,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.4393489472891853,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000924",
+                    "name": "Abnormality of the skeletal system",
+                    "score": 0.43055913262778706,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000689",
+                    "name": "sampling time",
+                    "score": 0.4260216987691268,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0011015",
+                    "name": "educational attainment",
+                    "score": 0.4226889169334418,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.39469411036864266,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.36336726885868237,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004838",
+                    "name": "calcium measurement",
+                    "score": 0.36190160721970815,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004611",
+                    "name": "low density lipoprotein cholesterol measurement",
+                    "score": 0.3560352313940459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "GO_0007610",
+                    "name": "behavior",
+                    "score": 0.3535995833419244,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007984",
+                    "name": "platelet component distribution width",
+                    "score": 0.350672835647006,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.3408703329008998,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.32791226959247916,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803205",
+                    "name": "twisted gastrulation protein homolog 1 measurement",
+                    "score": 0.32124246320953015,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.3201441354551086,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000729",
+                    "name": "ulcerative colitis",
+                    "score": 0.31267544504474976,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003277",
+                    "name": "platelet volume",
+                    "score": 0.2913135663264014,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.28925515154404624,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.2830530888137752,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004314",
+                    "name": "forced expiratory volume",
+                    "score": 0.2743715514501049,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008002",
+                    "name": "physical activity measurement",
+                    "score": 0.27081107641494734,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004337",
+                    "name": "intelligence",
+                    "score": 0.2663949221331704,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005405",
+                    "name": "response to antihypertensive drug",
+                    "score": 0.258969995669576,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.2481097703092435,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.2481097703092435,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004343",
+                    "name": "waist-hip ratio",
+                    "score": 0.24509919695352192,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005921",
+                    "name": "FEV change measurement",
+                    "score": 0.24258499441188835,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007989",
+                    "name": "monocyte percentage of leukocytes",
+                    "score": 0.2139139801253274,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007788",
+                    "name": "BMI-adjusted waist-hip ratio",
+                    "score": 0.19761102256196944,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.18260408102944037,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009270",
+                    "name": "heel bone mineral density",
+                    "score": 0.17057281538573685,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004784",
+                    "name": "self reported educational attainment",
+                    "score": 0.1690164481257754,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004713",
+                    "name": "FEV/FVC ratio",
+                    "score": 0.1372864838792788,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004503",
+                    "name": "hematological measurement",
+                    "score": 0.13173664932900664,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022154",
+                    "name": "phospholipids in medium VLDL measurement",
+                    "score": 0.11776382573212098,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007789",
+                    "name": "BMI-adjusted waist circumference",
+                    "score": 0.1154937045889693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006941",
+                    "name": "grip strength measurement",
+                    "score": 0.1154937045889693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022153",
+                    "name": "total lipids in medium VLDL",
+                    "score": 0.11393047264286348,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008315",
+                    "name": "prostate cancer",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1331",
+                    "name": "Familial prostate cancer",
+                    "score": 0.11087395640541053,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045295",
+                    "name": "brain connectivity attribute",
+                    "score": 0.10725337168859594,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004329",
+                    "name": "alcohol drinking",
+                    "score": 0.10142267882309419,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004312",
+                    "name": "vital capacity",
+                    "score": 0.09850430115812404,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050078",
+                    "name": "blood metabolite level",
+                    "score": 0.09763970504318358,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041559",
+                    "name": "level of F-box only protein 48 in blood serum",
+                    "score": 0.09399001466290548,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001085",
+                    "name": "waist circumference",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001754",
+                    "name": "Abruptio Placentae",
+                    "score": 0.0867697375009101,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000389",
+                    "name": "cutaneous melanoma",
+                    "score": 0.08179550826962474,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005576",
+                    "name": "pernicious anemia",
+                    "score": 0.08179550826962474,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0011024",
+                    "name": "Abnormality of the gastrointestinal tract",
+                    "score": 0.08179550826962474,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.07841087068772894,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000432",
+                    "name": "breast ductal carcinoma in situ",
+                    "score": 0.07447034071896741,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.06507695101106536,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004696",
+                    "name": "sex hormone-binding globulin measurement",
+                    "score": 0.06046001967560468,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.05882313954501314,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005537",
+                    "name": "triple-negative breast cancer",
+                    "score": 0.05728487747612879,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007874",
+                    "name": "gut microbiome measurement",
+                    "score": 0.05633312897208285,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000479",
+                    "name": "essential thrombocythemia",
+                    "score": 0.05232737436981649,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.051597454156814195,
+                    "matched": false
+                }
+            ],
+            "articles": [],
+            "ot_synonym_selection_usage": {
+                "text": "None",
+                "input_tokens": 591,
+                "output_tokens": 4
+            }
+        },
+        "open_targets_verdict": "Novel",
+        "open_targets_max_score": 0.0,
+        "raw_response": "Let me analyze the provided literature systematically for evidence linking ANKRD12 to Migraine.\n\n## Step-by-step analysis:\n\n**Searching for direct ANKRD12-Migraine associations:**\n- None of the abstracts mention migraine or headache disorders in relation to ANKRD12.\n\n**Examining ANKRD12 mentions in the papers:**\n1. PMID 38177695: ANKRD12 associated with sleep-related traits (daytime sleepiness, daytime napping) and cognition/inflammatory traits\n2. PMID 36216793: ANKRD12 involved in HPV integration in cervical carcinoma (cancer context)\n3. PMID 37231097: ANKRD12 associated with adult cognitive function via rare coding variants\n4. PMID 38982111: ANKRD12 associated with alcohol consumption, enriched in brain function pathways\n5. PMID 39472661: ANKRD12 associated with depressive symptoms\n6. PMID 38474122: ANKRD12 mentioned in alternative splicing analysis in pigs (adipogenesis)\n7. PMID 36440791: ANKRD12 serum concentrations studied in bipolar affective disorder\n8. PMID 35774514: ANKRD12 as a super-enhancer-associated gene in DLBCL prognosis\n9. PMID 33107222: ANKRD12 mutations in renal cell carcinoma resistance\n10. PMID 18377363: ANCO-2 (ANKRD12 alias) as transcriptional co-regulator\n\n**Assessing relevance to Migraine:**\n- ANKRD12 is associated with sleep disorders, cognition, depression, and bipolar disorder\u2014conditions that can be comorbid with migraine but are not migraine itself\n- No studies directly investigate ANKRD12 variants in migraine patients\n- No mechanistic studies link ANKRD12 biology to migraine pathophysiology\n- Sleep disturbances and depression are risk factors/comorbidities for migraine, but the papers do not establish ANKRD12 as a migraine gene\n- The associations are with distinct phenotypes (sleep, cognition, mood disorders, cancer)\n\n**Conclusion:**\nThere is no evidence\u2014direct, indirect, or mechanistic\u2014that ANKRD12 variants or function influence migraine susceptibility or pathogenesis. While ANKRD12 is associated with neuropsychiatric and sleep traits that may be comorbid with migraine, this does not constitute evidence of a gene-migraine relationship.\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>No evidence in the provided literature directly links ANKRD12 variants or biological function to migraine or migraine-related phenotypes. Although ANKRD12 is associated with sleep disorders, cognitive function, depression, and bipolar disorder\u2014conditions that may be comorbid with migraine\u2014these associations do not establish a causal or mechanistic relationship with migraine itself. The papers do not investigate ANKRD12 in migraine cohorts, nor do they propose biological pathways connecting ANKRD12 to migraine pathophysiology. Co-mention of ANKRD12 with neuropsychiatric traits is incidental to the migraine phenotype.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "38177695",
+            "36216793",
+            "37231097",
+            "38982111",
+            "39472661",
+            "38474122",
+            "36440791",
+            "39842675",
+            "39031522",
+            "39258138",
+            "35774514",
+            "33107222",
+            "18377363",
+            "33951743",
+            "34359622"
+        ]
+    }
+}

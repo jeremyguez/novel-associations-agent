@@ -1,0 +1,3183 @@
+{
+    "gene_name": "BRCA1",
+    "phenotype": "Decreased white blood cell count",
+    "synonyms": [
+        "Leukopenia",
+        "Low white blood cell count",
+        "Reduced WBC",
+        "WBC reduction",
+        "Neutropenia",
+        "Lymphopenia",
+        "Agranulocytosis",
+        "Leukocytopenia"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "35658487",
+            "title": "A Randomized, Phase III Trial to Evaluate Rucaparib Monotherapy as Maintenance Treatment in Patients With Newly Diagnosed Ovarian Cancer (ATHENA-MONO/GOG-3020/ENGOT-ov45).",
+            "pubdate": "2022 Dec 1",
+            "abstract": "ATHENA (ClinicalTrials.gov identifier: NCT03522246) was designed to evaluate rucaparib first-line maintenance treatment in a broad patient population, including those without BRCA1 or BRCA2 (BRCA) mutations or other evidence of homologous recombination deficiency (HRD), or high-risk clinical characteristics such as residual disease. We report the results from the ATHENA-MONO comparison of rucaparib versus placebo."
+        },
+        {
+            "pmid": "28754483",
+            "title": "Olaparib tablets as maintenance therapy in patients with platinum-sensitive, relapsed ovarian cancer and a BRCA1/2 mutation (SOLO2/ENGOT-Ov21): a double-blind, randomised, placebo-controlled, phase 3 trial.",
+            "pubdate": "2017 Sep",
+            "abstract": "Olaparib, a poly(ADP-ribose) polymerase (PARP) inhibitor, has previously shown efficacy in a phase 2 study when given in capsule formulation to all-comer patients with platinum-sensitive, relapsed high-grade serous ovarian cancer. We aimed to confirm these findings in patients with a BRCA1 or BRCA2 (BRCA1/2) mutation using a tablet formulation of olaparib."
+        },
+        {
+            "pmid": "20301575",
+            "title": "Fanconi Anemia.",
+            "pubdate": "1993",
+            "abstract": ""
+        },
+        {
+            "pmid": "31976786",
+            "title": "Randomized, Multicenter, Phase II Trial of Gemcitabine and Cisplatin With or Without Veliparib in Patients With Pancreas Adenocarcinoma and a Germline BRCA/PALB2 Mutation.",
+            "pubdate": "2020 May 1",
+            "abstract": "Five percent to 9% of pancreatic ductal adenocarcinomas (PDACs) develop in patients with a germline BRCA1/2 or PALB2 (gBRCA/PALB2+) mutation. Phase IB data from a trial that used cisplatin, gemcitabine, and veliparib treatment demonstrated a high response rate (RR), disease control rate (DCR), and overall survival (OS) in this population. We designed an open-label, randomized, multicenter, two-arm phase II trial to investigate cisplatin and gemcitabine with or without veliparib in gBRCA/PALB2+ PDAC."
+        },
+        {
+            "pmid": "34388386",
+            "title": "Talazoparib monotherapy in metastatic castration-resistant prostate cancer with DNA repair alterations (TALAPRO-1): an open-label, phase 2 trial.",
+            "pubdate": "2021 Sep",
+            "abstract": "Poly(ADP-ribose) polymerase (PARP) inhibitors have antitumour activity against metastatic castration-resistant prostate cancers with DNA damage response (DDR) alterations in genes involved directly or indirectly in homologous recombination repair (HRR). In this study, we assessed the PARP inhibitor talazoparib in metastatic castration-resistant prostate cancers with DDR-HRR alterations."
+        },
+        {
+            "pmid": "40683287",
+            "title": "Talazoparib plus enzalutamide in men with HRR-deficient metastatic castration-resistant prostate cancer: final overall survival results from the randomised, placebo-controlled, phase 3 TALAPRO-2 trial.",
+            "pubdate": "2025 Aug 2",
+            "abstract": "Metastatic castration-resistant prostate cancer remains incurable and is particularly aggressive in patients with alterations in DNA damage repair genes involved directly or indirectly in homologous recombination repair (HRR). In the primary analysis of TALAPRO-2, talazoparib plus enzalutamide significantly improved radiographic progression-free survival (rPFS) versus enzalutamide plus placebo in patients with metastatic castration-resistant prostate cancer harbouring HRR gene alterations. At primary analysis, overall survival was immature. Here we report final prespecified overall survival analysis, updated rPFS, safety, and patient-reported outcomes in the HRR-deficient cohort of TALAPRO-2."
+        },
+        {
+            "pmid": "37097611",
+            "title": "Combination ATR (ceralasertib) and PARP (olaparib) Inhibitor (CAPRI) Trial in Acquired PARP Inhibitor-Resistant Homologous Recombination-Deficient Ovarian Cancer.",
+            "pubdate": "2023 Aug 1",
+            "abstract": "Addition of ataxia telangiectasia and Rad3-related kinase inhibitors (ATRi) to PARP inhibitors (PARPi) overcomes PARPi resistance in high-grade serous ovarian cancer (HGSOC) cell and mouse models. We present the results of an investigator-initiated study of combination PARPi (olaparib) and ATRi (ceralasertib) in patients with acquired PARPi-resistant HGSOC."
+        },
+        {
+            "pmid": "39914419",
+            "title": "Rucaparib versus chemotherapy for treatment of relapsed ovarian cancer with deleterious BRCA1 or BRCA2 mutation (ARIEL4): final results of an international, open-label, randomised, phase 3 trial.",
+            "pubdate": "2025 Feb",
+            "abstract": "In the ARIEL4 trial of rucaparib versus standard-of-care chemotherapy in patients with relapsed BRCA-mutated ovarian carcinoma, the primary endpoint was met, showing improved investigator-assessed progression-free survival with rucaparib. Here, we present the final overall survival analysis of the trial and other post-progression outcomes."
+        },
+        {
+            "pmid": "34518313",
+            "title": "Phase Ib Dose Expansion and Translational Analyses of Olaparib in Combination with Capivasertib in Recurrent Endometrial, Triple-Negative Breast, and Ovarian Cancer.",
+            "pubdate": "2021 Dec 1",
+            "abstract": "On the basis of strong preclinical rationale, we sought to confirm recommended phase II dose (RP2D) for olaparib, a PARP inhibitor, combined with the AKT inhibitor capivasertib and assess molecular markers of response and resistance."
+        },
+        {
+            "pmid": "37011610",
+            "title": "Chemotherapy-related agranulocytosis as a predictive factor for germline BRCA1 pathogenic variants in breast cancer patients: a retrospective cohort study.",
+            "pubdate": "2023 Mar 30",
+            "abstract": "Carriers of germline pathogenic variants of the\u00a0BRCA1\u00a0gene (gBRCA1) tend to have a higher incidence of haematological toxicity upon exposure to chemotherapy. We hypothesised that the occurrence of agranulocytosis during the first cycle of (neo-)adjuvant chemotherapy (C1) in breast cancer (BC) patients could predict\u00a0gBRCA1\u00a0pathogenic variants."
+        },
+        {
+            "pmid": "36623515",
+            "title": "Cisplatin with veliparib or placebo in metastatic triple-negative breast cancer and BRCA mutation-associated breast cancer (S1416): a randomised, double-blind, placebo-controlled, phase 2 trial.",
+            "pubdate": "2023 Feb",
+            "abstract": "Poly(ADP-ribose) polymerase (PARP) inhibitors are effective in germline BRCA1 or BRCA2 (BRCA1/2) mutation-associated metastatic breast cancer. However, studies evaluating PARP inhibitors plus platinum-based chemotherapy in germline BRCA1/2-wildtype triple-negative breast cancer are scarce. A large proportion of germline BRCA1/2-wildtype triple-negative breast cancer shows homologous recombination deficiency (HRD), resulting in a BRCA-like phenotype that might render sensitivity to PARP inhibitors. The S1416 trial assessed the efficacy of cisplatin combined with the PARP inhibitor veliparib in three predefined groups of metastatic breast cancer: germline BRCA1/2-mutated, BRCA-like, and non-BRCA-like."
+        },
+        {
+            "pmid": "39560009",
+            "title": "Lung cancer, platinum analog-based frontline treatment and pharmacogenetic limitations.",
+            "pubdate": "2024",
+            "abstract": "Lung cancer has the highest mortality rate among all the highly prevalent neoplasia globally. The major concern with its frontline treatment-cisplatin, is the rapid progression of chemoresistance and multi-organ-based toxicities including hearing loss and tinnitus, nephrotoxicity, hepatotoxicity and myelosuppression including anemia and neutropenia. In this review, studies concluding the association of single nucleotide polymorphisms (SNP) in disparate genes with aforementioned toxicity points are summarized to observe the pharmacogenomic pattern. Especially, SNPs in ATP7B, ERCC-1, ERCC-2, MATE-1, OCT-2, ABCB-1, ABCC-1, ABCG-2, ABCC-2, SLC22A, ERCC-5, BRCA-1, GSTM-3, GSTM-4 and GSTM-5 genes appear to be associated with the therapeutic response and/or adverse effects of cisplatin. We recommend utilizing this information to minimize the risk of treatment failure due to chemoresistance and adverse effects on other organs."
+        },
+        {
+            "pmid": "39761938",
+            "title": "Efficacy and safety of PARP inhibitors in prostate cancer: An umbrella review of systematic reviews and meta-analyses.",
+            "pubdate": "2025 Mar",
+            "abstract": "Prostate cancer is a significant cause of cancer-related deaths in men. Poly (ADP-ribose) polymerase inhibitors (PARPi) have been shown to improve progression-free survival, especially in patients with BRCA1/2 mutations and deficiencies in homologous recombination repair (HRR). We conducted systematic reviews and meta-analyses and found that PARPi, combined with androgen receptor inhibitors, significantly improved overall survival (OS) and progression-free survival (PFS) in BRCA1/2-mutant and HRR-deficient patients. PARPi therapies increased the incidence of adverse events (AEs), including fatigue, nausea, anemia, neutropenia, and thrombocytopenia. Among different PARP inhibitors, Olaparib, Talazoparib, and Rucaparib demonstrated the strongest efficacy in improving OS and PFS but were also linked to higher rates of AEs. Combination therapies with PARPi and hormonal treatments proved more effective than monotherapy, especially in genetically targeted subgroups like BRCA1/2-mutant patients. This umbrella review demonstrates that PARPi treatment significantly improves clinical outcomes, particularly in BRCA1/2-mutant and HRR-deficient mCRPC patients."
+        },
+        {
+            "pmid": "30073633",
+            "title": "Niraparib: A Review in Ovarian Cancer.",
+            "pubdate": "2018 Aug",
+            "abstract": "Niraparib (Zejula\u00ae), a poly (ADP-ribose) polymerase (PARP) inhibitor, is approved for the maintenance treatment of recurrent, epithelial ovarian, fallopian tube, or primary peritoneal cancer in patients who are in complete or partial response to platinum-based chemotherapy. Approval was based on the results of the randomized, double-blind, placebo-controlled phase III NOVA trial. In NOVA, niraparib significantly prolonged progression-free survival (primary endpoint), chemotherapy-free interval and time to first subsequent therapy compared with placebo in patients with recurrent, platinum-sensitive, high grade serous ovarian, fallopian tube or primary peritoneal cancer. The beneficial effects of niraparib were consistent regardless of BRCA mutation or homologous recombination deficiency (HRD) status. Niraparib had a manageable tolerability profile, with the majority of grade 3 or 4 adverse events being haematologic abnormalities (e.g. thrombocytopenia, anaemia, neutropenia). Adverse events were generally well managed with dose interruption or modification of niraparib. Current evidence suggests that niraparib is an effective new option with a manageable tolerability profile for the maintenance treatment of recurrent, platinum-sensitive epithelial ovarian, fallopian tube, or primary peritoneal cancer in adults, with or without BRCA1/2 mutation or HRD."
+        },
+        {
+            "pmid": "37119509",
+            "title": "Hematologic toxicities of chemotherapy in breast and ovarian cancer patients carrying BRCA1/BRCA2 germline pathogenic variants. A single center experience and review of the literature.",
+            "pubdate": "2023 Jul",
+            "abstract": "BRCA1 and BRCA2 play a central role in DNA repair and their germline pathogenic variants (gBRCA) confer a high risk for developing breast and ovarian cancer. Standard chemotherapy regimens for these cancers include DNA-damaging agents. We hypothesized that gBRCA carriers might be at higher risk of developing chemotherapy-related hematologic toxicity and therapy-related myeloid neoplasms (t-MN). We conducted a retrospective study of women newly diagnosed with invasive breast or ovarian cancer who were screened for gBRCA1/gBRCA2 at Geneva University Hospitals. All patients were treated with (neo-)adjuvant chemotherapy. We evaluated acute hematologic toxicities by analyzing the occurrence of febrile neutropenia and severe neutropenia (grade 4) at day 7-14 of the first cycle of chemotherapy and G-CSF use during the entire chemotherapy regimen. Characteristics of t-MN were collected. We reviewed medical records from 447 patients: 58 gBRCA1 and 40 gBRCA2 carriers and 349 non-carriers. gBRCA1 carriers were at higher risk of developing severe neutropenia (32% vs. 14.5%, p\u2009=\u20090.007; OR\u2009=\u20093.3, 95% CI [1.6-7], p\u2009=\u20090.001) and of requiring G-CSF for secondary prophylaxis (58.3% vs. 38.2%, p\u2009=\u20090.011; OR\u2009=\u20092.5, 95% CI [1.4-4.8], p\u2009=\u20090.004). gBRCA2 carriers did not show increased acute hematologic toxicities. t-MN were observed in 2 patients (1 gBRCA1 and one non-carrier). Our results suggested an increased acute hematologic toxicity upon exposure to chemotherapy for breast and ovarian cancer among gBRCA1 but not gBRCA2 carriers. A deeper characterization of t-MN is warranted with the recent development of PARP inhibitors in frontline therapy in gBRCA breast and ovarian cancer."
+        },
+        {
+            "pmid": "30635808",
+            "title": "BRCA1/BRCA2 germline mutations and chemotherapy-related hematological toxicity in breast cancer patients.",
+            "pubdate": "2019 Apr",
+            "abstract": "BRCA1 and BRCA2 proteins are central to DNA repair process through homologous recombination. We hypothesize that BRCA1/BRCA2 mutation carriers may exhibit increased hematological toxicity when receiving genotoxic chemotherapy."
+        },
+        {
+            "pmid": "41308673",
+            "title": "Fuzuloparib with or without apatinib in patients with HER2-negative metastatic breast cancer with germline BRCA1/2 mutations (FABULOUS): interim analysis of a multicentre, three-arm, open-label, randomised, phase 3 trial.",
+            "pubdate": "2025 Dec",
+            "abstract": "Addition of anti-angiogenic inhibitors has the potential to enhance the efficacy of poly(ADP-ribose) polymerase (PARP) inhibitors; however, clinical evidence for their use in breast cancer is scarce. The FABULOUS study assessed fuzuloparib (an oral PARP inhibitor) with or without apatinib (an oral angiogenesis inhibitor) for breast cancer."
+        },
+        {
+            "pmid": "37634282",
+            "title": "Pooled Safety Analysis of Single-Agent Lurbinectedin in Patients With Advanced Solid Tumours.",
+            "pubdate": "2023 Oct",
+            "abstract": "Lurbinectedin was approved by FDA and other health regulatory agencies for treating adults with metastatic small cell lung cancer (SCLC) with disease progression on or after platinum-based chemotherapy. Safety profile at approved dose (3.2\u00a0mg/m2 every 3 weeks) was acceptable and manageable in 105 adult SCLC patients from a phase II basket trial. This study analyses safety data from several solid tumours treated at the lurbinectedin-approved dose."
+        },
+        {
+            "pmid": "35435472",
+            "title": "A phase 1 and pharmacodynamic study of chronically-dosed, single-agent veliparib (ABT-888) in patients with BRCA1- or BRCA2-mutated cancer or platinum-refractory ovarian or triple-negative breast cancer.",
+            "pubdate": "2022 May",
+            "abstract": "BRCA1 or BRCA2 mutated cancers (BRCAmut) have intrinsic sensitivity to PARP inhibitors due to deficiency in homologous recombination-mediated DNA repair. There are similarities between BRCAmut and BRCAwt ovarian and basal-like breast cancers. This phase I study determined the recommended phase II dose (RP2D) and preliminary efficacy of the PARP inhibitor, veliparib (ABT-888), in these patients."
+        },
+        {
+            "pmid": "27060914",
+            "title": "Toxicity of (neo)adjuvant chemotherapy for BRCA1- and BRCA2-associated breast cancer.",
+            "pubdate": "2016 Apr",
+            "abstract": "Treatment with (neo)adjuvant chemotherapy for breast cancer, as currently given, causes cell damage by induction of double-strand DNA breaks. Because BRCA1 and BRCA2 proteins play a role in the repair of DNA damage, the efficacy of (neo)adjuvant chemotherapy may be increased in BRCA1/2-associated breast cancer patients. As a downside, acute chemotherapy-related toxicity may also be increased. We selected all female patients who were treated at the Erasmus MC Cancer Institute, with (neo)adjuvant chemotherapy for primary or locoregional recurrence of breast cancer (PBC/LR) between January 1, 2004 and December 31, 2014. The primary outcome was the relative total dose intensity (RTDI), calculated for anthracyclines and taxanes separately. Secondary outcomes were the occurrence of febrile neutropenia, delay in chemotherapy administration, and switch to another chemotherapy regimen due to toxicity. In total, 701 patients treated for PBC/LR were eligible for data analyses, among which 85 BRCA1/2 mutation carriers (n = 67 BRCA1 and n = 18 BRCA2). The mean RTDI for anthracyclines was not significantly different between both groups (98.7 % in the BRCA1/2, 96.6 % in the sporadic group, p = 0.27). Also the mean RTDI for taxanes was not significantly different between the groups (93.6 % in the BRCA1/2-associated, 90.0 % in the sporadic group, p = 0.12). Linear regression analysis revealed no significant effect of BRCA1/2 mutation carriership on the RTDIs. No significant differences were found in the percentages of patients presenting with febrile neutropenia, having a delay in chemotherapy administration or switching to an altered chemotherapy regimen. Additionally, the odds ratios showed no significant effect of BRCA1/2 mutation carriership on the secondary outcome variables. (Neo)adjuvant chemotherapy-related toxicity was not different between BRCA1/2-associated and sporadic breast cancer patients suggesting that the DNA damage repair mechanism of non-cancer cells with only one normal copy of either the BRCA1 or BRCA2 gene is sufficiently functional to handle acute chemotherapy-associated toxicity."
+        },
+        {
+            "pmid": "35439094",
+            "title": "A Real World Perspective of PARP Inhibitor Use in Gynecological Cancer Patients.",
+            "pubdate": "2023 Oct",
+            "abstract": "Introduction: Over the last few years, targeted therapy has become the mainstay maintenance treatment of patients with ovarian cancer including patients with BRCA1/BRCA2 mutations. Poly ADP ribose polymerase inhibitors (PARPi) are effective in the treatment of patients who are in complete or partial remission. PARPi are known to cause hematological adverse events (AEs), but have not been compared directly to each other. Objective: Primary objective was to compare the incidence of hematological and non-hematological AEs associated with the use of PARPi. Methods: This was a single institution, retrospective study evaluating patients who were treated with PARPi for ovarian cancer from January 2017 to October 2020. Patients were stratified according to which PARP inhibitor they received. Results: Ninety-two patients were included in final analysis. Thirty-one (33.7%) patients received niraparib and 61 (66.3%) patients received olaparib. Median age of patients were 64.3 (range, 33.8 to 92.3) years, 66 (71.7%) were white, and 84 (91.3%) had an ECOG PS of 0/1. Patients in the niraparib group experienced a higher rate of hematologic AEs, with 11 (35.5%), 20 (64.5%), and 18 (58.1%) experiencing neutropenia, anemia, and thrombocytopenia, respectively. Eight (13.1%), 24 (39.3%), and 16 (26.2%) patients in the olaparib group experienced neutropenia, anemia, and thrombocytopenia, respectively. Conclusion: This single institution retrospective study outlines the hematological toxicities observed between two PARPi. Our results suggested that niraparib tended to be associated with a higher risk for hematologic toxicities than olaparib. Anemia was the most common hematologic toxicity which was consistent with what has been widely documented in the literature."
+        },
+        {
+            "pmid": "36394849",
+            "title": "Avelumab Plus Talazoparib in Patients With Advanced Solid Tumors: The JAVELIN PARP Medley Nonrandomized Controlled Trial.",
+            "pubdate": "2023 Jan 1",
+            "abstract": "Preclinical data suggest that poly(ADP-ribose) polymerase (PARP) inhibitors have synergistic activity when combined with immune checkpoint inhibitors (ICIs); however, it is unknown which tumor types or molecular subtypes may benefit from this combination."
+        },
+        {
+            "pmid": "33250205",
+            "title": "Olaparib maintenance therapy in patients with newly diagnosed advanced ovarian cancer and a BRCA1 and/or BRCA2 mutation: SOLO1 China cohort.",
+            "pubdate": "2021 Jan",
+            "abstract": "Maintenance therapy with the poly(ADP-ribose) polymerase (PARP) inhibitor olaparib provided a substantial progression-free survival (PFS) benefit compared with placebo in patients with newly diagnosed advanced ovarian cancer and a BRCA mutation (BRCAm) who were in clinical complete or partial response following platinum-based chemotherapy in the Phase III SOLO1 global study. This led to the approval of maintenance olaparib in China, USA, EU, Japan and other countries, in the newly diagnosed setting. This separate China cohort of the SOLO1 study investigated the efficacy and safety of maintenance olaparib within the Chinese population."
+        },
+        {
+            "pmid": "34885875",
+            "title": "A New Kid on the Block: Sacituzumab Govitecan for the Treatment of Breast Cancer and Other Solid Tumors.",
+            "pubdate": "2021 Dec 1",
+            "abstract": "Human trophoblast cell-surface antigen-2 (Trop-2) is a membrane glycoprotein involved in cell proliferation and motility, frequently overexpressed in epithelial tumors. Thus, it represents an attractive target for anticancer therapies. Sacituzumab govitecan (SG) is a third-generation antibody-drug conjugate, consisting of an anti-Trop-2 monoclonal antibody (hRS7), a hydrolyzable linker, and a cytotoxin (SN38), which inhibits topoisomerase 1. Specific pharmacological features, such as the high antibody to payload ratio, the ultra-toxic nature of SN38, and the capacity to kill surrounding tumor cells (the bystander effect), make SG a very promising drug for cancer treatment. Indeed, unprecedented results have been observed with SG in patients with heavily pretreated advanced triple-negative breast cancer and urothelial carcinomas, and the drug has already received approval for these indications. These results are coupled with a manageable toxicity profile, with neutropenia and diarrhea as the most frequent adverse events, mainly of grades 1-2. While several trials are exploring SG activity in different tumor types and settings, potential biomarkers of response are under investigation. Among these, Trop-2 overexpression and the presence of BRCA1/2 mutations seem to be the most promising. We review the available literature concerning SG, with a focus on its toxicity spectrum and possible biomarkers of its response."
+        },
+        {
+            "pmid": "33423006",
+            "title": "Germline BRCA1/2 mutations and severe haematological toxicities in patients with breast cancer treated with neoadjuvant chemotherapy.",
+            "pubdate": "2021 Mar",
+            "abstract": "BRCA1 and BRCA2 play a central role in DNA repair. Therefore, patients harbouring germline (g) BRCA1/2 mutations (m) treated with chemotherapy might be at higher risk of haematological toxicities."
+        },
+        {
+            "pmid": "36321991",
+            "title": "Phase I Study of Niraparib in Combination with Radium-223 for the Treatment of Metastatic Castrate-Resistant Prostate Cancer.",
+            "pubdate": "2023 Jan 4",
+            "abstract": "To identify the safety of niraparib, a PARP inhibitor, in combination with Radium-223 for the treatment of metastatic castrate-resistant prostate cancer (mCRPC) in men without known BRCA mutations."
+        },
+        {
+            "pmid": "25818403",
+            "title": "A phase II evaluation of the potent, highly selective PARP inhibitor veliparib in the treatment of persistent or recurrent epithelial ovarian, fallopian tube, or primary peritoneal cancer in patients who carry a germline BRCA1 or BRCA2 mutation - An NRG Oncology/Gynecologic Oncology Group study.",
+            "pubdate": "2015 Jun",
+            "abstract": "Veliparib is a potent small molecule inhibitor of PARP-1/2, which is cytotoxic in tumor cells with deficiencies in BRCA1 or BRCA2. We studied the clinical activity and toxicity of veliparib in ovarian cancer patients carrying a germline BRCA1 or BRCA2 mutation (gBRCA)."
+        },
+        {
+            "pmid": "32497289",
+            "title": "Clinical outcome and toxicity from taxanes in breast cancer patients with BRCA1 and BRCA2 pathogenic germline mutations.",
+            "pubdate": "2020 Aug",
+            "abstract": "Germline variations in genes coding for proteins involved in the oxidative stress and DNA repair greatly influence drug response and toxicity. Because BRCA1 and BRCA2 proteins play a role in DNA damage repair, we postulated that taxane-related toxicity is potentially higher and clinical outcome in different in patients with BRCA pathogenic variants (PV). Seven hundred nineteen women who underwent BRCA genetic testing and were treated with taxane-containing chemotherapy for early-stage breast cancer between 1997 and 2018 were included in the study. Patients with BRCA variants of uncertain significance were excluded. The Kaplan-Meier product-limit method was used to estimate recurrence-free survival (RFS) and overall survival (OS) rates. Logistic regression models were used to assess the association between chemotherapy toxicity and factors of interest. Cox regression models were used to assess the association between RFS and OS and factors of interest. Ninety-four (13%) and 54 (7%) patients had BRCA1 and BRCA2-PVs, respectively. While anemia (P\u00a0=\u00a0.0025) and leukopenia (P\u00a0=\u00a0.001) were more frequently seen in BRCA noncarriers, there was no difference in regards to peripheral neuropathy or other toxicities between the groups. Increasing doses of taxane were associated with increased risk of neutropenia, stomatitis, nausea, vomiting, acne/rash, and peripheral neuropathy across all groups. In a multivariate logistic regression model, BRCA2 status remained as an independent significant predictor for decreased hematologic toxicity (HR: 0.36; 95% CI: 0.20-0.67; P\u00a0=\u00a0.001) and increased gastrointestinal toxicity (HR: 1.93; 95% CI: 1.02-3.67; P\u00a0=\u00a0.04). Being overweight, obese and African-American race were significant predictors for peripheral neuropathy (P\u00a0=\u00a0.04; P\u00a0=\u00a0.03; P\u00a0=\u00a0.06, respectively). Total taxane dose received did not have any impact on survival outcomes. Our study demonstrates that taxane-containing chemotherapy regimens do not increase risk of peripheral neuropathy or hematologic toxicity in patients with BRCA PVs. The mechanisms for this finding need to be further investigated as it may provide an opportunity to combine taxanes with other agents, such as platinum salts or PARP inhibitors, with less anticipated toxicity."
+        },
+        {
+            "pmid": "34417675",
+            "title": "Phase II trial of veliparib and temozolomide in metastatic breast cancer patients with and without BRCA1/2 mutations.",
+            "pubdate": "2021 Oct",
+            "abstract": "We evaluated the efficacy and safety of poly-(adenosine diphosphate-ribose) polymerase (PARP) 1 and 2 inhibitor veliparib and temozolomide in metastatic breast cancer patients with and without germline BRCA1/2 mutations."
+        },
+        {
+            "pmid": "32468645",
+            "title": "Exposure-Safety Analyses of Talazoparib in Patients With Advanced Breast Cancer and Germline BRCA1/2 Mutations in the EMBRACA and ABRAZO Trials.",
+            "pubdate": "2020 Oct",
+            "abstract": "Poly(ADP-ribose) polymerase inhibitors, such as talazoparib, may affect hematopoiesis. This analysis characterized the relationship between talazoparib exposure and the most common grade \u2265 3 hematopoietic adverse events (AEs) leading to dose modification in the phase 2 (ABRAZO) and phase 3 (EMBRACA) trials. The relationship between time-varying average talazoparib concentration (Cavg,t ), along with other baseline variables, and grade \u2265\u00a03 anemia, thrombocytopenia, and neutropenia were evaluated both by graphical examination and using univariate and multivariate Cox proportional hazard models. The results indicated that higher Cavg,t was associated with a higher risk of anemia and thrombocytopenia. A trend toward an association between higher Cavg,t and neutropenia was observed, although not statistically significant. Higher risk of all tested safety end points was associated with lower baseline hemoglobin. Higher risk of neutropenia was associated with lower baseline absolute neutrophil count and lower body weight. These findings support the proposed management of AEs through talazoparib dosing modification."
+        },
+        {
+            "pmid": "34577828",
+            "title": "BRCA Genes and Related Cancers: A Meta-Analysis from Epidemiological Cohort Studies.",
+            "pubdate": "2021 Aug 30",
+            "abstract": "Background and Objectives:BRCA1 and BRCA2 are genes located in different chromosomes that are disproportionately associated with hereditary breast and ovarian cancer syndrome. Their association with other cancers remains to be explored. Materials and Methods: We systematically reviewed cohort studies to explore the association of BRCA 1 and BRCA2 with various cancers except lung cancer. We searched PubMed, Medline (EBSCOhost) and relevant articles published up to 10 May 2021. The odds ratio, standardised morbidity rate and cancer-specific standardised incidence ratio were pooled together as relative risk (RR) estimates. Results: Twelve studies were included for analysis. BRCA mutation increased pancreatic and uterine cancers by around 3-5- and 1.5-fold, respectively. BRCA mutation did not increase brain cancer; colorectal cancer; prostate, bladder and kidney cancer; cervical cancer; or malignant melanoma. BRCA2 increased gastric cancer with RR = 2.15 (1.98-2.33). Conclusion: The meta-analysis results can provide clinicians and relevant families with information regarding increased specific cancer risk in BRCA1 and BRCA2 mutation carriers."
+        },
+        {
+            "pmid": "28514183",
+            "title": "Multigene Panel Testing Provides a New Perspective on Lynch Syndrome.",
+            "pubdate": "2017 Aug 1",
+            "abstract": "Purpose Most existing literature describes Lynch syndrome (LS) as a hereditary syndrome leading to high risks of colorectal cancer (CRC) and endometrial cancer mainly as a result of mutations in MLH1 and MSH2. Most of these studies were performed on cohorts with disease suggestive of hereditary CRC and population-based CRC and endometrial cancer cohorts, possibly biasing results. We aimed to describe a large cohort of mismatch repair (MMR) mutation carriers ascertained through multigene panel testing, evaluate their phenotype, and compare the results with those of previous studies. Methods We retrospectively reviewed clinical histories of patients who had multigene panel testing, including the MMR and EPCAM genes, between March 2012 and June 2015 (N = 34,981) and performed a series of statistical comparisons. Results Overall, MSH6 mutations were most frequent, followed by PMS2, MSH2, MLH1, and EPCAM mutations, respectively. Of 528 patients who had MMR mutations, 63 (11.9%) had breast cancer only and 144 (27.3%) had CRC only. When comparing those with breast cancer only to those with CRC only, MSH6 and PMS2 mutations were more frequent than MLH1 and MSH2 mutations ( P = 2.3 \u00d7 10-5). Of the 528 patients, 22.2% met BRCA1 and BRCA2 ( BRCA1/2) testing criteria and not LS criteria, and 5.1% met neither BRCA1/2 nor LS testing criteria. MSH6 and PMS2 mutations were more frequent than MLH1 and MSH2 mutations among patients who met BRCA1/2 testing criteria but did not meet LS testing criteria ( P = 4.3 \u00d7 10-7). Conclusion These results provide a new perspective on LS and suggest that individuals with MSH6 and PMS2 mutations may present with a hereditary breast and ovarian cancer phenotype. These data also highlight the limitations of current testing criteria in identifying these patients, as well as the need for further investigation of cancer risks in patients with MMR mutations."
+        },
+        {
+            "pmid": "38506155",
+            "title": "BRCA1-associated protein 1: Tumor predisposition syndrome and Kury-Isidor syndrome, from genotype-phenotype correlation to clinical management.",
+            "pubdate": "2024 Jun",
+            "abstract": "The BAP1 tumor suppressor gene encodes a deubiquitinase enzyme involved in several cellular activities, including DNA repair and apoptosis. Germline pathogenic variants in BAP1 have been associated with heritable conditions including BAP1 tumor predisposition syndrome 1 (BAP1-TPDS1) and a neurodevelopmental disorder known as Kury-Isidor syndrome (KURIS). Both these conditions are caused by monoallelic, dominant alterations of BAP1 but have never been reported in the same subject or family, suggesting a mutually exclusive genotype-phenotype correlation. This distinction is extremely important considering the early onset and aggressive nature of the types of cancer reported in individuals with TPDS1. Genetic counseling in subjects with germline BAP1 variants is fundamental to predicting the effect of the variant and the expected phenotype, assessing the potential risk of developing cancer for the tested subject and the family members who may carry the same variant and providing the multidisciplinary clinical team with the proper information to establish precise surveillance and management protocols."
+        },
+        {
+            "pmid": "31917206",
+            "title": "BRCA1/P53: Two strengths in cancer chemoprevention.",
+            "pubdate": "2020 Jan",
+            "abstract": "Increasing emphasis has been given to prevention as a feasible approach to reduce the cancer burden. However, for its clinical success, further advances are required to identify effective chemopreventive agents. This review affords a critical and up-to-date discussion of issues related to cancer prevention, including an in-depth knowledge on BRCA1 and p53 tumor suppressor proteins as key molecular players. Indeed, it compiles the most recent advances on the topic, highlighting the unique potential of BRCA1 and p53 germline mutations as molecular biomarkers for risk assessment and targets for chemoprevention. Relevant evidences are herein provided supporting the effectiveness of distinct pharmacological agents in cancer prevention, by targeting BRCA1 and p53. Moreover, the rationale for using germline mutant BRCA1- or p53-related cancer syndromes as model systems to investigate effective chemopreventive agents is also addressed. Altogether, this work provides an innovative conception about the dependence on p53 and BRCA1 co-inactivation in tumor formation and development, emphasizing the relationship between these two proteins as an encouraging direction for future personalized pharmacological interventions in cancer prevention."
+        },
+        {
+            "pmid": "40287427",
+            "title": "Genetic determinants of proteomic aging.",
+            "pubdate": "2025 Apr 26",
+            "abstract": "Changes in the proteome and its dysregulation have long been known to be a hallmark of aging. We derived a proteomic aging trait using data on 1459 plasma proteins from 44,435 UK Biobank individuals measured using an antibody-based assay. This metric is strongly associated with four age-related disease outcomes, even after adjusting for chronological age. Survival analysis showed that one-year older proteomic age, relative to chronological age, increases all-cause mortality hazard by 13 percent. We performed a genome-wide association analysis of proteomic age acceleration (proteomic aging trait minus chronological age) to identify its biological determinants. Proteomic age acceleration showed modest genetic correlations with four epigenetic clocks (Rg\u2009=\u20090.17 to 0.19) and telomere length (Rg\u2009=\u2009-0.2). Once we removed associations that were explained by a single pQTL, we were left with three signals mapping to BRCA1, POLR2A and TET2 with apparent widespread effects on plasma proteomic aging. Genetic variation at these three loci has been shown to affect other omics-related aging measures. Mendelian randomisation analyses showed causal effects of higher BMI and type 2 diabetes on faster proteomic age acceleration. This supports the idea that obesity and other features of metabolic syndrome have an adverse effect on the processes of human aging."
+        },
+        {
+            "pmid": "40543723",
+            "title": "Spectrum of BRCA1/2 pathogenic variants in Southern and Western Asia-a systematic review.",
+            "pubdate": "2025 Jun 20",
+            "abstract": "BRCA1/2 germline variants account for 5-10\u202f% of breast cancers (BC) or up to 25\u202f% of hereditary breast cancers, yet data on their prevalence in South Asia and the Middle East remains limited. This study investigates germline BRCA1/2 pathogenic variants (PVs) in eight South Asian Association for Regional Cooperation (SAARC) and six Gulf Cooperation Council (GCC) countries, providing insights into the regional mutation landscape. Systematic literature search identified 46 studies and all reported BRCA1/2 variants from each study were re-interpreted using ClinVar and BRCA Exchange to determine pathogenicity. In both cohorts, the median age of BC diagnosis was <\u202f40 years. A total of 159 BRCA1 and 100 BRCA2 PVs were reported in 772 index South Asian and Middle Eastern BC cases. Only 10 BRCA1/2 PVs (6\u202f%) overlapped between the two cohorts, while 141 BRCA1 and 98 BRCA2 PVs were exclusive to either SAARC or GCC cohorts. BRCA1 c.68_69del was the most recurrent PV (n\u202f=\u202f111). Overall, BRCA1 PVs were prevalent in early-onset (83\u202f%), triple-negative (95\u202f%), and familial BC disease (80\u202f%). In SAARC cohort, BRCA1 exon 11 and BRCA2 exon 15 were most frequently mutated exons. In GCC cohort, exon 18 of BRCA1 and BRCA2 exon 13 were the hotspot regions. Our findings highlight the necessity for population-specific genetic testing and indicate a clear regional genetic propensity in BRCA gene. To our knowledge, this dataset represents the largest collection of BRCA1/2 PVs from SAARC and GCC nations, and may act as a resource for future studies."
+        },
+        {
+            "pmid": "28914618",
+            "title": "Hereditary Breast and Ovarian Cancer Syndrome: Moving Beyond BRCA1 and BRCA2.",
+            "pubdate": "2018 Mar",
+            "abstract": "The recent implementation of next generation sequencing and multigene platforms has expanded the spectrum of hereditary breast and ovarian cancer syndrome, beyond the traditional genes BRCA1 and BRCA2. A large number of other moderate penetrance genes have now been uncovered, which also play critical roles in repairing double stranded DNA breaks through the homologous recombination pathway. This review discusses the landmark discoveries of BRCA1 and BRCA2, the homologous repair pathway and new genes discovered in hereditary breast and ovarian cancer syndrome, as well as their clinicopathologic significance and implications for genetic testing. It also highlights the new role of PARP inhibitors in the context of synthetic lethality and prophylactic surgical options."
+        },
+        {
+            "pmid": "38266639",
+            "title": "BLM and BRCA1-BARD1 coordinate complementary mechanisms of joint DNA molecule resolution.",
+            "pubdate": "2024 Feb 15",
+            "abstract": "The Bloom syndrome helicase BLM interacts with topoisomerase III\u03b1 (TOP3A), RMI1, and RMI2 to form the BTR complex, which dissolves double Holliday junctions and DNA replication intermediates to promote sister chromatid disjunction before cell division. In its absence, structure-specific nucleases like the SMX complex (comprising SLX1-SLX4, MUS81-EME1, and XPF-ERCC1) can cleave joint DNA molecules instead, but cells deficient in both BTR and SMX are not viable. Here, we identify a negative genetic interaction between BLM loss and deficiency in the BRCA1-BARD1 tumor suppressor complex. We show that this is due to a previously overlooked role for BARD1 in recruiting SLX4 to resolve DNA intermediates left unprocessed by BLM in the preceding interphase. Consequently, cells with defective BLM and BRCA1-BARD1 accumulate catastrophic levels of chromosome breakage and micronucleation, leading to cell death. Thus, we reveal mechanistic insights into SLX4 recruitment to DNA lesions, with potential clinical implications for treating BRCA1-deficient tumors."
+        },
+        {
+            "pmid": "28254144",
+            "title": "Hereditary Ovarian Cancer and Risk Reduction.",
+            "pubdate": "2017 May",
+            "abstract": "Mutations in BRCA1 and BRCA2 account for hereditary breast and ovarian cancer syndrome in a majority of families and 14% of epithelial ovarian cancer cases. Despite next-generation sequencing, other identified genes (Lynch Syndrome, RAD51C, RAD51D, and BRIP1) account for only a small proportion of cases. The risk of ovarian cancer by age 70 is approximately 40% for BRCA1 and 18% for BRCA2. Most of these cancers are high-grade serous cancers that predominantly arise in the fimbriae of the fallopian tube. Ovarian screening does not improve outcomes, so women at high risk are recommended to undergo risk-reducing salpingo-oophorectomy around the age of 40, followed by hormone replacement therapy (HRT). Specimens should be carefully examined for occult malignancy. Mutation carriers may benefit from newly developed poly ADP ribose polymerase inhibitors. Genetic testing should only be performed after careful counseling, particularly if testing involves the testing of panels of genes that may identify unsuspected disease predisposition or confusing variants of uncertain significance."
+        },
+        {
+            "pmid": "9788437",
+            "title": "BRCA1 binds c-Myc and inhibits its transcriptional and transforming activity in cells.",
+            "pubdate": "1998 Oct 15",
+            "abstract": "c-Myc, a proto-oncogene that is implicated in tumorigenesis, embryonic development and apoptosis, can physically associate with BRCA1. We have found that BRCA1 interacts with c-Myc in yeast, in in vitro assays and in mammalian cells. Endogenous interactions between BRCA1 and c-Myc were also observed. Efficient BRCA1-Myc association requires the intact helix-loop-helix region of c-Myc, a motif involved in Myc-Max dimerization. BRCA1 does not however bind to Max. Our studies revealed that BRCA1 represses Myc-mediated transcription while having no effect on some other transcriptional activities. Furthermore, BRCA1 reverses the phenotype of embryonic fibroblasts transformed by the activation of Myc and Ras, but only minimally affects the transformed phenotype induced by SV40 virus. These data indicate that BRCA1 may function as a tumor suppressor by regulating the behavior of c-Myc and provide a molecular explanation for some of the effects of the BRCA1 gene product."
+        },
+        {
+            "pmid": "31292550",
+            "title": "Tumour lineage shapes BRCA-mediated phenotypes.",
+            "pubdate": "2019 Jul",
+            "abstract": "Mutations in BRCA1 and BRCA2 predispose individuals to certain cancers1-3, and disease-specific screening and preventative strategies have reduced cancer mortality in affected patients4,5. These classical tumour-suppressor genes have tumorigenic effects associated with somatic biallelic inactivation, although haploinsufficiency may also promote the formation and progression of tumours6,7. Moreover, BRCA1/2-mutant tumours are often deficient in the repair of double-stranded DNA breaks by homologous recombination8-13, and consequently exhibit increased therapeutic sensitivity to platinum-containing therapy and inhibitors of poly-(ADP-ribose)-polymerase (PARP)14,15. However, the phenotypic and therapeutic relevance of mutations in BRCA1 or BRCA2 remains poorly defined in most cancer types. Here we show that in the 2.7% and 1.8% of patients with advanced-stage cancer and\u00a0germline pathogenic or somatic loss-of-function alterations in BRCA1/2, respectively, selective pressure for biallelic inactivation, zygosity-dependent phenotype penetrance, and sensitivity to PARP inhibition were observed only in tumour types associated with increased heritable cancer risk in BRCA1/2 carriers (BRCA-associated cancer types). Conversely, among patients with non-BRCA-associated cancer types, most carriers of these BRCA1/2 mutation types had evidence for tumour pathogenesis that was independent of mutant BRCA1/2. Overall, mutant BRCA is an indispensable founding event for some tumours, but in a considerable proportion of other cancers, it appears to be biologically neutral-a difference predominantly conditioned by tumour lineage-with implications for disease pathogenesis, screening, design of clinical trials and therapeutic decision-making."
+        },
+        {
+            "pmid": "41260260",
+            "title": "ASSOCIATION BETWEEN TYPE AND LOCATION OF GERMLINE BRCA1/2 PATHOGENIC OR LIKELY PATHOGENIC VARIANTS WITH PHENOTYPE AND PROGNOSIS IN YOUNG PATIENTS WITH BREAST CANCER: RESULTS FROM AN INTERNATIONAL COHORT STUDY.",
+            "pubdate": "2025 Nov 17",
+            "abstract": "Clinical implications of specific pathogenic and likely pathogenic variant (LP/PV) types and locations in the BRCA1 or BRCA2 tumor-suppressor genes remain to be elucidated."
+        },
+        {
+            "pmid": "12464350",
+            "title": "Brca1 and differentiation.",
+            "pubdate": "2002 Dec",
+            "abstract": "Breast cancer is one of the most frequent malignancies affecting women. The human breast cancer gene 1 (BRCA1) gene is mutated in a distinct proportion of hereditary breast and ovarian cancers. Tumourigenesis in individuals with germline BRCA1 mutations requires somatic inactivation of the remaining wild-type allelle. Although, this evidence supports a role for BRCA1 as a tumour suppressor, the mechanisms through which its loss leads to tumourigenesis remain to be determined. Neither the expression pattern nor the described functions of human BRCA1 and murine breast cancer gene 1 (Brca1) can explain the specific association of mutations in this gene with the development of breast and ovarian cancer. Investigation of the role of Brca1 in normal cell differentiation processes might provide the basis to understand the tissue-restricted properties."
+        },
+        {
+            "pmid": "28427168",
+            "title": "Association between BRCA1 P871L polymorphism and cancer risk: evidence from a meta-analysis.",
+            "pubdate": "2017 May 2",
+            "abstract": "Breast cancer 1 (BRCA1) gene makes great contributions to the repair of DNA. The association between BRCA1 P871L polymorphism and cancer risk has been investigated in a growing number of studies, but the conclusions are not conclusive. To obtain a comprehensive conclusion, we performed a meta-analysis of 24 studies with 13762 cases and 22388 controls. The pooled results indicated that BRCA1 gene P871L variant decreased risk of overall cancer (homozygous model: odds ratio (OR) = 0.89, 95%confidence interval (CI) = 0.79-1.00; recessive model: OR = 0.89, 95% CI = 0.80-0.99). The stratified analysis observed decreased risk associated with BRCA1 P871L in subgroups among Asians and high score studies, but not Caucasians or low score studies. In conclusion, despite several limitations, this meta-analysis suggested that BRCA1 P871L genetic variation may be associated with decreased susceptibility to cancer."
+        },
+        {
+            "pmid": "27899185",
+            "title": "Genetic predisposition in gynecologic cancers.",
+            "pubdate": "2016 Oct",
+            "abstract": "This review article discusses the diagnosis and management of hereditary ovarian cancer and hereditary uterine cancer. The key recommendations highlighted are: All women with high grade non-mucinous epithelial ovarian cancer should be offered at least BRCA1 and BRCA2 genetic testing. The care of women with BRCA-associated ovarian cancer should be tailored to their mutation status. Risk-reducing bilateral salpingo-oophorectomy is recommended for women with BRCA1/2 mutations. Women with endometrial cancer should be assessed for the possibility of Lynch syndrome. Individuals with Lynch syndrome should undergo screening colonoscopy every 1-2 years. Lynch syndrome causes a high risk of endometrial cancer, and women with Lynch syndrome should consult with a gynecologic specialist to formulate a plan for managing this risk."
+        },
+        {
+            "pmid": "28128741",
+            "title": "MicroRNA in breast cancer: The association with BRCA1/2.",
+            "pubdate": "2017",
+            "abstract": "Breast cancer (BC) is a heterogeneous disease in an urgent need for developing novel research, classification, and therapy approaches. Breast cancer 1 (BRCA1) and breast cancer 2 (BRCA2) proteins are well described tumor suppressors with great potential to be the subjects of different therapies. MicroRNAs (miRNAs) are genetic elements that might be used to solve the complex BC puzzle. BRCA1 was described to be the target of up to 100 miRNAs. BRCA1 may directly repress miR-155 activity. In addition, miR-15/107/182-mediated downregulation of BRCA1 interrupt DNA repair and may change the course of BC therapy. miR-146a and miR-146-5p silencing BRCA1 may trigger formation of triple-negative and basal-like sporadic BC cases. miR-182 might effect the therapy outcome. miR-21 targeted therapy might be useful for the treatment of BRCA2 mutation carriers. miR-342 overexpression and the absence of functional BRCA1 gene might cause synthetic lethality, which might be used as a base for future therapies. The present review discusses the latest data from studies that focus on the complex network of miRNAs and BRCA1/2 related BCs, which might be important for improving the therapy within the patients with triple-negative BC (TNBC) and basal-like BC, and for understanding the formation of TNBC."
+        },
+        {
+            "pmid": "28500412",
+            "title": "[Hereditary breast and ovarian cancer].",
+            "pubdate": "2017 May",
+            "abstract": "Hereditary breast and ovarian carcinomas are frequently caused by germline mutations of the BRCA1 and BRCA2 genes (BRCA1/2 syndromes) and are often less associated with other hereditary syndromes such as Li-Fraumeni and Peutz-Jeghers. The BRCA1/2 proteins have a\u00a0special role in DNA repair. Therefore, loss of function due to mutation causes an accumulation of mutations in other genes and subsequent tumorigenesis at an early age. BRCA1/2 mutations are irregularly distributed over the length of the genes without hot spots, although special mutations are known. Breast and ovarian cancer occur far more frequently in women with BRCA1/2 germline mutations compared with the general population. Breast cancer occurs increasingly from the age of 30, ovarian cancer in BRCA1 syndrome from the age of 40 and BRCA2 from the age of 50. Suspicion of a\u00a0BRCA syndrome should be prompted in the case of clustering of breast cancer in 1st degree relatives, in particular at a young age, if breast and ovarian cancer have occurred, and if cases of male breast cancer are known. Breast carcinomas with medullary differentiation seem to predominate in BRCA syndromes, but other carcinoma types may also occur. BRCA germline mutations seem to occur frequently in triple-negative breast carcinomas, whereas an association with ductal carcinoma in situ (DCIS) is rare. Ovarian carcinomas in BRCA syndromes are usually high-grade serous, mucinous carcinomas and borderline tumors are unusual. Pathology plays a\u00a0special role within the multidisciplinary team in the recognition of patients with hereditary cancer syndromes."
+        },
+        {
+            "pmid": "36639692",
+            "title": "Environmental impact on carcinogenesis under BRCA1 haploinsufficiency.",
+            "pubdate": "2023 Jan 13",
+            "abstract": "Cancer is the primary cause of human mortality in Japan since 1981. Although numerous novel therapies have been developed and applied in clinics, the number of deaths from cancer is still increasing worldwide. It is time to consider the strategy of cancer prevention more seriously. Here we propose a hypothesis that cancer can be side effects of long time-use of iron and oxygen and that carcinogenesis is an evolution-like cellular events to obtain \"iron addiction with ferroptosis-resistance\" where genes and environment interact each other. Among the recognized genetic risk factors for carcinogenesis, we here focus on BRCA1 tumor suppressor gene and how environmental factors, including daily life exposure and diets, may impact toward carcinogenesis under BRCA1 haploinsufficiency. Although mice models of BRCA1 mutants have not been successful for decades in generating phenotype mimicking the human counterparts, a rat model of BRCA1 mutant was recently established that reasonably mimics the human phenotype. Two distinct categories of oxidative stress, one by radiation and one by iron-catalyzed Fenton reaction, promoted carcinogenesis in Brca1 rat mutants. Furthermore, mitochondrial damage followed by alteration of iron metabolism finally resulted in ferroptosis-resistance of target cells in carcinogenesis. These suggest a possibility that cancer prevention by active pharmacological intervention may be possible for BRCA1 mutants to increase the quality of their life rather than preventive mastectomy and/or oophorectomy."
+        },
+        {
+            "pmid": "15254414",
+            "title": "Genetic epidemiology of BRCA1.",
+            "pubdate": "2004 Jun",
+            "abstract": "Since the identification of the BRCA1 gene 10 years ago much has been learned about the role of the BRCA1 protein in cancer development. In particular, genetic and epidemiological approaches have informed about the spectrum of mutations that occur in the gene and the prevalence, penetrance, and phenotype associated with these mutations in various populations. Furthermore, advances have been made in understanding the environmental and genetic modifiers of cancer risk associated with BRCA1 mutations. In this review the current knowledge of the genetic epidemiology of BRCA1 is presented and the issues that still need to be addressed in this field are outlined."
+        },
+        {
+            "pmid": "31787750",
+            "title": "Genotype-phenotype correlation in BRCA1/2 mutation-associated pancreatic cancer.",
+            "pubdate": "2020 Feb",
+            "abstract": "Pancreatic cancers occurring in carriers of a pathogenic germline alteration in BRCA1/2 (gBRCA1/2) are assumed to demonstrate homologous recombination repair deficiency (HRD), associated with sensitivity to platinum-based chemotherapy and synthetic lethality with PARP inhibitors (PARPi). However, primary and secondary resistance to these agents occurs even in this highly selected population."
+        }
+    ],
+    "pubmed_pmids": [
+        "35658487",
+        "28754483",
+        "20301575",
+        "31976786",
+        "34388386",
+        "40683287",
+        "37097611",
+        "39914419",
+        "34518313",
+        "37011610",
+        "36623515",
+        "39560009",
+        "39761938",
+        "30073633",
+        "37119509",
+        "30635808",
+        "41308673",
+        "37634282",
+        "35435472",
+        "27060914",
+        "35439094",
+        "36394849",
+        "33250205",
+        "34885875",
+        "33423006",
+        "36321991",
+        "25818403",
+        "32497289",
+        "34417675",
+        "32468645",
+        "34577828",
+        "28514183",
+        "38506155",
+        "31917206",
+        "40287427",
+        "40543723",
+        "28914618",
+        "38266639",
+        "28254144",
+        "9788437",
+        "31292550",
+        "41260260",
+        "12464350",
+        "28427168",
+        "27899185",
+        "28128741",
+        "28500412",
+        "36639692",
+        "15254414",
+        "31787750"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant articles**\n\nI need to find articles that discuss the relationship between BRCA1 and decreased white blood cell count (leukopenia/neutropenia).\n\n**Step 2: Review relevant findings**\n\nSeveral articles discuss hematological toxicities in BRCA1 carriers:\n\n- **PMID 37011610**: \"Chemotherapy-related agranulocytosis as a predictive factor for germline BRCA1 pathogenic variants\" - Reports that gBRCA1 carriers have higher incidence of haematological toxicity, specifically agranulocytosis (severe neutropenia).\n\n- **PMID 37119509**: \"Hematologic toxicities of chemotherapy in breast and ovarian cancer patients carrying BRCA1/BRCA2 germline pathogenic variants\" - Demonstrates gBRCA1 carriers had significantly higher risk of severe neutropenia (32% vs 14.5%, p=0.007) and required G-CSF more frequently.\n\n- **PMID 30635808**: \"BRCA1/BRCA2 germline mutations and chemotherapy-related hematological toxicity in breast cancer patients\" - Hypothesizes increased hematological toxicity in BRCA1/2 mutation carriers.\n\n- **PMID 27060914**: \"Toxicity of (neo)adjuvant chemotherapy for BRCA1- and BRCA2-associated breast cancer\" - Found no significant differences in febrile neutropenia between BRCA1/2 carriers and non-carriers.\n\n- **PMID 32497289**: \"Clinical outcome and toxicity from taxanes in breast cancer patients with BRCA1 and BRCA2 pathogenic germline mutations\" - Found anemia and leukopenia were MORE frequent in non-carriers, not BRCA1 carriers.\n\n- **PMID 33423006**: \"Germline BRCA1/2 mutations and severe haematological toxicities in patients with breast cancer treated with neoadjuvant chemotherapy\" - Investigates whether gBRCA1/2 carriers are at higher risk.\n\n**Step 3: Critical assessment**\n\nThe evidence shows:\n- Some studies (37011610, 37119509) demonstrate BRCA1 carriers have INCREASED chemotherapy-related neutropenia\n- Other studies (27060914, 32497289) show NO increased hematological toxicity or even DECREASED toxicity in BRCA1 carriers\n- The relationship appears to be **chemotherapy-induced** rather than a direct genetic effect of BRCA1 mutations on baseline WBC count\n- These are human studies showing association with chemotherapy exposure\n\n**Step 4: Category determination**\n\nThe evidence supports an **Existing** relationship: Multiple human studies document that BRCA1 germline mutations are associated with increased chemotherapy-related neutropenia/agranulocytosis. However, this is a chemotherapy-induced phenomenon rather than a direct constitutional effect, and findings are not entirely consistent across all studies.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple human studies demonstrate that germline BRCA1 pathogenic variants are associated with increased chemotherapy-related hematological toxicity, particularly severe neutropenia and agranulocytosis. Two well-designed retrospective cohort studies (PMIDs 37011610, 37119509) show significantly higher rates of severe neutropenia in gBRCA1 carriers exposed to chemotherapy. However, the relationship is chemotherapy-induced rather than constitutive, and some studies report conflicting results or no increased baseline hematological toxicity. The evidence is credible but limited and not entirely definitive across all populations and contexts.</justification>\n  <pmids>\n    <pmid>37011610</pmid>\n    <pmid>37119509</pmid>\n    <pmid>30635808</pmid>\n    <pmid>33423006</pmid>\n    <pmid>27060914</pmid>\n    <pmid>32497289</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "Multiple human studies demonstrate that germline BRCA1 pathogenic variants are associated with increased chemotherapy-related hematological toxicity, particularly severe neutropenia and agranulocytosis. Two well-designed retrospective cohort studies (PMIDs 37011610, 37119509) show significantly higher rates of severe neutropenia in gBRCA1 carriers exposed to chemotherapy. However, the relationship is chemotherapy-induced rather than constitutive, and some studies report conflicting results or no increased baseline hematological toxicity. The evidence is credible but limited and not entirely definitive across all populations and contexts.",
+        "pmids": [
+            "37011610",
+            "37119509",
+            "30635808",
+            "33423006",
+            "27060914",
+            "32497289"
+        ]
+    },
+    "api_response": {
+        "gene_name": "BRCA1",
+        "gene_aliases": [
+            "BRCC1",
+            "PPP1R53",
+            "FANCS",
+            "RNF53"
+        ],
+        "phenotype": "Decreased white blood cell count",
+        "synonyms": [
+            "Leukopenia",
+            "Low white blood cell count",
+            "Reduced WBC",
+            "WBC reduction",
+            "Neutropenia",
+            "Lymphopenia",
+            "Agranulocytosis",
+            "Leukocytopenia"
+        ],
+        "verdict": "Existing",
+        "justification": "Multiple human studies demonstrate that germline BRCA1 pathogenic variants are associated with increased chemotherapy-related hematological toxicity, particularly severe neutropenia and agranulocytosis. Two well-designed retrospective cohort studies (PMIDs 37011610, 37119509) show significantly higher rates of severe neutropenia in gBRCA1 carriers exposed to chemotherapy. However, the relationship is chemotherapy-induced rather than constitutive, and some studies report conflicting results or no increased baseline hematological toxicity. The evidence is credible but limited and not entirely definitive across all populations and contexts.",
+        "articles_found": 50,
+        "cited_articles": [
+            {
+                "pmid": "37011610",
+                "title": "Chemotherapy-related agranulocytosis as a predictive factor for germline BRCA1 pathogenic variants in breast cancer patients: a retrospective cohort study.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37011610/"
+            },
+            {
+                "pmid": "37119509",
+                "title": "Hematologic toxicities of chemotherapy in breast and ovarian cancer patients carrying BRCA1/BRCA2 germline pathogenic variants. A single center experience and review of the literature.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37119509/"
+            },
+            {
+                "pmid": "30635808",
+                "title": "BRCA1/BRCA2 germline mutations and chemotherapy-related hematological toxicity in breast cancer patients.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/30635808/"
+            },
+            {
+                "pmid": "33423006",
+                "title": "Germline BRCA1/2 mutations and severe haematological toxicities in patients with breast cancer treated with neoadjuvant chemotherapy.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/33423006/"
+            },
+            {
+                "pmid": "27060914",
+                "title": "Toxicity of (neo)adjuvant chemotherapy for BRCA1- and BRCA2-associated breast cancer.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27060914/"
+            },
+            {
+                "pmid": "32497289",
+                "title": "Clinical outcome and toxicity from taxanes in breast cancer patients with BRCA1 and BRCA2 pathogenic germline mutations.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/32497289/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39024449",
+                "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                "abstract": "",
+                "year": "2024 Jul 19",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "36623243",
+                "title": "Contralateral Breast Cancer Risk Among Carriers of Germline Pathogenic Variants in ATM, BRCA1, BRCA2, CHEK2, and PALB2.",
+                "abstract": "",
+                "year": "2023 Mar 20",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "30881493",
+                "title": "Expression and prognostic significance of Fanconi anemia group D2 protein and breast cancer type 1 susceptibility protein in familial and sporadic breast cancer.",
+                "abstract": "",
+                "year": "2019 Apr",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "40384197",
+                "title": "Contralateral breast cancer in patients carrying mutations in the BRCA1\u22152 gene.",
+                "abstract": "",
+                "year": "2025 Jan-Mar",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "38689097",
+                "title": "Long-term oncologic outcomes of unselected triple-negative breast cancer patients according to BRCA1/2 mutations.",
+                "abstract": "",
+                "year": "2024 Apr 30",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "31897332",
+                "title": "Contralateral Breast Cancer and Ipsilateral Breast Tumor Recurrence in BRCA1/2 Carriers and Non-Carriers at High-Risk of Hereditary Breast Cancer.",
+                "abstract": "",
+                "year": "2019 Dec",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "34563200",
+                "title": "Contralateral risk-reducing local therapy in breast cancer patients with BRCA1/2 mutations: systemic review and meta-analysis.",
+                "abstract": "",
+                "year": "2021 Sep 25",
+                "source": "europepmc"
+            },
+            {
+                "pmid": "34929424",
+                "title": "Effects of chemotherapy on contralateral breast cancer risk in BRCA1 and BRCA2 mutation carriers: A nationwide cohort study.",
+                "abstract": "",
+                "year": "2022 Feb",
+                "source": "europepmc"
+            }
+        ],
+        "run_price_total": 0.026866,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.00096,
+                "output_cost": 0.002005,
+                "total_cost": 0.0029649999999999998
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.014517,
+                "output_cost": 0.00479,
+                "total_cost": 0.019307
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.004179,
+                "output_cost": 0.000415,
+                "total_cost": 0.004594000000000001
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000012048",
+            "traits_count": 418,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_BRCA1_Decreased_white_blood_cell_count.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.8394275088487727,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_145",
+                    "name": "Hereditary breast and ovarian cancer syndrome",
+                    "score": 0.8278518843486086,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054748",
+                    "name": "Fanconi anemia, complementation group S",
+                    "score": 0.8205739003859829,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008170",
+                    "name": "ovarian cancer",
+                    "score": 0.8106524268428837,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011450",
+                    "name": "breast-ovarian cancer, familial, susceptibility to, 1",
+                    "score": 0.8021658262404365,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003869",
+                    "name": "breast neoplasm",
+                    "score": 0.7994455238048319,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003893",
+                    "name": "ovarian neoplasm",
+                    "score": 0.790907097217181,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.7547381420480244,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000305",
+                    "name": "breast carcinoma",
+                    "score": 0.7431131869124342,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009044",
+                    "name": "Fanconi anemia complementation group A",
+                    "score": 0.715923796034519,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003582",
+                    "name": "hereditary breast ovarian cancer syndrome",
+                    "score": 0.7157243910393342,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.6910898382717531,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0700268",
+                    "name": "BRCA1-related cancer predisposition",
+                    "score": 0.6779339973150778,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012186",
+                    "name": "Fanconi anemia complementation group I",
+                    "score": 0.663309997277322,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_227535",
+                    "name": "Hereditary breast cancer",
+                    "score": 0.6617247994791244,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016419",
+                    "name": "hereditary breast carcinoma",
+                    "score": 0.6603548425517279,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013685",
+                    "name": "pancreatic cancer, susceptibility to, 4",
+                    "score": 0.6599481237495676,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001075",
+                    "name": "ovarian carcinoma",
+                    "score": 0.6453357579986764,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002618",
+                    "name": "pancreatic carcinoma",
+                    "score": 0.6043391154067951,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009580",
+                    "name": "prophylactic surgery",
+                    "score": 0.5949681090508243,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001331",
+                    "name": "Genital neoplasm, female",
+                    "score": 0.5876954898646356,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004986",
+                    "name": "urinary bladder carcinoma",
+                    "score": 0.5875156517252493,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015356",
+                    "name": "hereditary neoplastic syndrome",
+                    "score": 0.5801601060676955,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_140162",
+                    "name": "Inherited cancer-predisposing syndrome",
+                    "score": 0.577349834620146,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007796",
+                    "name": "parental longevity",
+                    "score": 0.5701699865187213,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009642",
+                    "name": "follow-up",
+                    "score": 0.5696899490651873,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009717",
+                    "name": "bilateral oophorectomy",
+                    "score": 0.5676700509013556,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001056",
+                    "name": "gastric cancer",
+                    "score": 0.5627422909978975,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001512",
+                    "name": "endometrial carcinoma",
+                    "score": 0.5624725346863956,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009812",
+                    "name": "secondary malignant neoplasm",
+                    "score": 0.5544000017592875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001187",
+                    "name": "urinary bladder cancer",
+                    "score": 0.5400952579263213,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003193",
+                    "name": "bile duct adenocarcinoma",
+                    "score": 0.5312710411092588,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015278",
+                    "name": "familial pancreatic carcinoma",
+                    "score": 0.5272442914217523,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007466",
+                    "name": "retroperitoneal cancer",
+                    "score": 0.5232808709620995,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001175",
+                    "name": "secondary Parkinson disease",
+                    "score": 0.5172864332816554,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004906",
+                    "name": "lymph node metastatic carcinoma",
+                    "score": 0.5007286006235664,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005537",
+                    "name": "triple-negative breast cancer",
+                    "score": 0.4828176310479039,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002229",
+                    "name": "ovarian epithelial tumor",
+                    "score": 0.46512071577355646,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019391",
+                    "name": "Fanconi anemia",
+                    "score": 0.46460879592400084,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002087",
+                    "name": "peritoneum cancer",
+                    "score": 0.46186280171064853,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003860",
+                    "name": "pancreatic neoplasm",
+                    "score": 0.46117292073177935,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005575",
+                    "name": "colorectal cancer",
+                    "score": 0.4558983733956175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002158",
+                    "name": "fallopian tube cancer",
+                    "score": 0.43701133865626324,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000186",
+                    "name": "invasive breast ductal carcinoma",
+                    "score": 0.4289011165587612,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002918",
+                    "name": "rhabdomyosarcoma",
+                    "score": 0.4263206284858781,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012933",
+                    "name": "breast-ovarian cancer, familial, susceptibility to, 2",
+                    "score": 0.4256199038243215,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1331",
+                    "name": "Familial prostate cancer",
+                    "score": 0.41790926475610957,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001663",
+                    "name": "prostate carcinoma",
+                    "score": 0.41650176254185206,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.4017675426728824,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006318",
+                    "name": "breast ductal adenocarcinoma",
+                    "score": 0.3985555976527011,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006544",
+                    "name": "bladder transitional cell carcinoma",
+                    "score": 0.3889456588979424,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002917",
+                    "name": "ovarian serous adenocarcinoma",
+                    "score": 0.3784822817295598,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001471",
+                    "name": "Merkel cell skin cancer",
+                    "score": 0.3765249274511872,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005341",
+                    "name": "skin basal cell carcinoma",
+                    "score": 0.37307741470393874,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0005528",
+                    "name": "Bone marrow hypocellularity",
+                    "score": 0.37272436305726964,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000389",
+                    "name": "cutaneous melanoma",
+                    "score": 0.37222680598485325,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001249",
+                    "name": "Intellectual disability",
+                    "score": 0.3721155831321218,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002529",
+                    "name": "skin squamous cell carcinoma",
+                    "score": 0.37177602849794444,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000178",
+                    "name": "gastric carcinoma",
+                    "score": 0.37174343675066845,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001071",
+                    "name": "lung carcinoma",
+                    "score": 0.37094193296340283,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000365",
+                    "name": "colorectal adenocarcinoma",
+                    "score": 0.3708868841069013,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000233",
+                    "name": "Endometrial Endometrioid Adenocarcinoma",
+                    "score": 0.37013422446672883,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000417",
+                    "name": "Ovarian Endometrioid Adenocarcinoma with Squamous Differentiation",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000602",
+                    "name": "Transitional Meningioma",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018531",
+                    "name": "carcinoma of liver and intrahepatic biliary tract",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020638",
+                    "name": "superficial spreading melanoma",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014699",
+                    "name": "intellectual disability, autosomal dominant 40",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009721",
+                    "name": "mother's age at death",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016748",
+                    "name": "hemangioblastoma",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044791",
+                    "name": "combined hepatocellular carcinoma and cholangiocarcinoma",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008515",
+                    "name": "nodular melanoma",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001950",
+                    "name": "colon carcinoma",
+                    "score": 0.3629453829877577,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008903",
+                    "name": "lung cancer",
+                    "score": 0.35489896715011754,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006387",
+                    "name": "cystadenocarcinoma",
+                    "score": 0.35227820416177197,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024621",
+                    "name": "serous cystadenocarcinoma",
+                    "score": 0.35227820416177197,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000304",
+                    "name": "breast adenocarcinoma",
+                    "score": 0.3515089140772023,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000580",
+                    "name": "medullary breast carcinoma",
+                    "score": 0.3469838662608399,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020341",
+                    "name": "periventricular nodular heterotopia",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008292",
+                    "name": "punctate palmoplantar keratoderma type 2",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000553",
+                    "name": "invasive lobular carcinoma",
+                    "score": 0.3351620886490126,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007532",
+                    "name": "uterine corpus cancer",
+                    "score": 0.3336382138166145,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005771",
+                    "name": "ovarian disease",
+                    "score": 0.33299144907091627,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003874",
+                    "name": "ovarian serous surface papillary adenocarcinoma",
+                    "score": 0.3326218692162316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000673",
+                    "name": "prostate adenocarcinoma",
+                    "score": 0.3245248287763915,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000756",
+                    "name": "melanoma",
+                    "score": 0.3239370240745881,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009649",
+                    "name": "susceptibility to breast cancer",
+                    "score": 0.32092672003687567,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006336",
+                    "name": "diastolic blood pressure",
+                    "score": 0.31257642261754826,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003881",
+                    "name": "hysterectomy",
+                    "score": 0.31154929766791756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.30376509097454624,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000222",
+                    "name": "acute myeloid leukemia",
+                    "score": 0.30133918699314055,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005543",
+                    "name": "glioma",
+                    "score": 0.2986336153624495,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.2971889971461638,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005922",
+                    "name": "esophageal squamous cell carcinoma",
+                    "score": 0.29343663573871354,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000095",
+                    "name": "chronic lymphocytic leukemia",
+                    "score": 0.29187542316714477,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000641",
+                    "name": "papillary thyroid carcinoma",
+                    "score": 0.2916443145303731,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000796",
+                    "name": "adrenal cortex carcinoma",
+                    "score": 0.29077172914015964,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000571",
+                    "name": "lung adenocarcinoma",
+                    "score": 0.29064280404834536,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000313",
+                    "name": "carcinoma",
+                    "score": 0.2905195516742332,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000637",
+                    "name": "osteosarcoma",
+                    "score": 0.28933431133901,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000199",
+                    "name": "oral squamous cell carcinoma",
+                    "score": 0.2890807276498025,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.28653084787178307,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000702",
+                    "name": "small cell lung carcinoma",
+                    "score": 0.285811427976337,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004530",
+                    "name": "triglyceride measurement",
+                    "score": 0.2853096376521573,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005184",
+                    "name": "pancreatic ductal adenocarcinoma",
+                    "score": 0.28455159250589324,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000307",
+                    "name": "Invasive Breast Carcinoma",
+                    "score": 0.2836681486681762,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016642",
+                    "name": "meningioma",
+                    "score": 0.282765101663636,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011719",
+                    "name": "gastrointestinal stromal tumor",
+                    "score": 0.282690953133947,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000238",
+                    "name": "Endometrial Serous Adenocarcinoma",
+                    "score": 0.28259014273403466,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001949",
+                    "name": "colon adenocarcinoma",
+                    "score": 0.28161984926974276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000503",
+                    "name": "gastric adenocarcinoma",
+                    "score": 0.2811670065726545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003865",
+                    "name": "acral lentiginous melanoma",
+                    "score": 0.28041871474201746,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001378",
+                    "name": "multiple myeloma",
+                    "score": 0.28029510767015375,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000564",
+                    "name": "leiomyosarcoma",
+                    "score": 0.280281396925926,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000040",
+                    "name": "metaplastic breast carcinoma",
+                    "score": 0.28009019931563106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000403",
+                    "name": "diffuse large B-cell lymphoma",
+                    "score": 0.27993507372370546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000349",
+                    "name": "clear cell renal carcinoma",
+                    "score": 0.2799285081292065,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000172",
+                    "name": "cervical squamous cell carcinoma",
+                    "score": 0.2796544712200397,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000094",
+                    "name": "B-cell acute lymphoblastic leukemia",
+                    "score": 0.2795871600689769,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000183",
+                    "name": "Hodgkins lymphoma",
+                    "score": 0.2795852608391681,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000439",
+                    "name": "Pancreatic Acinar Cell Carcinoma",
+                    "score": 0.27949476510530574,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000708",
+                    "name": "squamous cell lung carcinoma",
+                    "score": 0.2794348110399902,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000478",
+                    "name": "esophageal adenocarcinoma",
+                    "score": 0.2794335277766059,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003624",
+                    "name": "acinic cell breast carcinoma",
+                    "score": 0.2792124471607549,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000412",
+                    "name": "Ovarian Carcinosarcoma",
+                    "score": 0.2786927768206399,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004379",
+                    "name": "female breast carcinoma",
+                    "score": 0.2785668065612546,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003841",
+                    "name": "thyroid neoplasm",
+                    "score": 0.2785656824150567,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000416",
+                    "name": "Ovarian Endometrioid Adenocarcinoma",
+                    "score": 0.27850395430358493,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000613",
+                    "name": "Uterine Carcinosarcoma",
+                    "score": 0.2784784205049228,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005631",
+                    "name": "rectal adenocarcinoma",
+                    "score": 0.2784270899695499,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008528",
+                    "name": "urothelial carcinoma",
+                    "score": 0.27841091770822163,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002892",
+                    "name": "thyroid carcinoma",
+                    "score": 0.27838602554125164,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002627",
+                    "name": "vulvar intraepithelial neoplasia",
+                    "score": 0.2783786255047805,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001469",
+                    "name": "Mantle cell lymphoma",
+                    "score": 0.27826539878312534,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000045",
+                    "name": "pancreatic neuroendocrine tumor",
+                    "score": 0.27820123561390925,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001972",
+                    "name": "undifferentiated pleomorphic sarcoma",
+                    "score": 0.27820123561390925,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000640",
+                    "name": "papillary renal cell carcinoma",
+                    "score": 0.27820123561390925,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003968",
+                    "name": "angiosarcoma",
+                    "score": 0.27815939808489454,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002501",
+                    "name": "anaplastic oligodendroglioma",
+                    "score": 0.27810884065023805,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000437",
+                    "name": "embryonal rhabdomyosarcoma",
+                    "score": 0.27810884065023805,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008509",
+                    "name": "lobular breast carcinoma",
+                    "score": 0.2779240507228957,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001642",
+                    "name": "lymphoid neoplasm",
+                    "score": 0.2778316557592245,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002038",
+                    "name": "head and neck carcinoma",
+                    "score": 0.2777392607955534,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021115",
+                    "name": "luminal B breast carcinoma",
+                    "score": 0.2776468658318822,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002499",
+                    "name": "anaplastic astrocytoma",
+                    "score": 0.27755447086821106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004483",
+                    "name": "thyroid gland oncocytic adenoma",
+                    "score": 0.27755447086821106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001967",
+                    "name": "salivary gland squamous cell carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044925",
+                    "name": "oral cavity carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001965",
+                    "name": "pharyngeal squamous cell carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009259",
+                    "name": "skin carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003865",
+                    "name": "kidney neoplasm",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006463",
+                    "name": "ovarian teratoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000382",
+                    "name": "Mixed Lobular and Ductal Breast Carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000266",
+                    "name": "Gallbladder Small Cell Neuroendocrine Carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019472",
+                    "name": "extranodal nasal NK/T cell lymphoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016683",
+                    "name": "gliomatosis cerebri",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008550",
+                    "name": "Hepatobiliary Neoplasm",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021123",
+                    "name": "Ewing sarcoma/peripheral primitive neuroectodermal tumor of bone",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000102",
+                    "name": "B-Cell Prolymphocytic Leukemia",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000248",
+                    "name": "alveolar rhabdomyosarcoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003960",
+                    "name": "pulmonary large cell neuroendocrine carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000489",
+                    "name": "Poorly Differentiated Thyroid Gland Carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000736",
+                    "name": "well-differentiated liposarcoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000037",
+                    "name": "lung carcinoid tumor",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000275",
+                    "name": "Gastric Neuroendocrine Tumor G1",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000101",
+                    "name": "Atypical Meningioma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000262",
+                    "name": "Gallbladder Adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006545",
+                    "name": "brain glioblastoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044785",
+                    "name": "desmoplastic melanoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000258",
+                    "name": "Fibrous Meningioma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000058",
+                    "name": "nasopharyngeal squamous cell carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000539",
+                    "name": "Small Intestinal Tubulovillous Adenoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000294",
+                    "name": "HER2 Positive Breast Carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021047",
+                    "name": "breast phyllodes tumor",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044915",
+                    "name": "salivary duct carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0045070",
+                    "name": "digestive system melanoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000129",
+                    "name": "Bladder Small Cell Neuroendocrine Carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000640",
+                    "name": "central nervous system primitive neuroectodermal neoplasm",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000020",
+                    "name": "cecum adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003175",
+                    "name": "salivary gland adenoid cystic carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000511",
+                    "name": "Rhabdoid Meningioma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000308",
+                    "name": "bronchoalveolar adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000143",
+                    "name": "Breast Carcinoma by Gene Expression Profile",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000358",
+                    "name": "Malignant Ovarian Mixed Epithelial Tumor",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010831",
+                    "name": "testicular mixed germ cell tumor",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000233",
+                    "name": "adenosquamous lung carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000231",
+                    "name": "Endometrial Clear Cell Adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000504",
+                    "name": "gastric intestinal type adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0056819",
+                    "name": "nasal cavity and paranasal sinus carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000616",
+                    "name": "Uveal Melanoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005540",
+                    "name": "bile duct carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000249",
+                    "name": "Extramammary Paget Disease",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002450",
+                    "name": "prostatic adenoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000042",
+                    "name": "ovarian clear cell adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000223",
+                    "name": "Duodenal Adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003453",
+                    "name": "conjunctival intraepithelial neoplasm",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000277",
+                    "name": "Gastric Small Cell Neuroendocrine Carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004704",
+                    "name": "age at menopause",
+                    "score": 0.2739017042343234,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0858940",
+                    "name": "infant-type hemispheric glioma",
+                    "score": 0.26609749537298527,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011023",
+                    "name": "hereditary mixed polyposis syndrome",
+                    "score": 0.25870589827929125,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002516",
+                    "name": "digestive system cancer",
+                    "score": 0.25216405945970327,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004838",
+                    "name": "calcium measurement",
+                    "score": 0.2491749338920153,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000376",
+                    "name": "respiratory system cancer",
+                    "score": 0.24840409774364014,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000359",
+                    "name": "Malignant Pancreatic Neoplasm",
+                    "score": 0.24441941100342013,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008315",
+                    "name": "prostate cancer",
+                    "score": 0.22584809095474703,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004833",
+                    "name": "neutrophil count",
+                    "score": 0.21616527940485328,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.2043587051104723,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004593",
+                    "name": "gestational diabetes",
+                    "score": 0.20368568976090065,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000668",
+                    "name": "preeclampsia",
+                    "score": 0.20331610990621596,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.2006105486138654,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000051",
+                    "name": "reproductive system neoplasm",
+                    "score": 0.19386062731627302,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000348",
+                    "name": "clear cell adenocarcinoma",
+                    "score": 0.1891247742571936,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004193",
+                    "name": "basal cell carcinoma",
+                    "score": 0.1889428411258824,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000563",
+                    "name": "large cell neuroendocrine carcinoma",
+                    "score": 0.18877112052318526,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006891",
+                    "name": "breast adenosis",
+                    "score": 0.18789542473240983,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015686",
+                    "name": "primary peritoneal carcinoma",
+                    "score": 0.18739259953618265,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000220",
+                    "name": "acute lymphoblastic leukemia",
+                    "score": 0.18719699664672818,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000435",
+                    "name": "Ovarian Transitional Cell Carcinoma",
+                    "score": 0.18719219639780144,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000521",
+                    "name": "salivary gland carcinoma",
+                    "score": 0.1870998014341303,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000414",
+                    "name": "Ovarian Dysgerminoma",
+                    "score": 0.1870998014341303,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000760",
+                    "name": "malignant peripheral nerve sheath tumor",
+                    "score": 0.18707541942982817,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000171",
+                    "name": "Cervical Small Cell Carcinoma",
+                    "score": 0.1869150115067879,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000544",
+                    "name": "mucosal melanoma",
+                    "score": 0.1866378266157744,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002916",
+                    "name": "esophageal carcinoma",
+                    "score": 0.18612965431558293,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001416",
+                    "name": "cervical adenocarcinoma",
+                    "score": 0.1858062719427338,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019202",
+                    "name": "myxofibrosarcoma",
+                    "score": 0.1858062719427338,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003085",
+                    "name": "dedifferentiated liposarcoma",
+                    "score": 0.18571387697906264,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000335",
+                    "name": "chromophobe renal cell carcinoma",
+                    "score": 0.18571387697906264,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000605",
+                    "name": "Undifferentiated Ovarian Carcinoma",
+                    "score": 0.18552908705172028,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006462",
+                    "name": "ovarian mucinous adenocarcinoma",
+                    "score": 0.18552908705172028,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008524",
+                    "name": "small cell carcinoma",
+                    "score": 0.1854828895698847,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003101",
+                    "name": "testicular seminoma",
+                    "score": 0.18534429712437792,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000209",
+                    "name": "T-cell acute lymphoblastic leukemia",
+                    "score": 0.18534429712437792,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001183",
+                    "name": "skin appendage carcinoma",
+                    "score": 0.18525190216070678,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000292",
+                    "name": "Hepatoblastoma",
+                    "score": 0.18515950719703558,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003219",
+                    "name": "gastroesophageal junction adenocarcinoma",
+                    "score": 0.18515950719703558,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002890",
+                    "name": "renal carcinoma",
+                    "score": 0.18515950719703558,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000532",
+                    "name": "small intestinal adenocarcinoma",
+                    "score": 0.18515950719703558,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000333",
+                    "name": "Lung Inflammatory Myofibroblastic Tumor",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002621",
+                    "name": "extraosseous osteosarcoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000354",
+                    "name": "Malignant Laryngeal Neoplasm",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006452",
+                    "name": "malignant epithelioid mesothelioma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000479",
+                    "name": "Placental Choriocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000180",
+                    "name": "Clear Cell Meningioma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000484",
+                    "name": "Pleural Epithelioid Mesothelioma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000576",
+                    "name": "Thymic Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000253",
+                    "name": "Fallopian Tube Serous Adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016700",
+                    "name": "anaplastic ependymoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003594",
+                    "name": "mixed liposarcoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000583",
+                    "name": "Thymoma Type B3",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000318",
+                    "name": "Langerhans Cell Histiocytosis",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000592",
+                    "name": "Thyroid Gland Oncocytic Follicular Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000098",
+                    "name": "Atypical Endometrial Hyperplasia",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001779",
+                    "name": "chronic myelomonocytic leukemia",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000483",
+                    "name": "Pleural Biphasic Mesothelioma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000540",
+                    "name": "small intestinal neuroendocrine tumor G1",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002894",
+                    "name": "amelanotic skin melanoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021116",
+                    "name": "luminal A breast carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002764",
+                    "name": "urethra squamous cell carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002216",
+                    "name": "brain sarcoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000263",
+                    "name": "Gallbladder Adenoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044794",
+                    "name": "benign melanocytic skin nevus",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021046",
+                    "name": "breast fibroepithelial neoplasm",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000429",
+                    "name": "Ovarian Sertoli-Leydig Cell Tumor",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002544",
+                    "name": "brain oligodendroglioma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000534",
+                    "name": "Small Intestinal Diffuse Large B-Cell Lymphoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000200",
+                    "name": "Combined Lung Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003017",
+                    "name": "transitional cell carcinoma of kidney",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000527",
+                    "name": "Sinonasal Undifferentiated Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000096",
+                    "name": "neoplasm of mature B-cells",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000595",
+                    "name": "Thyroid Gland Undifferentiated (Anaplastic) Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021633",
+                    "name": "cerebral astrocytoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002083",
+                    "name": "Richter syndrome",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002205",
+                    "name": "vulvar melanoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0023619",
+                    "name": "lentigo maligna melanoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000405",
+                    "name": "Ocular Sebaceous Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000155",
+                    "name": "Cecum Villous Adenoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044903",
+                    "name": "myelofibrosis",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000090",
+                    "name": "Appendix Goblet Cell Carcinoid",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000218",
+                    "name": "Digestive System Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000303",
+                    "name": "Infiltrating Bladder Urothelial Carcinoma Sarcomatoid Variant",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006740",
+                    "name": "pulmonary mucoepidermoid carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001082",
+                    "name": "lymph node cancer",
+                    "score": 0.1494603468374678,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022302",
+                    "name": "polyunsaturated fatty acids to monounsaturated fatty acids ratio ",
+                    "score": 0.14140744044248343,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.12819611025413646,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0022911",
+                    "name": "hereditary cancer",
+                    "score": 0.1268770978951948,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012132",
+                    "name": "colorectal cancer, susceptibility to, 1",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.11506276911233905,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000432",
+                    "name": "breast ductal carcinoma in situ",
+                    "score": 0.11258856185038271,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003002",
+                    "name": "dysgerminoma",
+                    "score": 0.11230992813246672,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000309",
+                    "name": "Burkitts lymphoma",
+                    "score": 0.11152072115110875,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.1078293574095699,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004736",
+                    "name": "aspartate aminotransferase measurement",
+                    "score": 0.10543534333954091,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.10385553680470734,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.10361514921500471,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002368",
+                    "name": "papillary serous cystadenocarcinoma",
+                    "score": 0.10203061493763362,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018899",
+                    "name": "posterior cortical atrophy",
+                    "score": 0.10000049816582834,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000646",
+                    "name": "papillary carcinoma",
+                    "score": 0.09889380906368306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000355",
+                    "name": "Malignant Mesothelioma",
+                    "score": 0.09865024331479942,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015459",
+                    "name": "nasopharyngeal carcinoma",
+                    "score": 0.09810770459599281,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.09560206353171899,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024637",
+                    "name": "malignant soft tissue neoplasm",
+                    "score": 0.09509621970665229,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001044",
+                    "name": "mesothelial neoplasm",
+                    "score": 0.09509621970665229,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000279",
+                    "name": "azoospermia",
+                    "score": 0.09502190758907376,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000519",
+                    "name": "glioblastoma multiforme",
+                    "score": 0.09423632217054212,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022340",
+                    "name": "triglycerides to total lipids in very large VLDL percentage ",
+                    "score": 0.09267285541834301,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007985",
+                    "name": "platelet crit",
+                    "score": 0.09248632760469724,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019917",
+                    "name": "maternal uniparental disomy of chromosome 20",
+                    "score": 0.08915853755175299,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015607",
+                    "name": "partial chromosome Y deletion",
+                    "score": 0.08153557826876072,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022173",
+                    "name": "concentration of large VLDL particles measurement",
+                    "score": 0.08017472640758747,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006945",
+                    "name": "diastolic blood pressure change measurement",
+                    "score": 0.07998784062795743,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010114",
+                    "name": "citrate measurement",
+                    "score": 0.07713613490375879,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.07681329639689033,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030439",
+                    "name": "spermatogenic failure 57",
+                    "score": 0.07589958814588975,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030869",
+                    "name": "spermatogenic failure 50",
+                    "score": 0.0758743335224863,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054729",
+                    "name": "spermatogenic failure 25",
+                    "score": 0.07570309485648237,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018394",
+                    "name": "male infertility with teratozoospermia due to single gene mutation",
+                    "score": 0.07564414276321733,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010934",
+                    "name": "aspartate aminotransferase to alanine aminotransferase ratio",
+                    "score": 0.0746688659834744,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000544",
+                    "name": "infection",
+                    "score": 0.07420817150218476,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002619",
+                    "name": "Varicose veins",
+                    "score": 0.07387341263642982,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030846",
+                    "name": "spermatogenic failure 48",
+                    "score": 0.07290342479617502,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010647",
+                    "name": "spermatogenic failure, X-linked, 2",
+                    "score": 0.07268896581938715,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030508",
+                    "name": "spermatogenic failure 62",
+                    "score": 0.0725571490045496,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957821",
+                    "name": "spermatogenic failure 88",
+                    "score": 0.0725571490045496,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030507",
+                    "name": "spermatogenic failure 61",
+                    "score": 0.0725571490045496,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030492",
+                    "name": "spermatogenic failure 59",
+                    "score": 0.07254272512410982,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030493",
+                    "name": "spermatogenic failure 60",
+                    "score": 0.07254272512410982,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030818",
+                    "name": "spermatogenic failure 73",
+                    "score": 0.07254272512410982,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030972",
+                    "name": "spermatogenic failure 74",
+                    "score": 0.07254272512410982,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0003747",
+                    "name": "glomerular filtration rate",
+                    "score": 0.07102615399836643,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030787",
+                    "name": "spermatogenic failure 71",
+                    "score": 0.07027417211330561,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0023664",
+                    "name": "spermatogenic failure 54",
+                    "score": 0.06798231503944212,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957301",
+                    "name": "spermatogenic failure 84",
+                    "score": 0.06792277161840957,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0971000",
+                    "name": "spermatogenic failure 93",
+                    "score": 0.06792277161840957,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030531",
+                    "name": "spermatogenic failure 65",
+                    "score": 0.06789623373162179,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0025354",
+                    "name": "spermatogenic failure, X-linked, 3",
+                    "score": 0.06761186256565606,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004586",
+                    "name": "complete blood cell count",
+                    "score": 0.06721134470304171,
+                    "matched": true
+                },
+                {
+                    "disease_id": "MONDO_0970999",
+                    "name": "spermatogenic failure 92",
+                    "score": 0.06703413739003435,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0971002",
+                    "name": "spermatogenic failure 94",
+                    "score": 0.06703413739003435,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030430",
+                    "name": "spermatogenic failure 56",
+                    "score": 0.06703413739003435,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030809",
+                    "name": "spermatogenic failure 72",
+                    "score": 0.06687496139984307,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005287",
+                    "name": "reticulum cell sarcoma",
+                    "score": 0.06682003772699407,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032859",
+                    "name": "spermatogenic failure 40",
+                    "score": 0.06677040109928851,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032845",
+                    "name": "spermatogenic failure 39",
+                    "score": 0.06667887875471869,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859364",
+                    "name": "spermatogenic failure 80",
+                    "score": 0.06655009044146812,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0031077",
+                    "name": "spermatogenic failure 76",
+                    "score": 0.06655009044146812,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030515",
+                    "name": "spermatogenic failure 63",
+                    "score": 0.06637099820355216,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017042",
+                    "name": "thanatophoric dysplasia",
+                    "score": 0.06618559230978535,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054615",
+                    "name": "spermatogenic failure 18",
+                    "score": 0.06573747673598014,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054731",
+                    "name": "spermatogenic failure 27",
+                    "score": 0.06573747673598014,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0033673",
+                    "name": "spermatogenic failure 46",
+                    "score": 0.06573747673598014,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030844",
+                    "name": "spermatogenic failure 47",
+                    "score": 0.06552265844544466,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054724",
+                    "name": "spermatogenic failure 20",
+                    "score": 0.06534105101129543,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032896",
+                    "name": "spermatogenic failure 42",
+                    "score": 0.0652667243960755,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859477",
+                    "name": "spermatogenic failure, X-linked, 5",
+                    "score": 0.06522478734867587,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030463",
+                    "name": "spermatogenic failure 58",
+                    "score": 0.06484468473423972,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032863",
+                    "name": "spermatogenic failure 41",
+                    "score": 0.06441966790135231,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0033671",
+                    "name": "spermatogenic failure 45",
+                    "score": 0.06438712434192592,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957249",
+                    "name": "spermatogenic failure 82",
+                    "score": 0.06438712434192592,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032898",
+                    "name": "spermatogenic failure 43",
+                    "score": 0.06438712434192592,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054723",
+                    "name": "spermatogenic failure 19",
+                    "score": 0.06438712434192592,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030868",
+                    "name": "spermatogenic failure 49",
+                    "score": 0.06438712434192592,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000174",
+                    "name": "Ewing sarcoma",
+                    "score": 0.06433055341123296,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0970943",
+                    "name": "spermatogenic failure, X-linked, 8",
+                    "score": 0.06411656108997549,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859352",
+                    "name": "spermatogenic failure 79",
+                    "score": 0.06376227773483191,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013901",
+                    "name": "spermatogenic failure 10",
+                    "score": 0.06369113361280511,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014037",
+                    "name": "spermatogenic failure 11",
+                    "score": 0.06369113361280511,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0100806",
+                    "name": "Sepsis",
+                    "score": 0.06362686778251826,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011120",
+                    "name": "neural tube defects, folate-sensitive",
+                    "score": 0.06317639100408591,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018801",
+                    "name": "congenital bilateral absence of vas deferens",
+                    "score": 0.0628020887401469,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016853",
+                    "name": "ring chromosome Y",
+                    "score": 0.06204018960360732,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030984",
+                    "name": "spermatogenic failure 75",
+                    "score": 0.06183953854083475,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859338",
+                    "name": "spermatogenic failure 78",
+                    "score": 0.061582475219687384,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005318",
+                    "name": "axial length measurement",
+                    "score": 0.061341721540547275,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_1048",
+                    "name": "Isolated anencephaly/exencephaly",
+                    "score": 0.06095295753387444,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957593",
+                    "name": "spermatogenic failure 86",
+                    "score": 0.06084660066458185,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957250",
+                    "name": "spermatogenic failure 83",
+                    "score": 0.0607299263576793,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000660",
+                    "name": "polycystic ovary syndrome",
+                    "score": 0.060057322599075494,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0970952",
+                    "name": "spermatogenic failure 91",
+                    "score": 0.059595778178615624,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012621",
+                    "name": "deafness-infertility syndrome",
+                    "score": 0.059554097783892854,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019351",
+                    "name": "isolated spina bifida",
+                    "score": 0.0593064792812541,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004212",
+                    "name": "Keloid",
+                    "score": 0.0591327767495523,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007800",
+                    "name": "body fat percentage",
+                    "score": 0.05855017116324234,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957202",
+                    "name": "spermatogenic failure, X-linked, 7",
+                    "score": 0.05853426270710457,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0957584",
+                    "name": "spermatogenic failure 85",
+                    "score": 0.05789468423635853,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005835",
+                    "name": "Lynch syndrome",
+                    "score": 0.05787895202147234,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015084",
+                    "name": "FRAXF syndrome",
+                    "score": 0.05783000776178872,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001376",
+                    "name": "synovial sarcoma",
+                    "score": 0.057663696827180595,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020304",
+                    "name": "isochromosomy Yp",
+                    "score": 0.05726270268484769,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008791",
+                    "name": "anencephaly 1",
+                    "score": 0.05714628503062202,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017857",
+                    "name": "spina bifida-hypospadias syndrome",
+                    "score": 0.057118566541520664,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_3176",
+                    "name": "Spina bifida - hypospadias",
+                    "score": 0.057118566541520664,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018453",
+                    "name": "familial atypical multiple mole melanoma syndrome",
+                    "score": 0.0568592446768169,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001645",
+                    "name": "coronary artery disease",
+                    "score": 0.05655267986345506,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007143",
+                    "name": "alveolar soft part sarcoma",
+                    "score": 0.056508759781290906,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013070",
+                    "name": "spermatogenic failure 7",
+                    "score": 0.05646071440018189,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.056382087704391994,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013486",
+                    "name": "spinocerebellar ataxia type 32",
+                    "score": 0.056264837077199,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0700088",
+                    "name": "male infertility with azoospermia or oligozoospermia due to single gene mutation",
+                    "score": 0.05557002695039177,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859478",
+                    "name": "spermatogenic failure, X-linked, 6",
+                    "score": 0.05549220985876649,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004355",
+                    "name": "childhood leukemia",
+                    "score": 0.054625955743813834,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.054553402161740795,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054726",
+                    "name": "spermatogenic failure 22",
+                    "score": 0.05446867898343136,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000588",
+                    "name": "mesothelioma",
+                    "score": 0.053482211361312426,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030733",
+                    "name": "spermatogenic failure 70",
+                    "score": 0.05320471588040967,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0030938",
+                    "name": "spermatogenic failure 52",
+                    "score": 0.05315297470075381,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054727",
+                    "name": "spermatogenic failure 23",
+                    "score": 0.05315297470075381,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000954",
+                    "name": "habitual abortion",
+                    "score": 0.05315297470075381,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014172",
+                    "name": "spermatogenic failure 12",
+                    "score": 0.052724262069319544,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009776",
+                    "name": "spermatogenic failure 1",
+                    "score": 0.052354682214634844,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0010482",
+                    "name": "body fat mass",
+                    "score": 0.05229377120116662,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020305",
+                    "name": "isochromosomy Yq",
+                    "score": 0.05218467548147989,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054733",
+                    "name": "spermatogenic failure 29",
+                    "score": 0.05206640992798079,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003825",
+                    "name": "serous adenocarcinoma",
+                    "score": 0.05156307861602209,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000565",
+                    "name": "leukemia",
+                    "score": 0.05147507209491459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859329",
+                    "name": "mosaic variegated aneuploidy syndrome 4",
+                    "score": 0.05145290736920418,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859267",
+                    "name": "tumor predisposition syndrome 2",
+                    "score": 0.05049199974702396,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016471",
+                    "name": "pachyonychia congenita",
+                    "score": 0.05049059596499076,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0975842",
+                    "name": "spermatogenic failure 96",
+                    "score": 0.05021111905746358,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39024449",
+                    "title": "Diversity and scale: Genetic architecture of 2068 traits in the VA Million Veteran Program.",
+                    "abstract": "",
+                    "year": "2024 Jul 19",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "36623243",
+                    "title": "Contralateral Breast Cancer Risk Among Carriers of Germline Pathogenic Variants in ATM, BRCA1, BRCA2, CHEK2, and PALB2.",
+                    "abstract": "",
+                    "year": "2023 Mar 20",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "30881493",
+                    "title": "Expression and prognostic significance of Fanconi anemia group D2 protein and breast cancer type 1 susceptibility protein in familial and sporadic breast cancer.",
+                    "abstract": "",
+                    "year": "2019 Apr",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "40384197",
+                    "title": "Contralateral breast cancer in patients carrying mutations in the BRCA1\u22152 gene.",
+                    "abstract": "",
+                    "year": "2025 Jan-Mar",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "38689097",
+                    "title": "Long-term oncologic outcomes of unselected triple-negative breast cancer patients according to BRCA1/2 mutations.",
+                    "abstract": "",
+                    "year": "2024 Apr 30",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "31897332",
+                    "title": "Contralateral Breast Cancer and Ipsilateral Breast Tumor Recurrence in BRCA1/2 Carriers and Non-Carriers at High-Risk of Hereditary Breast Cancer.",
+                    "abstract": "",
+                    "year": "2019 Dec",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "34563200",
+                    "title": "Contralateral risk-reducing local therapy in breast cancer patients with BRCA1/2 mutations: systemic review and meta-analysis.",
+                    "abstract": "",
+                    "year": "2021 Sep 25",
+                    "source": "europepmc"
+                },
+                {
+                    "pmid": "34929424",
+                    "title": "Effects of chemotherapy on contralateral breast cancer risk in BRCA1 and BRCA2 mutation carriers: A nationwide cohort study.",
+                    "abstract": "",
+                    "year": "2022 Feb",
+                    "source": "europepmc"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "Looking at the list provided, I need to find entries that are synonyms or equivalents for \"Decreased white blood cell count\" (leukopenia).\n\nScanning through the list, the most relevant entries are:\n\nleukocyte quantity\nlymphocyte count\ncomplete blood cell count\n\nThese are the only entries that directly relate to white blood cell counts or measurements thereof.",
+                "input_tokens": 4179,
+                "output_tokens": 83
+            }
+        },
+        "open_targets_verdict": "Hypothesized",
+        "open_targets_max_score": 0.12819611025413646,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant articles**\n\nI need to find articles that discuss the relationship between BRCA1 and decreased white blood cell count (leukopenia/neutropenia).\n\n**Step 2: Review relevant findings**\n\nSeveral articles discuss hematological toxicities in BRCA1 carriers:\n\n- **PMID 37011610**: \"Chemotherapy-related agranulocytosis as a predictive factor for germline BRCA1 pathogenic variants\" - Reports that gBRCA1 carriers have higher incidence of haematological toxicity, specifically agranulocytosis (severe neutropenia).\n\n- **PMID 37119509**: \"Hematologic toxicities of chemotherapy in breast and ovarian cancer patients carrying BRCA1/BRCA2 germline pathogenic variants\" - Demonstrates gBRCA1 carriers had significantly higher risk of severe neutropenia (32% vs 14.5%, p=0.007) and required G-CSF more frequently.\n\n- **PMID 30635808**: \"BRCA1/BRCA2 germline mutations and chemotherapy-related hematological toxicity in breast cancer patients\" - Hypothesizes increased hematological toxicity in BRCA1/2 mutation carriers.\n\n- **PMID 27060914**: \"Toxicity of (neo)adjuvant chemotherapy for BRCA1- and BRCA2-associated breast cancer\" - Found no significant differences in febrile neutropenia between BRCA1/2 carriers and non-carriers.\n\n- **PMID 32497289**: \"Clinical outcome and toxicity from taxanes in breast cancer patients with BRCA1 and BRCA2 pathogenic germline mutations\" - Found anemia and leukopenia were MORE frequent in non-carriers, not BRCA1 carriers.\n\n- **PMID 33423006**: \"Germline BRCA1/2 mutations and severe haematological toxicities in patients with breast cancer treated with neoadjuvant chemotherapy\" - Investigates whether gBRCA1/2 carriers are at higher risk.\n\n**Step 3: Critical assessment**\n\nThe evidence shows:\n- Some studies (37011610, 37119509) demonstrate BRCA1 carriers have INCREASED chemotherapy-related neutropenia\n- Other studies (27060914, 32497289) show NO increased hematological toxicity or even DECREASED toxicity in BRCA1 carriers\n- The relationship appears to be **chemotherapy-induced** rather than a direct genetic effect of BRCA1 mutations on baseline WBC count\n- These are human studies showing association with chemotherapy exposure\n\n**Step 4: Category determination**\n\nThe evidence supports an **Existing** relationship: Multiple human studies document that BRCA1 germline mutations are associated with increased chemotherapy-related neutropenia/agranulocytosis. However, this is a chemotherapy-induced phenomenon rather than a direct constitutional effect, and findings are not entirely consistent across all studies.\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>Multiple human studies demonstrate that germline BRCA1 pathogenic variants are associated with increased chemotherapy-related hematological toxicity, particularly severe neutropenia and agranulocytosis. Two well-designed retrospective cohort studies (PMIDs 37011610, 37119509) show significantly higher rates of severe neutropenia in gBRCA1 carriers exposed to chemotherapy. However, the relationship is chemotherapy-induced rather than constitutive, and some studies report conflicting results or no increased baseline hematological toxicity. The evidence is credible but limited and not entirely definitive across all populations and contexts.</justification>\n  <pmids>\n    <pmid>37011610</pmid>\n    <pmid>37119509</pmid>\n    <pmid>30635808</pmid>\n    <pmid>33423006</pmid>\n    <pmid>27060914</pmid>\n    <pmid>32497289</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "35658487",
+            "28754483",
+            "20301575",
+            "31976786",
+            "34388386",
+            "40683287",
+            "37097611",
+            "39914419",
+            "34518313",
+            "37011610",
+            "36623515",
+            "39560009",
+            "39761938",
+            "30073633",
+            "37119509",
+            "30635808",
+            "41308673",
+            "37634282",
+            "35435472",
+            "27060914",
+            "35439094",
+            "36394849",
+            "33250205",
+            "34885875",
+            "33423006",
+            "36321991",
+            "25818403",
+            "32497289",
+            "34417675",
+            "32468645",
+            "34577828",
+            "28514183",
+            "38506155",
+            "31917206",
+            "40287427",
+            "40543723",
+            "28914618",
+            "38266639",
+            "28254144",
+            "9788437",
+            "31292550",
+            "41260260",
+            "12464350",
+            "28427168",
+            "27899185",
+            "28128741",
+            "28500412",
+            "36639692",
+            "15254414",
+            "31787750"
+        ]
+    }
+}

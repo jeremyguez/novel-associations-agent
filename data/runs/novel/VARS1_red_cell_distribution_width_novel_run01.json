@@ -1,0 +1,351 @@
+{
+    "gene_name": "VARS1",
+    "phenotype": "red cell distribution width",
+    "synonyms": [
+        "RDW",
+        "red cell distribution width index",
+        "RBC distribution width",
+        "erythrocyte distribution width",
+        "RDW-CV",
+        "RDW-SD",
+        "coefficient of variation of red blood cell volume",
+        "standard deviation of red blood cell volume",
+        "red cell distribution width-standard deviation",
+        "red cell distribution width-coefficient of variation",
+        "anisocytosis index",
+        "variation in red blood cell size"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "37686511",
+            "title": "Whole Exome-Wide Association Identifies Rare Variants in GALNT9 Associated with Middle Eastern Papillary Thyroid Carcinoma Risk.",
+            "pubdate": "2023 Aug 24",
+            "abstract": "Papillary thyroid carcinoma (PTC) is the commonest thyroid cancer. The majority of inherited causes of PTC remain elusive. However, understanding the genetic underpinnings and origins remains a challenging endeavor. An exome-wide association study was performed to identify rare germline variants in coding regions associated with PTC risk in the Middle Eastern population. By analyzing exome-sequencing data from 249 PTC patients (cases) and 1395 individuals without any known cancer (controls), GALNT9 emerged as being strongly associated with rare inactivating variants (RIVs) (4/249 cases vs. 1/1395 controls, OR = 22.75, p = 5.09 \u00d7 10-5). Furthermore, three genes, TRIM40, ARHGAP23, and SOX4, were enriched for rare damaging variants (RDVs) at the exome-wide threshold (p < 2.5 \u00d7 10-6). An additional seven genes (VARS1, ZBED9, PRRC2A, VWA7, TRIM31, TRIM40, and COL8A2) were associated with a Middle Eastern PTC risk based on the sequence kernel association test (SKAT). This study underscores the potential of GALNT9 and other implicated genes in PTC predisposition, illuminating the need for large collaborations and innovative approaches to understand the genetic heterogeneity of PTC predisposition."
+        },
+        {
+            "pmid": "38835753",
+            "title": "Genetic associations in ankylosing spondylitis: circulating proteins as drug targets and biomarkers.",
+            "pubdate": "2024",
+            "abstract": "Ankylosing spondylitis (AS) is a complex condition with a significant genetic component. This study explored circulating proteins as potential genetic drug targets or biomarkers to prevent AS, addressing the need for innovative and safe treatments."
+        },
+        {
+            "pmid": "34636181",
+            "title": "Fetal akinesia deformation sequence and massive perivillous fibrin deposition resulting in fetal death in six fetuses from one consanguineous couple, including literature review.",
+            "pubdate": "2021 Nov",
+            "abstract": "Massive perivillous fibrin deposition (MPFD) is associated with adverse pregnancy outcomes and is mainly caused by maternal factors with limited involvement of fetal or genetic causes. We present one consanguineous couple with six fetuses developing Fetal Akinesia Deformation Sequence (FADS) and MPFD, with a possible underlying genetic cause. This prompted a literature review on prevalence of FADS and MPFD."
+        },
+        {
+            "pmid": "36634566",
+            "title": "Mitochondrial related genome-wide Mendelian randomization identifies putatively causal genes for multiple cancer types.",
+            "pubdate": "2023 Feb",
+            "abstract": "Mitochondrial dysfunction is a hallmark of cancer. However, it is unclear whether it is a cause of cancer. This two-sample Mendelian randomization (MR) analyses, uses genetic instruments to proxy the exposure of mitochondrial dysfunction and cancer summary statistics as outcomes, allowing for causal inferences."
+        },
+        {
+            "pmid": "26539891",
+            "title": "Genes that Affect Brain Structure and Function Identified by Rare Variant Analyses of Mendelian Neurologic Disease.",
+            "pubdate": "2015 Nov 4",
+            "abstract": "Development of the human nervous system involves complex interactions among fundamental cellular processes and requires a multitude of genes, many of which remain to be associated with human disease. We applied whole exome sequencing to 128 mostly consanguineous families with neurogenetic disorders that often included brain malformations. Rare variant analyses for both single nucleotide variant (SNV) and copy number variant (CNV) alleles allowed for identification of 45 novel variants in 43 known disease genes, 41 candidate genes, and CNVs in 10 families, with an overall potential molecular cause identified in >85% of families studied. Among the candidate genes identified, we found PRUNE, VARS, and DHX37 in multiple families and homozygous loss-of-function variants in AGBL2, SLC18A2, SMARCA1, UBQLN1, and CPLX1. Neuroimaging and in silico analysis of functional and expression proximity between candidate and known disease genes allowed for further understanding of genetic networks underlying specific types of brain malformations."
+        },
+        {
+            "pmid": "27290639",
+            "title": "New perspective in diagnostics of mitochondrial disorders: two years' experience with whole-exome sequencing at a national paediatric centre.",
+            "pubdate": "2016 Jun 12",
+            "abstract": "Whole-exome sequencing (WES) has led to an exponential increase in identification of causative variants in mitochondrial disorders (MD)."
+        },
+        {
+            "pmid": "30275004",
+            "title": "Biallelic variants in VARS in a family with two siblings with intellectual disability and microcephaly: case report and review of the literature.",
+            "pubdate": "2018 Oct",
+            "abstract": "Two male siblings ages 15 and 10 yr old had similar features of intellectual disability, developmental delay, severe speech impairment, microcephaly, prematurity, and transient elevation of liver enzymes in infancy. Exome sequencing revealed one novel (c.65C>A; p.Ala22Asp) and one ultra-rare (c.3214T>C; p.Phe1072Leu) predicted damaging missense variant in trans in the gene encoding cytoplasmic valyl-tRNA synthetase (VARS). Biallelic variants in VARS have previously been associated with a neurodevelopmental disorder characterized by microcephaly, seizures, and cortical atrophy (NDMSCA; MIM #617802). Although our patients have no history of seizures or cortical atrophy, we suggest that the biallelic variants in VARS p.Ala22Asp and p.Phe1072Leu in this family are likely pathogenic and associated with NDMSCA, expanding the clinical phenotype of the condition."
+        },
+        {
+            "pmid": "29314548",
+            "title": "Clinical, biochemical, and genetic features associated with VARS2-related mitochondrial disease.",
+            "pubdate": "2018 Apr",
+            "abstract": "In recent years, an increasing number of mitochondrial disorders have been associated with mutations in mitochondrial aminoacyl-tRNA synthetases (mt-aaRSs), which are key enzymes of mitochondrial protein synthesis. Bi-allelic functional variants in VARS2, encoding the mitochondrial valyl tRNA-synthetase, were first reported in a patient with psychomotor delay and epilepsia partialis continua associated with an oxidative phosphorylation (OXPHOS) Complex I defect, before being described in a patient with a neonatal form of encephalocardiomyopathy. Here we provide a detailed genetic, clinical, and biochemical description of 13 patients, from nine unrelated families, harboring VARS2 mutations. All patients except one, who manifested with a less severe disease course, presented at birth exhibiting severe encephalomyopathy and cardiomyopathy. Features included hypotonia, psychomotor delay, seizures, feeding difficulty, abnormal cranial MRI, and elevated lactate. The biochemical phenotype comprised a combined Complex I and Complex IV OXPHOS defect in muscle, with patient fibroblasts displaying normal OXPHOS activity. Homology modeling supported the pathogenicity of VARS2 missense variants. The detailed description of this cohort further delineates our understanding of the clinical presentation associated with pathogenic VARS2 variants and we recommend that this gene should be considered in early-onset mitochondrial encephalomyopathies or encephalocardiomyopathies."
+        },
+        {
+            "pmid": "24827421",
+            "title": "VARS2 and TARS2 mutations in patients with mitochondrial encephalomyopathies.",
+            "pubdate": "2014 Aug",
+            "abstract": "By way of whole-exome sequencing, we identified a homozygous missense mutation in VARS2 in one subject with microcephaly and epilepsy associated with isolated deficiency of the mitochondrial respiratory chain (MRC) complex I and compound heterozygous mutations in TARS2 in two siblings presenting with axial hypotonia and severe psychomotor delay associated with multiple MRC defects. The nucleotide variants segregated within the families, were absent in Single Nucleotide Polymorphism (SNP) databases and are predicted to be deleterious. The amount of VARS2 and TARS2 proteins and valyl-tRNA and threonyl-tRNA levels were decreased in samples of afflicted patients according to the genetic defect. Expression of the corresponding wild-type transcripts in immortalized mutant fibroblasts rescued the biochemical impairment of mitochondrial respiration and yeast modeling of the VARS2 mutation confirmed its pathogenic role. Taken together, these data demonstrate the role of the identified mutations for these mitochondriopathies. Our study reports the first mutations in the VARS2 and TARS2 genes, which encode two mitochondrial aminoacyl-tRNA synthetases, as causes of clinically distinct, early-onset mitochondrial encephalopathies."
+        },
+        {
+            "pmid": "31932636",
+            "title": "Genome-wide association study identifies novel risk variants from RPS6KA1, CADPS, VARS, and DHX58 for fasting plasma glucose in Arab population.",
+            "pubdate": "2020 Jan 13",
+            "abstract": "Consanguineous populations of the Arabian Peninsula, which has seen an uncontrolled rise in type 2 diabetes incidence, are underrepresented in global studies on diabetes genetics. We performed a genome-wide association study on the quantitative trait of fasting plasma glucose (FPG) in unrelated Arab individuals from Kuwait (discovery-cohort:n\u2009=\u20091,353; replication-cohort:n\u2009=\u20091,196). Genome-wide genotyping in discovery phase was performed for 632,375 markers from Illumina HumanOmniExpress Beadchip; and top-associating markers were replicated using candidate genotyping. Genetic models based on additive and recessive transmission modes were used in statistical tests for associations in discovery phase, replication phase, and meta-analysis that combines data from both the phases. A genome-wide significant association with high FPG was found at rs1002487 (RPS6KA1) (p-discovery\u2009=\u20091.64E-08, p-replication\u2009=\u20093.71E-04, p-combined\u2009=\u20095.72E-11; \u03b2-discovery\u2009=\u20098.315; \u03b2-replication\u2009=\u20093.442; \u03b2-combined\u2009=\u20096.551). Further, three suggestive associations (p-values\u2009<\u20098.2E-06) with high FPG were observed at rs487321 (CADPS), rs707927 (VARS and 2Kb upstream of VWA7), and rs12600570 (DHX58); the first two markers reached genome-wide significance in the combined analysis (p-combined\u2009=\u20091.83E-12 and 3.07E-09, respectively). Significant interactions of diabetes traits (serum triglycerides, FPG, and glycated hemoglobin) with homeostatic model assessment of insulin resistance were identified for genotypes heterozygous or homozygous for the risk allele. Literature reports support the involvement of these gene loci in type 2 diabetes etiology."
+        },
+        {
+            "pmid": "25404243",
+            "title": "Association of VARS2-SFTA2 polymorphisms with the risk of chronic hepatitis B in a Korean population.",
+            "pubdate": "2015 Aug",
+            "abstract": "Hepatitis B virus (HBV) infection is the most serious risk factor for chronic hepatitis B (CHB), cirrhosis, and hepatocellular carcinoma. Recently, several genome-wide association studies (GWASs) identified important variants associated with the risk of CHB in Asian populations. Specifically, our previous GWAS identified the VARS2-SFTA2 gene region as one of the genetic risk loci for CHB."
+        },
+        {
+            "pmid": "29137650",
+            "title": "Recessive VARS2 mutation underlies a novel syndrome with epilepsy, mental retardation, short stature, growth hormone deficiency, and hypogonadism.",
+            "pubdate": "2017 Nov 14",
+            "abstract": "Most mitochondrial and cytoplasmic aminoacyl-tRNA synthetases (aaRSs) are encoded by nuclear genes. Syndromic disorders resulting from mutation of aaRSs genes display significant phenotypic heterogeneity. We expand aaRSs-related phenotypes through characterization of the clinical and molecular basis of a novel autosomal-recessive syndrome manifesting severe mental retardation, ataxia, speech impairment, epilepsy, short stature, microcephaly, hypogonadism, and growth hormone deficiency."
+        },
+        {
+            "pmid": "33937156",
+            "title": "Case Report and Review of the Literature: A New and a Recurrent Variant in the VARS2 Gene Are Associated With Isolated Lethal Hypertrophic Cardiomyopathy, Hyperlactatemia, and Pulmonary Hypertension in Early Infancy.",
+            "pubdate": "2021",
+            "abstract": "Mitochondriopathies represent a wide spectrum of miscellaneous disorders with multisystem involvement, which are caused by various genetic changes. The establishment of the diagnosis of mitochondriopathy is often challenging. Recently, several mutations of the VARS2 gene encoding the mitochondrial valyl-tRNA synthetase were associated with early onset encephalomyopathies or encephalocardiomyopathies with major clinical features such as hypotonia, developmental delay, brain MRI changes, epilepsy, hypertrophic cardiomyopathy, and plasma lactate elevation. However, the correlation between genotype and phenotype still remains unclear. In this paper we present a male Caucasian patient with a recurrent c.1168G>A (p.Ala390Thr) and a new missense biallelic variant c.2758T>C (p.Tyr920His) in the VARS2 gene which were detected by whole exome sequencing (WES). VARS2 protein was reduced in the patient's muscle. A resulting defect of oxidative phosphorylation (OXPHOS) was proven by enzymatic assay, western blotting and immunohistochemistry from a homogenate of skeletal muscle tissue. Clinical signs of our patient included hyperlactatemia, hypertrophic cardiomyopathy (HCM) and pulmonary hypertension, which led to early death at the age of 47 days without any other known accompanying signs. The finding of novel variants in the VARS2 gene expands the spectrum of known mutations and phenotype presentation. Based on our findings we recommend to consider possible mitochondriopathy and to include the analysis of the VARS2 gene in the genetic diagnostic algorithm in cases with early manifesting and rapidly progressing HCM with hyperlactatemia."
+        },
+        {
+            "pmid": "37193737",
+            "title": "DNA methylation variations and epigenetic aging in telomere biology disorders.",
+            "pubdate": "2023 May 16",
+            "abstract": "Telomere Biology Disorders (TBDs) are characterized by mutations in telomere-related genes leading to short telomeres and premature aging but with no strict correlation between telomere length and disease severity. Epigenetic alterations are also markers of aging and we aimed to evaluate whether DNA methylation (DNAm) could be part of the pathogenesis of TBDs. In blood from 35 TBD cases, genome-wide DNAm were analyzed and the cases were grouped based on relative telomere length (RTL): short (S), with RTL close to normal\u00a0controls, and extremely short (ES). TBD cases had increased epigenetic age and DNAm alterations were most prominent in the ES-RTL group. Thus, the differentially methylated (DM) CpG sites could be markers of short telomeres but could also be one of the mechanisms contributing to disease phenotype since DNAm alterations were observed in symptomatic, but not asymptomatic, cases with S-RTL. Furthermore, two or more DM-CpGs were identified in four genes previously linked to TBD or telomere length (PRDM8, SMC4, VARS, and WNT6) and in three genes that were novel in telomere biology (MAS1L, NAV2, and TM4FS1). The DM-CpGs in these genes could be markers of aging in hematological cells, but they could also be of relevance for the progression of TBD."
+        },
+        {
+            "pmid": "31487037",
+            "title": "Pneumonia: host susceptibility and shared genetics with pulmonary function and other traits.",
+            "pubdate": "2019 Dec",
+            "abstract": "Pneumonia is a common and severe infectious lung disease. Host genetics, together with underlying medical and lifestyle conditions, determine pneumonia susceptibility. We performed a secondary analysis of the results of two genome-wide studies for pneumonia in 23andMe participants (40\u00a0600 cases/90\u00a0039 controls) (Tian et al., 2017) and UK Biobank (BB) participants (12\u00a0614 cases/324\u00a0585 controls) (via the Global Biobank Engine) and used the GTEx database to correlate the results with expression quantitative trait loci (eQTLs) data in lung and whole blood. In the 23andMe pneumonia single nucleotide polymorphism (SNP) set, 177 genotyped SNPs in the human leukocyte antigen (HLA) region satisfied the genome-wide significance level, P\u00a0\u2264 5\u00b70E-08. Several target genes (e.g. C4A, VARS2, SFTA2, HLA-C, HLA-DQA2) were unidirectionally regulated by many HLA eSNPs associated with a higher risk of pneumonia. In lung, C4A transcript was up-regulated by 291 pneumonia risk alleles spanning the half the HLA region. Among SNPs correlated with the expression levels of SFTA2 and VARS2, approximately 75% overlapped: all risk alleles were associated with VARS2 up-regulation and SFTA2 down-regulation. To find shared gene loci between pneumonia and pulmonary function (PF), we used data from the Global Biobank Engine and literature on genome-wide association studies (GWAS) of PF in general populations. Numerous gene loci overlapped between pneumonia and PF: 28\u00b78% in the BB data set and 49\u00b72% in the 23andMe data set. Enrichment analysis within the database of Genotypes and Phenotypes (dbGaP) and National Human Genome Research Institute-European Bioinformatics Institute (NHGRI-EBI) Catalog of pneumonia and pneumonia/PF gene sets identified significant overlap between these gene sets and genes related to inflammatory, developmental, neuropsychiatric and cardiovascular and obesity-related traits."
+        },
+        {
+            "pmid": "37587064",
+            "title": "High expression of VARS promotes the growth of multiple myeloma cells by causing imbalance in valine metabolism.",
+            "pubdate": "2023 Jun 28",
+            "abstract": "Multiple myeloma (MM) is a plasma cell malignancy occurring in middle and old age. MM is still an incurable disease due to its frequent recurrence and drug resistance. However, its pathogenesis is still unclear. Abnormal amino acid metabolism is one of the important characteristics of MM, and the important metabolic pathway of amino acids participates in protein synthesis as basic raw materials. Aminoacyl transfer ribonucleic acid synthetase (ARS) gene is a key regulatory gene in protein synthesis. This study aims to explore the molecular mechanism for ARS, a key factor of amino acid metabolism, in regulating amino acid metabolism in MM and affecting MM growth."
+        },
+        {
+            "pmid": "30755616",
+            "title": "Biallelic VARS variants cause developmental encephalopathy with microcephaly that is recapitulated in vars knockout zebrafish.",
+            "pubdate": "2019 Feb 12",
+            "abstract": "Aminoacyl tRNA synthetases (ARSs) link specific amino acids with their cognate transfer RNAs in a critical early step of protein translation. Mutations in ARSs have emerged as a cause of recessive, often complex neurological disease traits. Here we report an allelic series consisting of seven novel and two previously reported biallelic variants in valyl-tRNA synthetase (VARS) in ten patients with a developmental encephalopathy with microcephaly, often associated with early-onset epilepsy. In silico, in vitro, and yeast complementation assays demonstrate that the underlying pathomechanism of these mutations is most likely a loss of protein function. Zebrafish modeling accurately recapitulated some of the key neurological disease traits. These results provide both genetic and biological insights into neurodevelopmental disease and pave the way for further in-depth research on ARS related recessive disorders and precision therapies."
+        },
+        {
+            "pmid": "27502409",
+            "title": "Neonatal encephalocardiomyopathy caused by mutations in VARS2.",
+            "pubdate": "2017 Feb",
+            "abstract": "VARS2 encodes a mitochondrial aminoacyl-tRNA-synthetase. Mutations in VARS2 have recently been identified as a cause of mitochondrial encephalomyopathy in three individuals. However, clinical information remained scarce. Exome sequencing lead us to identify compound heterozygous pathogenic VARS2 variants in a boy presenting with severe lactic acidosis, hypertrophic cardiomyopathy, epilepsy, and abnormalities on brain imaging including hypoplasia of corpus callosum and cerebellum as well as a massive lactate peak on MR-spectroscopy. Studies in patient-derived fibroblasts confirmed the functional relevance of the identified VARS2 variants. Our report expands the phenotypic spectrum associated with this rare mitochondrial defect, in that VARS2 deficiency may also cause severe neonatal presentations with cardiac involvement and structural brain abnormalities."
+        },
+        {
+            "pmid": "29875423",
+            "title": "Aminoacyl-tRNA synthetase deficiencies in search of common themes.",
+            "pubdate": "2019 Feb",
+            "abstract": "Pathogenic variations in genes encoding aminoacyl-tRNA synthetases (ARSs) are increasingly associated with human disease. Clinical features of autosomal recessive ARS deficiencies appear very diverse and without apparent logic. We searched for common clinical patterns to improve disease recognition, insight into pathophysiology, and clinical care."
+        },
+        {
+            "pmid": "37930868",
+            "title": "Genetic variations in G-quadruplex forming sequences affect the transcription of human disease-related genes.",
+            "pubdate": "2023 Dec 11",
+            "abstract": "Guanine-rich DNA strands can fold into non-canonical four-stranded secondary structures named G-quadruplexes (G4s). G4s folded in proximal promoter regions (PPR) are associated either with positive or negative transcriptional regulation. Given that single nucleotide variants (SNVs) affecting G4 folding (G4-Vars) may alter gene transcription, and that SNVs are associated with the human diseases' onset, we undertook a novel comprehensive study of the G4-Vars genome-wide (G4-variome) to find disease-associated G4-Vars located into PPRs. We developed a bioinformatics strategy to find disease-related SNVs located into PPRs simultaneously overlapping with putative G4-forming sequences (PQSs). We studied five G4-Vars disturbing in vitro the folding and stability of the G4s located into PPRs, which had been formerly associated with sporadic Alzheimer's disease (GRIN2B), a severe familiar coagulopathy (F7), atopic dermatitis (CSF2), myocardial infarction (SIRT1)\u00a0and deafness (LHFPL5). Results obtained in cultured cells for these five G4-Vars suggest that the changes in the G4s affect the transcription, potentially contributing to the development of the mentioned diseases. Collectively, data reinforce the general idea that G4-Vars may impact on the different susceptibilities to human genetic diseases' onset, and could be novel targets for diagnosis and drug design in precision medicine."
+        }
+    ],
+    "pubmed_pmids": [
+        "37686511",
+        "38835753",
+        "34636181",
+        "36634566",
+        "26539891",
+        "27290639",
+        "30275004",
+        "29314548",
+        "24827421",
+        "31932636",
+        "25404243",
+        "29137650",
+        "33937156",
+        "37193737",
+        "31487037",
+        "37587064",
+        "30755616",
+        "27502409",
+        "29875423",
+        "37930868"
+    ],
+    "llm_raw_response": "I'll analyze the provided literature to determine the relationship between VARS1 and red cell distribution width (RDW).\n\n## Step-by-step analysis:\n\n1. **Search for direct evidence of VARS1/VARS/VARS2 association with RDW:**\n   - None of the abstracts mention red cell distribution width or RDW\n   - None discuss hematological parameters or erythrocyte characteristics\n\n2. **Identify papers mentioning VARS1/VARS/VARS2:**\n   - PMID 37686511: VARS1 mentioned in context of papillary thyroid carcinoma\n   - PMID 26539891: VARS identified in neurogenetic disorders\n   - PMID 30275004: VARS biallelic variants in intellectual disability/microcephaly\n   - PMID 29314548: VARS2 in mitochondrial disease\n   - PMID 24827421: VARS2 mutations in mitochondrial encephalomyopathies\n   - PMID 31932636: VARS associated with fasting plasma glucose in Arab population\n   - PMID 25404243: VARS2-SFTA2 polymorphisms in chronic hepatitis B\n   - PMID 29137650: VARS2 in novel syndrome with epilepsy and growth hormone deficiency\n   - PMID 33937156: VARS2 in hypertrophic cardiomyopathy\n   - PMID 37193737: VARS in DNA methylation variations and telomere biology\n   - PMID 31487037: VARS2 in pneumonia susceptibility\n   - PMID 37587064: VARS in multiple myeloma\n   - PMID 30755616: VARS in developmental encephalopathy\n   - PMID 27502409: VARS2 in neonatal encephalocardiomyopathy\n   - PMID 29875423: Aminoacyl-tRNA synthetase deficiencies review\n\n3. **Assessment:**\n   - No studies directly investigate VARS1 and RDW\n   - No studies measure RDW as an outcome\n   - No studies suggest a mechanistic link between VARS1 function and erythrocyte distribution width\n   - The papers focus on neurological, mitochondrial, metabolic, and other phenotypes\n   - There is no biological rationale presented linking valyl-tRNA synthetase to RDW\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided literature establishes, reports, or suggests any association between VARS1 (or its aliases VARS/VARS2) and red cell distribution width. The papers discuss VARS1/VARS/VARS2 in contexts of neurological disease, mitochondrial dysfunction, metabolic traits, and various cancers, but RDW is never mentioned as a phenotype or outcome. There is no biological mechanism proposed linking valyl-tRNA synthetase function to erythrocyte distribution characteristics. The gene and phenotype appear to be entirely unrelated in the current literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Novel",
+        "justification": "None of the provided literature establishes, reports, or suggests any association between VARS1 (or its aliases VARS/VARS2) and red cell distribution width. The papers discuss VARS1/VARS/VARS2 in contexts of neurological disease, mitochondrial dysfunction, metabolic traits, and various cancers, but RDW is never mentioned as a phenotype or outcome. There is no biological mechanism proposed linking valyl-tRNA synthetase function to erythrocyte distribution characteristics. The gene and phenotype appear to be entirely unrelated in the current literature.",
+        "pmids": []
+    },
+    "api_response": {
+        "gene_name": "VARS1",
+        "gene_aliases": [
+            "VARS2",
+            "VARS"
+        ],
+        "phenotype": "red cell distribution width",
+        "synonyms": [
+            "RDW",
+            "red cell distribution width index",
+            "RBC distribution width",
+            "erythrocyte distribution width",
+            "RDW-CV",
+            "RDW-SD",
+            "coefficient of variation of red blood cell volume",
+            "standard deviation of red blood cell volume",
+            "red cell distribution width-standard deviation",
+            "red cell distribution width-coefficient of variation",
+            "anisocytosis index",
+            "variation in red blood cell size"
+        ],
+        "verdict": "Novel",
+        "justification": "None of the provided literature establishes, reports, or suggests any association between VARS1 (or its aliases VARS/VARS2) and red cell distribution width. The papers discuss VARS1/VARS/VARS2 in contexts of neurological disease, mitochondrial dysfunction, metabolic traits, and various cancers, but RDW is never mentioned as a phenotype or outcome. There is no biological mechanism proposed linking valyl-tRNA synthetase function to erythrocyte distribution characteristics. The gene and phenotype appear to be entirely unrelated in the current literature.",
+        "articles_found": 20,
+        "cited_articles": [],
+        "open_targets_articles": [],
+        "run_price_total": 0.014105,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000952,
+                "output_cost": 0.0024600000000000004,
+                "total_cost": 0.0034120000000000005
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006285,
+                "output_cost": 0.00366,
+                "total_cost": 0.009944999999999999
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000233,
+                "output_cost": 0.0005149999999999999,
+                "total_cost": 0.000748
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000204394",
+            "traits_count": 15,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_VARS1_red_cell_distribution_width.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0009644",
+                    "name": "neurodevelopmental disorder with microcephaly, seizures, and cortical atrophy",
+                    "score": 0.6889283881538927,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0012443",
+                    "name": "Abnormal brain morphology",
+                    "score": 0.3326218692162316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000508",
+                    "name": "genetic disorder",
+                    "score": 0.19372295788899002,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002910",
+                    "name": "Elevated circulating hepatic transaminase concentration",
+                    "score": 0.1478319418738807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001249",
+                    "name": "Intellectual disability",
+                    "score": 0.1478319418738807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003917",
+                    "name": "premature birth",
+                    "score": 0.1478319418738807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000750",
+                    "name": "Delayed speech and language development",
+                    "score": 0.1478319418738807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0001290",
+                    "name": "Generalized hypotonia",
+                    "score": 0.1478319418738807,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000252",
+                    "name": "Microcephaly",
+                    "score": 0.12265443375374518,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0005484",
+                    "name": "Secondary microcephaly",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001149",
+                    "name": "microcephaly",
+                    "score": 0.11826555349910459,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.09239496367117545,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000756",
+                    "name": "melanoma",
+                    "score": 0.07735726011866531,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.07649789686619597,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.07431276277723546,
+                    "matched": false
+                }
+            ],
+            "articles": [],
+            "ot_synonym_selection_usage": {
+                "text": "None\n\nThe list provided does not contain any entries that are synonyms or close equivalents for \"red cell distribution width\" (RDW). RDW is a hematological measurement related to the variation in red blood cell size, and none of the items in the list relate to this concept. The only somewhat related entry is \"mean corpuscular hemoglobin,\" which is another red blood cell parameter, but it measures hemoglobin content rather than cell size distribution.",
+                "input_tokens": 233,
+                "output_tokens": 103
+            }
+        },
+        "open_targets_verdict": "Novel",
+        "open_targets_max_score": 0.0,
+        "raw_response": "I'll analyze the provided literature to determine the relationship between VARS1 and red cell distribution width (RDW).\n\n## Step-by-step analysis:\n\n1. **Search for direct evidence of VARS1/VARS/VARS2 association with RDW:**\n   - None of the abstracts mention red cell distribution width or RDW\n   - None discuss hematological parameters or erythrocyte characteristics\n\n2. **Identify papers mentioning VARS1/VARS/VARS2:**\n   - PMID 37686511: VARS1 mentioned in context of papillary thyroid carcinoma\n   - PMID 26539891: VARS identified in neurogenetic disorders\n   - PMID 30275004: VARS biallelic variants in intellectual disability/microcephaly\n   - PMID 29314548: VARS2 in mitochondrial disease\n   - PMID 24827421: VARS2 mutations in mitochondrial encephalomyopathies\n   - PMID 31932636: VARS associated with fasting plasma glucose in Arab population\n   - PMID 25404243: VARS2-SFTA2 polymorphisms in chronic hepatitis B\n   - PMID 29137650: VARS2 in novel syndrome with epilepsy and growth hormone deficiency\n   - PMID 33937156: VARS2 in hypertrophic cardiomyopathy\n   - PMID 37193737: VARS in DNA methylation variations and telomere biology\n   - PMID 31487037: VARS2 in pneumonia susceptibility\n   - PMID 37587064: VARS in multiple myeloma\n   - PMID 30755616: VARS in developmental encephalopathy\n   - PMID 27502409: VARS2 in neonatal encephalocardiomyopathy\n   - PMID 29875423: Aminoacyl-tRNA synthetase deficiencies review\n\n3. **Assessment:**\n   - No studies directly investigate VARS1 and RDW\n   - No studies measure RDW as an outcome\n   - No studies suggest a mechanistic link between VARS1 function and erythrocyte distribution width\n   - The papers focus on neurological, mitochondrial, metabolic, and other phenotypes\n   - There is no biological rationale presented linking valyl-tRNA synthetase to RDW\n\n<response>\n  <verdict>Novel</verdict>\n  <justification>None of the provided literature establishes, reports, or suggests any association between VARS1 (or its aliases VARS/VARS2) and red cell distribution width. The papers discuss VARS1/VARS/VARS2 in contexts of neurological disease, mitochondrial dysfunction, metabolic traits, and various cancers, but RDW is never mentioned as a phenotype or outcome. There is no biological mechanism proposed linking valyl-tRNA synthetase function to erythrocyte distribution characteristics. The gene and phenotype appear to be entirely unrelated in the current literature.</justification>\n  <pmids>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "37686511",
+            "38835753",
+            "34636181",
+            "36634566",
+            "26539891",
+            "27290639",
+            "30275004",
+            "29314548",
+            "24827421",
+            "31932636",
+            "25404243",
+            "29137650",
+            "33937156",
+            "37193737",
+            "31487037",
+            "37587064",
+            "30755616",
+            "27502409",
+            "29875423",
+            "37930868"
+        ]
+    }
+}

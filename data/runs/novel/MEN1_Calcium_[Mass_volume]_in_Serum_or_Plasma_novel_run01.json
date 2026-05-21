@@ -1,0 +1,2314 @@
+{
+    "gene_name": "MEN1",
+    "phenotype": "Calcium [Mass/volume] in Serum or Plasma",
+    "synonyms": [
+        "Serum calcium",
+        "Plasma calcium",
+        "Total serum calcium",
+        "Serum calcium concentration",
+        "Blood calcium level",
+        "Calcium level in blood",
+        "Ca concentration in serum",
+        "Serum Ca",
+        "Total calcium",
+        "Calcium level",
+        "Ca in serum",
+        "Ca serum"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "36245271",
+            "title": "Epidemiology, Pathophysiology, and Genetics of Primary Hyperparathyroidism.",
+            "pubdate": "2022 Nov",
+            "abstract": "In this narrative review, we present data gathered over four decades (1980-2020) on the epidemiology, pathophysiology and genetics of primary hyperparathyroidism (PHPT). PHPT is typically a disease of postmenopausal women, but its prevalence and incidence vary globally and depend on a number of factors, the most important being the availability to measure serum calcium and parathyroid hormone levels for screening. In the Western world, the change in presentation to asymptomatic PHPT is likely to occur, over time also, in Eastern regions. The selection of the population to be screened will, of course, affect the epidemiological data (ie, general practice as opposed to tertiary center). Parathyroid hormone has a pivotal role in regulating calcium homeostasis; small changes in extracellular Ca++ concentrations are detected by parathyroid cells, which express calcium-sensing receptors (CaSRs). Clonally dysregulated overgrowth of one or more parathyroid glands together with reduced expression of CaSRs is the most important pathophysiologic basis of PHPT. The spectrum of skeletal disease reflects different degrees of dysregulated bone remodeling. Intestinal calcium hyperabsorption together with increased bone resorption lead to increased filtered load of calcium that, in addition to other metabolic factors, predispose to the appearance of calcium-containing kidney stones. A genetic basis of PHPT can be identified in about 10% of all cases. These may occur as a part of multiple endocrine neoplasia syndromes (MEN1-MEN4), or the hyperparathyroidism jaw-tumor syndrome, or it may be caused by nonsyndromic isolated endocrinopathy, such as familial isolated PHPT and neonatal severe hyperparathyroidism. DNA testing may have value in: confirming the clinical diagnosis in a proband; eg, by distinguishing PHPT from familial hypocalciuric hypercalcemia (FHH). Mutation-specific carrier testing can be performed on a proband's relatives and identify where the proband is a mutation carrier, ruling out phenocopies that may confound the diagnosis; and potentially prevention via prenatal/preimplantation diagnosis. \u00a9 2022 The Authors. Journal of Bone and Mineral Research published by Wiley Periodicals LLC on behalf of American Society for Bone and Mineral Research (ASBMR)."
+        },
+        {
+            "pmid": "33716975",
+            "title": "Familial Hyperparathyroidism.",
+            "pubdate": "2021",
+            "abstract": "Regulation of the serum calcium level in humans is achieved by the endocrine action of parathyroid glands working in concert with vitamin D and a set of critical target cells and tissues including osteoblasts, osteoclasts, the renal tubules, and the small intestine. The parathyroid glands, small highly vascularized endocrine organs located behind the thyroid gland, secrete parathyroid hormone (PTH) into the systemic circulation as is needed to keep the serum free calcium concentration within a tight physiologic range. Primary hyperparathyroidism (HPT), a disorder of mineral metabolism usually associated with abnormally elevated serum calcium, results from the uncontrolled release of PTH from one or several abnormal parathyroid glands. Although in the vast majority of cases HPT is a sporadic disease, it can also present as a manifestation of a familial syndrome. Many benign and malignant sporadic parathyroid neoplasms are caused by loss-of-function mutations in tumor suppressor genes that were initially identified by the study of genomic DNA from patients who developed HPT as a manifestation of an inherited syndrome. Somatic and inherited mutations in certain proto-oncogenes can also result in the development of parathyroid tumors. The clinical and genetic investigation of familial HPT in kindreds found to lack germline variants in the already known HPT-predisposition genes represents a promising future direction for the discovery of novel genes relevant to parathyroid tumor development."
+        },
+        {
+            "pmid": "26596315",
+            "title": "Hypercalcemia. Pathophysiological aspects.",
+            "pubdate": "2016",
+            "abstract": "The metabolic pathways that contribute to maintain serum calcium concentration in narrow physiological range include the bone remodeling process, intestinal absorption and renal tubule resorption. Dysbalance in these regulations may lead to hyper- or hypocalcemia. Hypercalcemia is a potentionally life-threatening and relatively common clinical problem, which is mostly associated with hyperparathyroidism and/or malignant diseases (90 %). Scarce causes of hypercalcemia involve renal failure, kidney transplantation, endocrinopathies, granulomatous diseases, and the long-term treatment with some pharmaceuticals (vitamin D, retinoic acid, lithium). Genetic causes of hypercalcemia involve familial hypocalciuric hypercalcemia associated with an inactivation mutation in the calcium sensing receptor gene and/or a mutation in the CYP24A1 gene. Furthermore, hypercalcemia accompanying primary hyperparathyroidism, which develops as part of multiple endocrine neoplasia (MEN1 and MEN2), is also genetically determined. In this review mechanisms of hypercalcemia are discussed. The objective of this article is a review of hypercalcemia obtained from a Medline bibliographic search."
+        },
+        {
+            "pmid": "29465925",
+            "title": "Multiple Endocrine Neoplasia Type 1.",
+            "pubdate": "2000",
+            "abstract": ""
+        },
+        {
+            "pmid": "38928056",
+            "title": "Turning Points in Cross-Disciplinary Perspective of Primary Hyperparathyroidism and Pancreas Involvements: Hypercalcemia-Induced Pancreatitis, MEN1 Gene-Related Tumors, and Insulin Resistance.",
+            "pubdate": "2024 Jun 8",
+            "abstract": "We aimed to provide an in-depth analysis with respect to three turning points in pancreas involvement in primary hyperparathyroidism (PHP): hypercalcemia-induced pancreatitis (HCa-P), MEN1 (multiple endocrine neoplasia)-related neuroendocrine tumors (NETs), and insulin resistance (IR). This was a comprehensive review conducted via a PubMed search between January 2020 and January 2024. HCa-P (n = 9 studies, N = 1375) involved as a starting point parathyroid NETs (n = 7) or pancreatitis (n = 2, N = 167). Case report-focused analysis (N = 27) showed five cases of pregnancy PHP-HCa-P and three reports of parathyroid carcinoma (female/male ratio of 2/1, ages of 34 in women, men of 56). MEN1-NET studies (n = 7) included MEN1-related insulinomas (n = 2) or MEN1-associated PHP (n = 2) or analyses of genetic profile (n = 3), for a total of 877 MEN1 subjects. In MEN1 insulinomas (N = 77), the rate of associated PHP was 78%. Recurrence after parathyroidectomy (N = 585 with PHP) was higher after less-than-subtotal versus subtotal parathyroidectomy (68% versus 45%, p < 0.001); re-do surgery was 26% depending on surgery for pancreatic NETs (found in 82% of PHP patients). MEN1 pathogenic variants in exon 10 represented an independent risk factor for PHP recurrence. A single pediatric study in MEN1 (N = 80) revealed the following: a PHP rate of 80% and pancreatic NET rate of 35% and 35 underlying germline MEN1 pathogenic variants (and 3/35 of them were newly detected). The co-occurrence of genetic anomalies included the following: CDC73 gene variant, glucokinase regulatory protein gene pathogenic variant (c.151C>T, p.Arg51*), and CAH-X syndrome. IR/metabolic feature-focused analysis identified (n = 10, N = 1010) a heterogeneous spectrum: approximately one-third of adults might have had prediabetes, almost half displayed some level of IR as reflected by HOMA-IR > 2.6, and serum calcium was positively correlated with HOMA-IR. Vitamin D deficiency was associated with a higher rate of metabolic syndrome (n = 1). Normocalcemic and mildly symptomatic hyperparathyroidism (n = 6, N = 193) was associated with a higher fasting glucose and some improvement after parathyroidectomy. This multilayer pancreas/parathyroid analysis highlighted a complex panel of connections from pathogenic factors, including biochemical, molecular, genetic, and metabolic factors, to a clinical multidisciplinary panel."
+        },
+        {
+            "pmid": "35120263",
+            "title": "Parathyroid carcinoma: Single centre experience.",
+            "pubdate": "2022 Sep",
+            "abstract": "Parathyroid Carcinoma is a rare malignant neoplasm, accounting for less than 1% of primary hyperparathyroidism cases. Parathyroid carcinomas are characterized by markedly elevated levels of PTH, severe hypercalcemia and established target organ damage. The authors report the experience of a single centre regarding the management and outcome of patients with parathyroid carcinomas and revise relevant literature."
+        },
+        {
+            "pmid": "40364143",
+            "title": "An Updated Perspective of the Clinical Features and Parathyroidectomy Impact in Primary Hyperparathyroidism Amid Multiple Endocrine Neoplasia Type 1 (MEN1): Focus on Bone Health.",
+            "pubdate": "2025 Apr 30",
+            "abstract": "Background: Multiple endocrine neoplasia type 1 (MEN1)-related primary hyperparathyroidism (MPHPT) belongs to genetic PHPT that accounts for 10% of all PHPT cases, being considered the most frequent hereditary PHPT (less than 5% of all PHPT). Objective: We aimed to provide an updated clinical perspective with a double purpose: to highlight the clinical features in MPHPT, particularly, the bone health assessment, as well as the parathyroidectomy (PTx) impact. Methods: A comprehensive review of the latest 5-year, English-published, PubMed-accessed original studies. Results: The sample-based analysis (n = 17 studies) enrolled 2426 subjects (1720 with MPHPT). The study design was retrospective, except for one prospective and one case-control study. The maximum number of patients per study was of 517. Female predominance (an overall female-to-male ratio of 1.139) was confirmed (except for three studies). Age at MPHPT diagnosis (mean/median per study): 28.7 to 43.1 years; age at PTx: 32 to 43.5 years. Asymptomatic PHPT was reported in 38.3% to 67% of MPHPT. Mean total calcium varied between 1.31 and 2.88 mmol/L and highest PTH was of 317.2 pg/mL. Two studies reported similar PTH and calcaemic levels in MPHPT vs. sporadic PHPT, while another found higher values in MPHPT. Symptomatic vs. asymptomatic patients with MPHPT had similar PTH and serum calcium levels (n = 1). Osteoporosis (n = 8, N = 723 with MPHPT) was reported in 10% to 55.5% of cases, osteopenia in 5.88% to 43.9% (per study); overall fracture rate was 10% (of note, one study showed 0%). Lower bone mineral density (BMD) at DXA (n = 4) in MPHPT vs. sporadic PHPT/controls was found by some studies (n = 3, and only a single study provided third distal radius DXA-BMD assessment), but not all (n = 1). Post-PTx DXA (n = 3, N = 190 with MPHPT) showed a BMD increase (e.g., +8.5% for lumbar spine, +2.1% for total hip, +4.3% for femoral neck BMD); however, post-operatory, BMD remains lower than controls. Trabecular bone score (TBS) analysis (n = 2, N = 142 with MPHPT vs. 397 with sporadic PHPT) showed a higher prevalence of reduced TBS (n = 1) or similar (n = 1). PTx analysis in MPHPT (n = 14): rate of subtotal PTx of 39% to 66.7% (per study) or less than subtotal PTx of 46.9% (n = 1). Post-PTx complications: persistent PHPT (5.6% to 25%), recurrent PHPT (16.87% to 30%, with the highest re-operation rate of 71% in one cohort); hypoparathyroidism (12.4% to 41.7%). Genetic analysis pointed out a higher risk of post-PTx recurrence in exon 10 MEN1 pathogenic variant. Post-PTx histological exam showed a multi-glandular disease in 40% to 52.1% of MPHPT, and a parathyroid carcinoma prevalence of 1%. Conclusions: MPHPT remains a challenging ailment amid a multi-layered genetic syndrome. Current data showed a lower age at MPHPT diagnosis and surgery than found in general population, and a rate of female predominance that is lower than seen in sporadic PHPT cases, but higher than known, for instance, in MEN2. The bone involvement showed heterogeneous results, more consistent for a lower BMD, but not necessarily for a lower TBS vs. controls. PTx involves a rather high rate of recurrence, persistence and redo surgery. About one out of ten patients with MPHPT might have a prevalent fracture and PTx improves the overall bone health, but seems not to restore it to the general population level, despite the young age of the subjects. This suggests that non-parathyroid components and potentially menin protein displays negative bone effects in MEN1."
+        },
+        {
+            "pmid": "35370956",
+            "title": "A MEN1 Patient Presenting With Multiple Parathyroid Adenomas and Transient Hypercortisolism: A Case Report and Literature Review.",
+            "pubdate": "2022",
+            "abstract": "Multiple endocrine neoplasia type 1 (MEN1) is a hereditary endocrine syndrome caused by mutations in MEN1 tumor suppressor gene."
+        },
+        {
+            "pmid": "30536424",
+            "title": "Evolution of Our Understanding of the Hyperparathyroid Syndromes: A Historical Perspective.",
+            "pubdate": "2019 Jan",
+            "abstract": "We review advancing and overlapping stages for our understanding of the expressions of six hyperparathyroid (HPT) syndromes: multiple endocrine neoplasia type 1 (MEN1) or type 4, multiple endocrine neoplasia type 2A (MEN2A), hyperparathyroidism-jaw tumor syndrome, familial hypocalciuric hypercalcemia, neonatal severe primary hyperparathyroidism, and familial isolated hyperparathyroidism. During stage 1 (1903 to 1967), the introduction of robust measurement of serum calcium was a milestone that uncovered hypercalcemia as the first sign of dysfunction in many HPT subjects, and inheritability was reported in each syndrome. The earliest reports of HPT syndromes were biased toward severe or striking manifestations. During stage 2 (1959 to 1985), the early formulations of a syndrome were improved. Radioimmunoassays (parathyroid hormone [PTH], gastrin, insulin, prolactin, calcitonin) were breakthroughs. They could identify a syndrome carrier, indicate an emerging tumor, characterize a tumor, or monitor a tumor. During stage 3 (1981 to 2006), the assembly of many cases enabled recognition of further details. For example, hormone non-secreting skin lesions were discovered in MEN1 and MEN2A. During stage 4 (1985 to the present), new genomic tools were a revolution for gene identification. Four principal genes (\"principal\" implies mutated or deleted in 50% or more probands for its syndrome) (MEN1, RET, CASR, CDC73) were identified for five syndromes. During stage 5 (1993 to the present), seven syndromal genes other than a principal gene were identified (CDKN1B, CDKN2B, CDKN2C, CDKN1A, GNA11, AP2S1, GCM2). Identification of AP2S1 and GCM2 became possible because of whole-exome sequencing. During stages 4 and 5, the newly identified genes enabled many studies, including robust assignment of the carriers and non-carriers of a mutation. Furthermore, molecular pathways of RET and the calcium-sensing receptor were elaborated, thereby facilitating developments in pharmacotherapy. Current findings hold the promise that more genes for HPT syndromes will be identified and studied in the near future. \u00a9 2018 American Society for Bone and Mineral Research."
+        },
+        {
+            "pmid": "40487566",
+            "title": "Pancreatic Neuroendocrine Tumor Leading to a Diagnosis of Multiple Endocrine Neoplasia Type 1.",
+            "pubdate": "2026 Apr",
+            "abstract": "Pancreatic neuroendocrine neoplasms are rare but occasionally encountered. They are generally highly vascularized solid tumors, often round in shape with clear boundaries, defined contours, and a homogeneous internal structure. However, they can also present with atypical features, such as cystic degeneration, hemorrhage, calcification, and fibrosis, making diagnosis difficult in some cases. They are also known as comorbidities of multiple endocrine neoplasia type 1 (MEN1). This report describes a case in which endoscopic ultrasound (EUS) led to a diagnosis of MEN1. A 50-year-old man was referred to our hospital for examination of a mass in the pancreatic body. An EUS-guided fine-needle biopsy was performed, and a histological diagnosis of neuroendocrine tumor (NET) was made. In addition, the NET was also identified in the duodenum. Serum calcium and parathyroid hormone levels were elevated. Examination of the parathyroid and pituitary glands revealed concurrent hyperparathyroidism and a pituitary adenoma, confirming the diagnosis of MEN1, including a NET in the duodenum."
+        },
+        {
+            "pmid": "26494389",
+            "title": "Primary Hyperparathyroidism in MEN2 Syndromes.",
+            "pubdate": "2015",
+            "abstract": "One of the components of trethe classical form of MEN2 syndromes is primary hyperparathyroidism (PHP). It occurs in 20-30% of the typical MEN2A syndrome. The prevalence is more rare in gene carriers as these frequently have familial MTC only. PHP is diagnosed more frequently in association with the exon 11, codon 634 mutation of the ret gene-so there is phenotype/genotype correlation. The clinical manifestations of PHP in MEN2 are usually mild and the peak age of diagnosis after the 3rd decade. The treatment is surgical excision of the enlarged gland(s). Although there can be multigland disease in the parathyroids, it is frequently the case that both hyperplasia and adenoma may coexist, or even a single adenoma may be found during the investigation and finally during the operation. Patients with MEN2 syndromes should be screened for PHP with serum calcium measurements. The intensity of the screening should be higher in those carrying the ret mutations most frequently associated with this manifestation."
+        },
+        {
+            "pmid": "24298844",
+            "title": "Current management of the Zollinger-Ellison syndrome.",
+            "pubdate": "2013",
+            "abstract": "In summary, ZES is a syndrome caused by gastrinoma, usually located within the gastrinoma triangle and associated with symptoms of peptic ulcer disease, GERD, and diarrhea. The diagnosis of ZES is made by measuring fasting levels of serum gastrin, BAO, and the secretin stimulation test. Because of the high association of ZES and MEN1, HPT must be excluded by obtaining a serum calcium and parathyroid hormone level. Treatment of ZES consists of medical control of symptoms with PPIs and evaluation for potentially curative surgical intervention. Noninvasive imaging studies including SRS, CT, and MRI should be performed initially to evaluate for metastases and identify resectable disease. Invasive imaging modalities such as EUS may be performed to further evaluate primary tumors. IOUS, palpation, and duodenotomy are used for intraoperative localization of gastrinomas. In patients with MEN1, surgical resection should be pursued only if there is an identifiable tumor larger than 2 cm and after surgery for the primary hyperparathyroidism (3 1/2-gland parathyroidectomy). All patients with resectable localized sporadic gastrinoma should undergo surgical exploration, even those with biochemical evidence but negative imaging studies. Tumor is most commonly found in the duodenum, and the cure rate is high. In patients with liver metastases, surgery should be considered if all identifiable tumor can be safely removed. A multidisciplinary approach including surgical and nonsurgical therapies should be taken in patients with advanced disease."
+        },
+        {
+            "pmid": "38900416",
+            "title": "F18-Choline PET/CT or MIBI SPECT/CT in the Surgical Management of Primary Hyperparathyroidism: A Diagnostic Randomized Clinical Trial.",
+            "pubdate": "2024 Aug 1",
+            "abstract": "Whether F18-choline (FCH) positron emission tomographic (PET)/computed tomographic (CT) scan can replace Tc99m-sestaMIBI (MIBI) single-photon emission (SPE)CT/CT as a first-line imaging technique for preoperative localization of parathyroid adenomas (PTA) in patients with primary hyperparathyroidism (PHPT) is unclear."
+        },
+        {
+            "pmid": "36780067",
+            "title": "Familial parathyroid tumours-comparison of clinical profiles between syndromes.",
+            "pubdate": "2023 Sep",
+            "abstract": "Primary hyperparathyroidism (PHPT) caused by parathyroid tumours is mostly sporadic, with a genetic cause identified in 5-10% of cases. Familial parathyroid tumours can be included in complex syndromes, such as multiple endocrine neoplasia (MEN) type 1, 2A and 4 or hyperparathyroidism-jaw tumour syndrome (HPT-JT)."
+        },
+        {
+            "pmid": "27071708",
+            "title": "Molecular genetics and epigenetics of nonfamilial (sporadic) parathyroid tumours.",
+            "pubdate": "2016 Dec",
+            "abstract": "Primary hyperparathyroidism (pHPT) is a common endocrine disease characterized by excessive secretion of parathyroid hormone and an increased level of serum calcium. Overall, 80-85% of pHPT cases are due to a benign, single parathyroid adenoma (PA), and 15% to multiglandular disease (multiple adenomas/hyperplasia). Parathyroid carcinoma (PC) is rare, accounting for <0.5-1% of pHPT cases. Secondary hyperparathyroidism (sHPT) is a complication of renal failure, with the development of parathyroid tumours and hypercalcaemia. Recurrent mutations in the MEN1 gene have been confirmed by the whole-exome sequencing in 35% of PAs, suggesting that non-protein-coding genes, regulatory elements or epigenetic derangements may also have roles in the majority of PAs. DNA translocations with cyclin D1 overexpression occur in PAs (8%). In PCs, mutations in CDC73/HRPT2 are common. Activation of the WNT/\u03b2-catenin signalling pathway (accumulation of nonphosphorylated \u03b2-catenin) by an aberrantly truncated LRP5 receptor has been seen for the majority of investigated PAs and sHPT tumours, and possibly by APC inactivation through promoter methylation in PCs. Promoter methylation of several other genes and repressive histone H3 lysine 27 trimethylation by EZH2 of the HIC1 gene may also contribute to parathyroid tumorigenesis. It is possible that a common pathway exists for parathyroid tumour development. CCND1 (cyclin D1) and EZH2 overexpression, accumulation of nonphosphorylated \u03b2-catenin and repression of HIC1 have all been observed to occur in PAs, PCs and sHPT tumours. In addition, hypermethylation has been observed for the same genes in PAs and PCs (e.g. SFRP1, CDKN2A and WT1). Whether \u03b2-catenin represents a 'hub' in parathyroid tumour development will be discussed."
+        },
+        {
+            "pmid": "19309299",
+            "title": "Sporadic and MEN1-related primary hyperparathyroidism: differences in clinical expression and severity.",
+            "pubdate": "2009 Aug",
+            "abstract": "Primary hyperparathyroidism (PHPT) is a common endocrine disease that is associated with multiple endocrine neoplasia type 1 (MEN1) in approximately 2% of PHPT cases. Lack of a family history and other specific expressions may lead to underestimated MEN1 prevalence in PHPT. The aim of this study was to identify clinical or biochemical features predictive of MEN1 and to compare the severity of the disease in MEN1-related versus sporadic PHPT (sPHPT). We performed a 36-mo cross-sectional observational study in three tertiary referral centers on an outpatient basis on 469 consecutive patients with sporadic PHPT and 64 with MEN1-related PHPT. Serum calcium, phosphate, PTH, 25(OH)D(3), and creatinine clearance were measured, and ultrasound examination of the urinary tract/urography was performed in all patients. In 432 patients, BMD was measured at the lumbar spine (LS) and femoral neck (FN). MEN1 patients showed lower BMD Z-scores at the LS (-1.33 +/- 1.23 versus -0.74 +/- 1.4, p = 0.008) and FN (-1.13 +/- 0.96 versus -0.6 +/- 1.07, p = 0.002) and lower phosphate (2.38 +/- 0.52 versus 2.56 +/- 0.45 mg/dl, p = 0.003) and PTH (113.8 +/- 69.5 versus 173.7 +/- 135 pg/ml, p = 0.001) levels than sPHPT patients. Considering probands only, the presence of MEN1 was more frequently associated with PTH values in the normal range (OR, 3.01; 95% CI, 1.07-8.50; p = 0.037) and younger age (OR, 1.61; 95% CI, 1.28-2.02; p = 0.0001). A combination of PTH values in the normal range plus age <50 yr was strongly associated with MEN1 presence (OR, 13.51; 95% CI, 3.62-50.00; p = 0.0001). In conclusion, MEN1-related PHPT patients show more severe bone but similar kidney involvement despite a milder biochemical presentation compared with their sPHPT counterparts. Normal PTH levels and young age are associated with MEN1 presence."
+        },
+        {
+            "pmid": "37410092",
+            "title": "Clinical and molecular characterization of parathyroid carcinoma in multiple endocrine neoplasia type 1.",
+            "pubdate": "2023 Aug 2",
+            "abstract": "Nineteen cases of parathyroid carcinoma in patients with multiple endocrine neoplasia type 1 have been reported in the literature, of which 11 carry an inactivating germline mutation in the MEN1 gene. Somatic genetic abnormalities in these parathyroid carcinomas have never been detected. In this paper, we aimed to describe the clinical and molecular characterization of a parathyroid carcinoma identified in a patient with MEN1. A 60-year-old man was diagnosed with primary hyperparathyroidism during the postoperative period of lung carcinoid surgery. Serum calcium and parathyroid hormone levels were 15.0 mg/dL (8.4-10.2) and 472 pg/mL (12-65), respectively. The patient underwent parathyroid surgery, and histological findings were consistent with parathyroid carcinoma. Analysis of the MEN1 gene by next-generation sequencing (NGS) identified a novel germline heterozygous nonsense pathogenic variant (c.978C>A; p.(Tyr326*)), predicted to encode a truncated protein. Genetic analysis of the parathyroid carcinoma revealed a c.307del, p.(Leu103Cysfs*16) frameshift truncating somatic MEN1 variant in the MEN1 gene, which is consistent with MEN1 tumor-suppressor role, confirming its involvement in parathyroid carcinoma etiology. Genetic analysis of CDC73, GCM2, TP53, RB1, AKT1, MTOR, PIK3CA and CCND1 genes in the parathyroid carcinoma DNA did not detect any somatic mutations. To our knowledge, this is the first report of a PC case presenting both germline (first-hit) and somatic (second-hit) inactivation of the MEN1 gene."
+        },
+        {
+            "pmid": "22754549",
+            "title": "Parathyroid diseases and animal models.",
+            "pubdate": "2012",
+            "abstract": "CIRCULATING CALCIUM AND PHOSPHATE ARE TIGHTLY REGULATED BY THREE HORMONES: the active form of vitamin D (1,25-dihydroxyvitamin D), fibroblast growth factor (FGF)-23, and parathyroid hormone (PTH). PTH acts to stimulate a rapid increment in serum calcium and has a crucial role in calcium homeostasis. Major target organs of PTH are kidney and bone. The oversecretion of the hormone results in hypercalcemia, caused by increased intestinal calcium absorption, reduced renal calcium clearance, and mobilization of calcium from bone in primary hyperparathyroidism. In chronic kidney disease, secondary hyperparathyroidism of uremia is observed in its early stages, and this finally develops into the autonomous secretion of PTH during maintenance hemodialysis. Receptors in parathyroid cells, such as the calcium-sensing receptor, vitamin D receptor, and FGF receptor (FGFR)-Klotho complex have crucial roles in the regulation of PTH secretion. Genes such as Cyclin D1, RET, MEN1, HRPT2, and CDKN1B have been identified in parathyroid diseases. Genetically engineered animals with these receptors and the associated genes have provided us with valuable information on the patho-physiology of parathyroid diseases. The application of these animal models is significant for the development of new therapies."
+        },
+        {
+            "pmid": "16299679",
+            "title": "The genetic background of uremic secondary hyperparathyroidism.",
+            "pubdate": "2005 Sep-Oct",
+            "abstract": "Many studies have shown how gene mutations and genetic polymorphisms could influence secondary uremic hyperparathyroidism (HPTH), modulating parathyroid (PT) function and hyperplasia. Parathyroid hormone (PTH) gene expression and hormone secretion is regulated mainly by serum calcium, with a post-transcriptional effect, and by vitamin D with a transcriptional effect. PT cells retain the ability to proliferate and to apoptose. Hyperphosphatemia, hypocalcemia and vitamin D deficiency all stimulate PT cell proliferation. In the early stage of chronic uremia, PT proliferation is polyclonal, as in diffuse hyperplasia, whereas nodular hyperplasia growth is monoclonal with an increasingly recognized genetic background. HPTH has been associated with a number of familial diseases, such as multiple endocrine neoplasia-type 1 (MEN1), multiple endocrine neoplasia-type2A (MEN2A), neurofibromatosis type1 (NF1) and HPTH with multiple ossifying jaw fibromas (HPT-JT Syndrome). The genes involved in these diseases have been also investigated in secondary HPTH (sHPTH). Moreover, in sporadic and secondary uremic HPTH, clonal rearrangement and/or oncogene overexpression, gene deletions and tumor suppressor gene inactivation have been reported. However, each condition shows different patterns of genetic abnormalities. Finally, PT function modulation by genetic polymorphisms of vitamin D and calcium receptors and of the PTH gene is reviewed."
+        },
+        {
+            "pmid": "37065733",
+            "title": "Osteocalcin modulates parathyroid cell function in human parathyroid tumors.",
+            "pubdate": "2023",
+            "abstract": "The bone matrix protein osteocalcin (OC), secreted by osteoblasts, displays endocrine effects. We tested the hypothesis that OC modulates parathyroid tumor cell function."
+        },
+        {
+            "pmid": "35247589",
+            "title": "The Importance of Periodical Screening for Primary Hyperparathyroidism in a Pituitary Tumor Cohort in Searching Patients With MEN1 and Its Genetic Profile.",
+            "pubdate": "2022 May",
+            "abstract": "Multiple endocrine neoplasia type 1 (MEN1) is a rare genetic syndrome characterized by parathyroid, anterior pituitary, and/or duodenopancreatic neuroendocrine tumors. Studies have indicated that investigating primary hyperparathyroidism (pHPT) with subsequent genetic screening may be an essential tool for the early diagnosis of MEN1 in patients with pituitary tumors (PTs). This study aimed to investigate the presence of pHPT in patients with PTs and, subsequently, to screen for genetic mutations and related tumors in patients with MEN1 syndrome."
+        },
+        {
+            "pmid": "38533276",
+            "title": "Primary Hyperparathyroidism in Young and Adolescents: Alike or Unlike Adult Hyperparathyroidism? - A Series from South India.",
+            "pubdate": "2024 Jan-Feb",
+            "abstract": "Primary hyperparathyroidism (PHPT) is a common endocrine condition but rare in the pediatric and adolescent populations. The presentations can be unique, accounting for significant morbidity in the case of untimely detection."
+        },
+        {
+            "pmid": "21454225",
+            "title": "Hyperparathyroid genes: sequences reveal answers and questions.",
+            "pubdate": "2011 Jul-Aug",
+            "abstract": "To review hyperparathyroid syndromes and genes."
+        },
+        {
+            "pmid": "11454510",
+            "title": "Familial isolated primary hyperparathyroidism--a multiple endocrine neoplasia type 1 variant?",
+            "pubdate": "2001 Aug",
+            "abstract": "Familial isolated primary hyperparathyroidism (FIHP) is defined as hereditary primary hyperparathyroidism without the association of other diseases or tumors. Linkage analyses suggest that different genotypes can lead to the same phenotype of primary hyperparathyroidism. Hereditary syndromes associated with primary hyperparathyroidism are multiple endocrine neoplasia type 1 and type 2 (MEN 1 and MEN 2). In MEN 1, multiple parathyroid adenomas occur in more than 90% of the patients. Therefore, it has been suggested that FIHP could represent a variant or partial expression of MEN 1."
+        },
+        {
+            "pmid": "15168774",
+            "title": "Primary hyperparathyroidism associatiated with aldosterone-producing adrenocortical adenoma and breast cancer: relation to MEN1 gene.",
+            "pubdate": "2004 Apr",
+            "abstract": "A rare case of primary hyperparathyroidism associated with primary aldosteronism and breast cancer is reported. A 44-year-old woman was admitted to our hospital to undergo surgical removal of breast cancer. She had hypertension with low serum potassium, and slightly but significantly elevated serum calcium levels. Further studies demonstrated an enlarged left superior parathyroid gland and a left aldosterone-producing adrenocortical adenoma. Blood pressure was controlled with spironolactone and nifedipine, and left mastectomy was done for breast cancer. The pathological diagnosis was scirrhous breast carcinoma. Although the postoperative course was uneventful, her serum calcium gradually and progressively rose to higher levels. Left superior parathyroidectomy and left adrenalectomy were then performed simultaneously. The pathological diagnoses of the resected parathyroid gland and adrenal gland were parathyroid chief cell adenoma and adrenocortical adenoma with hyperplasia of zona glomerulosa, respectively. To clarify if the occurence of these tumors may be related to MEN1 gene mutations, we analyzed MEN1 gene in this patient, and found a loss of heterozygosity of the MEN1 locus in the parathyroid adenoma and breast cancer. Thus, we conclude that an alteration of the MEN1 gene and/or another tumor suppressor gene located at the MEN1 locus on chromosome 11q13 may be responsible for the development of parathyroid adenoma and breast cancer in our patient suggesting that the clinical spectrum of MEN1 might include breast cancer. In addition, serum calcium should be interpreted with caution in primary aldosteronism, because hypercalcemia may be masked in the presence of aldosterone excess."
+        },
+        {
+            "pmid": "28986304",
+            "title": "Molecular profiles of oxyphilic and chief cell parathyroid adenoma.",
+            "pubdate": "2018 Jul 15",
+            "abstract": "Parathyroid adenomas may be composed of chief cells (conventional or water-clear), oxyphilic cells or a mixture of both cells. The molecular background is rarely studied."
+        },
+        {
+            "pmid": "22577108",
+            "title": "MEN1-related hyperparathyroidism: response to cinacalcet and its relationship with the calcium-sensing receptor gene variant Arg990Gly.",
+            "pubdate": "2012 Aug",
+            "abstract": "Primary hyperparathyroidism (PHPT) is a challenging problem in type 1 multiple endocrine neoplasia (MEN1) due to the high postsurgery recurrence rate. The aim was to evaluate the efficacy of cinacalcet in MEN1 patients in comparison with patients with sporadic PHPT (sPHPT) and the effect of Arg990Gly calcium-sensing receptor (CASR) polymorphism on the response to treatment."
+        },
+        {
+            "pmid": "35407574",
+            "title": "Management and Long-Term Follow-Up of Hyperparathyroidism in Multiple Endocrine Neoplasia Type 1: Single Center Experience.",
+            "pubdate": "2022 Apr 1",
+            "abstract": "Primary hyperparathyroidism (PHPT) in the most common and earliest manifestation of multiple endocrine neoplasia type-1 (MEN1). Epidemiological data have been reported in MEN1 patients but data on long-term follow-up focusing on PHPT are scarce."
+        },
+        {
+            "pmid": "37915399",
+            "title": "Differentiating pathologic parathyroid glands from thyroid nodules on neck ultrasound: the PARATH-US cross-sectional study.",
+            "pubdate": "2023 Dec",
+            "abstract": "Neck ultrasound (US) is a widely used and accessible operator-dependent technique that helps characterize thyroid nodules and pathologic parathyroid glands (PPGs). However, thyroid nodules may sometimes be confused with PPGs. PARATH-US study aims at identifying US characteristics to differentiate PPGs from thyroid nodules, as there is no study, at present, which directly compares the US features of these two common neoplasms."
+        },
+        {
+            "pmid": "31414909",
+            "title": "PRIMARY HYPERPARATHYROIDISM DURING PREGNANCY: A CASE SERIES OF 8 PATIENTS.",
+            "pubdate": "2019 Nov",
+            "abstract": "Objective: Due to a lack of typical clinical manifestations and physiologic changes in calcium metabolism during pregnancy, primary hyperparathyroidism (PHPT) during pregnancy is commonly underdiagnosed, and treatment during this unique period presents a clinical challenge. Hence, the aim of the present study was to summarize the cases of 8 pregnant patients with PHPT who were treated at our center to provide better clinical insight into this condition. Methods: Our study comprised a retrospective analysis of 8 pregnant PHPT patients and a control group of 22 age-matched, nonpregnant PHPT patients during the same period. Clinical manifestations, biochemical indices, pathologic types, therapeutic strategies, and pregnancy outcomes were compiled, and 25 patients were screened for germline mutations in the MEN1, CDC73, and CaSR genes. Results: The most-common symptoms in the pregnancy group involved the gastrointestinal tract (GIT) in 7/8 cases (87.5%), followed by urinary system involvement (50%) and joint pain (50%). In contrast, GIT symptoms in the control group were significantly less common (31.82%; P = .012). There was a trend of more-severe elevation of serum parathyroid hormone levels in the control group compared to that in the pregnancy group (P = .053). No differences were found in blood-ionized calcium, phosphate, or alkaline phosphatase levels between the two groups. In the pregnancy group, the serum albumin-corrected calcium level was reduced from 3.42 \u00b1 0.66 mmol/L to 2.89 \u00b1 0.46 mmol/L (P = .025) after hydration and medical treatment. Six patients, three of whom were in the second trimester of pregnancy, underwent parathyroidectomy, and 3 patients were after childbirth or had induced labor. Postoperative serum calcium levels were reduced to within the normal range. Fetal/neonatal complications were observed in 4 of 5 patients who had not received surgical treatment during pregnancy. In addition, 2 of 5 pregnant PHPT patients were found to carry MEN1 mutations, whereas no mutations were detected in any of the 20 nonpregnant patients. Conclusion: In this case series of PHPT during pregnancy, the most-common complaint of GIT symptoms may be easily confused with pregnancy reactions, which might contribute to the under- or misdiagnosis of this clinical entity. Patients who did not receive surgical treatment during pregnancy had high incidences of fetal/neonatal complications and worse pregnancy outcomes. Abbreviations: CaSR = calcium-sensing receptor; CDC73 = cell division cycle 73; GIT = gastrointestinal tract; MEN = multiple endocrine neoplasia; PHPT = primary hyperparathyroidism; PTH = parathyroid hormone; SCa = serum calcium."
+        },
+        {
+            "pmid": "33564173",
+            "title": "Clinical aspects of multiple endocrine neoplasia type 1.",
+            "pubdate": "2021 Apr",
+            "abstract": "Multiple endocrine neoplasia type 1 (MEN1) is a rare syndrome characterized by the co-occurrence of primary hyperparathyroidism, duodenopancreatic neuroendocrine tumours (NETs) and/or pituitary adenomas. MEN1 can predispose patients to other endocrine and non-endocrine tumours, such as cutaneous tumours, central nervous system tumours and breast cancer. Endocrine tumours in patients with MEN1 differ from sporadic tumours in that they have a younger age at onset, present as multiple tumours in the same organ and have a different clinical course. Therefore, patients with overt MEN1 and those who carry a MEN1 mutation should be offered tailored biochemical and imaging screening to detect tumours and evaluate their progression over time. Fortunately, over the past 10 years, knowledge about the clinical phenotype of these tumours has markedly progressed, thanks to the implementation of national registries, particularly in France and the Netherlands. This Review provides an update on the clinical management of MEN1-related tumours. Epidemiology, the clinical picture, diagnostic work-up and the main lines of treatment for MEN1-related tumours are summarized. Controversial therapeutic aspects and issues that still need to be addressed are also discussed. Moreover, special attention is given to MEN1 manifestations in children and adolescents."
+        },
+        {
+            "pmid": "33312161",
+            "title": "Phenotypes Associated With MEN1 Syndrome: A Focus on Genotype-Phenotype Correlations.",
+            "pubdate": "2020",
+            "abstract": "Multiple endocrine neoplasia type 1 (MEN1) is a rare autosomal dominant inherited tumor syndrome, associated with parathyroid, pituitary, and gastro-entero-pancreatic (GEP) neuroendocrine tumors (NETs). MEN1 is usually consequent to different germline and somatic mutations of the MEN1 tumor suppressor gene, although phenocopies have also been reported. This review analyzed main biomedical databases searching for reports on MEN1 gene mutations and focused on aggressive and aberrant clinical manifestations to investigate the potential genotype-phenotype correlation. Despite efforts made by several groups, this link remains elusive to date and evidence that aggressive or aberrant clinical phenotypes may be related to specific mutations has been provided by case reports and small groups of MEN1 patients or families. In such context, a higher risk of aggressive tumor phenotypes has been described in relation to frameshift and non-sense mutations, and predominantly associated with aggressive GEP NETs, particularly pancreatic NETs. In our experience a novel heterozygous missense mutation at c.836C>A in exon 6 was noticed in a MEN1 patient operated for macro-prolactinoma, who progressively developed recurrent parathyroid adenomas, expanding gastrinomas and, long after the first MEN1 manifestation, a neuroendocrine uterine carcinoma. In conclusion, proof of genotype-phenotype correlation is limited but current evidence hints at the need for long-term interdisciplinary surveillance in patients with aggressive phenotypes and genetically confirmed MEN1."
+        },
+        {
+            "pmid": "28743793",
+            "title": "Animal models of MEN1.",
+            "pubdate": "2017 Oct",
+            "abstract": "Animal models of cancer have been instrumental in advancing our understanding of the biology of tumor initiation and progression, in studying gene function and in performing preclinical studies aimed at testing novel therapies. Several animal models of the MEN1 syndrome have been generated in different organisms by introducing loss-of-function mutations in the orthologues of the human MEN1 gene. In this review, we will discuss MEN1 and MEN1-like models in Drosophila, mice and rats. These model systems with their specific advantages and limitations have contributed to elucidate the function of Menin in tumorigenesis, which turned out to be remarkably conserved from flies to mammals, as well as the biology of the disease. Mouse models of MEN1 closely resemble the human disease in terms of tumor spectrum and associated hormonal changes, although individual tumor frequencies are variable. Rats affected by the MENX (MEN1-like) syndrome share some features with MEN1 patients albeit they bear a germline mutation in Cdkn1b (p27) and not in Men1 Both Men1-knockout mice and MENX rats have been exploited for therapy-response studies testing novel drugs for efficacy against neuroendocrine tumors (NETs) and have provided promising leads for novel therapies. In addition to presenting well-established models of MEN1, we also discuss potential models which, if implemented, might broaden even further our knowledge of neuroendocrine tumorigenesis. In the future, patient-derived xenografts in zebrafish or mice might allow us to expand the tool-box currently available for preclinical studies of MEN1-associated tumors."
+        },
+        {
+            "pmid": "29449689",
+            "title": "Current and emerging therapies for PNETs in patients with or without MEN1.",
+            "pubdate": "2018 Apr",
+            "abstract": "Pancreatic neuroendocrine tumours (PNETs) might occur as a non-familial isolated endocrinopathy or as part of a complex hereditary syndrome, such as multiple endocrine neoplasia type 1 (MEN1). MEN1 is an autosomal dominant disorder characterized by the combined occurrence of PNETs with tumours of the parathyroids and anterior pituitary. Treatments for primary PNETs include surgery. Treatments for non-resectable PNETs and metastases include biotherapy (for example, somatostatin analogues, inhibitors of receptors and monoclonal antibodies), chemotherapy and radiological therapy. All these treatments are effective for PNETs in patients without MEN1; however, there is a scarcity of clinical trials reporting the efficacy of the same treatments of PNETs in patients with MEN1. Treatment of PNETs in patients with MEN1 is challenging owing to the concomitant development of other tumours, which might have metastasized. In recent years, preclinical studies have identified potential new therapeutic targets for treating MEN1-associated neuroendocrine tumours (including PNETs), and these include epigenetic modification, the \u03b2-catenin-wingless (WNT) pathway, Hedgehog signalling, somatostatin receptors and MEN1 gene replacement therapy. This Review discusses these advances."
+        },
+        {
+            "pmid": "31296813",
+            "title": "[Multiple Endocrine Neoplasia].",
+            "pubdate": "2019 Jul",
+            "abstract": "Multiple endocrine neoplasia(MEN)is an autosomal dominantly inherited tumor syndrome which develop tumors in multiple endocrine organs and its subtype, MEN1 and MEN2, are well known. The causative gene for MEN1 is the MEN1 gene located on chromosome 11q13. Primary hyperparathyroidism, pancreatic gastroduodenal neuroendocrine tumor, pituitary tumor, adrenal cortical hyperplasia, or thymic neuroendocrine tumor are the typical features of MEN1 patients. Pathogenic variant of the MEN1 gene is distributed in exons 2-10. The causative gene for MEN2 is the RET gene located on chromosome 10q11.2. MEN2 is characterized by medullary thyroid carcinoma, pheochromocytoma and primary hyperparathyroidism. MEN2 is divided into two clinical phenotypes, 2A and 2B. Pathogenic variant of the RET gene concentrated on exons 10, 11, 13-16 and there are strong association of the location of the pathogenic variant with disease phenotype. Recently, it is reported that the pathogenic variant of the CDKN1B gene located on chromosome 12p13 is the cause of MEN4. In this syndrome, MEN1- associated tumors of hyperparathyroidism, pituitary adenomas and neuroendocrine tumors of the pancreas or digestive tract with other endocrine tumors are found. The onset age is relatively high and it shows greater diversity of the tumors compared to MEN1."
+        },
+        {
+            "pmid": "23645327",
+            "title": "Causes of death and prognostic factors in multiple endocrine neoplasia type 1: a prospective study: comparison of 106 MEN1/Zollinger-Ellison syndrome patients with 1613 literature MEN1 patients with or without pancreatic endocrine tumors.",
+            "pubdate": "2013 May",
+            "abstract": "Multiple endocrine neoplasia type 1 (MEN1) is classically characterized by the development of functional or nonfunctional hyperplasia or tumors in endocrine tissues (parathyroid, pancreas, pituitary, adrenal). Because effective treatments have been developed for the hormone excess state, which was a major cause of death in these patients in the past, coupled with the recognition that nonendocrine tumors increasingly develop late in the disease course, the natural history of the disease has changed. An understanding of the current causes of death is important to tailor treatment for these patients and to help identify prognostic factors; however, it is generally lacking.To add to our understanding, we conducted a detailed analysis of the causes of death and prognostic factors from a prospective long-term National Institutes of Health (NIH) study of 106 MEN1 patients with pancreatic endocrine tumors with Zollinger-Ellison syndrome (MEN1/ZES patients) and compared our results to those from the pooled literature data of 227 patients with MEN1 with pancreatic endocrine tumors (MEN1/PET patients) reported in case reports or small series, and to 1386 patients reported in large MEN1 literature series. In the NIH series over a mean follow-up of 24.5 years, 24 (23%) patients died (14 MEN1-related and 10 non-MEN1-related deaths). Comparing the causes of death with the results from the 227 patients in the pooled literature series, we found that no patients died of acute complications due to acid hypersecretion, and 8%-14% died of other hormone excess causes, which is similar to the results in 10 large MEN1 literature series published since 1995. In the 2 series (the NIH and pooled literature series), two-thirds of patients died from an MEN1-related cause and one-third from a non-MEN1-related cause, which agrees with the mean values reported in 10 large MEN1 series in the literature, although in the literature the causes of death varied widely. In the NIH and pooled literature series, the main causes of MEN1-related deaths were due to the malignant nature of the PETs, followed by the malignant nature of thymic carcinoid tumors. These results differ from the results of a number of the literature series, especially those reported before the 1990s. The causes of non-MEN1-related death for the 2 series, in decreasing frequency, were cardiovascular disease, other nonendocrine tumors > lung diseases, cerebrovascular diseases. The most frequent non-MEN1-related tumor deaths were colorectal, renal > lung > breast, oropharyngeal. Although both overall and disease-related survival are better than in the past (30-yr survival of NIH series: 82% overall, 88% disease-related), the mean age at death was 55 years, which is younger than expected for the general population.Detailed analysis of causes of death correlated with clinical, laboratory, and tumor characteristics of patients in the 2 series allowed identification of a number of prognostic factors. Poor prognostic factors included higher fasting gastrin levels, presence of other functional hormonal syndromes, need for >3 parathyroidectomies, presence of liver metastases or distant metastases, aggressive PET growth, large PETs, or the development of new lesions.The results of this study have helped define the causes of death of MEN1 patients at present, and have enabled us to identify a number of prognostic factors that should be helpful in tailoring treatment for these patients for both short- and long-term management, as well as in directing research efforts to better define the natural history of the disease and the most important factors determining long-term survival at present."
+        },
+        {
+            "pmid": "30254610",
+            "title": "The Importance of an Early and Accurate MEN1 Diagnosis.",
+            "pubdate": "2018",
+            "abstract": "Multiple Endocrine Neoplasia type 1 (MEN1) is a rare autosomal dominant inherited condition, causing significant morbidity, and a reduction of life expectancy. A timely and accurate diagnosis of MEN1 is paramount to improve disease outcomes. This enables early identification of tumor manifestations allowing timely treatment for reducing morbidity and improving survival. Current management of MEN1 poses two challenges regarding the MEN1 diagnosis: diagnostic delay and the issue of phenocopies. A delay in diagnosis can be caused by a delay in identifying the index case, and by a delay in identifying affected family members of an index case. At present, lag time between diagnosis of MEN1 in index cases and genetic testing of family members was estimated to be 3.5 years. A subsequent delay in diagnosing affected family members was demonstrated to cause potential harm. Non-index cases have been found to develop clinically relevant tumor manifestations during the lag times. Centralized care, monitoring of patients outcomes on a national level and thereby improving awareness of physicians treating MEN1 patients, will contribute to improved care. The second challenge relates to \"phenocopies.\" Phenocopies refers to the 5-25% of clinically diagnosed patients with MEN1in whom no mutation can be found. Up to now, the clinical diagnosis of MEN1 is defined as the simultaneous presence of at least two of the three characteristic tumors (pituitary, parathyroids, or pancreatic islets). These clinically diagnosed patients undergo intensive follow up. Recent insights, however, challenge the validity of this clinical criterion. The most common mutation-negative MEN1 phenotype is the combination of primary hyperparathyroidism and a pituitary adenoma. This phenotype might also be caused by mutations in the CDKN1B gene, causing the recently described MEN4 syndrome. Moreover, primary hyperparathyroidism and pituitary adenoma are relatively common in the general population. Limiting follow-up in patients with a sporadic co-occurrence of pHPT and PIT could reduce exposure to radiation from imaging, healthcare costs and anxiety."
+        },
+        {
+            "pmid": "29383428",
+            "title": "From Initial Description by Wermer to Present-Day MEN1: What have We Learned?",
+            "pubdate": "2018 Apr",
+            "abstract": "Pancreas, parathyroid, and pituitary, are referred to as the \"3 Ps\" of MEN1. The time has come to move beyond those Ps and begin to discuss (1) prediction, (2) pausing progression, and (3) prevention of MEN1."
+        },
+        {
+            "pmid": "17985091",
+            "title": "Gastrinoma--morphological aspects.",
+            "pubdate": "2007",
+            "abstract": "Gastrinomas are defined as gastrin producing tumors that are associated with an elevated fasting gastrin serum level, a positive gastrin secretin stimulation test and certain clinical symptoms, e.g. recurrent peptic ulcer disease and occasionally diarrhea, the so-called Zollinger-Ellison syndrome. Most gastrinomas occur in the duodenum (approx. 70%) and not in the pancreas. The duodenal gastrinomas are small, and when they occur in association with the genetic syndrome of multiple endocrine neoplasia type 1 (MEN1), they are multicentric and originate from precursor lesions. The prognosis of duodenal gastrinomas is better than that of pancreatic gastrinomas, since despite early lymph node metastasis they progress slowly to liver metastasis."
+        },
+        {
+            "pmid": "31681967",
+            "title": "Pituitary tumours in MEN1 syndrome - the new insight into the diagnosis and treatment.",
+            "pubdate": "2019",
+            "abstract": "Pituitary tumours are a common pathology affecting 15-20% of the population. Only about 1\u2030 of adenomas are clinically manifested; among them, about two/thirds are hormonally active, most often secreting prolactin or growth hormone. Pituitary tumours are mainly an isolated pathology, without any genetic background. However, the latest studies pay special attention to the possibility of developing an adenoma as a result of genetic mutation. Among pituitary adenomas, the leading group of genetically determined lesions is related to a mutation in AIP or MEN1, followed by PRKAR1A, GRP101, DICER, and SDHx. The genetic basis of these pituitary tumours is related to positive family history, young age of the patient, aggressive clinical process, and resistance to treatment. Pituitary tumours occur in over 40% of patients with MEN1 syndrome - often in women, they are more than 1 cm in diameter, and secrete prolactin. They are usually diagnosed in the fourth decade of life and show a worse response to pharmacotherapy than sporadic ones. Confirmation of the genetic background of the pituitary tumour implies measurable implications; it might help to direct the diagnosis in patients' family members, partially predict the development of the disease, and, above all, extend patients' life expectancy."
+        },
+        {
+            "pmid": "20175448",
+            "title": "MEN1 clinical background.",
+            "pubdate": "2009",
+            "abstract": "Multiple endocrine neoplasia Type 1 (MEN1) is a rare hereditary tumor syndrome predisposing to tumor development in several endocrine organs. Its major manifestations include hyperparathyroidism, tumors of endocrine pancreas and pituitary. Beside these three, several other endocrine (adrenocortical, foregut carcinoid) and nonendocrine (lipoma, angiofibroma, collagenoma, ependymoma, meningioma) tumors have been described to be associated with this syndrome. Both familial and sporadic forms of the disease are known. The diagnosis of MEN1 can be established if two of the three major manifestations are found in the same patient, whereas the diagnosis of familial MEN1 requires one MEN1 patient and a first degree relative with at least one MEN1 manifestation. MEN1 is transmitted as an autosomal dominant trait with high penetrance, approaching 95-100% by the age of 60. Both benign (parathyroid, anterior pituitary) and malignant (gastrinoma, glucagonoma) lesions may develop in MEN1 patients. Regular surveillance of MEN1 gene mutation carriers is necessary to reveal disease manifestations. Several diagnostic modalities can be used to screen for and to examine MEN1-related tumors. The therapy of MEN1-associated tumors requires specific approach in some cases, as multiple tumors and recurrence is frequently observed."
+        },
+        {
+            "pmid": "28899949",
+            "title": "The future: genetics advances in MEN1 therapeutic approaches and management strategies.",
+            "pubdate": "2017 Oct",
+            "abstract": "The identification of the multiple endocrine neoplasia type 1 (MEN1) gene in 1997 has shown that germline heterozygous mutations in the MEN1 gene located on chromosome 11q13 predisposes to the development of tumors in the MEN1 syndrome. Tumor development occurs upon loss of the remaining normal copy of the MEN1 gene in MEN1-target tissues. Therefore, MEN1 is a classic tumor suppressor gene in the context of MEN1. This tumor suppressor role of the protein encoded by the MEN1 gene, menin, holds true in mouse models with germline heterozygous Men1 loss, wherein MEN1-associated tumors develop in adult mice after spontaneous loss of the remaining non-targeted copy of the Men1 gene. The availability of genetic testing for mutations in the MEN1 gene has become an essential part of the diagnosis and management of MEN1. Genetic testing is also helping to exclude mutation-negative cases in MEN1 families from the burden of lifelong clinical screening. In the past 20 years, efforts of various groups world-wide have been directed at mutation analysis, molecular genetic studies, mouse models, gene expression studies, epigenetic regulation analysis, biochemical studies and anti-tumor effects of candidate therapies in mouse models. This review will focus on the findings and advances from these studies to identify MEN1 germline and somatic mutations, the genetics of MEN1-related states, several protein partners of menin, the three-dimensional structure of menin and menin-dependent target genes. The ongoing impact of all these studies on disease prediction, management and outcomes will continue in the years to come."
+        },
+        {
+            "pmid": "27306766",
+            "title": "Genetics of parathyroid tumours.",
+            "pubdate": "2016 Dec",
+            "abstract": "Primary hyperparathyroidism (PHPT), due to parathyroid tumours, may occur as part of a complex syndrome or as an isolated (nonsyndromic) disorder, and both forms can occur as familial (i.e. hereditary) or nonfamilial (i.e. sporadic) disease. Syndromic PHPT includes multiple endocrine neoplasia (MEN) types 1 to 4 (MEN1 to MEN4) and the hyperparathyroidism-jaw tumour (HPT-JT) syndrome. Syndromic and hereditary PHPT are often associated with multiple parathyroid tumours, in contrast to sporadic PHPT, in which single parathyroid adenomas are more common. In addition, parathyroid carcinomas may occur in ~15% of patients with the HPT-JT syndrome. MEN1 is caused by abnormalities of the MEN1 gene which encodes a tumour suppressor; MEN2 and MEN3 are due to mutations of the rearranged during transfection (RET) proto-oncogene, which encodes a tyrosine kinase receptor; MEN4 is due to mutations of a cyclin-dependent kinase inhibitor (CDNK1B); and HPT-JT is due to mutations of cell division cycle 73 (CDC73), which encodes parafibromin. Nonsyndromic PHPT, which may be hereditary and referred to as familial isolated hyperparathyroidism, may also be due to MEN1, CDC73 or calcium-sensing receptor (CASR) mutations. In addition, ~10% of patients presenting below the age of 45 years with nonsyndromic, sporadic PHPT may have MEN1, CDC73 or CASR mutations, and overall more than 10% of patients with PHPT will have a mutation in one of 11 genes. Genetic testing is available and of value in the clinical setting, as it helps in making the correct diagnosis and planning the management of these complex disorders associated with parathyroid tumours."
+        },
+        {
+            "pmid": "39519139",
+            "title": "Molecular Pathophysiology of Parathyroid Tumorigenesis-The Lesson from a Rare Disease: The \"MEN1 Model\".",
+            "pubdate": "2024 Oct 29",
+            "abstract": "Primary hyperparathyroidism represents the third most prevalent endocrine disease in the general population, consisting of an excessive secretion of parathyroid hormone from one or, more frequently, more of the parathyroid glands, leading to a dysregulation of calcium homeostasis. Schematically, its development occurs primarily by pathophysiological events with genetic mutation, at the germline and/or somatic level, that favor the neoplastic transformation of parathyroid cells and promote their aberrant proliferation, and mutations determining the shift in the PTH \"set-point\", thus interfering with the normal pathways of PTH secretion and leading to a \"resetting\" of Ca2+-dependent PTH secretion or to a secretion of PTH insensitive to changes in extracellular Ca2+ levels. Familial syndromic and non-syndromic forms of primary hyperparathyroidism are responsible for approximately 2-5% of primary hyperparathyroidism cases and most of them are inherited forms. The history of the genetic/molecular studies of parathyroid tumorigenesis associated with multiple endocrine neoplasia type 1 syndrome (MEN1) represents an interesting model to understand genetic-epigenetic-molecular aspects underlying the pathophysiology of primary hyperparathyroidism, both in relation to syndromic and non-syndromic forms. This minireview aims to take a quick and simplified look at the MEN1-associated parathyroid tumorigenesis, focusing on the molecular underlying mechanisms. Clinical, epidemiological, and observational studies, as well as specific guidelines, molecular genetics studies, and reviews, have been considered. Only studies submitted to PubMed in the English language were included, without time constraints."
+        },
+        {
+            "pmid": "38288531",
+            "title": "Beyond MEN1, When to Think About MEN4? Retrospective Study on 5600 Patients in the French Population and Literature Review.",
+            "pubdate": "2024 Jun 17",
+            "abstract": "Germline CDKN1B variants predispose patients to multiple endocrine neoplasia type 4 (MEN4), a rare MEN1-like syndrome, with <100 reported cases since its discovery in 2006. Although CDKN1B mutations are frequently suggested to explain cases of genetically negative MEN1, the prevalence and phenotype of MEN4 patients is poorly known, and genetic counseling is unclear."
+        },
+        {
+            "pmid": "31263451",
+            "title": "Multiple Endocrine Neoplasia Type 1 (MEN1): An Update and the Significance of Early Genetic and Clinical Diagnosis.",
+            "pubdate": "2019",
+            "abstract": "Multiple endocrine neoplasia type 1 (MEN1) is a rare hereditary tumor syndrome inherited in an autosomal dominant manner and characterized by a predisposition to a multitude of endocrine neoplasms primarily of parathyroid, enteropancreatic, and anterior pituitary origin, as well as nonendocrine neoplasms. Other endocrine tumors in MEN1 include foregut carcinoid tumors, adrenocortical tumors, and rarely pheochromocytoma. Nonendocrine manifestations include meningiomas and ependymomas, lipomas, angiofibromas, collagenomas, and leiomyomas. MEN1 is caused by inactivating mutations of the tumor suppressor gene MEN1 which encodes the protein menin. This syndrome can affect all age groups, with 17% of patients developing MEN1-associated tumors before 21 years of age. Despite advances in the diagnosis and treatment of MEN1-associated tumors, patients with MEN1 continue to have decreased life expectancy primarily due to malignant neuroendocrine tumors. The most recent clinical practice guidelines for MEN1, published in 2012, highlight the need for early genetic and clinical diagnosis of MEN1 and recommend an intensive surveillance approach for both patients with this syndrome and asymptomatic carriers starting at the age of 5 years with the goal of timely detection and management of MEN1-associated neoplasms and ultimately decreased disease-specific morbidity and mortality. Unfortunately, there is no clear genotype-phenotype correlation and individual mutation-dependent surveillance is not possible currently."
+        },
+        {
+            "pmid": "28733468",
+            "title": "Management impact: effects on quality of life and prognosis in MEN1.",
+            "pubdate": "2017 Oct",
+            "abstract": "Multiple endocrine neoplasia type 1 (MEN1) is an autosomal dominant endocrine tumor syndrome, caused by inactivating mutations of the MEN1 tumor suppressor gene at 11q13 locus, which predisposes to develop tumors in target neuroendocrine tissues. As the positional cloning and identification of the causative gene in 1997, genetic diagnosis, by the sequencing-based research of gene mutations, has become an important tool in the early and differential diagnosis of the disease. Application of the genetic test, in MEN1 index cases and in first-degree relatives of mutated patients, has been constantly increasing during the last two decades, also thanks to the establishment of multidisciplinary referral centers and specific genetic counseling, and thanks to the wide availability of high throughput instruments for gene sequencing and gene mutation identification. The MEN1 genetic test helps the specific diagnosis of probands, and allows the early identification of asymptomatic carriers, strongly contributing, together with progressions in tumor diagnostic techniques and in pharmacological and surgical therapeutic approaches, to the reduction of morbidity and mortality associated with the syndrome. International clinical guidelines for MEN1 have been drafted by panels of specialists in the field, with the main goal to improve the management of the disease and grant patients a better quality of life. Here, we review main recommendations and suggestions derived by the last published general guidelines in 2012, and by most recent published studies about MEN1 syndrome diagnosis, clinical management, therapeutic approaches and patients' quality of life."
+        },
+        {
+            "pmid": "32655935",
+            "title": "Inherited syndromes involving pancreatic neuroendocrine tumors.",
+            "pubdate": "2020 Jun",
+            "abstract": "Inherited syndromes are important to recognize in the setting of a pancreatic neuroendocrine tumor (PNET) as there are significant implications for the patient's medical management and opportunity for early detection of subsequent manifestations. Although most PNETs are sporadic, approximately 10% are due to an inherited syndrome, which include multiple endocrine neoplasia type 1 (MEN1), multiple endocrine neoplasia type 4 (MEN4), von Hippel-Lindau disease (VHL), neurofibromatosis type 1 (NF1), and tuberous sclerosis complex (TSC). The general hallmarks of a hereditary endocrine neoplasia predisposition syndrome include any one of the following: multiple primary tumors (in the same or different organs), rare tumors (prevalence of less than 1 in 1,000 people in the general population), earlier age of diagnosis (usually under the age of 40), characteristic pattern of disease in the individual or family (phenotype and inheritance pattern). These syndromes are monogenic (due to a single gene disorder), highly penetrant (with all carriers of the disease exhibiting at least part of the phenotype) and can display variable expressivity (where affected individuals may have different presentations and features of the disease). A thoughtful approach to management is required, even if the presenting symptom is resolved, as these syndromes often involve multi-organ disease with a lifelong risk for tumor development. Additionally, the natural history of tumors in the setting of a hereditary condition may be different than would be expected in a sporadic form of the disease. For example, in some circumstances the risk of metastatic disease is lower, and therefor longer observation is the preferred approach over early surgical intervention. The unique aspects to management, challenges in hereditary disease recognition and accurate diagnosis, and rarity of these syndromes are all reasons to support referral to high-volume centers with the experience and knowledge to treat patients with hereditary endocrine neoplasia syndromes."
+        }
+    ],
+    "pubmed_pmids": [
+        "36245271",
+        "33716975",
+        "26596315",
+        "29465925",
+        "38928056",
+        "35120263",
+        "40364143",
+        "35370956",
+        "30536424",
+        "40487566",
+        "26494389",
+        "24298844",
+        "38900416",
+        "36780067",
+        "27071708",
+        "19309299",
+        "37410092",
+        "22754549",
+        "16299679",
+        "37065733",
+        "35247589",
+        "38533276",
+        "21454225",
+        "11454510",
+        "15168774",
+        "28986304",
+        "22577108",
+        "35407574",
+        "37915399",
+        "31414909",
+        "33564173",
+        "33312161",
+        "28743793",
+        "29449689",
+        "31296813",
+        "23645327",
+        "30254610",
+        "29383428",
+        "17985091",
+        "31681967",
+        "20175448",
+        "28899949",
+        "27306766",
+        "39519139",
+        "38288531",
+        "31263451",
+        "28733468",
+        "32655935"
+    ],
+    "llm_raw_response": "# Analysis\n\n## Step-by-step evaluation:\n\n1. **Gene-Phenotype Relationship**: MEN1 mutations cause Multiple Endocrine Neoplasia Type 1, which includes primary hyperparathyroidism (PHPT) as a major manifestation. Primary hyperparathyroidism is characterized by dysregulation of serum calcium levels.\n\n2. **Evidence Type**: The literature consistently demonstrates that MEN1 gene mutations lead to parathyroid tumors/hyperplasia, which directly cause elevated serum calcium (hypercalcemia). This is documented across multiple human clinical studies.\n\n3. **Mechanism**: MEN1 encodes menin, a tumor suppressor. Loss of MEN1 function leads to parathyroid cell proliferation and dysregulation of the calcium-sensing receptor (CaSR), resulting in abnormal PTH secretion and elevated serum calcium.\n\n4. **Human Evidence**: Multiple papers (36245271, 33716975, 29465925, 40364143, 35370956, 30536424, 40487566, 26494389, 36780067, 27071708, 19309299, 37410092) document MEN1-related primary hyperparathyroidism with measured serum calcium levels in human patients. The relationship is causal, not merely associative.\n\n5. **Category Assessment**: This meets the \"Established\" criterion because:\n   - Multiple human clinical studies demonstrate that MEN1 mutations CAUSE primary hyperparathyroidism\n   - Primary hyperparathyroidism directly causes elevated serum calcium\n   - The mechanism is well-characterized (tumor suppressor loss \u2192 parathyroid proliferation \u2192 PTH dysregulation \u2192 calcium dysregulation)\n   - The evidence is replicated across numerous studies and clinical centers\n\n<response>\n  <verdict>Established</verdict>\n  <justification>MEN1 gene mutations cause primary hyperparathyroidism, which is characterized by dysregulation of serum calcium levels. Multiple human clinical studies consistently demonstrate that MEN1-related primary hyperparathyroidism presents with elevated serum calcium (hypercalcemia), with documented biochemical measurements across diverse patient cohorts. The mechanism is well-established: loss of menin (MEN1 protein) function leads to parathyroid cell proliferation and dysregulation of calcium homeostasis through PTH oversecretion. This causal relationship between MEN1 mutations and abnormal serum calcium is replicated across numerous clinical centers and represents a defining feature of MEN1 syndrome.</justification>\n  <pmids>\n    <pmid>36245271</pmid>\n    <pmid>33716975</pmid>\n    <pmid>29465925</pmid>\n    <pmid>40364143</pmid>\n    <pmid>35370956</pmid>\n    <pmid>30536424</pmid>\n    <pmid>40487566</pmid>\n    <pmid>19309299</pmid>\n    <pmid>37410092</pmid>\n    <pmid>27071708</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Established",
+        "justification": "MEN1 gene mutations cause primary hyperparathyroidism, which is characterized by dysregulation of serum calcium levels. Multiple human clinical studies consistently demonstrate that MEN1-related primary hyperparathyroidism presents with elevated serum calcium (hypercalcemia), with documented biochemical measurements across diverse patient cohorts. The mechanism is well-established: loss of menin (MEN1 protein) function leads to parathyroid cell proliferation and dysregulation of calcium homeostasis through PTH oversecretion. This causal relationship between MEN1 mutations and abnormal serum calcium is replicated across numerous clinical centers and represents a defining feature of MEN1 syndrome.",
+        "pmids": [
+            "36245271",
+            "33716975",
+            "29465925",
+            "40364143",
+            "35370956",
+            "30536424",
+            "40487566",
+            "19309299",
+            "37410092",
+            "27071708"
+        ]
+    },
+    "api_response": {
+        "gene_name": "MEN1",
+        "gene_aliases": [],
+        "phenotype": "Calcium [Mass/volume] in Serum or Plasma",
+        "synonyms": [
+            "Serum calcium",
+            "Plasma calcium",
+            "Total serum calcium",
+            "Serum calcium concentration",
+            "Blood calcium level",
+            "Calcium level in blood",
+            "Ca concentration in serum",
+            "Serum Ca",
+            "Total calcium",
+            "Calcium level",
+            "Ca in serum",
+            "Ca serum"
+        ],
+        "verdict": "Established",
+        "justification": "MEN1 gene mutations cause primary hyperparathyroidism, which is characterized by dysregulation of serum calcium levels. Multiple human clinical studies consistently demonstrate that MEN1-related primary hyperparathyroidism presents with elevated serum calcium (hypercalcemia), with documented biochemical measurements across diverse patient cohorts. The mechanism is well-established: loss of menin (MEN1 protein) function leads to parathyroid cell proliferation and dysregulation of calcium homeostasis through PTH oversecretion. This causal relationship between MEN1 mutations and abnormal serum calcium is replicated across numerous clinical centers and represents a defining feature of MEN1 syndrome.",
+        "articles_found": 48,
+        "cited_articles": [
+            {
+                "pmid": "36245271",
+                "title": "Epidemiology, Pathophysiology, and Genetics of Primary Hyperparathyroidism.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/36245271/"
+            },
+            {
+                "pmid": "33716975",
+                "title": "Familial Hyperparathyroidism.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/33716975/"
+            },
+            {
+                "pmid": "29465925",
+                "title": "Multiple Endocrine Neoplasia Type 1.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29465925/"
+            },
+            {
+                "pmid": "40364143",
+                "title": "An Updated Perspective of the Clinical Features and Parathyroidectomy Impact in Primary Hyperparathyroidism Amid Multiple Endocrine Neoplasia Type 1 (MEN1): Focus on Bone Health.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40364143/"
+            },
+            {
+                "pmid": "35370956",
+                "title": "A MEN1 Patient Presenting With Multiple Parathyroid Adenomas and Transient Hypercortisolism: A Case Report and Literature Review.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35370956/"
+            },
+            {
+                "pmid": "30536424",
+                "title": "Evolution of Our Understanding of the Hyperparathyroid Syndromes: A Historical Perspective.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/30536424/"
+            },
+            {
+                "pmid": "40487566",
+                "title": "Pancreatic Neuroendocrine Tumor Leading to a Diagnosis of Multiple Endocrine Neoplasia Type 1.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/40487566/"
+            },
+            {
+                "pmid": "19309299",
+                "title": "Sporadic and MEN1-related primary hyperparathyroidism: differences in clinical expression and severity.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19309299/"
+            },
+            {
+                "pmid": "37410092",
+                "title": "Clinical and molecular characterization of parathyroid carcinoma in multiple endocrine neoplasia type 1.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/37410092/"
+            },
+            {
+                "pmid": "27071708",
+                "title": "Molecular genetics and epigenetics of nonfamilial (sporadic) parathyroid tumours.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27071708/"
+            }
+        ],
+        "open_targets_articles": [],
+        "run_price_total": 0.027988000000000002,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000992,
+                "output_cost": 0.0020350000000000004,
+                "total_cost": 0.003027
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.018124,
+                "output_cost": 0.0036499999999999996,
+                "total_cost": 0.021774
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.003137,
+                "output_cost": 5e-05,
+                "total_cost": 0.003187
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000133895",
+            "traits_count": 295,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_MEN1_Calcium_Mass_volume_in_Serum_or_Plasma.txt",
+            "traits": [
+                {
+                    "disease_id": "MONDO_0007540",
+                    "name": "multiple endocrine neoplasia type 1",
+                    "score": 0.8653232886897452,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008506",
+                    "name": "hyperparathyroidism",
+                    "score": 0.7305725341564231,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017169",
+                    "name": "multiple endocrine neoplasia",
+                    "score": 0.6779246468938867,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001087",
+                    "name": "parathyroid adenoma",
+                    "score": 0.67491813647294,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003769",
+                    "name": "endocrine neoplasm",
+                    "score": 0.6539612488008519,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001761",
+                    "name": "Angiofibroma",
+                    "score": 0.6402077528968059,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000037",
+                    "name": "lung carcinoid tumor",
+                    "score": 0.6182184645644084,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015356",
+                    "name": "hereditary neoplastic syndrome",
+                    "score": 0.5735383282210382,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_140162",
+                    "name": "Inherited cancer-predisposing syndrome",
+                    "score": 0.5694130959869373,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008519",
+                    "name": "primary hyperparathyroidism",
+                    "score": 0.5564645759925716,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015027",
+                    "name": "familial isolated hyperparathyroidism",
+                    "score": 0.5062126152447581,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.5034088265088621,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017611",
+                    "name": "pituitary tumor",
+                    "score": 0.4794205408038195,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005754",
+                    "name": "parathyroid disease",
+                    "score": 0.4688526640685637,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000045",
+                    "name": "pancreatic neuroendocrine tumor",
+                    "score": 0.4656192527733136,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021069",
+                    "name": "malignant endocrine neoplasm",
+                    "score": 0.4619748183558772,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000796",
+                    "name": "adrenal cortex carcinoma",
+                    "score": 0.45099645664288346,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001485",
+                    "name": "acromegaly",
+                    "score": 0.4501990874669093,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004125",
+                    "name": "growth hormone-secreting pituitary adenoma",
+                    "score": 0.44877537650688387,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017824",
+                    "name": "familial isolated pituitary adenoma",
+                    "score": 0.4385597970835077,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002120",
+                    "name": "neuroendocrine carcinoma",
+                    "score": 0.42725806352924317,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011719",
+                    "name": "gastrointestinal stromal tumor",
+                    "score": 0.4153008642448166,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003104",
+                    "name": "adrenocortical adenoma",
+                    "score": 0.40398368931352496,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015277",
+                    "name": "medullary thyroid gland carcinoma",
+                    "score": 0.3943137301808966,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000359",
+                    "name": "Malignant Pancreatic Neoplasm",
+                    "score": 0.39388075052888605,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003523",
+                    "name": "gastrin-producing neuroendocrine tumor",
+                    "score": 0.389808044589112,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000456",
+                    "name": "Parathyroid Gland Carcinoma",
+                    "score": 0.38589460727567576,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000457",
+                    "name": "Parathyroid Hyperplasia",
+                    "score": 0.3750644879761257,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004411",
+                    "name": "duodenal gastrin-producing neuroendocrine tumor",
+                    "score": 0.37224836659316246,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024638",
+                    "name": "pancreatic gastrinoma",
+                    "score": 0.3718138847677819,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000445",
+                    "name": "Pancreatic Vipoma",
+                    "score": 0.37152014892179647,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000441",
+                    "name": "Pancreatic Glucagonoma",
+                    "score": 0.37022661943040003,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016748",
+                    "name": "hemangioblastoma",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002561",
+                    "name": "lysosomal storage disease",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004334",
+                    "name": "non-functional pancreatic neuroendocrine tumor",
+                    "score": 0.3695798546847018,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000549",
+                    "name": "insulinoma",
+                    "score": 0.3599732732123669,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_145",
+                    "name": "Hereditary breast and ovarian cancer syndrome",
+                    "score": 0.3558744560743071,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003582",
+                    "name": "hereditary breast ovarian cancer syndrome",
+                    "score": 0.3548759802982187,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000028",
+                    "name": "ependymoma",
+                    "score": 0.3515996538615215,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001379",
+                    "name": "endocrine system disease",
+                    "score": 0.3480591406477408,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000400",
+                    "name": "diabetes mellitus",
+                    "score": 0.34507563292413534,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000499",
+                    "name": "follicular thyroid adenoma",
+                    "score": 0.34113760503459156,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000819",
+                    "name": "Diabetes mellitus",
+                    "score": 0.3407064285374594,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0004363",
+                    "name": "Abnormal circulating calcium concentration",
+                    "score": 0.3400134663099256,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0000537",
+                    "name": "hypertension",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0004724",
+                    "name": "Calcium nephrolithiasis",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005044",
+                    "name": "hypertensive disorder",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0002028",
+                    "name": "Chronic diarrhea",
+                    "score": 0.3400134663099256,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000222",
+                    "name": "acute myeloid leukemia",
+                    "score": 0.3337243338147064,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004274",
+                    "name": "gout",
+                    "score": 0.3326009552689768,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000182",
+                    "name": "hepatocellular carcinoma",
+                    "score": 0.3318617074424959,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001358",
+                    "name": "post-traumatic stress disorder",
+                    "score": 0.3189040476637502,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000756",
+                    "name": "melanoma",
+                    "score": 0.3018667356460479,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000571",
+                    "name": "lung adenocarcinoma",
+                    "score": 0.30148328092211973,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0024677",
+                    "name": "pancreatic insulinoma",
+                    "score": 0.30026397563318263,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000501",
+                    "name": "follicular thyroid carcinoma",
+                    "score": 0.2987772126376022,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000641",
+                    "name": "papillary thyroid carcinoma",
+                    "score": 0.29582939990925144,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006544",
+                    "name": "bladder transitional cell carcinoma",
+                    "score": 0.2956638837477614,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003060",
+                    "name": "non-small cell lung carcinoma",
+                    "score": 0.2945851611401148,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004243",
+                    "name": "carcinoid tumor",
+                    "score": 0.2928763423562354,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005543",
+                    "name": "glioma",
+                    "score": 0.29245108810527315,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001071",
+                    "name": "lung carcinoma",
+                    "score": 0.2916266515897925,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004340",
+                    "name": "body mass index",
+                    "score": 0.2909683437885276,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000759",
+                    "name": "lipoma",
+                    "score": 0.28889540748269943,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000595",
+                    "name": "Thyroid Gland Undifferentiated (Anaplastic) Carcinoma",
+                    "score": 0.2851388654527656,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001968",
+                    "name": "soft tissue sarcoma",
+                    "score": 0.2817584417152495,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000702",
+                    "name": "small cell lung carcinoma",
+                    "score": 0.2814580135572856,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001642",
+                    "name": "lymphoid neoplasm",
+                    "score": 0.2814350593424004,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001663",
+                    "name": "prostate carcinoma",
+                    "score": 0.28129646689689364,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000066",
+                    "name": "ACTH-Producing Pituitary Gland Adenoma",
+                    "score": 0.28070957607802205,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000503",
+                    "name": "gastric adenocarcinoma",
+                    "score": 0.2800799332085565,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005184",
+                    "name": "pancreatic ductal adenocarcinoma",
+                    "score": 0.2799285081292065,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000592",
+                    "name": "Thyroid Gland Oncocytic Follicular Carcinoma",
+                    "score": 0.27940237014163455,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002892",
+                    "name": "thyroid carcinoma",
+                    "score": 0.2793748056441393,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000708",
+                    "name": "squamous cell lung carcinoma",
+                    "score": 0.27926377769612776,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004986",
+                    "name": "urinary bladder carcinoma",
+                    "score": 0.27903279028694983,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005922",
+                    "name": "esophageal squamous cell carcinoma",
+                    "score": 0.27903279028694983,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000305",
+                    "name": "breast carcinoma",
+                    "score": 0.2788961484017872,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000478",
+                    "name": "esophageal adenocarcinoma",
+                    "score": 0.27857081546859397,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006318",
+                    "name": "breast ductal adenocarcinoma",
+                    "score": 0.27820123561390925,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001949",
+                    "name": "colon adenocarcinoma",
+                    "score": 0.27810884065023805,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000181",
+                    "name": "head and neck squamous cell carcinoma",
+                    "score": 0.27810884065023805,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008528",
+                    "name": "urothelial carcinoma",
+                    "score": 0.27810884065023805,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000389",
+                    "name": "cutaneous melanoma",
+                    "score": 0.2780626431684025,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000275",
+                    "name": "Gastric Neuroendocrine Tumor G1",
+                    "score": 0.2778316557592245,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000365",
+                    "name": "colorectal adenocarcinoma",
+                    "score": 0.2778135557140494,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000094",
+                    "name": "B-cell acute lymphoblastic leukemia",
+                    "score": 0.2777392607955534,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003865",
+                    "name": "kidney neoplasm",
+                    "score": 0.27755447086821106,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000233",
+                    "name": "Endometrial Endometrioid Adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008509",
+                    "name": "lobular breast carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000294",
+                    "name": "HER2 Positive Breast Carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016700",
+                    "name": "anaplastic ependymoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018531",
+                    "name": "carcinoma of liver and intrahepatic biliary tract",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003219",
+                    "name": "gastroesophageal junction adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002499",
+                    "name": "anaplastic astrocytoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005631",
+                    "name": "rectal adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002529",
+                    "name": "skin squamous cell carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001471",
+                    "name": "Merkel cell skin cancer",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005540",
+                    "name": "bile duct carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008550",
+                    "name": "Hepatobiliary Neoplasm",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003960",
+                    "name": "pulmonary large cell neuroendocrine carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000489",
+                    "name": "Poorly Differentiated Thyroid Gland Carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000349",
+                    "name": "clear cell renal carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0000540",
+                    "name": "small intestinal neuroendocrine tumor G1",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002501",
+                    "name": "anaplastic oligodendroglioma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0020638",
+                    "name": "superficial spreading melanoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004379",
+                    "name": "female breast carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000439",
+                    "name": "Pancreatic Acinar Cell Carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000143",
+                    "name": "Breast Carcinoma by Gene Expression Profile",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000020",
+                    "name": "cecum adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000383",
+                    "name": "Mixed Somatotroph-Lactotroph Pituitary Gland Adenoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006545",
+                    "name": "brain glioblastoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000504",
+                    "name": "Rectal Tubular Adenoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000479",
+                    "name": "Placental Choriocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000058",
+                    "name": "nasopharyngeal squamous cell carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000402",
+                    "name": "diffuse gastric adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006352",
+                    "name": "laryngeal squamous cell carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000178",
+                    "name": "gastric carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003193",
+                    "name": "bile duct adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000040",
+                    "name": "metaplastic breast carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005341",
+                    "name": "skin basal cell carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016683",
+                    "name": "gliomatosis cerebri",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0045068",
+                    "name": "minor salivary gland adenoid cystic carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000504",
+                    "name": "gastric intestinal type adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000673",
+                    "name": "prostate adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002917",
+                    "name": "ovarian serous adenocarcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008515",
+                    "name": "nodular melanoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000640",
+                    "name": "papillary renal cell carcinoma",
+                    "score": 0.27718489101352634,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000616",
+                    "name": "neoplasm",
+                    "score": 0.24835961919373487,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000304",
+                    "name": "breast adenocarcinoma",
+                    "score": 0.23629543251802002,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0000843",
+                    "name": "Hyperparathyroidism",
+                    "score": 0.22950508420098542,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0002618",
+                    "name": "pancreatic carcinoma",
+                    "score": 0.2053405040739139,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001075",
+                    "name": "ovarian carcinoma",
+                    "score": 0.20359745038882765,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000239",
+                    "name": "adrenal gland pheochromocytoma",
+                    "score": 0.1940034390517841,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003841",
+                    "name": "thyroid neoplasm",
+                    "score": 0.19371514366056936,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000496",
+                    "name": "Prolactin-Producing Pituitary Gland Adenoma",
+                    "score": 0.19180765533897076,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000199",
+                    "name": "oral squamous cell carcinoma",
+                    "score": 0.18904009567122496,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001185",
+                    "name": "smooth muscle tumor",
+                    "score": 0.1885729877993318,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000576",
+                    "name": "Thymic Carcinoma",
+                    "score": 0.1866378266157744,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019611",
+                    "name": "TSH-secreting pituitary adenoma",
+                    "score": 0.1854828895698847,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000729",
+                    "name": "ulcerative colitis",
+                    "score": 0.18534429712437792,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000681",
+                    "name": "renal cell carcinoma",
+                    "score": 0.18525190216070678,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008516",
+                    "name": "non-functioning pituitary adenoma",
+                    "score": 0.18515950719703558,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002732",
+                    "name": "lung benign neoplasm",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000919",
+                    "name": "endometrial stromal sarcoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000231",
+                    "name": "Endometrial Clear Cell Adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000333",
+                    "name": "Lung Inflammatory Myofibroblastic Tumor",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044925",
+                    "name": "oral cavity carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000483",
+                    "name": "Pleural Biphasic Mesothelioma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008508",
+                    "name": "large cell medulloblastoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044794",
+                    "name": "benign melanocytic skin nevus",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006462",
+                    "name": "ovarian mucinous adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000417",
+                    "name": "Ovarian Endometrioid Adenocarcinoma with Squamous Differentiation",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021123",
+                    "name": "Ewing sarcoma/peripheral primitive neuroectodermal tumor of bone",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000129",
+                    "name": "Bladder Small Cell Neuroendocrine Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000539",
+                    "name": "Small Intestinal Tubulovillous Adenoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010832",
+                    "name": "primary central chondrosarcoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000098",
+                    "name": "Atypical Endometrial Hyperplasia",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000300",
+                    "name": "Ileal Neuroendocrine Tumor G1",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001964",
+                    "name": "pancreatic somatostatinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009259",
+                    "name": "skin carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000336",
+                    "name": "Lung Sarcomatoid Carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000333",
+                    "name": "chondrosarcoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000262",
+                    "name": "Gallbladder Adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044785",
+                    "name": "desmoplastic melanoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017386",
+                    "name": "pleomorphic rhabdomyosarcoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003865",
+                    "name": "acral lentiginous melanoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0003438",
+                    "name": "combined small cell lung carcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0020985",
+                    "name": "central nervous system embryonal neoplasm",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021540",
+                    "name": "hamartoma of lung",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000532",
+                    "name": "small intestinal adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003017",
+                    "name": "transitional cell carcinoma of kidney",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000223",
+                    "name": "Duodenal Adenocarcinoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000616",
+                    "name": "Uveal Melanoma",
+                    "score": 0.1847899273423509,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001938",
+                    "name": "B-cell non-Hodgkins lymphoma",
+                    "score": 0.1791723118593411,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000685",
+                    "name": "rheumatoid arthritis",
+                    "score": 0.17254355856191173,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004532",
+                    "name": "serum gamma-glutamyl transferase measurement",
+                    "score": 0.16487551964850147,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004531",
+                    "name": "urate measurement",
+                    "score": 0.1466332089289295,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0000217",
+                    "name": "leukocyte quantity",
+                    "score": 0.1414743167490972,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004587",
+                    "name": "lymphocyte count",
+                    "score": 0.1356298887315764,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0008549",
+                    "name": "digestive system neoplasm",
+                    "score": 0.12966620919770475,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000565",
+                    "name": "leukemia",
+                    "score": 0.12473831960253315,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1002017",
+                    "name": "differentiated thyroid carcinoma",
+                    "score": 0.12435685219203366,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021439",
+                    "name": "benign neoplasm of pituitary gland",
+                    "score": 0.12088227672535044,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000621",
+                    "name": "neuroblastoma",
+                    "score": 0.11970794154308237,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008903",
+                    "name": "lung cancer",
+                    "score": 0.11316496238489693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007761",
+                    "name": "docosahexaenoic acid measurement",
+                    "score": 0.11299634663900773,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007549",
+                    "name": "Zollinger-Ellison Syndrome",
+                    "score": 0.11172281575403363,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004799",
+                    "name": "cholelithiasis",
+                    "score": 0.10807318463677919,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009605",
+                    "name": "pancreas disease",
+                    "score": 0.10618611631904887,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018899",
+                    "name": "posterior cortical atrophy",
+                    "score": 0.10244808731257245,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0001187",
+                    "name": "urinary bladder cancer",
+                    "score": 0.1018899921022994,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007254",
+                    "name": "breast cancer",
+                    "score": 0.10117039956762486,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015278",
+                    "name": "familial pancreatic carcinoma",
+                    "score": 0.0973448642128314,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000232",
+                    "name": "adenoma",
+                    "score": 0.09426057700744525,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008315",
+                    "name": "prostate cancer",
+                    "score": 0.09159726030433922,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008170",
+                    "name": "ovarian cancer",
+                    "score": 0.09102894063877237,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015524",
+                    "name": "hyperplastic polyposis syndrome",
+                    "score": 0.08681518339675999,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014681",
+                    "name": "thyroid cancer, nonmedullary, 4",
+                    "score": 0.08538374021714432,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001951",
+                    "name": "colorectal carcinoma",
+                    "score": 0.08492219324744389,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014630",
+                    "name": "familial adenomatous polyposis 3",
+                    "score": 0.0840613578514214,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0003860",
+                    "name": "pancreatic neoplasm",
+                    "score": 0.08400743744628851,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018875",
+                    "name": "Li-Fraumeni syndrome",
+                    "score": 0.08353923166312995,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001901",
+                    "name": "neuroendocrine neoplasm",
+                    "score": 0.0827614962038173,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000313",
+                    "name": "carcinoma",
+                    "score": 0.08221531670520693,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018453",
+                    "name": "familial atypical multiple mole melanoma syndrome",
+                    "score": 0.08160979147492432,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000453",
+                    "name": "Paraganglioma",
+                    "score": 0.08113793084464455,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005235",
+                    "name": "primitive neuroectodermal tumor",
+                    "score": 0.0810822983592467,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0005835",
+                    "name": "Lynch syndrome",
+                    "score": 0.08097839575172788,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000174",
+                    "name": "Ewing sarcoma",
+                    "score": 0.08027906775421713,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016362",
+                    "name": "attenuated familial adenomatous polyposis",
+                    "score": 0.08001415434053862,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016471",
+                    "name": "pachyonychia congenita",
+                    "score": 0.07953974206703736,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000437",
+                    "name": "embryonal rhabdomyosarcoma",
+                    "score": 0.07891803716084198,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0003074",
+                    "name": "Hyperglycemia",
+                    "score": 0.07806785723679613,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859046",
+                    "name": "rhabdomyosarcoma, embryonal, 2",
+                    "score": 0.07799408752413022,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009448",
+                    "name": "pulmonary fibrosis",
+                    "score": 0.07740644734229586,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032771",
+                    "name": "pheochromocytoma/paraganglioma syndrome 7",
+                    "score": 0.07686453650781451,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_276399",
+                    "name": "Familial multinodular goiter",
+                    "score": 0.07590586588813306,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005783",
+                    "name": "NUT midline carcinoma",
+                    "score": 0.07577306517487264,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000342",
+                    "name": "chronic pancreatitis",
+                    "score": 0.075486406363635,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_99880",
+                    "name": "Hyperparathyroidism-jaw tumor syndrome",
+                    "score": 0.07478915462710244,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012933",
+                    "name": "breast-ovarian cancer, familial, susceptibility to, 2",
+                    "score": 0.07471422235863101,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011450",
+                    "name": "breast-ovarian cancer, familial, susceptibility to, 1",
+                    "score": 0.07471422235863101,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016613",
+                    "name": "APC-related attenuated familial adenomatous polyposis",
+                    "score": 0.07414354634257835,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0001422",
+                    "name": "cirrhosis of liver",
+                    "score": 0.07391597093694036,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007768",
+                    "name": "hyperparathyroidism 2 with jaw tumors",
+                    "score": 0.07349504917036002,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000478",
+                    "name": "Pituitary Gland Adenoma",
+                    "score": 0.0733266425760251,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001517",
+                    "name": "renal fibrosis",
+                    "score": 0.07297929132745613,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018961",
+                    "name": "familial melanoma",
+                    "score": 0.07244304649365231,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008018",
+                    "name": "Muir-Torre syndrome",
+                    "score": 0.07240828839874686,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012552",
+                    "name": "multiple endocrine neoplasia type 4",
+                    "score": 0.07186245099511457,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018582",
+                    "name": "GCGR-related hyperglucagonemia",
+                    "score": 0.07141675419730423,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_733",
+                    "name": "Familial adenomatous polyposis",
+                    "score": 0.07098547330364038,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000220",
+                    "name": "acute lymphoblastic leukemia",
+                    "score": 0.0699420333389244,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008667",
+                    "name": "von Hippel-Lindau disease",
+                    "score": 0.06977836572046542,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019336",
+                    "name": "Gardner syndrome",
+                    "score": 0.06940727950934664,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013808",
+                    "name": "Maffucci syndrome",
+                    "score": 0.06902755257157572,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859267",
+                    "name": "tumor predisposition syndrome 2",
+                    "score": 0.06858825558374758,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014802",
+                    "name": "Cowden syndrome 7",
+                    "score": 0.06842610242250466,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013692",
+                    "name": "BAP1-related tumor predisposition syndrome",
+                    "score": 0.06747511801942271,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000553",
+                    "name": "Subependymoma",
+                    "score": 0.06736743066265327,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008057",
+                    "name": "Carney complex, type 1",
+                    "score": 0.06646711163501072,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0044300",
+                    "name": "familial adenomatous polyposis 4",
+                    "score": 0.06644408707893809,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0002697",
+                    "name": "ovarian gonadoblastoma",
+                    "score": 0.06620390499158497,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010768",
+                    "name": "gonadoblastoma",
+                    "score": 0.06620390499158497,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007834",
+                    "name": "islet cell adenomatosis",
+                    "score": 0.06597397553616793,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018919",
+                    "name": "McCune-Albright syndrome",
+                    "score": 0.06525175646228029,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004992",
+                    "name": "cancer",
+                    "score": 0.06521607073442151,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0015285",
+                    "name": "Carney complex",
+                    "score": 0.0651789615973858,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010765",
+                    "name": "46,XY complete gonadal dysgenesis",
+                    "score": 0.06513202754711378,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019332",
+                    "name": "punctate palmoplantar keratoderma type 1",
+                    "score": 0.06503704933060153,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005537",
+                    "name": "triple-negative breast cancer",
+                    "score": 0.06412210478779576,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011153",
+                    "name": "hyperinsulinemic hypoglycemia, familial, 2",
+                    "score": 0.0634303744931109,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008567",
+                    "name": "thyroid cancer, nonmedullary, 1",
+                    "score": 0.06277323892604594,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019964",
+                    "name": "thymic neuroendocrine tumor",
+                    "score": 0.06272303751579258,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1000895",
+                    "name": "desmoplastic small round cell tumor",
+                    "score": 0.061863267620726914,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0012396",
+                    "name": "exercise-induced hyperinsulinism",
+                    "score": 0.061572003790471314,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_552",
+                    "name": "MODY",
+                    "score": 0.06081220920588203,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011578",
+                    "name": "familial papillary thyroid carcinoma with renal papillary neoplasia",
+                    "score": 0.060336828904908164,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008234",
+                    "name": "multiple endocrine neoplasia type 2A",
+                    "score": 0.05986202607455174,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018653",
+                    "name": "Polymerase proofreading-related adenomatous polyposis",
+                    "score": 0.05926039677981776,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009685",
+                    "name": "Miyoshi myopathy",
+                    "score": 0.05921490560614889,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007273",
+                    "name": "pheochromocytoma/paraganglioma syndrome 4",
+                    "score": 0.05912618180236759,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008280",
+                    "name": "Peutz-Jeghers syndrome",
+                    "score": 0.05893079109286003,
+                    "matched": false
+                },
+                {
+                    "disease_id": "Orphanet_50944",
+                    "name": "Sch\u00f6pf-Schulz-Passarge syndrome",
+                    "score": 0.05891833214531432,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0021360",
+                    "name": "tumor of parathyroid gland",
+                    "score": 0.05860896293915837,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007681",
+                    "name": "goiter, multinodular 1, with or without Sertoli-Leydig cell tumors",
+                    "score": 0.058541578335005895,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016674",
+                    "name": "46,XY partial gonadal dysgenesis",
+                    "score": 0.058406847998980604,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0014321",
+                    "name": "premature ovarian failure 8",
+                    "score": 0.05818370389560763,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004266",
+                    "name": "primary ovarian insufficiency",
+                    "score": 0.05818370389560763,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0013410",
+                    "name": "46,XY sex reversal 6",
+                    "score": 0.057720402696217726,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_1001187",
+                    "name": "somatostatinoma",
+                    "score": 0.057094560670155184,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019334",
+                    "name": "autosomal recessive hyperinsulinism due to Kir6.2 deficiency",
+                    "score": 0.0562901943616732,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018604",
+                    "name": "familial colorectal cancer type X",
+                    "score": 0.056191485742151166,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011740",
+                    "name": "Carney-Stratakis syndrome",
+                    "score": 0.05612994043023908,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0022485",
+                    "name": "paragangliomas with sensorineural hearing loss",
+                    "score": 0.05594083873792542,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008192",
+                    "name": "pheochromocytoma/paraganglioma syndrome 1",
+                    "score": 0.05594083873792542,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008569",
+                    "name": "thyroid hormone resistance, generalized, autosomal dominant",
+                    "score": 0.05586899652061753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0009292",
+                    "name": "glycogen storage disease due to glycogen branching enzyme deficiency",
+                    "score": 0.05586899652061753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017582",
+                    "name": "pituitary adenocarcinoma",
+                    "score": 0.0556902399215492,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0017895",
+                    "name": "familial papillary or follicular thyroid carcinoma",
+                    "score": 0.055598412736452975,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0054601",
+                    "name": "pituitary adenoma 5, multiple types",
+                    "score": 0.05476988656499938,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007888",
+                    "name": "hereditary leiomyomatosis and renal cell cancer",
+                    "score": 0.054397634379789464,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011544",
+                    "name": "pheochromocytoma/paraganglioma syndrome 3",
+                    "score": 0.0540291869395688,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0011023",
+                    "name": "hereditary mixed polyposis syndrome",
+                    "score": 0.053654576692417556,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0016824",
+                    "name": "infantile myofibromatosis",
+                    "score": 0.05318931671979781,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010142",
+                    "name": "hypothyroidism due to TSH receptor mutations",
+                    "score": 0.052493685304424595,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0008075",
+                    "name": "schwannomatosis",
+                    "score": 0.0524476931447305,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0019112",
+                    "name": "cancer-associated retinopathy",
+                    "score": 0.05192288975107822,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0006809",
+                    "name": "docosapentaenoic acid measurement",
+                    "score": 0.05167906451712196,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0032567",
+                    "name": "isolated growth hormone deficiency, type 4",
+                    "score": 0.05149602501891739,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0010134",
+                    "name": "Pendred syndrome",
+                    "score": 0.05143536259221373,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0018271",
+                    "name": "peripheral primitive neuroectodermal tumor",
+                    "score": 0.05125764601264575,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0007635",
+                    "name": "Frasier syndrome",
+                    "score": 0.05108579138021739,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0859346",
+                    "name": "mosaic variegated aneuploidy syndrome 7 with inflammation and tumor predisposition",
+                    "score": 0.050752348222435184,
+                    "matched": false
+                }
+            ],
+            "articles": [],
+            "ot_synonym_selection_usage": {
+                "text": "Abnormal circulating calcium concentration",
+                "input_tokens": 3137,
+                "output_tokens": 10
+            }
+        },
+        "open_targets_verdict": "Existing",
+        "open_targets_max_score": 0.3400134663099256,
+        "raw_response": "# Analysis\n\n## Step-by-step evaluation:\n\n1. **Gene-Phenotype Relationship**: MEN1 mutations cause Multiple Endocrine Neoplasia Type 1, which includes primary hyperparathyroidism (PHPT) as a major manifestation. Primary hyperparathyroidism is characterized by dysregulation of serum calcium levels.\n\n2. **Evidence Type**: The literature consistently demonstrates that MEN1 gene mutations lead to parathyroid tumors/hyperplasia, which directly cause elevated serum calcium (hypercalcemia). This is documented across multiple human clinical studies.\n\n3. **Mechanism**: MEN1 encodes menin, a tumor suppressor. Loss of MEN1 function leads to parathyroid cell proliferation and dysregulation of the calcium-sensing receptor (CaSR), resulting in abnormal PTH secretion and elevated serum calcium.\n\n4. **Human Evidence**: Multiple papers (36245271, 33716975, 29465925, 40364143, 35370956, 30536424, 40487566, 26494389, 36780067, 27071708, 19309299, 37410092) document MEN1-related primary hyperparathyroidism with measured serum calcium levels in human patients. The relationship is causal, not merely associative.\n\n5. **Category Assessment**: This meets the \"Established\" criterion because:\n   - Multiple human clinical studies demonstrate that MEN1 mutations CAUSE primary hyperparathyroidism\n   - Primary hyperparathyroidism directly causes elevated serum calcium\n   - The mechanism is well-characterized (tumor suppressor loss \u2192 parathyroid proliferation \u2192 PTH dysregulation \u2192 calcium dysregulation)\n   - The evidence is replicated across numerous studies and clinical centers\n\n<response>\n  <verdict>Established</verdict>\n  <justification>MEN1 gene mutations cause primary hyperparathyroidism, which is characterized by dysregulation of serum calcium levels. Multiple human clinical studies consistently demonstrate that MEN1-related primary hyperparathyroidism presents with elevated serum calcium (hypercalcemia), with documented biochemical measurements across diverse patient cohorts. The mechanism is well-established: loss of menin (MEN1 protein) function leads to parathyroid cell proliferation and dysregulation of calcium homeostasis through PTH oversecretion. This causal relationship between MEN1 mutations and abnormal serum calcium is replicated across numerous clinical centers and represents a defining feature of MEN1 syndrome.</justification>\n  <pmids>\n    <pmid>36245271</pmid>\n    <pmid>33716975</pmid>\n    <pmid>29465925</pmid>\n    <pmid>40364143</pmid>\n    <pmid>35370956</pmid>\n    <pmid>30536424</pmid>\n    <pmid>40487566</pmid>\n    <pmid>19309299</pmid>\n    <pmid>37410092</pmid>\n    <pmid>27071708</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "36245271",
+            "33716975",
+            "26596315",
+            "29465925",
+            "38928056",
+            "35120263",
+            "40364143",
+            "35370956",
+            "30536424",
+            "40487566",
+            "26494389",
+            "24298844",
+            "38900416",
+            "36780067",
+            "27071708",
+            "19309299",
+            "37410092",
+            "22754549",
+            "16299679",
+            "37065733",
+            "35247589",
+            "38533276",
+            "21454225",
+            "11454510",
+            "15168774",
+            "28986304",
+            "22577108",
+            "35407574",
+            "37915399",
+            "31414909",
+            "33564173",
+            "33312161",
+            "28743793",
+            "29449689",
+            "31296813",
+            "23645327",
+            "30254610",
+            "29383428",
+            "17985091",
+            "31681967",
+            "20175448",
+            "28899949",
+            "27306766",
+            "39519139",
+            "38288531",
+            "31263451",
+            "28733468",
+            "32655935"
+        ]
+    }
+}

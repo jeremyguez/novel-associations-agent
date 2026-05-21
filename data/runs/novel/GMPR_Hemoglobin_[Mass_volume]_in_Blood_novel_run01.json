@@ -1,0 +1,695 @@
+{
+    "gene_name": "GMPR",
+    "phenotype": "Hemoglobin [Mass/volume] in Blood",
+    "synonyms": [
+        "Blood hemoglobin concentration",
+        "Hemoglobin concentration",
+        "Hb concentration",
+        "Hemoglobin level",
+        "Blood Hb level",
+        "Hemoglobin content in blood",
+        "Serum hemoglobin",
+        "Hemoglobin content",
+        "Circulating hemoglobin",
+        "Hb level",
+        "Blood Hb mass/volume"
+    ],
+    "run_parameters": {
+        "model": "claude-haiku-4-5",
+        "temperature": 0,
+        "batch_size": null
+    },
+    "prompt_templates": {
+        "phenotype_synonyms_prompt": "You are a medical expert helping to identify alternative terms and synonyms for phenotypes/diseases.\n\nGiven the following phenotype: {phenotype}\n\nGenerate between 0 and 10 relevant synonyms or alternative terms that could be used to search for scientific literature about this phenotype. Include:\n- Alternative medical terminology\n- Common abbreviations\n- Related clinical terms\n- Different ways the condition might be described in literature\n\nIMPORTANT: \n- If the phenotype is already very specific and well-defined, you may return fewer synonyms (even 0).\n- Only include terms that are semantically equivalent or very closely related.\n- Do NOT include broader categories, subtypes, or related but distinct conditions.\n\nReturn your answer in this exact XML format:\n<response>\n<synonyms>\n<synonym>term 1</synonym>\n<synonym>term 2</synonym>\n...\n</synonyms>\n</response>\n\nIf you think no synonyms are needed, return:\n<response>\n<synonyms>\n</synonyms>\n</response>",
+        "novelty_assessment_prompt": "You are a scientific literature expert evaluating the genetic association between {gene_name} and {phenotype}.\n\nBelow is a list of scientific articles about {gene_name} and/or {phenotype}:\n\n{alias_note}{dismiss_note}\n\n{articles_list}\n\nClassify the gene\u2013phenotype relationship into ONE of four categories:\n\n1. **Established**  \n   Strong, replicated evidence that variants in {gene_name} CAUSE {phenotype}. Multiple clinical or mechanistic studies support a clear causal role.\n   Research used to prove this category has to be in Human.\n\n2. **Existing**\n   At least one credible study reports that variation in {gene_name} contributes to or is associated with {phenotype}, but evidence is limited or not definitive.  \n   Also choose **Existing** when variants in {gene_name} are associated with a phenotype that is a well-recognized precursor, subtype, mechanism, or risk factor strongly linked to {phenotype}.\n   Research used to prove this category has to be in Human.\n\n3. **Hypothesized**  \n   Literature suggests a possible relationship based on biology, even without direct evidence from genetic variants.  \n   Includes expression, functional data, pathway links, or relevant animal models.  \n   Excludes cases where gene and phenotype are merely co-mentioned without relevance.\n\n4. **Novel**  \n   No evidence that variants or biological activity of {gene_name} influence {phenotype}.  \n   Co-mentions are incidental and provide no logical basis.\n\nYour task:\n1. Read the article titles and abstracts.  \n2. Choose the best category.  \n3. Provide a brief justification (3\u20135 sentences).  \n4. Cite up to 10 relevant PMIDs from the provided list only.\n\nReturn your answer in **this exact XML format**:\n\n<response>\n  <verdict>Established|Existing|Hypothesized|Novel</verdict>\n  <justification>Your brief explanation (3\u20135 sentences)</justification>\n  <pmids>\n    <pmid>12345678</pmid>\n    ...\n  </pmids>\n</response>\n\nAdditional rules:\n- If uncertain between two categories, choose the *less novel* one.  \n- Hypothesized can apply without phenotype measurements if the gene\u2019s biology is directly relevant.  \n- Think step by step internally: if the studies used to prove \"Existing\" or \"Established\" are not in human but in an animal or in vitro experiments, downgrade to \"Hypothesized\".\n- Maximum 10 PMIDs."
+    },
+    "prompt_texts": {},
+    "pubmed_articles": [
+        {
+            "pmid": "33087929",
+            "title": "Exome sequencing and characterization of 49,960 individuals in the UK Biobank.",
+            "pubdate": "2020 Oct",
+            "abstract": "The UK Biobank is a prospective study of 502,543\u00a0individuals, combining extensive phenotypic and genotypic data with streamlined access for researchers around the world1. Here we describe the release of exome-sequence data for the first 49,960\u00a0study participants, revealing approximately 4\u00a0million coding variants (of which around 98.6% have a frequency of less than 1%). The data include 198,269 autosomal predicted loss-of-function (LOF) variants, a more than 14-fold increase compared to the imputed sequence. Nearly all genes (more than 97%) had at least one carrier with a LOF variant, and most genes (more than 69%) had at least ten carriers with a LOF variant. We illustrate the power of characterizing LOF variants in this population through association analyses across 1,730\u00a0phenotypes. In addition to replicating established associations, we found novel LOF variants with large effects on disease traits, including PIEZO1 on varicose veins, COL6A1 on corneal resistance, MEPE on bone density, and IQGAP2 and GMPR on blood cell traits. We further demonstrate the value of exome sequencing by surveying the prevalence of pathogenic variants of clinical importance, and show that 2% of this population has a medically actionable variant. Furthermore, we characterize the penetrance of cancer in carriers of pathogenic BRCA1 and BRCA2 variants. Exome sequences from the first 49,960 participants highlight the promise of genome sequencing in large population-based studies and are now accessible to the scientific community."
+        },
+        {
+            "pmid": "39935908",
+            "title": "Genetic and Plasma Proteomic Approaches to Identify Therapeutic Targets for Graves' Disease and Graves' Ophthalmopathy.",
+            "pubdate": "2025",
+            "abstract": "The blood proteome is a major source of biomarkers and therapeutic targets. We aimed to identify the causal proteins and potential targets for Graves' disease (GD) and Graves' ophthalmopathy (GO) via systematic genetic analyses."
+        },
+        {
+            "pmid": "36866624",
+            "title": "Potential of Onchocerca ochengi inosine-5'-monophosphate dehydrogenase (IMPDH) and guanosine-5'-monophosphate oxidoreductase (GMPR) as druggable and vaccine candidates: immunoinformatics screening.",
+            "pubdate": "2023",
+            "abstract": "Onchocerciasis is a vector-borne disease caused by the filarial nematode Onchocerca volvulus, which is responsible for most of the visual impairments recorded in Africa, Asia and the Americas. It is known that O. volvulus has similar molecular and biological characteristics as Onchocerca ochengi in cattle. This study was designed to screen for immunogenic epitopes and binding pockets of O. ochengi IMPDH and GMPR ligands using immunoinformatic approaches. In this study, a total of 23 B cell epitopes for IMPDH and 7 B cell epitopes for GMPR were predicted using ABCpred tool, Bepipred 2.0 and Kolaskar and Tongaonkar methods. The CD4+ Th computational results showed 16 antigenic epitopes from IMPDH with strong binding affinity for DRB1_0301, DRB3_0101, DRB1_0103 and DRB1_1501 MHC II alleles while 8 antigenic epitopes from GMPR were predicted to bind DRB1_0101 and DRB1_0401 MHC II alleles, respectively. For the CD8+ CTLs analysis, 8 antigenic epitopes from IMPDH showed strong binding affinity to human leukocyte antigen HLA-A*26:01, HLA-A*03:01, HLA-A*24:02 and HLA-A*01:01 MHC I alleles while 2 antigenic epitopes from GMPR showed strong binding affinity to HLA-A*01:01 allele, respectively. The immunogenic B cell and T cell epitopes were further evaluated for antigenicity, non-alllergernicity, toxicity, IFN-gamma, IL4 and IL10. The docking score revealed favorable binding free energy with IMP and MYD scoring the highest binding affinity at -6.6\u2009kcal/mol with IMPDH and -8.3\u2009kcal/mol with GMPR. This study provides valuable insight on IMPDH and GMPR as potential drug targets and for the development of multiple epitope vaccine candidates.Communicated by Ramaswamy H. Sarma."
+        },
+        {
+            "pmid": "36819725",
+            "title": "Sensogenomics of music and Alzheimer's disease: An interdisciplinary view from neuroscience, transcriptomics, and epigenomics.",
+            "pubdate": "2023",
+            "abstract": "The relationship between music and Alzheimer's disease (AD) has been approached by different disciplines, but most of our outstanding comes from neuroscience."
+        },
+        {
+            "pmid": "36550577",
+            "title": "Identification of candidate aberrant differentially methylated/expressed genes in asthma.",
+            "pubdate": "2022 Dec 22",
+            "abstract": "Asthma is an important non-communicable disease worldwide. DNA methylation is associated with the occurrence and development of asthma. We are aimed at assuring differential expressed genes (DEGs) modified by aberrantly methylated genes (DMGs) and pathways related to asthma by integrating bioinformatics analysis."
+        },
+        {
+            "pmid": "29426890",
+            "title": "Guanosine monophosphate reductase 1 is a potential therapeutic target for Alzheimer's disease.",
+            "pubdate": "2018 Feb 9",
+            "abstract": "Alzheimer's disease (AD) is a severe neurodegenerative disorder for which identification of differentially expressed genes is one way to find new therapeutic targets. Here, we conducted analysis to identify age-independent, AD-specific genes. We found that the MET, WIF1, and NPTX2 genes are downregulated in AD. WIF1 and MET are implicated in Wnt and MET signaling and regulate GSK3\u03b2 activity and are thus linked with AD. Importantly, we found that the GMPR gene exhibited a gradual increase in AD progression. A logistic model based on GMPR has good ability to classify AD cases. GMPR's product GMPR1 is in the AMPK and adenosine receptor pathways and is thus associated with Tau phosphorylation in AD. This allows GMPR1 to be a therapeutic target. Therefore, we screened five possible inhibitors to GMPR1 by docking GMPR1 with 1,174 approved drugs. Among them, lumacaftor is ideal. We then tested the effects of lumacaftor on AD model mice. After 20 days of oral administration, we observed that \u03b2-Amyloid accumulation was slowed down, and phosphorylation of Tau was almost eliminated in the treated mice. We highlight the elevated expression level of GMPR in AD and propose a therapeutic strategy of inhibiting GMPR1 with lumacaftor."
+        },
+        {
+            "pmid": "37438770",
+            "title": "Longitudinal APOE4- and amyloid-dependent changes in the blood transcriptome in cognitively intact older adults.",
+            "pubdate": "2023 Jul 12",
+            "abstract": "Gene expression is dysregulated in Alzheimer's disease (AD) patients, both in peripheral blood and post mortem brain. We investigated peripheral whole-blood gene (co)expression to determine molecular changes prior to symptom onset."
+        },
+        {
+            "pmid": "24139804",
+            "title": "A purine nucleotide biosynthesis enzyme guanosine monophosphate reductase is a suppressor of melanoma invasion.",
+            "pubdate": "2013 Oct 31",
+            "abstract": "Melanoma is one of the most aggressive types of human cancers, and the mechanisms underlying melanoma invasive phenotype are not completely understood. Here, we report that expression of guanosine monophosphate reductase (GMPR), an enzyme involved in de novo biosynthesis of purine nucleotides, was downregulated in the invasive stages of human melanoma. Loss- and gain-of-function experiments revealed that GMPR downregulates the amounts of several GTP-bound (active) Rho-GTPases and suppresses the ability of melanoma cells to form invadopodia, degrade extracellular matrix, invade in\u00a0vitro, and grow as tumor xenografts in\u00a0vivo. Mechanistically, we demonstrated that GMPR partially depletes intracellular GTP pools. Pharmacological inhibition of de novo GTP biosynthesis suppressed whereas addition of exogenous guanosine increased invasion of melanoma cells as well as cells from other cancer types. Our data identify GMPR as a melanoma invasion suppressor and establish a link between guanosine metabolism and Rho-GTPase-dependent melanoma cell invasion."
+        },
+        {
+            "pmid": "31600844",
+            "title": "Identification of a novel heterozygous guanosine monophosphate reductase (GMPR) variant in a patient with a late-onset disorder of mitochondrial DNA maintenance.",
+            "pubdate": "2020 Feb",
+            "abstract": "Autosomal dominant progressive external ophthalmoplegia (adPEO) is a late-onset, Mendelian mitochondrial disorder characterised by paresis of the extraocular muscles, ptosis, and skeletal-muscle restricted multiple mitochondrial DNA (mtDNA) deletions. Although dominantly inherited, pathogenic variants in POLG, TWNK and RRM2B are among the most common genetic defects of adPEO, identification of novel candidate genes and the underlying pathomechanisms remains challenging. We report the clinical, genetic and molecular investigations of a patient who presented in the seventh decade of life with PEO. Oxidative histochemistry revealed cytochrome c oxidase-deficient fibres and occasional ragged red fibres showing subsarcolemmal mitochondrial accumulation in skeletal muscle, while molecular studies identified the presence of multiple mtDNA deletions. Negative candidate screening of known nuclear genes associated with PEO prompted diagnostic exome sequencing, leading to the prioritisation of a novel heterozygous c.547G>C variant in GMPR (NM_006877.3) encoding guanosine monophosphate reductase, a cytosolic enzyme required for maintaining the cellular balance of adenine and guanine nucleotides. We show that the novel c.547G>C variant causes aberrant splicing, decreased GMPR protein levels in patient skeletal muscle, proliferating and quiescent cells, and is associated with subtle changes in nucleotide homeostasis protein levels and evidence of disturbed mtDNA maintenance in skeletal muscle. Despite confirmation of GMPR deficiency, demonstrating marked defects of mtDNA replication or nucleotide homeostasis in patient cells proved challenging. Our study proposes that GMPR is the 19th locus for PEO and highlights the complexities of uncovering disease mechanisms in late-onset PEO phenotypes."
+        },
+        {
+            "pmid": "23324214",
+            "title": "6p22.3 deletion: report of a patient with autism, severe intellectual disability and electroencephalographic anomalies.",
+            "pubdate": "2013 Jan 17",
+            "abstract": "The interstitial 6p deletions, involving the 6p22-p24 chromosomal region, are rare events characterized by variable phenotypes and no clear genotype-phenotype correlation has been established so far."
+        },
+        {
+            "pmid": "23294540",
+            "title": "Haploinsufficiency of two histone modifier genes on 6p22.3, ATXN1 and JARID2, is associated with intellectual disability.",
+            "pubdate": "2013 Jan 7",
+            "abstract": "Nineteen patients with deletions in chromosome 6p22-p24 have been published so far. The syndromic phenotype is varied, and includes intellectual disability, behavioural abnormalities, dysmorphic features and structural organ defects. Heterogeneous deletion breakpoints and sizes (1-17 Mb) and overlapping phenotypes have made the identification of the disease causing genes challenging. We suggest JARID2 and ATXN1, both harbored in 6p22.3, as disease causing genes."
+        },
+        {
+            "pmid": "20864672",
+            "title": "Genetic variants influencing circulating lipid levels and risk of coronary artery disease.",
+            "pubdate": "2010 Nov",
+            "abstract": "Genetic studies might provide new insights into the biological mechanisms underlying lipid metabolism and risk of CAD. We therefore conducted a genome-wide association study to identify novel genetic determinants of low-density lipoprotein cholesterol (LDL-C), high-density lipoprotein cholesterol (HDL-C), and triglycerides."
+        },
+        {
+            "pmid": "37532316",
+            "title": "Biologically synthesized zinc and copper oxide nanoparticles using Cannabis sativa L. enhance soybean (Glycine max) defense against fusarium virguliforme.",
+            "pubdate": "2023 Aug",
+            "abstract": "In this study, zinc and copper oxide nanoparticles (NPs) were synthesized using hemp (Cannabis sativa L.) leaves (ZnONP-HL and CuONP-HL), and their antifungal potential was assessed against Fusarium virguliforme in soybean (Glycine max L.). Hemp was selected because it is known to contain large quantities of secondary metabolites that can potentially enhance the reactivity of NPs through surface property modification. Synthesizing NPs with biologically derived materials allows to avoid the use of harsh and expensive synthetic reducing and capping agents. The ZnONP-HL and CuONP-HL showed average grain/crystallite size of 13.51\u00a0nm and 7.36\u00a0nm, respectively. The biologically synthesized NPs compared well with their chemically synthesized counterparts (ZnONP chem, and CuONP chem; 18.75\u00a0nm and 10.05\u00a0nm, respectively), confirming the stabilizing role of hemp-derived biomolecules. Analysis of the hemp leaf extract and functional groups that were associated with ZnONP-HL and CuONP-HL confirmed the presence of terpenes, flavonoids, and phenolic compounds. Biosynthesized NPs were applied on soybeans as bio-nano-fungicides against F. virguliforme via foliar treatments. ZnONP-HL and CuONP-HL at 200\u00a0\u03bcg/mL significantly (p\u00a0<\u00a00.05) increased (\u223c 50%) soybean growth, compared to diseased controls. The NPs improved the nutrient (e.g., K, Ca, P) content and enhanced photosynthetic indicators of the plants by 100-200%. A 300% increase in the expression of soybean pathogenesis related GmPR genes encoding antifungal and defense proteins confirmed that the biosynthesized NPs enhanced disease resistance against the fungal phytopathogen. The findings from this study provide novel evidence of systemic suppression of fungal disease by nanobiopesticides, via promoting plant defense mechanisms."
+        },
+        {
+            "pmid": "19936222",
+            "title": "Forty-three loci associated with plasma lipoprotein size, concentration, and cholesterol content in genome-wide analysis.",
+            "pubdate": "2009 Nov",
+            "abstract": "While conventional LDL-C, HDL-C, and triglyceride measurements reflect aggregate properties of plasma lipoprotein fractions, NMR-based measurements more accurately reflect lipoprotein particle concentrations according to class (LDL, HDL, and VLDL) and particle size (small, medium, and large). The concentrations of these lipoprotein sub-fractions may be related to risk of cardiovascular disease and related metabolic disorders. We performed a genome-wide association study of 17 lipoprotein measures determined by NMR together with LDL-C, HDL-C, triglycerides, ApoA1, and ApoB in 17,296 women from the Women's Genome Health Study (WGHS). Among 36 loci with genome-wide significance (P<5x10(-8)) in primary and secondary analysis, ten (PCCB/STAG1 (3q22.3), GMPR/MYLIP (6p22.3), BTNL2 (6p21.32), KLF14 (7q32.2), 8p23.1, JMJD1C (10q21.3), SBF2 (11p15.4), 12q23.2, CCDC92/DNAH10/ZNF664 (12q24.31.B), and WIPI1 (17q24.2)) have not been reported in prior genome-wide association studies for plasma lipid concentration. Associations with mean lipoprotein particle size but not cholesterol content were found for LDL at four loci (7q11.23, LPL (8p21.3), 12q24.31.B, and LIPG (18q21.1)) and for HDL at one locus (GCKR (2p23.3)). In addition, genetic determinants of total IDL and total VLDL concentration were found at many loci, most strongly at LIPC (15q22.1) and APOC-APOE complex (19q13.32), respectively. Associations at seven more loci previously known for effects on conventional plasma lipid measures reveal additional genetic influences on lipoprotein profiles and bring the total number of loci to 43. Thus, genome-wide associations identified novel loci involved with lipoprotein metabolism-including loci that affect the NMR-based measures of concentration or size of LDL, HDL, and VLDL particles-all characteristics of lipoprotein profiles that may impact disease risk but are not available by conventional assay."
+        },
+        {
+            "pmid": "9380847",
+            "title": "[Clinical significance of the role of left ventricular cavitation ratio in the assessment of coronary artery disease with 99mTc-tetrofosmin].",
+            "pubdate": "1997 Jan-Feb",
+            "abstract": "This study was aimed at assessing the increase in left ventricular cavity volume in patients with induced stress ischemia, by the quantitative analysis of myocardial SPECT perfusion images obtained 30-45 min after 99mTc-Tetrofosmin injection."
+        },
+        {
+            "pmid": "38898508",
+            "title": "Identification of novel therapeutic targets for chronic kidney disease and kidney function by integrating multi-omics proteome with transcriptome.",
+            "pubdate": "2024 Jun 19",
+            "abstract": "Chronic kidney disease (CKD) is a progressive disease for which there is no effective cure. We aimed to identify potential drug targets for CKD and kidney function by integrating plasma proteome and transcriptome."
+        },
+        {
+            "pmid": "38139327",
+            "title": "NopAA and NopD Signaling Association-Related Gene GmNAC27 Promotes Nodulation in Soybean (Glycine max).",
+            "pubdate": "2023 Dec 15",
+            "abstract": "Rhizobia secrete effectors that are essential for the effective establishment of their symbiotic interactions with leguminous host plants. However, the signaling pathways governing rhizobial type III effectors have yet to be sufficiently characterized. In the present study, the type III effectors, NopAA and NopD, which perhaps have signaling pathway crosstalk in the regulation of plant defense responses, have been studied together for the first time during nodulation. Initial qRT-PCR experiments were used to explore the impact of NopAA and NopD on marker genes associated with symbiosis and defense responses. The effects of these effectors on nodulation were then assessed by generating bacteria in which both NopAA and NopD were mutated. RNA-sequencing analyses of soybean roots were further utilized to assess signaling crosstalk between NopAA and NopD. NopAA mutant and NopD mutant were both found to repress GmPR1, GmPR2, and GmPR5 expression in these roots. The two mutants also significantly reduced nodules dry weight and the number of nodules and infection threads, although these changes were not significantly different from those observed following inoculation with double-mutant (HH103\u03a9NopAA&NopD). NopAA and NopD co-mutant inoculation was primarily found to impact the plant-pathogen interaction pathway. Common differentially expressed genes (DEGs) associated with both NopAA and NopD were enriched in the plant-pathogen interaction, plant hormone signal transduction, and MAPK signaling pathways, and no further changes in these common DEGs were noted in response to inoculation with HH103\u03a9NopAA&NopD. Glyma.13G279900 (GmNAC27) was ultimately identified as being significantly upregulated in the context of HH103\u03a9NopAA&NopD inoculation, serving as a positive regulator of nodulation. These results provide new insight into the synergistic impact that specific effectors can have on the establishment of symbiosis and the responses of host plant proteins."
+        },
+        {
+            "pmid": "35562858",
+            "title": "GmMKK4-activated GmMPK6 stimulates GmERF113 to trigger resistance to Phytophthora sojae in soybean.",
+            "pubdate": "2022 Jul",
+            "abstract": "Phytophthora root and stem rot is a worldwide soybean (Glycine max) disease caused by the soil-borne pathogen Phytophthora sojae. This disease is devastating to soybean production, so improvement of resistance to P. sojae is a major target in soybean breeding. Mitogen-activated protein kinase (MAPK) cascades are important signaling modules that convert environmental stimuli into cellular responses. Compared with extensive studies in Arabidopsis, the molecular mechanism of MAPK cascades in soybean disease resistance is barely elucidated. In this work, we found that the gene expression of mitogen-activated protein kinase 6 (GmMPK6) was potently induced by P. sojae infection in the disease-resistant soybean cultivar 'Suinong 10'. Overexpression of GmMPK6 in soybean resulted in enhanced resistance to P. sojae and silencing of GmMPK6 led to the opposite phenotype. In our attempt to dissect the role of GmMPK6 in soybean resistance to phytophthora disease, we found that MAPK kinase 4 (GmMKK4) and the ERF transcription factor GmERF113 physically interact with GmMPK6, and we determined that GmMKK4 could phosphorylate and activate GmMPK6, which could subsequently phosphorylate GmERF113 upon P. sojae infection, suggesting that P. sojae can stimulate the GmMKK4-GmMPK6-GmERF113 signaling pathway in soybean. Moreover, phosphorylation of GmERF113 by the GmMKK4-GmMPK6 module promoted GmERF113 stability, nuclear localization and transcriptional activity, which significantly enhanced expression of the defense-related genes GmPR1 and GmPR10-1 and hence improved disease resistance of the transgenic soybean seedlings. In all, our data reveal that the GmMKK4-GmMPK6-GmERF113 cascade triggers resistance to P. sojae in soybean and shed light on functions of MAPK kinases in plant disease resistance."
+        },
+        {
+            "pmid": "39595949",
+            "title": "Transcription-Aided Selection (TAS) for Crop Disease Resistance: Strategy and Evidence.",
+            "pubdate": "2024 Nov 5",
+            "abstract": "A transcription-aided selection (TAS) strategy is proposed in this paper, which utilizes the positive regulatory roles of genes involved in the plant immunity pathways to screen crops with high disease resistance. Increased evidence has demonstrated that upon pathogen attack, the expression of diverse genes involved in salicylic acid (SA)-mediated SAR are differentially expressed and transcriptionally regulated. The paper discusses the molecular mechanisms of the SA signaling pathway, which plays a central role in plant immunity, and identifies differentially expressed genes (DEGs) that could be targeted for transcriptional detection. We have conducted a series of experiments to test the TAS strategy and found that the level of GmSAGT1 expression is highly correlated with soybean downy mildew (SDM) resistance with a correlation coefficient R2 = 0.7981. Using RT-PCR, we screened 2501 soybean germplasms and selected 26 collections with higher levels of both GmSAGT1 and GmPR1 (Pathogenesis-related proteins1) gene expression. Twenty-three out of the twenty-six lines were inoculated with Peronospora manshurica (Pm) in a greenhouse. Eight showed HR (highly resistant), four were R (resistant), five were MR (moderately resistant), three were S (susceptible), and three were HS (highly susceptible). The correlation coefficient R2 between the TAS result and Pm inoculation results was 0.7035, indicating a satisfactory consistency. The authors anticipate that TAS provides an effective strategy for screening crops with broad-spectrum and long-lasting resistance."
+        }
+    ],
+    "pubmed_pmids": [
+        "33087929",
+        "39935908",
+        "36866624",
+        "36819725",
+        "36550577",
+        "29426890",
+        "37438770",
+        "24139804",
+        "31600844",
+        "23324214",
+        "23294540",
+        "20864672",
+        "37532316",
+        "19936222",
+        "9380847",
+        "38898508",
+        "38139327",
+        "35562858",
+        "39595949"
+    ],
+    "llm_raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nThe key paper is PMID 33087929 (UK Biobank exome sequencing), which explicitly states: \"we found novel LOF variants with large effects on disease traits, including PIEZO1 on varicose veins, COL6A1 on corneal resistance, MEPE on bone density, and **IQGAP2 and GMPR on blood cell traits**.\"\n\nThis is a direct human genetic association study linking GMPR variants to blood cell traits, which would include hemoglobin measurements.\n\n**Step 2: Evaluate other papers**\n\n- PMID 19936222: Mentions \"GMPR/MYLIP (6p22.3)\" in association with lipoprotein measures in a genome-wide association study in humans (Women's Genome Health Study). This is a human genetic study but focuses on lipid metabolism, not hemoglobin.\n- PMID 29426890: Studies GMPR in Alzheimer's disease context, not blood hemoglobin.\n- PMID 24139804: Studies GMPR in melanoma invasion (in vitro/animal models), not hemoglobin.\n- PMID 31600844: Case report of GMPR variant in mitochondrial DNA maintenance disorder, not hemoglobin phenotype.\n- Other papers: Either about soybean (GmPR genes, not human GMPR), parasites, or unrelated conditions.\n\n**Step 3: Assess evidence strength**\n\nThe UK Biobank study (PMID 33087929) provides direct human genetic evidence that GMPR variants associate with \"blood cell traits.\" Hemoglobin [Mass/volume] in Blood is a core blood cell trait measured in large biobank studies. This represents credible evidence of association in humans, though the abstract doesn't specify hemoglobin as the exact phenotype measured\u2014it refers more broadly to \"blood cell traits.\"\n\nThis meets the threshold for **Existing**: at least one credible human study reports that variation in GMPR is associated with blood cell traits (which include hemoglobin measurements in standard biobank phenotyping).\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>The UK Biobank exome sequencing study (PMID 33087929) reports that GMPR variants show large effects on blood cell traits in a human population of nearly 50,000 individuals. Hemoglobin [Mass/volume] in Blood is a standard blood cell trait routinely measured in biobank studies. While the abstract does not specify hemoglobin as the exact phenotype, the explicit association with \"blood cell traits\" provides credible human genetic evidence of GMPR's contribution to this phenotypic domain. This represents a single but substantial human association study supporting the relationship.</justification>\n  <pmids>\n    <pmid>33087929</pmid>\n    <pmid>19936222</pmid>\n  </pmids>\n</response>",
+    "final_output": {
+        "verdict": "Existing",
+        "justification": "The UK Biobank exome sequencing study (PMID 33087929) reports that GMPR variants show large effects on blood cell traits in a human population of nearly 50,000 individuals. Hemoglobin [Mass/volume] in Blood is a standard blood cell trait routinely measured in biobank studies. While the abstract does not specify hemoglobin as the exact phenotype, the explicit association with \"blood cell traits\" provides credible human genetic evidence of GMPR's contribution to this phenotypic domain. This represents a single but substantial human association study supporting the relationship.",
+        "pmids": [
+            "33087929",
+            "19936222"
+        ]
+    },
+    "api_response": {
+        "gene_name": "GMPR",
+        "gene_aliases": [
+            "HGMPR-I",
+            "GMPR1"
+        ],
+        "phenotype": "Hemoglobin [Mass/volume] in Blood",
+        "synonyms": [
+            "Blood hemoglobin concentration",
+            "Hemoglobin concentration",
+            "Hb concentration",
+            "Hemoglobin level",
+            "Blood Hb level",
+            "Hemoglobin content in blood",
+            "Serum hemoglobin",
+            "Hemoglobin content",
+            "Circulating hemoglobin",
+            "Hb level",
+            "Blood Hb mass/volume"
+        ],
+        "verdict": "Existing",
+        "justification": "The UK Biobank exome sequencing study (PMID 33087929) reports that GMPR variants show large effects on blood cell traits in a human population of nearly 50,000 individuals. Hemoglobin [Mass/volume] in Blood is a standard blood cell trait routinely measured in biobank studies. While the abstract does not specify hemoglobin as the exact phenotype, the explicit association with \"blood cell traits\" provides credible human genetic evidence of GMPR's contribution to this phenotypic domain. This represents a single but substantial human association study supporting the relationship.",
+        "articles_found": 19,
+        "cited_articles": [
+            {
+                "pmid": "33087929",
+                "title": "Exome sequencing and characterization of 49,960 individuals in the UK Biobank.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/33087929/"
+            },
+            {
+                "pmid": "19936222",
+                "title": "Forty-three loci associated with plasma lipoprotein size, concentration, and cholesterol content in genome-wide analysis.",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19936222/"
+            }
+        ],
+        "open_targets_articles": [
+            {
+                "pmid": "36778668",
+                "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                "abstract": "",
+                "year": "2022 Sep 14",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34662886",
+                "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                "abstract": "",
+                "year": "2021 Nov",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "34375979",
+                "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                "abstract": "",
+                "year": "2021 Sep",
+                "source": "gene_burden"
+            },
+            {
+                "pmid": "32888494",
+                "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                "abstract": "",
+                "year": "2020 Sep 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40770095",
+                "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                "abstract": "",
+                "year": "2025 Sep",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "27863252",
+                "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                "abstract": "",
+                "year": "2016 Nov 17",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "39901012",
+                "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                "abstract": "",
+                "year": "2025 Feb",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "34594039",
+                "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                "abstract": "",
+                "year": "2021 Oct",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "30595370",
+                "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                "abstract": "",
+                "year": "2019 Jan 3",
+                "source": "gwas_credible_sets"
+            },
+            {
+                "pmid": "40968291",
+                "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                "abstract": "",
+                "year": "2025 Oct",
+                "source": "gwas_credible_sets"
+            }
+        ],
+        "run_price_total": 0.013907000000000001,
+        "run_price_breakdown": {
+            "phenotype_synonyms_agent": {
+                "input_cost": 0.000984,
+                "output_cost": 0.002075,
+                "total_cost": 0.003059
+            },
+            "novelty_assessment_agent": {
+                "input_cost": 0.006644,
+                "output_cost": 0.00347,
+                "total_cost": 0.010114
+            },
+            "ot_synonym_selection_agent": {
+                "input_cost": 0.000549,
+                "output_cost": 0.000185,
+                "total_cost": 0.0007340000000000001
+            }
+        },
+        "open_targets_traits": {
+            "ensembl_id": "ENSG00000137198",
+            "traits_count": 48,
+            "file_path": "/home/jeremy/Projects/Transformers/Scratch/app/data/runs/novel/open_targets_traits_GMPR_Hemoglobin_Mass_volume_in_Blood.txt",
+            "traits": [
+                {
+                    "disease_id": "EFO_0007986",
+                    "name": "reticulocyte count",
+                    "score": 0.7324808075513544,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004527",
+                    "name": "mean corpuscular hemoglobin",
+                    "score": 0.7127990106720494,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0004528",
+                    "name": "mean corpuscular hemoglobin concentration",
+                    "score": 0.7106606803070971,
+                    "matched": true
+                },
+                {
+                    "disease_id": "OBA_0003460",
+                    "name": "erythrocyte volume",
+                    "score": 0.7085505551986978,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009188",
+                    "name": "Red cell distribution width",
+                    "score": 0.7023988496203013,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_0002272",
+                    "name": "reticulocyte amount",
+                    "score": 0.6961785797377656,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004305",
+                    "name": "erythrocyte count",
+                    "score": 0.6837980279862031,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004509",
+                    "name": "hemoglobin measurement",
+                    "score": 0.652740737754809,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0009202",
+                    "name": "Reticulocyte Mean Corpuscular Hemoglobin Measurement",
+                    "score": 0.5442058934130812,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005763",
+                    "name": "pulse pressure measurement",
+                    "score": 0.5263424450340565,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010549",
+                    "name": "xanthosine measurement",
+                    "score": 0.5100952312340332,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045260",
+                    "name": "red blood cell density",
+                    "score": 0.5013490280435675,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045276",
+                    "name": "erythrocyte attribute",
+                    "score": 0.49747860381952663,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010500",
+                    "name": "hypoxanthine measurement",
+                    "score": 0.4912025284859825,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803539",
+                    "name": "basophil measurement",
+                    "score": 0.48306715331103817,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005106",
+                    "name": "body composition measurement",
+                    "score": 0.4441691099511377,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004570",
+                    "name": "bilirubin measurement",
+                    "score": 0.4414737484711733,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004995",
+                    "name": "lean body mass",
+                    "score": 0.43946538735340607,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004747",
+                    "name": "protein measurement",
+                    "score": 0.437912625759363,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004682",
+                    "name": "QT interval",
+                    "score": 0.4298278648757502,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2045291",
+                    "name": "cerebrospinal fluid composition attribute",
+                    "score": 0.4241992297678808,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2050096",
+                    "name": "serum creatinine amount",
+                    "score": 0.3628863858505365,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0007885",
+                    "name": "JT interval",
+                    "score": 0.3557465731315056,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_VT0001253",
+                    "name": "body height",
+                    "score": 0.35127559144047316,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000538",
+                    "name": "hypertrophic cardiomyopathy",
+                    "score": 0.34616993669037294,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041746",
+                    "name": "level of GMP reductase 2 in blood serum",
+                    "score": 0.345299495588702,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0803545",
+                    "name": "immature reticulocyte measurement",
+                    "score": 0.34475018852509753,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0801555",
+                    "name": "E3 ubiquitin-protein ligase RNF128 measurement",
+                    "score": 0.33723275477392767,
+                    "matched": false
+                },
+                {
+                    "disease_id": "MONDO_0004975",
+                    "name": "Alzheimer disease",
+                    "score": 0.3368334786123497,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004503",
+                    "name": "hematological measurement",
+                    "score": 0.3356182791475052,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0010503",
+                    "name": "inosine measurement",
+                    "score": 0.33438816370015473,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009805",
+                    "name": "whole body water mass",
+                    "score": 0.3267611972530619,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004612",
+                    "name": "high density lipoprotein cholesterol measurement",
+                    "score": 0.3252974578219051,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2040179",
+                    "name": "level of phosphatidylcholine",
+                    "score": 0.3238628623290363,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004348",
+                    "name": "hematocrit",
+                    "score": 0.32186732863165896,
+                    "matched": true
+                },
+                {
+                    "disease_id": "EFO_0009268",
+                    "name": "family history of Alzheimer\u2019s disease",
+                    "score": 0.31557913293703227,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009542",
+                    "name": "disorder of appendix",
+                    "score": 0.3147218870122582,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2041745",
+                    "name": "level of GMP reductase 1 in blood serum",
+                    "score": 0.3128558599008181,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_1001087",
+                    "name": "heart rate",
+                    "score": 0.3116887131859221,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2043179",
+                    "name": "level of E3 ubiquitin-protein ligase RAD18 in blood serum",
+                    "score": 0.30722383237685175,
+                    "matched": false
+                },
+                {
+                    "disease_id": "OBA_2042880",
+                    "name": "level of phytanoyl-CoA dioxygenase, peroxisomal in blood serum",
+                    "score": 0.3006544626623403,
+                    "matched": false
+                },
+                {
+                    "disease_id": "HP_0008066",
+                    "name": "Abnormal blistering of the skin",
+                    "score": 0.29808184374097974,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0009303",
+                    "name": "fructosamine measurement",
+                    "score": 0.27375412299167756,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0005772",
+                    "name": "neurodegenerative disease",
+                    "score": 0.24951919109731,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004541",
+                    "name": "HbA1c measurement",
+                    "score": 0.19665858194338898,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0000756",
+                    "name": "melanoma",
+                    "score": 0.07285542317840833,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0010351",
+                    "name": "cholesteryl ester measurement",
+                    "score": 0.0544227096570735,
+                    "matched": false
+                },
+                {
+                    "disease_id": "EFO_0004611",
+                    "name": "low density lipoprotein cholesterol measurement",
+                    "score": 0.05375190200615599,
+                    "matched": false
+                }
+            ],
+            "articles": [
+                {
+                    "pmid": "36778668",
+                    "title": "Systematic single-variant and gene-based association testing of thousands of phenotypes in 394,841\u00a0UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2022 Sep 14",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34662886",
+                    "title": "Exome sequencing and analysis of 454,787 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2021 Nov",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "34375979",
+                    "title": "Rare variant contribution to human disease in 281,104 UK Biobank exomes.",
+                    "abstract": "",
+                    "year": "2021 Sep",
+                    "source": "gene_burden"
+                },
+                {
+                    "pmid": "32888494",
+                    "title": "The Polygenic and Monogenic Basis of Blood Traits and Diseases.",
+                    "abstract": "",
+                    "year": "2020 Sep 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40770095",
+                    "title": "Whole-genome sequencing of 490,640 UK Biobank participants.",
+                    "abstract": "",
+                    "year": "2025 Sep",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "27863252",
+                    "title": "The Allelic Landscape of Human Blood Cell Trait Variation and Links to Common Complex Disease.",
+                    "abstract": "",
+                    "year": "2016 Nov 17",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "39901012",
+                    "title": "Fine-scale population structure and widespread conservation of genetic effect sizes between human groups across traits.",
+                    "abstract": "",
+                    "year": "2025 Feb",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "34594039",
+                    "title": "A cross-population atlas of genetic associations for 220 human phenotypes.",
+                    "abstract": "",
+                    "year": "2021 Oct",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "30595370",
+                    "title": "Leveraging Polygenic Functional Enrichment to Improve GWAS Power.",
+                    "abstract": "",
+                    "year": "2019 Jan 3",
+                    "source": "gwas_credible_sets"
+                },
+                {
+                    "pmid": "40968291",
+                    "title": "Pan-UK Biobank genome-wide association analyses enhance discovery and resolution of ancestry-enriched effects.",
+                    "abstract": "",
+                    "year": "2025 Oct",
+                    "source": "gwas_credible_sets"
+                }
+            ],
+            "ot_synonym_selection_usage": {
+                "text": "hemoglobin measurement\nmean corpuscular hemoglobin\nmean corpuscular hemoglobin concentration\nhematological measurement\nhematocrit",
+                "input_tokens": 549,
+                "output_tokens": 37
+            }
+        },
+        "open_targets_verdict": "Established",
+        "open_targets_max_score": 0.7127990106720494,
+        "raw_response": "Let me analyze the provided literature systematically.\n\n**Step 1: Identify relevant papers**\n\nThe key paper is PMID 33087929 (UK Biobank exome sequencing), which explicitly states: \"we found novel LOF variants with large effects on disease traits, including PIEZO1 on varicose veins, COL6A1 on corneal resistance, MEPE on bone density, and **IQGAP2 and GMPR on blood cell traits**.\"\n\nThis is a direct human genetic association study linking GMPR variants to blood cell traits, which would include hemoglobin measurements.\n\n**Step 2: Evaluate other papers**\n\n- PMID 19936222: Mentions \"GMPR/MYLIP (6p22.3)\" in association with lipoprotein measures in a genome-wide association study in humans (Women's Genome Health Study). This is a human genetic study but focuses on lipid metabolism, not hemoglobin.\n- PMID 29426890: Studies GMPR in Alzheimer's disease context, not blood hemoglobin.\n- PMID 24139804: Studies GMPR in melanoma invasion (in vitro/animal models), not hemoglobin.\n- PMID 31600844: Case report of GMPR variant in mitochondrial DNA maintenance disorder, not hemoglobin phenotype.\n- Other papers: Either about soybean (GmPR genes, not human GMPR), parasites, or unrelated conditions.\n\n**Step 3: Assess evidence strength**\n\nThe UK Biobank study (PMID 33087929) provides direct human genetic evidence that GMPR variants associate with \"blood cell traits.\" Hemoglobin [Mass/volume] in Blood is a core blood cell trait measured in large biobank studies. This represents credible evidence of association in humans, though the abstract doesn't specify hemoglobin as the exact phenotype measured\u2014it refers more broadly to \"blood cell traits.\"\n\nThis meets the threshold for **Existing**: at least one credible human study reports that variation in GMPR is associated with blood cell traits (which include hemoglobin measurements in standard biobank phenotyping).\n\n<response>\n  <verdict>Existing</verdict>\n  <justification>The UK Biobank exome sequencing study (PMID 33087929) reports that GMPR variants show large effects on blood cell traits in a human population of nearly 50,000 individuals. Hemoglobin [Mass/volume] in Blood is a standard blood cell trait routinely measured in biobank studies. While the abstract does not specify hemoglobin as the exact phenotype, the explicit association with \"blood cell traits\" provides credible human genetic evidence of GMPR's contribution to this phenotypic domain. This represents a single but substantial human association study supporting the relationship.</justification>\n  <pmids>\n    <pmid>33087929</pmid>\n    <pmid>19936222</pmid>\n  </pmids>\n</response>",
+        "pubmed_pmids": [
+            "33087929",
+            "39935908",
+            "36866624",
+            "36819725",
+            "36550577",
+            "29426890",
+            "37438770",
+            "24139804",
+            "31600844",
+            "23324214",
+            "23294540",
+            "20864672",
+            "37532316",
+            "19936222",
+            "9380847",
+            "38898508",
+            "38139327",
+            "35562858",
+            "39595949"
+        ]
+    }
+}
